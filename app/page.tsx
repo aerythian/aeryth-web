@@ -1,5 +1,5 @@
 import { AppLayout } from "@/components/layout/app-layout";
-import { KPICards } from "@/components/dashboard/kpi-cards";
+import { KpiCards } from "@/components/dashboard/kpi-cards";
 import { UsageChart } from "@/components/dashboard/usage-chart";
 import { ModelDistribution } from "@/components/dashboard/model-distribution";
 import { TopUsersTable } from "@/components/dashboard/top-users-table";
@@ -45,7 +45,7 @@ export default function DashboardPage() {
                   >
                     KEY METRICS
                   </h2>
-                  <KPICards />
+                  <KpiCards />
                 </div>
               </div>
 

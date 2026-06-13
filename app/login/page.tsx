@@ -12,7 +12,7 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  // Check if already authenticated and redirect
+  // Already authenticated -> bounce to target / home.
   useEffect(() => {
     if (authService.isAuthenticated()) {
       const redirect = searchParams.get('redirect');
@@ -27,8 +27,6 @@ export default function LoginPage() {
 
     try {
       await authService.login({ email, password });
-
-      // Redirect to the original page or home
       const redirect = searchParams.get('redirect');
       router.push(redirect ? decodeURIComponent(redirect) : '/');
     } catch (err) {
@@ -39,30 +37,52 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 px-4">
-      <div className="w-full max-w-md">
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 space-y-6">
-          <div className="text-center space-y-2">
-            <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
-              AI Observatory
+    <div
+      className="min-h-screen flex items-center justify-center px-4"
+      style={{ backgroundColor: 'var(--brutalist-grid)' }}
+    >
+      <div
+        className="w-full max-w-md border-2"
+        style={{ backgroundColor: 'var(--brutalist-bg)', borderColor: 'var(--brutalist-border)' }}
+      >
+        {/* HEADER BAR */}
+        <div
+          className="flex items-center justify-between px-6 h-16 border-b-2"
+          style={{ backgroundColor: 'var(--brutalist-grid)', borderColor: 'var(--brutalist-border)' }}
+        >
+          <div className="flex items-center gap-2">
+            <span style={{ color: 'var(--brutalist-accent)' }}>◆</span>
+            <span className="text-lg font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
+              AERY
+            </span>
+          </div>
+          <span className="text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+            [ SIGN IN ]
+          </span>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
+              Access Terminal
             </h1>
-            <p className="text-slate-600 dark:text-slate-400">
-              Sign in to your account
+            <p className="text-xs tracking-widest mt-2" style={{ color: 'var(--brutalist-muted)' }}>
+              Authenticate to monitor AI usage
             </p>
           </div>
 
           {error && (
-            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 px-4 py-3 rounded-lg text-sm">
-              {error}
+            <div
+              className="px-4 py-3 text-xs font-bold tracking-widest border-2"
+              style={{ backgroundColor: 'rgba(139,91,91,0.1)', borderColor: '#8b5b5b', color: '#8b5b5b' }}
+            >
+              ▸ {error.toUpperCase()}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
-              >
+              <label htmlFor="email" className="block text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
                 Email
               </label>
               <input
@@ -72,16 +92,14 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoComplete="email"
-                className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent transition-all"
                 placeholder="you@example.com"
+                className="w-full px-3 py-2 border-2 focus:outline-none"
+                style={{ backgroundColor: 'var(--brutalist-bg)', color: 'var(--brutalist-fg)', borderColor: 'var(--brutalist-border)' }}
               />
             </div>
 
             <div className="space-y-2">
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
-              >
+              <label htmlFor="password" className="block text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
                 Password
               </label>
               <input
@@ -91,37 +109,28 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 autoComplete="current-password"
-                className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent transition-all"
                 placeholder="••••••••"
+                className="w-full px-3 py-2 border-2 focus:outline-none"
+                style={{ backgroundColor: 'var(--brutalist-bg)', color: 'var(--brutalist-fg)', borderColor: 'var(--brutalist-border)' }}
               />
             </div>
 
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-medium py-2.5 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800"
+              className="w-full py-3 text-xs font-bold tracking-widest border-2 transition-all duration-100 disabled:opacity-50"
+              style={{ backgroundColor: 'var(--brutalist-accent)', borderColor: 'var(--brutalist-accent)', color: 'var(--brutalist-bg)' }}
             >
-              {isLoading ? 'Signing in...' : 'Sign in'}
+              {isLoading ? 'AUTHENTICATING...' : 'SIGN IN ▸'}
             </button>
           </form>
 
-          <div className="pt-4 border-t border-slate-200 dark:border-slate-700">
-            <p className="text-center text-sm text-slate-600 dark:text-slate-400">
-              Don&apos;t have an account?{' '}
-              <a
-                href="/register"
-                className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
-              >
-                Sign up
+          <div className="pt-4 border-t" style={{ borderColor: 'var(--brutalist-border)' }}>
+            <p className="text-center text-xs tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+              No account?{' '}
+              <a href="/register" style={{ color: 'var(--brutalist-accent)' }}>
+                Register
               </a>
-            </p>
-          </div>
-
-          <div className="pt-2">
-            <p className="text-xs text-center text-slate-500 dark:text-slate-500">
-              Test accounts: alice@company.com, bob@company.com, charlie@company.com
-              <br />
-              Password: password123
             </p>
           </div>
         </div>

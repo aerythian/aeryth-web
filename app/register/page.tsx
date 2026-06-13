@@ -16,7 +16,7 @@ export default function RegisterPage() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  // Check if already authenticated and redirect
+  // Already authenticated -> bounce to target / home.
   useEffect(() => {
     if (authService.isAuthenticated()) {
       const redirect = searchParams.get('redirect');
@@ -31,8 +31,6 @@ export default function RegisterPage() {
 
     try {
       await authService.register(formData);
-
-      // Redirect to the original page or home
       const redirect = searchParams.get('redirect');
       router.push(redirect ? decodeURIComponent(redirect) : '/');
     } catch (err) {
@@ -46,32 +44,61 @@ export default function RegisterPage() {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
+  const inputStyle = {
+    backgroundColor: 'var(--brutalist-bg)',
+    color: 'var(--brutalist-fg)',
+    borderColor: 'var(--brutalist-border)',
+  };
+  const labelStyle = { color: 'var(--brutalist-muted)' };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 px-4 py-12">
-      <div className="w-full max-w-md">
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 space-y-6">
-          <div className="text-center space-y-2">
-            <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
-              AI Observatory
+    <div
+      className="min-h-screen flex items-center justify-center px-4 py-12"
+      style={{ backgroundColor: 'var(--brutalist-grid)' }}
+    >
+      <div
+        className="w-full max-w-md border-2"
+        style={{ backgroundColor: 'var(--brutalist-bg)', borderColor: 'var(--brutalist-border)' }}
+      >
+        {/* HEADER BAR */}
+        <div
+          className="flex items-center justify-between px-6 h-16 border-b-2"
+          style={{ backgroundColor: 'var(--brutalist-grid)', borderColor: 'var(--brutalist-border)' }}
+        >
+          <div className="flex items-center gap-2">
+            <span style={{ color: 'var(--brutalist-accent)' }}>◆</span>
+            <span className="text-lg font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
+              AERY
+            </span>
+          </div>
+          <span className="text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+            [ REGISTER ]
+          </span>
+        </div>
+
+        <div className="p-6 space-y-6">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
+              New Operator
             </h1>
-            <p className="text-slate-600 dark:text-slate-400">
-              Create your account
+            <p className="text-xs tracking-widest mt-2" style={{ color: 'var(--brutalist-muted)' }}>
+              Provision a dashboard account
             </p>
           </div>
 
           {error && (
-            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 px-4 py-3 rounded-lg text-sm">
-              {error}
+            <div
+              className="px-4 py-3 text-xs font-bold tracking-widest border-2"
+              style={{ backgroundColor: 'rgba(139,91,91,0.1)', borderColor: '#8b5b5b', color: '#8b5b5b' }}
+            >
+              ▸ {error.toUpperCase()}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label
-                  htmlFor="firstName"
-                  className="block text-sm font-medium text-slate-700 dark:text-slate-300"
-                >
+                <label htmlFor="firstName" className="block text-xs font-bold tracking-widest" style={labelStyle}>
                   First Name
                 </label>
                 <input
@@ -81,16 +108,14 @@ export default function RegisterPage() {
                   onChange={(e) => handleChange('firstName', e.target.value)}
                   required
                   autoComplete="given-name"
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent transition-all"
                   placeholder="John"
+                  className="w-full px-3 py-2 border-2 focus:outline-none"
+                  style={inputStyle}
                 />
               </div>
 
               <div className="space-y-2">
-                <label
-                  htmlFor="lastName"
-                  className="block text-sm font-medium text-slate-700 dark:text-slate-300"
-                >
+                <label htmlFor="lastName" className="block text-xs font-bold tracking-widest" style={labelStyle}>
                   Last Name
                 </label>
                 <input
@@ -100,17 +125,15 @@ export default function RegisterPage() {
                   onChange={(e) => handleChange('lastName', e.target.value)}
                   required
                   autoComplete="family-name"
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent transition-all"
                   placeholder="Doe"
+                  className="w-full px-3 py-2 border-2 focus:outline-none"
+                  style={inputStyle}
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
-              >
+              <label htmlFor="email" className="block text-xs font-bold tracking-widest" style={labelStyle}>
                 Email
               </label>
               <input
@@ -120,16 +143,14 @@ export default function RegisterPage() {
                 onChange={(e) => handleChange('email', e.target.value)}
                 required
                 autoComplete="email"
-                className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent transition-all"
                 placeholder="you@example.com"
+                className="w-full px-3 py-2 border-2 focus:outline-none"
+                style={inputStyle}
               />
             </div>
 
             <div className="space-y-2">
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
-              >
+              <label htmlFor="password" className="block text-xs font-bold tracking-widest" style={labelStyle}>
                 Password
               </label>
               <input
@@ -138,11 +159,13 @@ export default function RegisterPage() {
                 value={formData.password}
                 onChange={(e) => handleChange('password', e.target.value)}
                 required
+                minLength={8}
                 autoComplete="new-password"
-                className="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent transition-all"
                 placeholder="••••••••"
+                className="w-full px-3 py-2 border-2 focus:outline-none"
+                style={inputStyle}
               />
-              <p className="text-xs text-slate-500 dark:text-slate-500">
+              <p className="text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
                 Minimum 8 characters
               </p>
             </div>
@@ -150,19 +173,17 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-medium py-2.5 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800"
+              className="w-full py-3 text-xs font-bold tracking-widest border-2 transition-all duration-100 disabled:opacity-50"
+              style={{ backgroundColor: 'var(--brutalist-accent)', borderColor: 'var(--brutalist-accent)', color: 'var(--brutalist-bg)' }}
             >
-              {isLoading ? 'Creating account...' : 'Create account'}
+              {isLoading ? 'PROVISIONING...' : 'CREATE ACCOUNT ▸'}
             </button>
           </form>
 
-          <div className="pt-4 border-t border-slate-200 dark:border-slate-700">
-            <p className="text-center text-sm text-slate-600 dark:text-slate-400">
-              Already have an account?{' '}
-              <a
-                href="/login"
-                className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
-              >
+          <div className="pt-4 border-t" style={{ borderColor: 'var(--brutalist-border)' }}>
+            <p className="text-center text-xs tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+              Already registered?{' '}
+              <a href="/login" style={{ color: 'var(--brutalist-accent)' }}>
                 Sign in
               </a>
             </p>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { UserAvatar } from "@/components/user-avatar";
+import { UserAvatar } from "@/components/common/user-avatar";
 import { useAnalyticsSummary } from "@/lib/hooks/use-analytics";
 
 export function TopUsersTable() {

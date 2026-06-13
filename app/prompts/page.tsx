@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { AppLayout } from "@/components/layout/app-layout";
-import { SearchInput } from "@/components/search-input";
-import { ModelBadge } from "@/components/model-badge";
-import { RiskBadge } from "@/components/risk-badge";
+import { SearchInput } from "@/components/common/search-input";
+import { ModelBadge } from "@/components/common/model-badge";
+import { RiskBadge } from "@/components/common/risk-badge";
 import { PromptDrawer } from "@/components/prompts/prompt-drawer";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";

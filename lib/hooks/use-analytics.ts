@@ -9,3 +9,12 @@ export function useAnalyticsSummary() {
     refetchInterval: 60 * 1000, // Refetch every minute
   });
 }
+
+export function useAnalyticsTimeseries(days = 30) {
+  return useQuery({
+    queryKey: ['analytics', 'timeseries', days],
+    queryFn: () => analyticsService.getTimeseries(days),
+    staleTime: 30 * 1000,
+    refetchInterval: 60 * 1000,
+  });
+}
