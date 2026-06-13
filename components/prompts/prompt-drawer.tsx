@@ -37,15 +37,17 @@ export function PromptDrawer({ prompt, open, onClose }: PromptDrawerProps) {
 
   return (
     <Sheet open={open} onOpenChange={onClose}>
-      <SheetContent className="sm:max-w-2xl overflow-y-auto">
-        <SheetHeader>
-          <SheetTitle>Prompt Details</SheetTitle>
-          <SheetDescription>
-            Detailed information and analysis of this prompt
-          </SheetDescription>
-        </SheetHeader>
+      <SheetContent className="sm:max-w-2xl overflow-y-auto p-0">
+        <div className="pt-4">
+          <SheetHeader>
+            <SheetTitle>Prompt Details</SheetTitle>
+            <SheetDescription>
+              Detailed information and analysis of this prompt
+            </SheetDescription>
+          </SheetHeader>
+        </div>
 
-        <div className="mt-6 space-y-6">
+        <div className="px-6 pb-6 space-y-6">
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Calendar className="h-4 w-4" />

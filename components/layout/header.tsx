@@ -15,7 +15,7 @@ import { LogOut, User, Settings } from "lucide-react";
 
 export function Header() {
   return (
-    <header className="flex h-16 items-center justify-between border-b bg-card px-6">
+    <header className="flex h-16 items-center justify-between border-b border-border/50 bg-card/50 backdrop-blur-sm px-8">
       <SearchInput
         placeholder="Search users, prompts, models..."
         className="w-96"
@@ -25,10 +25,10 @@ export function Header() {
         <ThemeToggle />
 
         <DropdownMenu>
-          <DropdownMenuTrigger className="flex items-center gap-2 rounded-lg hover:bg-accent p-2">
+          <DropdownMenuTrigger className="flex items-center gap-3 rounded-lg transition-colors hover:bg-accent p-2">
             <UserAvatar name="Admin User" />
             <div className="text-left hidden md:block">
-              <p className="text-sm font-medium">Admin User</p>
+              <p className="text-sm font-medium tracking-tight">Admin User</p>
               <p className="text-xs text-muted-foreground">admin@company.com</p>
             </div>
           </DropdownMenuTrigger>
