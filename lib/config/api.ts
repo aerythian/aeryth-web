@@ -15,5 +15,11 @@ export const API_CONFIG = {
     users: {
       profile: '/api/user/profile',
     },
+    dashboard: {
+      stats: '/api/dashboard/stats',
+      usage: '/api/dashboard/usage',
+      models: '/api/dashboard/models',
+      topUsers: '/api/dashboard/top-users',
+    },
   },
 };

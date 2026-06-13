@@ -3,13 +3,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import { UserAvatar } from "@/components/user-avatar";
-import { useAnalyticsSummary } from "@/lib/hooks/use-analytics";
+import { RiskBadge } from "@/components/risk-badge";
+import { useDashboardTopUsers } from "@/lib/hooks/use-dashboard";
+import { RiskLevel } from "@/lib/types";
 
 export function TopUsersTable() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const { data: summary, isLoading } = useAnalyticsSummary();
+  const { data: topUsers, isLoading } = useDashboardTopUsers(30, 10);
 
-  if (isLoading || !summary) {
+  const getRiskLevel = (score: number): RiskLevel => {
+    if (score >= 60) return "high";
+    if (score >= 30) return "medium";
+    return "low";
+  };
+
+  if (isLoading || !topUsers) {
     return (
       <div
         className="border overflow-hidden animate-pulse"
@@ -21,8 +29,6 @@ export function TopUsersTable() {
       />
     );
   }
-
-  const topUsers = summary.topUsers;
 
   return (
     <div
@@ -48,7 +54,7 @@ export function TopUsersTable() {
                   textTransform: "uppercase",
                 }}
               >
-                Rank
+                User
               </th>
               <th
                 style={{
@@ -62,7 +68,7 @@ export function TopUsersTable() {
                   textTransform: "uppercase",
                 }}
               >
-                User ID
+                Team
               </th>
               <th
                 style={{
@@ -76,17 +82,31 @@ export function TopUsersTable() {
                   textTransform: "uppercase",
                 }}
               >
-                Total Cost
+                Prompts
+              </th>
+              <th
+                style={{
+                  padding: "1rem",
+                  textAlign: "right",
+                  fontSize: "12px",
+                  fontWeight: "700",
+                  color: "var(--brutalist-fg)",
+                  borderBottom: "1px solid var(--brutalist-border)",
+                  letterSpacing: "0.05em",
+                  textTransform: "uppercase",
+                }}
+              >
+                Risk
               </th>
             </tr>
           </thead>
           <tbody>
             {topUsers.map((user, idx) => (
               <tr
-                key={user.userId}
+                key={user.id}
                 style={{
                   backgroundColor:
-                    hoveredId === user.userId
+                    hoveredId === user.id
                       ? "rgba(107, 91, 149, 0.1)"
                       : idx % 2 === 0
                       ? "var(--brutalist-grid)"
@@ -95,38 +115,50 @@ export function TopUsersTable() {
                   transition: "background-color 0.2s",
                   cursor: "pointer",
                 }}
-                onMouseEnter={() => setHoveredId(user.userId)}
+                onMouseEnter={() => setHoveredId(user.id)}
                 onMouseLeave={() => setHoveredId(null)}
               >
+                <td style={{ padding: "1rem", fontSize: "13px", color: "var(--brutalist-fg)" }}>
+                  <Link
+                    href={`/users/${user.id}`}
+                    className="flex items-center gap-3 hover:underline"
+                  >
+                    <UserAvatar name={user.name} avatar={user.avatar} />
+                    <div>
+                      <div style={{ fontWeight: "600" }}>{user.name}</div>
+                      <div style={{ fontSize: "11px", color: "var(--brutalist-muted)" }}>
+                        {user.email}
+                      </div>
+                    </div>
+                  </Link>
+                </td>
                 <td
                   style={{
                     padding: "1rem",
-                    fontSize: "13px",
-                    color: "var(--brutalist-fg)",
-                    fontWeight: "600",
+                    fontSize: "12px",
+                    color: "var(--brutalist-muted)",
                   }}
                 >
-                  #{idx + 1}
-                </td>
-                <td style={{ padding: "1rem", fontSize: "13px", color: "var(--brutalist-fg)" }}>
-                  <div className="flex items-center gap-3">
-                    <UserAvatar name={user.userId} />
-                    <div>
-                      <div style={{ fontWeight: "600" }}>{user.userId}</div>
-                    </div>
-                  </div>
+                  {user.team}
                 </td>
                 <td
                   style={{
                     padding: "1rem",
                     textAlign: "right",
-                    fontSize: "14px",
+                    fontSize: "12px",
                     fontFamily: "monospace",
-                    color: "var(--brutalist-accent)",
-                    fontWeight: "700",
+                    color: "var(--brutalist-fg)",
                   }}
                 >
-                  ${user.costUsd.toFixed(2)}
+                  {user.totalPrompts}
+                </td>
+                <td
+                  style={{
+                    padding: "1rem",
+                    textAlign: "right",
+                  }}
+                >
+                  <RiskBadge level={getRiskLevel(user.riskScore)} />
                 </td>
               </tr>
             ))}

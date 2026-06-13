@@ -1,7 +1,7 @@
 "use client";
 
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
-import { useAnalyticsSummary } from "@/lib/hooks/use-analytics";
+import { useDashboardModels } from "@/lib/hooks/use-dashboard";
 
 const COLORS = [
   "#9b7fc9",
@@ -12,9 +12,9 @@ const COLORS = [
 ];
 
 export function ModelDistribution() {
-  const { data: summary, isLoading } = useAnalyticsSummary();
+  const { data: modelData, isLoading } = useDashboardModels(30);
 
-  if (isLoading || !summary) {
+  if (isLoading || !modelData) {
     return (
       <div
         className="border overflow-hidden animate-pulse"
@@ -37,13 +37,11 @@ export function ModelDistribution() {
     );
   }
 
-  const totalCount = summary.byModel.reduce((sum, m) => sum + m.count, 0);
-  const data = summary.byModel.map((model, index) => ({
+  const data = modelData.map((model, index) => ({
     name: model.model,
-    value: model.count,
+    value: model.requests,
     color: COLORS[index % COLORS.length],
-    percentage: ((model.count / totalCount) * 100).toFixed(1),
-    costUsd: model.costUsd
+    percentage: model.share
   }));
 
   return (
@@ -117,9 +115,6 @@ export function ModelDistribution() {
                       </div>
                       <div style={{ color: "var(--brutalist-muted)" }} className="text-9px mt-1">
                         {payload[0].payload.percentage}% of total
-                      </div>
-                      <div style={{ color: "var(--brutalist-muted)" }} className="text-9px mt-1">
-                        ${payload[0].payload.costUsd?.toFixed(2)} cost
                       </div>
                     </div>
                   );
