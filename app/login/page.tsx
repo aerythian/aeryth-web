@@ -1,15 +1,24 @@
 'use client';
 
-import { useState, FormEvent } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, FormEvent, useEffect } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { authService } from '@/lib/services/auth.service';
 
 export default function LoginPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+
+  // Check if already authenticated and redirect
+  useEffect(() => {
+    if (authService.isAuthenticated()) {
+      const redirect = searchParams.get('redirect');
+      router.push(redirect ? decodeURIComponent(redirect) : '/');
+    }
+  }, [router, searchParams]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -18,7 +27,10 @@ export default function LoginPage() {
 
     try {
       await authService.login({ email, password });
-      router.push('/');
+
+      // Redirect to the original page or home
+      const redirect = searchParams.get('redirect');
+      router.push(redirect ? decodeURIComponent(redirect) : '/');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred during login');
     } finally {

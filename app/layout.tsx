@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeInitializer } from "@/components/theme-initializer";
+import { QueryProvider } from "@/components/providers/query-provider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,9 +26,11 @@ export default function RootLayout({
       className={`${inter.variable} h-full antialiased`}
     >
       <body className={`${inter.className} min-h-full flex flex-col`}>
-        <ThemeInitializer>
-          {children}
-        </ThemeInitializer>
+        <QueryProvider>
+          <ThemeInitializer>
+            {children}
+          </ThemeInitializer>
+        </QueryProvider>
       </body>
     </html>
   );

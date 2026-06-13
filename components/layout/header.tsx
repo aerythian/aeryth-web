@@ -4,10 +4,29 @@ import { SearchInput } from "@/components/search-input";
 import { ThemeToggleBrutalist } from "@/components/theme-toggle-brutalist";
 import { UserAvatar } from "@/components/user-avatar";
 import { LogOut, User, Settings } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { authService } from "@/lib/services/auth.service";
+import { useRouter } from "next/navigation";
 
 export function Header() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [user, setUser] = useState<{ firstName: string; lastName: string; email: string } | null>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    const currentUser = authService.getUser();
+    if (currentUser) {
+      setUser(currentUser);
+    }
+  }, []);
+
+  const handleLogout = async () => {
+    await authService.logout();
+    router.push('/login');
+  };
+
+  const displayName = user ? `${user.firstName.toUpperCase()} ${user.lastName.toUpperCase()}` : 'GUEST USER';
+  const displayEmail = user ? user.email.toUpperCase() : '';
 
   return (
     <header
@@ -26,8 +45,8 @@ export function Header() {
         <ThemeToggleBrutalist />
 
         <div className="text-right hidden md:block text-xs" style={{ color: "var(--brutalist-muted)" }}>
-          <div className="font-bold tracking-widest">ADMIN USER</div>
-          <div className="tracking-widest">ADMIN@COMPANY.COM</div>
+          <div className="font-bold tracking-widest">{displayName}</div>
+          <div className="tracking-widest">{displayEmail}</div>
         </div>
 
         <div className="relative">
@@ -40,7 +59,7 @@ export function Header() {
               color: "var(--brutalist-fg)",
             }}
           >
-            <UserAvatar name="Admin User" className="h-5 w-5" />
+            <UserAvatar name={displayName} className="h-5 w-5" />
             <span className="text-xs font-bold tracking-widest">MENU</span>
           </button>
 
@@ -73,6 +92,7 @@ export function Header() {
                 SETTINGS
               </button>
               <button
+                onClick={handleLogout}
                 className="w-full text-left px-4 py-2 text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
                 style={{
                   color: "var(--brutalist-accent)",
