@@ -10,6 +10,7 @@ import {
   ShieldAlert,
   Key,
   Settings,
+  Sparkles,
 } from "lucide-react";
 
 const navigation = [
@@ -18,6 +19,7 @@ const navigation = [
   { name: "Models", href: "/models", icon: Database },
   { name: "Prompts", href: "/prompts", icon: MessageSquare },
   { name: "Risk", href: "/risk", icon: ShieldAlert },
+  { name: "Insights", href: "/insights", icon: Sparkles },
   { name: "API Keys", href: "/keys", icon: Key },
   { name: "Settings", href: "/settings", icon: Settings },
 ];

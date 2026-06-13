@@ -33,6 +33,8 @@ export const API_CONFIG = {
     ai: {
       keys: '/api/ai/keys',
       provisionKey: '/api/ai/keys/provision',
+      chat: '/api/ai/insights/chat',
+      recommendations: '/api/ai/insights/recommendations',
     },
   },
 };

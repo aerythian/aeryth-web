@@ -318,11 +318,11 @@ class AnalyticsService {
     return response.json();
   }
 
-  async searchPrompts(query: string, k = 10): Promise<PromptSearchResult> {
+  async searchPrompts(query: string, k = 10, userId?: string | null): Promise<PromptSearchResult> {
     const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.content.search}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...this.getAuthHeader() },
-      body: JSON.stringify({ query, k }),
+      body: JSON.stringify({ query, k, ...(userId ? { userId } : {}) }),
     });
     if (!response.ok) throw new Error('Failed to search prompts');
     return response.json();

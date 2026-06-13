@@ -138,7 +138,7 @@ export function usePromptCategories() {
 
 export function usePromptSearch() {
   return useMutation({
-    mutationFn: ({ query, k }: { query: string; k?: number }) =>
-      analyticsService.searchPrompts(query, k ?? 10),
+    mutationFn: ({ query, k, userId }: { query: string; k?: number; userId?: string | null }) =>
+      analyticsService.searchPrompts(query, k ?? 10, userId ?? null),
   });
 }
