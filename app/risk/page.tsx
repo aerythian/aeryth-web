@@ -7,6 +7,9 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
+  Pie,
+  PieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -33,6 +36,13 @@ const RED = "#8b5b5b";
 const GREEN = "#3d7d4d";
 const cardStyle = { backgroundColor: "var(--brutalist-bg)", borderColor: "var(--brutalist-border)" };
 const barStyle = { backgroundColor: "var(--brutalist-grid)", borderColor: "var(--brutalist-border)" };
+
+const CLASS_META: Record<string, { label: string; color: string }> = {
+  pro: { label: "Professional", color: GREEN },
+  perso: { label: "Personal", color: RED },
+  ambigu: { label: "Ambiguous", color: "#a87d3d" },
+  unclassified: { label: "Unclassified", color: MUTED },
+};
 
 const fmtTokens = (n: number) =>
   n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)}M` : n >= 1_000 ? `${(n / 1_000).toFixed(0)}k` : `${n}`;
@@ -74,6 +84,20 @@ export default function RiskCenterPage() {
     [offenders],
   );
 
+  // Data classification (pro / perso / ambigu / unclassified) — AI-judged with regex fallback.
+  const classData = useMemo(() => {
+    const order = ["pro", "perso", "ambigu", "unclassified"];
+    return [...(summary?.classification ?? [])]
+      .map((c) => ({
+        key: c.classification,
+        count: c.count,
+        label: CLASS_META[c.classification]?.label ?? c.classification,
+        color: CLASS_META[c.classification]?.color ?? MUTED,
+      }))
+      .sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
+  }, [summary]);
+  const classTotal = classData.reduce((s, c) => s + c.count, 0);
+
   return (
     <AppLayout>
       <div className="max-w-7xl mx-auto space-y-8">
@@ -98,43 +122,92 @@ export default function RiskCenterPage() {
           <Kpi icon={UserX} label="Personal Use" value={`${((summary?.personalUseShare ?? 0) * 100).toFixed(0)}%`} loading={isLoading} danger />
         </div>
 
-        {/* SHADOW-AI RATE OVER TIME */}
-        <div className="border-2" style={cardStyle}>
-          <div className="p-5 border-b-2" style={barStyle}>
-            <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>SHADOW-AI RATE OVER TIME</h2>
-            <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>% of daily traffic going to unapproved tools — last 30 days</p>
-          </div>
-          <div className="p-5">
-            {rateData.length === 0 ? (
-              <div className="h-[280px] animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
-            ) : (
-              <ResponsiveContainer width="100%" height={280}>
-                <AreaChart data={rateData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="rateG" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor={RED} stopOpacity={0.5} />
-                      <stop offset="95%" stopColor={RED} stopOpacity={0.05} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--brutalist-border)" vertical={false} />
-                  <XAxis dataKey="label" stroke={MUTED} fontSize={11} tickLine={false} axisLine={false} minTickGap={24} />
-                  <YAxis stroke={MUTED} fontSize={11} tickLine={false} axisLine={false} tickFormatter={(v) => `${v.toFixed(0)}%`} />
-                  <Tooltip
-                    content={({ active, payload }) =>
-                      active && payload?.length ? (
-                        <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: RED }}>
-                          <div style={{ color: FG }} className="font-bold">{payload[0].payload.label}</div>
-                          <div className="font-mono mt-1" style={{ color: RED }}>
-                            {Number(payload[0].value).toFixed(1)}% shadow · {payload[0].payload.shadow} events
+        {/* SHADOW-AI RATE OVER TIME + DATA CLASSIFICATION */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-2 border-2" style={cardStyle}>
+            <div className="p-5 border-b-2" style={barStyle}>
+              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>SHADOW-AI RATE OVER TIME</h2>
+              <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>% of daily traffic going to unapproved tools — last 30 days</p>
+            </div>
+            <div className="p-5">
+              {rateData.length === 0 ? (
+                <div className="h-[280px] animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+              ) : (
+                <ResponsiveContainer width="100%" height={280}>
+                  <AreaChart data={rateData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="rateG" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor={RED} stopOpacity={0.5} />
+                        <stop offset="95%" stopColor={RED} stopOpacity={0.05} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--brutalist-border)" vertical={false} />
+                    <XAxis dataKey="label" stroke={MUTED} fontSize={11} tickLine={false} axisLine={false} minTickGap={24} />
+                    <YAxis stroke={MUTED} fontSize={11} tickLine={false} axisLine={false} tickFormatter={(v) => `${v.toFixed(0)}%`} />
+                    <Tooltip
+                      content={({ active, payload }) =>
+                        active && payload?.length ? (
+                          <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: RED }}>
+                            <div style={{ color: FG }} className="font-bold">{payload[0].payload.label}</div>
+                            <div className="font-mono mt-1" style={{ color: RED }}>
+                              {Number(payload[0].value).toFixed(1)}% shadow · {payload[0].payload.shadow} events
+                            </div>
                           </div>
-                        </div>
-                      ) : null
-                    }
-                  />
-                  <Area type="monotone" dataKey="rate" stroke={RED} fill="url(#rateG)" strokeWidth={2} />
-                </AreaChart>
-              </ResponsiveContainer>
-            )}
+                        ) : null
+                      }
+                    />
+                    <Area type="monotone" dataKey="rate" stroke={RED} fill="url(#rateG)" strokeWidth={2} />
+                  </AreaChart>
+                </ResponsiveContainer>
+              )}
+            </div>
+          </div>
+
+          {/* DATA CLASSIFICATION (AI-judged) */}
+          <div className="border-2" style={cardStyle}>
+            <div className="p-5 border-b-2" style={barStyle}>
+              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>DATA CLASSIFICATION</h2>
+              <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>AI-judged: professional vs personal</p>
+            </div>
+            <div className="p-5">
+              {classData.length === 0 ? (
+                <div className="h-[260px] animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+              ) : (
+                <>
+                  <ResponsiveContainer width="100%" height={200}>
+                    <PieChart>
+                      <Pie data={classData} dataKey="count" nameKey="label" cx="50%" cy="50%" innerRadius={55} outerRadius={85} paddingAngle={2}>
+                        {classData.map((c) => (
+                          <Cell key={c.key} fill={c.color} stroke="var(--brutalist-bg)" strokeWidth={2} />
+                        ))}
+                      </Pie>
+                      <Tooltip
+                        content={({ active, payload }) =>
+                          active && payload?.length ? (
+                            <div className="border-2 p-2 text-xs" style={{ ...barStyle, borderColor: ACCENT }}>
+                              <span style={{ color: FG }} className="font-bold">{payload[0].name}: {payload[0].value}</span>
+                            </div>
+                          ) : null
+                        }
+                      />
+                    </PieChart>
+                  </ResponsiveContainer>
+                  <div className="space-y-2 mt-3">
+                    {classData.map((c) => (
+                      <div key={c.key} className="flex items-center justify-between text-xs tracking-widest">
+                        <span className="flex items-center gap-2" style={{ color: MUTED }}>
+                          <span className="inline-block h-3 w-3" style={{ backgroundColor: c.color }} />
+                          {c.label.toUpperCase()}
+                        </span>
+                        <span className="font-mono font-bold" style={{ color: FG }}>
+                          {c.count} · {classTotal > 0 ? ((c.count / classTotal) * 100).toFixed(0) : 0}%
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
 
