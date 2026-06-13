@@ -1,7 +1,6 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
 
 interface SearchInputProps {
   placeholder?: string;
@@ -11,20 +10,32 @@ interface SearchInputProps {
 }
 
 export function SearchInput({
-  placeholder = "Search...",
+  placeholder = "SEARCH...",
   value,
   onChange,
   className
 }: SearchInputProps) {
   return (
     <div className={`relative ${className || ""}`}>
-      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-      <Input
+      <Search
+        className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4"
+        style={{ color: 'var(--brutalist-muted)' }}
+      />
+      <input
         type="search"
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange?.(e.target.value)}
-        className="pl-9"
+        style={{
+          backgroundColor: 'var(--brutalist-bg)',
+          color: 'var(--brutalist-fg)',
+          borderColor: 'var(--brutalist-border)',
+          fontSize: '12px',
+          fontFamily: 'monospace',
+          letterSpacing: '0.05em',
+          textTransform: 'uppercase'
+        }}
+        className="w-full pl-9 pr-4 py-2 border-2 focus:outline-none"
       />
     </div>
   );

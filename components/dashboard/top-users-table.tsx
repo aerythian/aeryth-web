@@ -1,12 +1,15 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { UserAvatar } from "@/components/user-avatar";
 import { RiskBadge } from "@/components/risk-badge";
 import { users } from "@/lib/mock";
 import { RiskLevel } from "@/lib/types";
 
 export function TopUsersTable() {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+
   const topUsers = [...users]
     .sort((a, b) => b.totalPrompts - a.totalPrompts)
     .slice(0, 10);
@@ -18,46 +21,140 @@ export function TopUsersTable() {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Top Users</CardTitle>
-        <CardDescription>Most active users by prompt count</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>User</TableHead>
-              <TableHead className="text-right">Prompts</TableHead>
-              <TableHead className="text-right">Conversations</TableHead>
-              <TableHead className="text-right">Risk</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {topUsers.map((user) => (
-              <TableRow key={user.id}>
-                <TableCell>
+    <div
+      className="border overflow-hidden"
+      style={{
+        backgroundColor: "var(--brutalist-bg)",
+        borderColor: "var(--brutalist-border)",
+      }}
+    >
+      <div className="overflow-x-auto">
+        <table style={{ width: "100%", borderCollapse: "collapse" }}>
+          <thead>
+            <tr style={{ backgroundColor: "var(--brutalist-grid)" }}>
+              <th
+                style={{
+                  padding: "1rem",
+                  textAlign: "left",
+                  fontSize: "12px",
+                  fontWeight: "700",
+                  color: "var(--brutalist-fg)",
+                  borderBottom: "1px solid var(--brutalist-border)",
+                  letterSpacing: "0.05em",
+                  textTransform: "uppercase",
+                }}
+              >
+                User
+              </th>
+              <th
+                style={{
+                  padding: "1rem",
+                  textAlign: "left",
+                  fontSize: "12px",
+                  fontWeight: "700",
+                  color: "var(--brutalist-fg)",
+                  borderBottom: "1px solid var(--brutalist-border)",
+                  letterSpacing: "0.05em",
+                  textTransform: "uppercase",
+                }}
+              >
+                Team
+              </th>
+              <th
+                style={{
+                  padding: "1rem",
+                  textAlign: "right",
+                  fontSize: "12px",
+                  fontWeight: "700",
+                  color: "var(--brutalist-fg)",
+                  borderBottom: "1px solid var(--brutalist-border)",
+                  letterSpacing: "0.05em",
+                  textTransform: "uppercase",
+                }}
+              >
+                Prompts
+              </th>
+              <th
+                style={{
+                  padding: "1rem",
+                  textAlign: "right",
+                  fontSize: "12px",
+                  fontWeight: "700",
+                  color: "var(--brutalist-fg)",
+                  borderBottom: "1px solid var(--brutalist-border)",
+                  letterSpacing: "0.05em",
+                  textTransform: "uppercase",
+                }}
+              >
+                Risk
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {topUsers.map((user, idx) => (
+              <tr
+                key={user.id}
+                style={{
+                  backgroundColor:
+                    hoveredId === user.id
+                      ? "rgba(107, 91, 149, 0.1)"
+                      : idx % 2 === 0
+                      ? "var(--brutalist-grid)"
+                      : "var(--brutalist-bg)",
+                  borderBottom: "1px solid var(--brutalist-border)",
+                  transition: "background-color 0.2s",
+                  cursor: "pointer",
+                }}
+                onMouseEnter={() => setHoveredId(user.id)}
+                onMouseLeave={() => setHoveredId(null)}
+              >
+                <td style={{ padding: "1rem", fontSize: "13px", color: "var(--brutalist-fg)" }}>
                   <Link
                     href={`/users/${user.id}`}
                     className="flex items-center gap-3 hover:underline"
                   >
                     <UserAvatar name={user.name} avatar={user.avatar} />
                     <div>
-                      <p className="font-medium">{user.name}</p>
-                      <p className="text-sm text-muted-foreground">{user.team}</p>
+                      <div style={{ fontWeight: "600" }}>{user.name}</div>
+                      <div style={{ fontSize: "11px", color: "var(--brutalist-muted)" }}>
+                        {user.email}
+                      </div>
                     </div>
                   </Link>
-                </TableCell>
-                <TableCell className="text-right">{user.totalPrompts}</TableCell>
-                <TableCell className="text-right">{user.totalConversations}</TableCell>
-                <TableCell className="text-right">
+                </td>
+                <td
+                  style={{
+                    padding: "1rem",
+                    fontSize: "12px",
+                    color: "var(--brutalist-muted)",
+                  }}
+                >
+                  {user.team}
+                </td>
+                <td
+                  style={{
+                    padding: "1rem",
+                    textAlign: "right",
+                    fontSize: "12px",
+                    fontFamily: "monospace",
+                    color: "var(--brutalist-fg)",
+                  }}
+                >
+                  {user.totalPrompts}
+                </td>
+                <td
+                  style={{
+                    padding: "1rem",
+                    textAlign: "right",
+                  }}
+                >
                   <RiskBadge level={getRiskLevel(user.riskScore)} />
-                </TableCell>
-              </TableRow>
+                </td>
+              </tr>
             ))}
-          </TableBody>
-        </Table>
-      </CardContent>
-    </Card>
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }

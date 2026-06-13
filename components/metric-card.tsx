@@ -1,4 +1,3 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LucideIcon } from "lucide-react";
 
 interface MetricCardProps {
@@ -11,24 +10,43 @@ interface MetricCardProps {
 
 export function MetricCard({ title, value, change, icon: Icon, trend }: MetricCardProps) {
   const trendColor =
-    trend === "up" ? "text-green-600 dark:text-green-400" :
-    trend === "down" ? "text-red-600 dark:text-red-400" :
-    "text-muted-foreground";
+    trend === "up" ? "#5ba970" :
+    trend === "down" ? "#8b5b5b" :
+    "#787870";
 
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-medium">{title}</CardTitle>
-        <Icon className="h-4 w-4 text-muted-foreground" />
-      </CardHeader>
-      <CardContent>
-        <div className="text-2xl font-bold">{value}</div>
-        {change && (
-          <p className={`text-xs ${trendColor} mt-1`}>
-            {change}
-          </p>
-        )}
-      </CardContent>
-    </Card>
+    <div
+      className="border-2 p-4"
+      style={{
+        backgroundColor: "var(--brutalist-bg)",
+        borderColor: "var(--brutalist-border)",
+      }}
+    >
+      <div className="flex items-start justify-between mb-3">
+        <div
+          className="text-xs font-bold tracking-widest"
+          style={{ color: "var(--brutalist-muted)" }}
+        >
+          [ {title.toUpperCase()} ]
+        </div>
+        <Icon className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
+      </div>
+
+      <div
+        className="text-3xl font-bold font-mono tracking-tight mb-2"
+        style={{ color: "var(--brutalist-fg)" }}
+      >
+        {value}
+      </div>
+
+      {change && (
+        <div
+          className="text-9px font-bold tracking-widest font-mono"
+          style={{ color: trendColor }}
+        >
+          ▸ {change.toUpperCase()}
+        </div>
+      )}
+    </div>
   );
 }

@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { usageMetrics } from "@/lib/mock";
 
@@ -11,64 +10,80 @@ export function UsageChart() {
   }));
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Usage Over Time</CardTitle>
-        <CardDescription>Daily prompts in the last 30 days</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <ResponsiveContainer width="100%" height={350}>
+    <div
+      className="border overflow-hidden transition-all duration-500 hover:shadow-lg"
+      style={{
+        backgroundColor: "var(--brutalist-bg)",
+        borderColor: "var(--brutalist-border)",
+      }}
+    >
+      <div
+        className="p-6 border-b"
+        style={{
+          backgroundColor: "var(--brutalist-grid)",
+          borderColor: "var(--brutalist-border)",
+        }}
+      >
+        <h3
+          className="text-lg font-bold tracking-tight"
+          style={{ color: "var(--brutalist-fg)" }}
+        >
+          Usage Trend
+        </h3>
+        <p
+          className="text-xs tracking-widest mt-1"
+          style={{ color: "var(--brutalist-muted)" }}
+        >
+          Last 30 days
+        </p>
+      </div>
+
+      <div className="p-6">
+        <ResponsiveContainer width="100%" height={300}>
           <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="colorPrompts" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.4} />
-                <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0.05} />
+                <stop offset="5%" stopColor="#9b7fc9" stopOpacity={0.3} />
+                <stop offset="95%" stopColor="#9b7fc9" stopOpacity={0.05} />
               </linearGradient>
             </defs>
             <CartesianGrid
               strokeDasharray="3 3"
-              stroke="hsl(var(--border))"
+              stroke="var(--brutalist-border)"
               vertical={false}
-              strokeOpacity={0.5}
+              strokeOpacity={1}
             />
             <XAxis
               dataKey="date"
-              stroke="hsl(var(--muted-foreground))"
-              fontSize={12}
+              stroke="var(--brutalist-muted)"
+              fontSize={11}
               tickLine={false}
               axisLine={false}
               dy={10}
             />
             <YAxis
-              stroke="hsl(var(--muted-foreground))"
-              fontSize={12}
+              stroke="var(--brutalist-muted)"
+              fontSize={11}
               tickLine={false}
               axisLine={false}
               dx={-10}
-              tickFormatter={(value) => `${value}`}
             />
             <Tooltip
               content={({ active, payload }) => {
                 if (active && payload && payload.length) {
                   return (
-                    <div className="rounded-lg border bg-card p-3 shadow-lg">
-                      <div className="grid grid-cols-2 gap-2">
-                        <div className="flex flex-col">
-                          <span className="text-[0.70rem] uppercase text-muted-foreground">
-                            Date
-                          </span>
-                          <span className="font-bold text-foreground">
-                            {payload[0].payload.date}
-                          </span>
-                        </div>
-                        <div className="flex flex-col">
-                          <span className="text-[0.70rem] uppercase text-muted-foreground">
-                            Prompts
-                          </span>
-                          <span className="font-bold text-primary">
-                            {payload[0].value}
-                          </span>
-                        </div>
+                    <div
+                      className="border p-3 text-xs"
+                      style={{
+                        backgroundColor: "var(--brutalist-grid)",
+                        borderColor: "var(--brutalist-accent)",
+                      }}
+                    >
+                      <div style={{ color: "var(--brutalist-fg)" }} className="font-semibold">
+                        {payload[0].payload.date}
+                      </div>
+                      <div style={{ color: "var(--brutalist-accent)" }} className="font-mono mt-1">
+                        {payload[0].value} prompts
                       </div>
                     </div>
                   );
@@ -79,20 +94,20 @@ export function UsageChart() {
             <Area
               type="monotone"
               dataKey="prompts"
-              stroke="hsl(var(--primary))"
+              stroke="#9b7fc9"
               fill="url(#colorPrompts)"
               strokeWidth={2}
               dot={false}
               activeDot={{
                 r: 4,
-                fill: "hsl(var(--primary))",
-                stroke: "hsl(var(--background))",
+                fill: "#9b7fc9",
+                stroke: "var(--brutalist-bg)",
                 strokeWidth: 2,
               }}
             />
           </AreaChart>
         </ResponsiveContainer>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
