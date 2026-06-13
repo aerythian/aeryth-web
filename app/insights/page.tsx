@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Lightbulb, Send, Sparkles, RefreshCw, Loader2, Wrench, Bot, User as UserIcon } from "lucide-react";
+import { Lightbulb, Send, Sparkles, RefreshCw, Loader2, Wrench, Bot, User as UserIcon, ChevronDown, ChevronRight, ListChecks } from "lucide-react";
 import { AppLayout } from "@/components/layout/app-layout";
 import { MessageContent } from "@/components/insights/message-content";
 import { useRecommendations, useDataChat } from "@/lib/hooks/use-insights";
@@ -22,10 +22,8 @@ const SEV_META: Record<Severity, { color: string; label: string }> = {
 const SEV_ORDER: Severity[] = ["critical", "high", "medium", "low"];
 
 const SUGGESTIONS = [
-  "Shadow-AI request count per provider as a bar chart",
   "Top 5 users by total cost",
   "Personal vs professional vs ambiguous prompt split",
-  "Daily token usage over the last 14 days as a line chart",
 ];
 
 interface ChatMsg {
@@ -39,6 +37,7 @@ export default function InsightsPage() {
   const { data: recs, isLoading: recsLoading, isError: recsError, refetch, isFetching } = useRecommendations();
   const chat = useDataChat();
 
+  const [openRec, setOpenRec] = useState<number | null>(null);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [input, setInput] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -70,7 +69,7 @@ export default function InsightsPage() {
 
   return (
     <AppLayout>
-      <div className="max-w-7xl mx-auto space-y-8">
+      <div className="max-w-[1260px] mx-auto space-y-8">
         {/* HEADER */}
         <div className="flex items-end justify-between flex-wrap gap-3">
           <div>
@@ -84,6 +83,7 @@ export default function InsightsPage() {
           </div>
         </div>
 
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         {/* RECOMMENDATIONS */}
         <div className="border-2" style={cardStyle}>
           <div className="p-5 border-b-2 flex items-center justify-between" style={barStyle}>
@@ -110,7 +110,7 @@ export default function InsightsPage() {
 
           <div className="p-5">
             {recsLoading || isFetching ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-px" style={{ backgroundColor: "var(--brutalist-border)" }}>
+              <div className="grid grid-cols-1 gap-4">
                 {[...Array(4)].map((_, i) => (
                   <div key={i} className="h-32 animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
                 ))}
@@ -122,23 +122,65 @@ export default function InsightsPage() {
             ) : sortedRecs.length === 0 ? (
               <div className="py-10 text-center text-xs tracking-widest" style={{ color: MUTED }}>NO RECOMMENDATIONS</div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4">
                 {sortedRecs.map((r, i) => {
                   const sev = SEV_META[r.severity];
+                  const isOpen = openRec === i;
+                  const hasSteps = (r.steps?.length ?? 0) > 0;
                   return (
-                    <div key={i} className="border-2 p-4 flex flex-col gap-2" style={{ ...cardStyle, borderLeft: `4px solid ${sev.color}` }}>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold tracking-widest px-2 py-0.5 border" style={{ color: sev.color, borderColor: sev.color }}>{sev.label}</span>
-                        <span className="text-xs tracking-widest font-mono" style={{ color: MUTED }}>{r.category.toUpperCase()}</span>
+                    <div key={i} className="border-2 flex flex-col" style={{ ...cardStyle, borderLeft: `4px solid ${sev.color}` }}>
+                      <div
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => setOpenRec(isOpen ? null : i)}
+                        className="p-4 flex flex-col gap-2"
+                        style={{ cursor: "pointer" }}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-bold tracking-widest px-2 py-0.5 border" style={{ color: sev.color, borderColor: sev.color }}>{sev.label}</span>
+                          <span className="text-xs tracking-widest font-mono" style={{ color: MUTED }}>{r.category.toUpperCase()}</span>
+                        </div>
+                        <div className="flex items-start gap-2">
+                          {isOpen ? (
+                            <ChevronDown className="h-4 w-4 mt-0.5 shrink-0" style={{ color: ACCENT }} />
+                          ) : (
+                            <ChevronRight className="h-4 w-4 mt-0.5 shrink-0" style={{ color: MUTED }} />
+                          )}
+                          <h3 className="text-sm font-bold" style={{ color: FG }}>{r.title}</h3>
+                        </div>
+                        <p className="text-xs leading-relaxed pl-6" style={{ color: MUTED }}>{r.finding}</p>
+                        <div className="mt-1 flex items-start gap-2 text-xs leading-relaxed pl-6" style={{ color: FG }}>
+                          <span style={{ color: ACCENT }}>→</span>
+                          <span>{r.recommendation}</span>
+                        </div>
+                        <div className="mt-1 flex items-center justify-between pl-6">
+                          {r.metric ? (
+                            <span className="text-xs font-mono tracking-widest" style={{ color: sev.color }}>▣ {r.metric}</span>
+                          ) : <span />}
+                          {hasSteps && !isOpen && (
+                            <span className="text-xs tracking-widest" style={{ color: ACCENT }}>HOW TO FIX →</span>
+                          )}
+                        </div>
                       </div>
-                      <h3 className="text-sm font-bold" style={{ color: FG }}>{r.title}</h3>
-                      <p className="text-xs leading-relaxed" style={{ color: MUTED }}>{r.finding}</p>
-                      <div className="mt-1 flex items-start gap-2 text-xs leading-relaxed" style={{ color: FG }}>
-                        <span style={{ color: ACCENT }}>→</span>
-                        <span>{r.recommendation}</span>
-                      </div>
-                      {r.metric && (
-                        <div className="mt-1 text-xs font-mono tracking-widest" style={{ color: sev.color }}>▣ {r.metric}</div>
+
+                      {isOpen && (
+                        <div className="px-4 pb-4 pl-10" style={{ borderTop: `1px solid ${sev.color}` }}>
+                          <div className="flex items-center gap-2 text-xs font-bold tracking-widest mt-3 mb-2" style={{ color: ACCENT }}>
+                            <ListChecks className="h-3.5 w-3.5" /> ACTION PLAN
+                          </div>
+                          {hasSteps ? (
+                            <ol className="space-y-2">
+                              {r.steps!.map((step, k) => (
+                                <li key={k} className="flex gap-3 text-xs leading-relaxed" style={{ color: FG }}>
+                                  <span className="font-mono font-bold shrink-0" style={{ color: sev.color }}>{String(k + 1).padStart(2, "0")}</span>
+                                  <span>{step}</span>
+                                </li>
+                              ))}
+                            </ol>
+                          ) : (
+                            <p className="text-xs tracking-widest" style={{ color: MUTED }}>NO DETAILED STEPS AVAILABLE</p>
+                          )}
+                        </div>
                       )}
                     </div>
                   );
@@ -156,7 +198,7 @@ export default function InsightsPage() {
               <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>CHAT TO YOUR DATA</h2>
             </div>
             <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-              Ask in natural language — the agent runs SQL, falls back to semantic search, and can draw charts
+              Ask in natural language — the agent runs SQL and falls back to semantic search
             </p>
           </div>
 
@@ -251,6 +293,7 @@ export default function InsightsPage() {
               </button>
             </form>
           </div>
+        </div>
         </div>
       </div>
     </AppLayout>
