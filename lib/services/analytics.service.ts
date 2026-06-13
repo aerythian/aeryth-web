@@ -9,6 +9,7 @@ export interface AnalyticsSummary {
   activeUsers: number;
   byModel: {
     model: string;
+    provider: string;
     count: number;
     costUsd: number;
   }[];
