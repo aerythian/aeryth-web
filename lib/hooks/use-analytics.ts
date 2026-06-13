@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { analyticsService } from '../services/analytics.service';
 
 export function useAnalyticsSummary() {
@@ -115,5 +115,30 @@ export function useRiskTimeseries(days = 30) {
     queryFn: () => analyticsService.getRiskTimeseries(days),
     staleTime: 30 * 1000,
     refetchInterval: 60 * 1000,
+  });
+}
+
+export function usePromptUsers() {
+  return useQuery({
+    queryKey: ['analytics', 'prompt-users'],
+    queryFn: () => analyticsService.getPromptUsers(),
+    staleTime: 30 * 1000,
+    refetchInterval: 60 * 1000,
+  });
+}
+
+export function usePromptCategories() {
+  return useQuery({
+    queryKey: ['analytics', 'prompt-categories'],
+    queryFn: () => analyticsService.getPromptCategories(),
+    staleTime: 30 * 1000,
+    refetchInterval: 60 * 1000,
+  });
+}
+
+export function usePromptSearch() {
+  return useMutation({
+    mutationFn: ({ query, k }: { query: string; k?: number }) =>
+      analyticsService.searchPrompts(query, k ?? 10),
   });
 }

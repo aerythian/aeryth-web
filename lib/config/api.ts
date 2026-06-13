@@ -19,8 +19,13 @@ export const API_CONFIG = {
       riskShadowUsers: '/api/analytics/risk/shadow-users',
       riskByProvider: '/api/analytics/risk/by-provider',
       riskTimeseries: '/api/analytics/risk/timeseries',
+      promptUsers: '/api/analytics/prompt-users',
+      promptCategories: '/api/analytics/prompt-categories',
       mode: '/api/analytics/mode',
       events: '/api/analytics/events',
+    },
+    content: {
+      search: '/api/content/search',
     },
     users: {
       profile: '/api/user/profile',
