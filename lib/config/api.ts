@@ -10,11 +10,24 @@ export const API_CONFIG = {
     analytics: {
       summary: '/api/analytics/summary',
       timeseries: '/api/analytics/timeseries',
+      users: '/api/analytics/users',
+      toolStatus: '/api/analytics/tool-status',
+      models: '/api/analytics/models',
+      modelsTimeseries: '/api/analytics/models/timeseries',
+      riskSummary: '/api/analytics/risk/summary',
+      riskShadowHosts: '/api/analytics/risk/shadow-hosts',
+      riskShadowUsers: '/api/analytics/risk/shadow-users',
+      riskByProvider: '/api/analytics/risk/by-provider',
+      riskTimeseries: '/api/analytics/risk/timeseries',
       mode: '/api/analytics/mode',
       events: '/api/analytics/events',
     },
     users: {
       profile: '/api/user/profile',
+    },
+    ai: {
+      keys: '/api/ai/keys',
+      provisionKey: '/api/ai/keys/provision',
     },
   },
 };

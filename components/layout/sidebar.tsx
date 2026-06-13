@@ -8,6 +8,7 @@ import {
   Database,
   MessageSquare,
   ShieldAlert,
+  Key,
   Settings,
 } from "lucide-react";
 
@@ -17,6 +18,7 @@ const navigation = [
   { name: "Models", href: "/models", icon: Database },
   { name: "Prompts", href: "/prompts", icon: MessageSquare },
   { name: "Risk", href: "/risk", icon: ShieldAlert },
+  { name: "API Keys", href: "/keys", icon: Key },
   { name: "Settings", href: "/settings", icon: Settings },
 ];
 

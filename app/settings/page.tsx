@@ -1,16 +1,27 @@
 "use client";
 
+import { useState } from "react";
 import { AppLayout } from "@/components/layout/app-layout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Building2, Link as LinkIcon, Database, Bell } from "lucide-react";
 
+const TABS = [
+  { id: "organization", label: "Organization" },
+  { id: "integrations", label: "Integrations" },
+  { id: "retention", label: "Data Retention" },
+  { id: "notifications", label: "Notifications" },
+] as const;
+
+type TabId = (typeof TABS)[number]["id"];
+
 export default function SettingsPage() {
+  const [tab, setTab] = useState<TabId>("organization");
+
   return (
     <AppLayout>
       <div className="space-y-6">
@@ -21,15 +32,41 @@ export default function SettingsPage() {
           </p>
         </div>
 
-        <Tabs defaultValue="organization" className="space-y-6">
-          <TabsList>
-            <TabsTrigger value="organization">Organization</TabsTrigger>
-            <TabsTrigger value="integrations">Integrations</TabsTrigger>
-            <TabsTrigger value="retention">Data Retention</TabsTrigger>
-            <TabsTrigger value="notifications">Notifications</TabsTrigger>
-          </TabsList>
+        {/* TAB BAR */}
+        <div
+          className="flex gap-1 border-b-2 overflow-x-auto"
+          style={{ borderColor: "var(--brutalist-border)" }}
+          role="tablist"
+        >
+          {TABS.map((t) => {
+            const active = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                role="tab"
+                aria-selected={active}
+                onClick={() => setTab(t.id)}
+                className="text-sm font-bold tracking-widest whitespace-nowrap transition-colors"
+                style={{
+                  background: "transparent",
+                  border: active
+                    ? "2px solid var(--brutalist-accent)"
+                    : "2px solid transparent",
+                  color: active ? "var(--brutalist-accent)" : "var(--brutalist-muted)",
+                  padding: "1rem 1.75rem",
+                  marginBottom: "-2px",
+                  cursor: "pointer",
+                }}
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
 
-          <TabsContent value="organization" className="space-y-6">
+        {/* PANELS */}
+        {tab === "organization" && (
+          <div className="space-y-6" role="tabpanel">
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
@@ -100,9 +137,11 @@ export default function SettingsPage() {
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
+          </div>
+        )}
 
-          <TabsContent value="integrations" className="space-y-6">
+        {tab === "integrations" && (
+          <div className="space-y-6" role="tabpanel">
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
@@ -167,9 +206,11 @@ export default function SettingsPage() {
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
+          </div>
+        )}
 
-          <TabsContent value="retention" className="space-y-6">
+        {tab === "retention" && (
+          <div className="space-y-6" role="tabpanel">
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
@@ -211,9 +252,11 @@ export default function SettingsPage() {
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
+          </div>
+        )}
 
-          <TabsContent value="notifications" className="space-y-6">
+        {tab === "notifications" && (
+          <div className="space-y-6" role="tabpanel">
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
@@ -263,8 +306,8 @@ export default function SettingsPage() {
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
-        </Tabs>
+          </div>
+        )}
       </div>
     </AppLayout>
   );
