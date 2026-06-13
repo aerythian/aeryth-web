@@ -1,15 +1,14 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip, Legend } from "recharts";
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { modelUsage } from "@/lib/mock";
 
 const COLORS = [
-  "#10b981", // emerald
-  "#f97316", // orange
-  "#3b82f6", // blue
-  "#a855f7", // purple
-  "#ec4899", // pink
+  "#9b7fc9",
+  "#b8a5d1",
+  "#d4c5e0",
+  "#a890d0",
+  "#7f6ab5",
 ];
 
 export function ModelDistribution() {
@@ -21,33 +20,53 @@ export function ModelDistribution() {
   }));
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Model Distribution</CardTitle>
-        <CardDescription>Requests by AI model</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <ResponsiveContainer width="100%" height={350}>
+    <div
+      className="border overflow-hidden transition-all duration-500 hover:shadow-lg"
+      style={{
+        backgroundColor: "var(--brutalist-bg)",
+        borderColor: "var(--brutalist-border)",
+      }}
+    >
+      <div
+        className="p-6 border-b"
+        style={{
+          backgroundColor: "var(--brutalist-grid)",
+          borderColor: "var(--brutalist-border)",
+        }}
+      >
+        <h3
+          className="text-lg font-bold tracking-tight"
+          style={{ color: "var(--brutalist-fg)" }}
+        >
+          Model Distribution
+        </h3>
+        <p
+          className="text-xs tracking-widest mt-1"
+          style={{ color: "var(--brutalist-muted)" }}
+        >
+          Requests by AI model
+        </p>
+      </div>
+
+      <div className="p-6">
+        <ResponsiveContainer width="100%" height={300}>
           <PieChart>
             <Pie
               data={data}
               cx="50%"
               cy="50%"
-              innerRadius={70}
-              outerRadius={120}
+              innerRadius={60}
+              outerRadius={100}
               paddingAngle={2}
               dataKey="value"
-              label={(entry: any) => `${entry.name} (${entry.percentage}%)`}
-              labelLine={{
-                stroke: "hsl(var(--foreground))",
-                strokeWidth: 1,
-              }}
+              label={(entry: any) => `${entry.name}`}
+              labelLine={false}
             >
               {data.map((entry, index) => (
                 <Cell
                   key={`cell-${index}`}
                   fill={entry.color}
-                  stroke="hsl(var(--background))"
+                  stroke="var(--brutalist-bg)"
                   strokeWidth={2}
                 />
               ))}
@@ -56,23 +75,21 @@ export function ModelDistribution() {
               content={({ active, payload }) => {
                 if (active && payload && payload.length) {
                   return (
-                    <div className="rounded-lg border bg-card p-3 shadow-lg">
-                      <div className="flex flex-col gap-2">
-                        <span className="text-sm font-medium text-foreground">
-                          {payload[0].name}
-                        </span>
-                        <div className="flex items-center gap-2">
-                          <div
-                            className="h-3 w-3 rounded-full"
-                            style={{ backgroundColor: payload[0].payload.color }}
-                          />
-                          <span className="text-sm text-muted-foreground">
-                            {payload[0].value?.toLocaleString()} requests
-                          </span>
-                        </div>
-                        <span className="text-xs text-muted-foreground">
-                          {payload[0].payload.percentage}% of total
-                        </span>
+                    <div
+                      className="border p-3 text-xs"
+                      style={{
+                        backgroundColor: "var(--brutalist-grid)",
+                        borderColor: "var(--brutalist-accent)",
+                      }}
+                    >
+                      <div style={{ color: "var(--brutalist-fg)" }} className="font-semibold">
+                        {payload[0].name}
+                      </div>
+                      <div style={{ color: "var(--brutalist-accent)" }} className="font-mono mt-1">
+                        {payload[0].value?.toLocaleString()} requests
+                      </div>
+                      <div style={{ color: "var(--brutalist-muted)" }} className="text-9px mt-1">
+                        {payload[0].payload.percentage}% of total
                       </div>
                     </div>
                   );
@@ -82,7 +99,7 @@ export function ModelDistribution() {
             />
           </PieChart>
         </ResponsiveContainer>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

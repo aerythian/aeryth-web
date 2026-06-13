@@ -1,55 +1,89 @@
 "use client";
 
 import { SearchInput } from "@/components/search-input";
-import { ThemeToggle } from "@/components/theme-toggle";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { ThemeToggleBrutalist } from "@/components/theme-toggle-brutalist";
 import { UserAvatar } from "@/components/user-avatar";
 import { LogOut, User, Settings } from "lucide-react";
+import { useState } from "react";
 
 export function Header() {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
   return (
-    <header className="flex h-16 items-center justify-between border-b bg-card px-6">
+    <header
+      className="flex h-16 items-center justify-between border-b px-6 gap-4"
+      style={{
+        backgroundColor: "var(--brutalist-grid)",
+        borderColor: "var(--brutalist-border)",
+      }}
+    >
       <SearchInput
-        placeholder="Search users, prompts, models..."
-        className="w-96"
+        placeholder="SEARCH USERS / PROMPTS / MODELS..."
+        className="flex-1 max-w-md"
       />
 
-      <div className="flex items-center gap-4">
-        <ThemeToggle />
+      <div className="flex items-center gap-3">
+        <ThemeToggleBrutalist />
 
-        <DropdownMenu>
-          <DropdownMenuTrigger className="flex items-center gap-2 rounded-lg hover:bg-accent p-2">
-            <UserAvatar name="Admin User" />
-            <div className="text-left hidden md:block">
-              <p className="text-sm font-medium">Admin User</p>
-              <p className="text-xs text-muted-foreground">admin@company.com</p>
+        <div className="text-right hidden md:block text-xs" style={{ color: "var(--brutalist-muted)" }}>
+          <div className="font-bold tracking-widest">ADMIN USER</div>
+          <div className="tracking-widest">ADMIN@COMPANY.COM</div>
+        </div>
+
+        <div className="relative">
+          <button
+            onClick={() => setDropdownOpen(!dropdownOpen)}
+            className="flex items-center gap-2 px-3 py-2 border-2 transition-all duration-100"
+            style={{
+              backgroundColor: "var(--brutalist-bg)",
+              borderColor: "var(--brutalist-border)",
+              color: "var(--brutalist-fg)",
+            }}
+          >
+            <UserAvatar name="Admin User" className="h-5 w-5" />
+            <span className="text-xs font-bold tracking-widest">MENU</span>
+          </button>
+
+          {dropdownOpen && (
+            <div
+              className="absolute right-0 mt-1 w-48 border-2 z-50"
+              style={{
+                backgroundColor: "var(--brutalist-grid)",
+                borderColor: "var(--brutalist-border)",
+              }}
+            >
+              <button
+                className="w-full text-left px-4 py-2 border-b text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
+                style={{
+                  borderColor: "var(--brutalist-border)",
+                  color: "var(--brutalist-fg)",
+                }}
+              >
+                <User className="inline mr-2 h-3 w-3" />
+                PROFILE
+              </button>
+              <button
+                className="w-full text-left px-4 py-2 border-b text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
+                style={{
+                  borderColor: "var(--brutalist-border)",
+                  color: "var(--brutalist-fg)",
+                }}
+              >
+                <Settings className="inline mr-2 h-3 w-3" />
+                SETTINGS
+              </button>
+              <button
+                className="w-full text-left px-4 py-2 text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
+                style={{
+                  color: "var(--brutalist-accent)",
+                }}
+              >
+                <LogOut className="inline mr-2 h-3 w-3" />
+                LOGOUT
+              </button>
             </div>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <User className="mr-2 h-4 w-4" />
-              <span>Profile</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <Settings className="mr-2 h-4 w-4" />
-              <span>Settings</span>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <LogOut className="mr-2 h-4 w-4" />
-              <span>Log out</span>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+          )}
+        </div>
       </div>
     </header>
   );

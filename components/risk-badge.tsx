@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { RiskLevel } from "@/lib/types";
 
 interface RiskBadgeProps {
@@ -7,15 +6,39 @@ interface RiskBadgeProps {
 }
 
 export function RiskBadge({ level, className }: RiskBadgeProps) {
-  const variants = {
-    low: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400",
-    medium: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400",
-    high: "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400",
-  };
+  // Light mode colors
+  let bg = "rgba(61, 125, 77, 0.1)";
+  let color = "#3d7d4d";
+  let border = "#3d7d4d";
+
+  // Dark mode colors will be handled by CSS with [data-theme="dark"]
+  if (level === "medium") {
+    bg = "rgba(168, 125, 61, 0.1)";
+    color = "#a87d3d";
+    border = "#a87d3d";
+  } else if (level === "high") {
+    bg = "rgba(139, 91, 91, 0.1)";
+    color = "#8b5b5b";
+    border = "#8b5b5b";
+  }
 
   return (
-    <Badge variant="outline" className={`${variants[level]} ${className || ""}`}>
-      {level}
-    </Badge>
+    <span
+      style={{
+        display: "inline-block",
+        backgroundColor: bg,
+        color: color,
+        border: `1px solid ${border}`,
+        padding: "0.25rem 0.5rem",
+        fontSize: "10px",
+        fontWeight: "700",
+        textTransform: "uppercase",
+        letterSpacing: "0.08em",
+        fontFamily: "monospace",
+      }}
+      className={className}
+    >
+      ■ {level.toUpperCase()}
+    </span>
   );
 }
