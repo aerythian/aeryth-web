@@ -1,166 +1,422 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useMemo, useState } from "react";
+import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { MessageSquare, Search, ShieldAlert, UserX, Sparkles, Loader2, Code2, ChevronDown, ChevronRight } from "lucide-react";
 import { AppLayout } from "@/components/layout/app-layout";
-import { SearchInput } from "@/components/common/search-input";
-import { ModelBadge } from "@/components/common/model-badge";
+import { UserAvatar } from "@/components/common/user-avatar";
 import { RiskBadge } from "@/components/common/risk-badge";
-import { PromptDrawer } from "@/components/prompts/prompt-drawer";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { prompts, users, modelUsage } from "@/lib/mock";
-import { Prompt, RiskLevel } from "@/lib/types";
+import { usePromptUsers, usePromptCategories, usePromptSearch } from "@/lib/hooks/use-analytics";
+import type { PromptSearchHit } from "@/lib/services/analytics.service";
+import type { RiskLevel } from "@/lib/types";
+
+const FG = "var(--brutalist-fg)";
+const MUTED = "var(--brutalist-muted)";
+const ACCENT = "var(--brutalist-accent)";
+const RED = "#8b5b5b";
+const GREEN = "#3d7d4d";
+const AMBER = "#a87d3d";
+const cardStyle = { backgroundColor: "var(--brutalist-bg)", borderColor: "var(--brutalist-border)" };
+const barStyle = { backgroundColor: "var(--brutalist-grid)", borderColor: "var(--brutalist-border)" };
+
+const CLASS_META: Record<string, { label: string; color: string }> = {
+  pro: { label: "Pro", color: GREEN },
+  perso: { label: "Personal", color: RED },
+  ambigu: { label: "Ambiguous", color: AMBER },
+};
+
+const fmtTokens = (n: number) =>
+  n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)}M` : n >= 1_000 ? `${(n / 1_000).toFixed(0)}k` : `${n}`;
+
+// Composite personal-exposure score per user.
+const personalScore = (u: { personalEvents: number; ambiguousEvents: number; sensitiveEvents: number }) =>
+  u.personalEvents * 3 + u.ambiguousEvents + u.sensitiveEvents * 5;
+const scoreLevel = (s: number): RiskLevel => (s >= 60 ? "high" : s >= 20 ? "medium" : "low");
+
+function ClassBadge({ value }: { value: string | null }) {
+  const meta = value ? CLASS_META[value] : undefined;
+  if (!meta) return <span className="text-xs" style={{ color: MUTED }}>—</span>;
+  return (
+    <span
+      style={{
+        display: "inline-block",
+        color: meta.color,
+        border: `1px solid ${meta.color}`,
+        padding: "0.2rem 0.45rem",
+        fontSize: "10px",
+        fontWeight: 700,
+        textTransform: "uppercase",
+        letterSpacing: "0.08em",
+        fontFamily: "monospace",
+      }}
+    >
+      {meta.label}
+    </span>
+  );
+}
 
 export default function PromptsPage() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedUser, setSelectedUser] = useState<string>("all");
-  const [selectedModel, setSelectedModel] = useState<string>("all");
-  const [selectedRisk, setSelectedRisk] = useState<string>("all");
-  const [selectedPrompt, setSelectedPrompt] = useState<Prompt | null>(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const { data: users, isLoading: usersLoading } = usePromptUsers();
+  const { data: categories, isLoading: catsLoading } = usePromptCategories();
+  const search = usePromptSearch();
 
-  const filteredPrompts = prompts.filter(prompt => {
-    const matchesSearch = prompt.content.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesUser = selectedUser === "all" || prompt.userId === selectedUser;
-    const matchesModel = selectedModel === "all" || prompt.model === selectedModel;
-    const matchesRisk = selectedRisk === "all" || prompt.riskLevel === selectedRisk;
+  const [query, setQuery] = useState("");
+  const [expanded, setExpanded] = useState<string | null>(null);
 
-    return matchesSearch && matchesUser && matchesModel && matchesRisk;
-  });
+  const userRows = useMemo(
+    () => [...(users ?? [])].map((u) => ({ ...u, score: personalScore(u) })).sort((a, b) => b.score - a.score),
+    [users],
+  );
 
-  const handlePromptClick = (prompt: Prompt) => {
-    setSelectedPrompt(prompt);
-    setDrawerOpen(true);
+  const catData = useMemo(
+    () => [...(categories ?? [])].slice(0, 10).reverse().map((c) => ({ ...c, label: c.category.toUpperCase() })),
+    [categories],
+  );
+
+  const submitSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    if (!q) return;
+    setExpanded(null);
+    search.mutate({ query: q, k: 12 });
   };
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  };
+  const hits = search.data?.results ?? [];
 
   return (
     <AppLayout>
-      <div className="space-y-6">
+      <div className="max-w-7xl mx-auto space-y-8">
+        {/* HEADER */}
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Prompts</h1>
-          <p className="text-muted-foreground">
-            Explore and analyze all AI prompts
+          <div className="flex items-center gap-3">
+            <MessageSquare className="h-7 w-7" style={{ color: ACCENT }} />
+            <h1 className="text-3xl font-bold tracking-tight" style={{ color: FG }}>Prompts</h1>
+          </div>
+          <p className="text-xs tracking-widest mt-2" style={{ color: MUTED }}>
+            Semantic investigation of captured AI prompts · DPO / audit access
           </p>
         </div>
 
-        <div className="flex flex-col gap-4 md:flex-row md:items-center">
-          <SearchInput
-            placeholder="Search prompts..."
-            value={searchQuery}
-            onChange={setSearchQuery}
-            className="flex-1"
-          />
-
-          <div className="flex gap-2">
-            <Select value={selectedUser} onValueChange={(value) => setSelectedUser(value || "all")}>
-              <SelectTrigger className="w-40">
-                <SelectValue placeholder="All Users" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Users</SelectItem>
-                {users.map(user => (
-                  <SelectItem key={user.id} value={user.id}>
-                    {user.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select value={selectedModel} onValueChange={(value) => setSelectedModel(value || "all")}>
-              <SelectTrigger className="w-40">
-                <SelectValue placeholder="All Models" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Models</SelectItem>
-                {modelUsage.map(model => (
-                  <SelectItem key={model.model} value={model.model}>
-                    {model.model}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select value={selectedRisk} onValueChange={(value) => setSelectedRisk(value || "all")}>
-              <SelectTrigger className="w-40">
-                <SelectValue placeholder="All Risk Levels" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Risk Levels</SelectItem>
-                <SelectItem value="low">Low</SelectItem>
-                <SelectItem value="medium">Medium</SelectItem>
-                <SelectItem value="high">High</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-
-        <div className="rounded-lg border bg-card">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Date</TableHead>
-                <TableHead>User</TableHead>
-                <TableHead>Model</TableHead>
-                <TableHead className="max-w-md">Prompt</TableHead>
-                <TableHead className="text-right">Tokens</TableHead>
-                <TableHead className="text-right">Risk</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filteredPrompts.slice(0, 50).map((prompt) => {
-                const user = users.find(u => u.id === prompt.userId);
-                return (
-                  <TableRow
-                    key={prompt.id}
-                    className="cursor-pointer hover:bg-muted/50"
-                    onClick={() => handlePromptClick(prompt)}
-                  >
-                    <TableCell className="text-sm">{formatDate(prompt.createdAt)}</TableCell>
-                    <TableCell className="text-sm">{user?.name || 'Unknown'}</TableCell>
-                    <TableCell>
-                      <ModelBadge model={prompt.model} provider={prompt.provider} />
-                    </TableCell>
-                    <TableCell className="max-w-md truncate">{prompt.content}</TableCell>
-                    <TableCell className="text-right">{prompt.tokens}</TableCell>
-                    <TableCell className="text-right">
-                      <RiskBadge level={prompt.riskLevel} />
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </div>
-
-        {filteredPrompts.length === 0 && (
-          <div className="text-center py-12">
-            <p className="text-muted-foreground">No prompts found matching your filters.</p>
-          </div>
-        )}
-
-        {filteredPrompts.length > 50 && (
-          <div className="text-center py-4">
-            <p className="text-sm text-muted-foreground">
-              Showing first 50 of {filteredPrompts.length} prompts. Refine your filters to see more specific results.
+        {/* SEMANTIC SEARCH */}
+        <div className="border-2" style={cardStyle}>
+          <div className="p-5 border-b-2" style={barStyle}>
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4" style={{ color: ACCENT }} />
+              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>SEMANTIC SEARCH</h2>
+            </div>
+            <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
+              Search captured prompts by meaning — pgvector nearest-neighbour over embeddings
             </p>
           </div>
-        )}
+
+          <div className="p-5">
+            <form onSubmit={submitSearch} className="flex gap-2">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" style={{ color: MUTED }} />
+                <input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="e.g. customer payment details, vacation plans, source code…"
+                  className="w-full pl-10 pr-3 py-3 text-sm font-mono outline-none border-2"
+                  style={{ backgroundColor: "var(--brutalist-grid)", borderColor: "var(--brutalist-border)", color: FG }}
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={search.isPending || !query.trim()}
+                className="px-6 py-3 text-xs font-bold tracking-widest border-2 disabled:opacity-40"
+                style={{ backgroundColor: ACCENT, borderColor: ACCENT, color: "var(--brutalist-bg)" }}
+              >
+                {search.isPending ? "SEARCHING…" : "SEARCH"}
+              </button>
+            </form>
+
+            {/* RESULTS */}
+            <div className="mt-5">
+              {search.isPending ? (
+                <div className="flex items-center justify-center gap-2 py-12 text-xs tracking-widest" style={{ color: MUTED }}>
+                  <Loader2 className="h-4 w-4 animate-spin" /> EMBEDDING QUERY · SEARCHING VECTORS
+                </div>
+              ) : search.isError ? (
+                <div className="py-10 text-center text-xs tracking-widest" style={{ color: RED }}>SEARCH FAILED</div>
+              ) : !search.data ? (
+                <div className="py-12 text-center text-xs tracking-widest" style={{ color: MUTED }}>
+                  ENTER A QUERY TO SEARCH CAPTURED PROMPTS
+                </div>
+              ) : hits.length === 0 ? (
+                <div className="py-12 text-center text-xs tracking-widest" style={{ color: MUTED }}>
+                  NO MATCHING PROMPTS · {search.data.query.toUpperCase()}
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <div className="text-xs tracking-widest mb-3" style={{ color: MUTED }}>
+                    {hits.length} RESULTS FOR &ldquo;{search.data.query}&rdquo;
+                  </div>
+                  {hits.map((h) => (
+                    <SearchHit key={h.eventRef} hit={h} open={expanded === h.eventRef} onToggle={() => setExpanded(expanded === h.eventRef ? null : h.eventRef)} />
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* SENSITIVE CATEGORIES + PERSONAL-USE LEADERBOARD */}
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          {/* CATEGORIES */}
+          <div className="lg:col-span-2 border-2" style={cardStyle}>
+            <div className="p-5 border-b-2" style={barStyle}>
+              <div className="flex items-center gap-2">
+                <ShieldAlert className="h-4 w-4" style={{ color: RED }} />
+                <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>SENSITIVE CATEGORIES</h2>
+              </div>
+              <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Data types flagged by the AI judge</p>
+            </div>
+            <div className="p-5">
+              {catsLoading ? (
+                <div className="h-[300px] animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+              ) : catData.length === 0 ? (
+                <div className="h-[300px] flex items-center justify-center text-center text-xs tracking-widest px-4" style={{ color: MUTED }}>
+                  NO SENSITIVE CATEGORIES DETECTED YET<br />(populated by full-mode LLM judging)
+                </div>
+              ) : (
+                <ResponsiveContainer width="100%" height={300}>
+                  <BarChart data={catData} layout="vertical" margin={{ left: 12, right: 16 }}>
+                    <XAxis type="number" stroke={MUTED} fontSize={11} tickLine={false} axisLine={false} allowDecimals={false} />
+                    <YAxis type="category" dataKey="label" stroke={MUTED} fontSize={10} width={110} tickLine={false} axisLine={false} />
+                    <Tooltip
+                      cursor={{ fill: "var(--brutalist-grid)" }}
+                      content={({ active, payload }) =>
+                        active && payload?.length ? (
+                          <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: RED }}>
+                            <div style={{ color: FG }} className="font-bold">{payload[0].payload.label}</div>
+                            <div className="font-mono mt-1" style={{ color: RED }}>{payload[0].payload.count} prompts</div>
+                          </div>
+                        ) : null
+                      }
+                    />
+                    <Bar dataKey="count" fill={RED} />
+                  </BarChart>
+                </ResponsiveContainer>
+              )}
+            </div>
+          </div>
+
+          {/* PERSONAL-USE LEADERBOARD */}
+          <div className="lg:col-span-3 border-2" style={cardStyle}>
+            <div className="p-5 border-b-2" style={barStyle}>
+              <div className="flex items-center gap-2">
+                <UserX className="h-4 w-4" style={{ color: ACCENT }} />
+                <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>PERSONAL-USE LEADERBOARD</h2>
+              </div>
+              <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Users by personal &amp; sensitive prompt volume</p>
+            </div>
+            {usersLoading ? (
+              <div className="p-5 space-y-3">
+                {[...Array(5)].map((_, i) => (
+                  <div key={i} className="h-10 animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+                ))}
+              </div>
+            ) : userRows.length === 0 ? (
+              <div className="p-10 text-center text-xs tracking-widest" style={{ color: MUTED }}>NO PERSONAL USE DETECTED</div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th style={{ textAlign: "right" }}>Personal</th>
+                      <th style={{ textAlign: "right" }}>Ambiguous</th>
+                      <th style={{ textAlign: "right" }}>Sensitive</th>
+                      <th style={{ textAlign: "right" }}>Total</th>
+                      <th style={{ textAlign: "right" }}>Level</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {userRows.map((u) => (
+                      <tr key={u.userId}>
+                        <td>
+                          <div className="flex items-center gap-2">
+                            <UserAvatar name={u.userId} />
+                            <span style={{ fontWeight: 600, color: FG }}>{u.userId}</span>
+                          </div>
+                        </td>
+                        <td style={{ textAlign: "right", fontFamily: "monospace", fontWeight: 700, color: RED }}>{u.personalEvents}</td>
+                        <td style={{ textAlign: "right", fontFamily: "monospace", color: AMBER }}>{u.ambiguousEvents}</td>
+                        <td style={{ textAlign: "right", fontFamily: "monospace", fontWeight: 700, color: u.sensitiveEvents > 0 ? RED : MUTED }}>{u.sensitiveEvents}</td>
+                        <td style={{ textAlign: "right", fontFamily: "monospace", color: MUTED }}>{u.totalEvents}</td>
+                        <td style={{ textAlign: "right" }}>
+                          <RiskBadge level={scoreLevel(u.score)} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </AppLayout>
+  );
+}
+
+type PayloadKind = "prompt" | "telemetry" | "structured" | "text" | "empty";
+interface ParsedPayload {
+  kind: PayloadKind;
+  label: string | null; // chip label for non-conversational payloads
+  preview: string; // human-readable text to show
+  raw: string | null; // full raw body for "view raw"
+}
+
+function messageText(content: unknown): string {
+  if (typeof content === "string") return content;
+  if (Array.isArray(content)) {
+    return content
+      .map((p) => (typeof p === "string" ? p : ((p as { text?: string })?.text ?? "")))
+      .filter(Boolean)
+      .join(" ");
+  }
+  return "";
+}
+
+/** Turn a raw captured request body into a structured, human-readable view. */
+function parsePayload(raw: string | null): ParsedPayload {
+  if (!raw || !raw.trim()) {
+    return { kind: "empty", label: null, preview: "[encrypted — raw prompt purged or unavailable]", raw };
+  }
+  const trimmed = raw.trim();
+  if (trimmed[0] !== "{" && trimmed[0] !== "[") {
+    return { kind: "text", label: null, preview: trimmed, raw: trimmed };
+  }
+
+  let obj: Record<string, unknown>;
+  try {
+    obj = JSON.parse(trimmed);
+  } catch {
+    return { kind: "text", label: null, preview: trimmed, raw: trimmed };
+  }
+
+  // Claude Code / proxy telemetry bodies — collapse to a summary, never dump.
+  if (Array.isArray((obj as { events?: unknown[] }).events)) {
+    const events = (obj as { events: { event_data?: { event_name?: string }; event_type?: string }[] }).events;
+    const names = events.map((e) => e?.event_data?.event_name ?? e?.event_type).filter(Boolean) as string[];
+    const uniq = Array.from(new Set(names));
+    return {
+      kind: "telemetry",
+      label: "Telemetry payload",
+      preview: `${events.length} client telemetry event${events.length === 1 ? "" : "s"} · ${uniq.slice(0, 4).join(", ")}${uniq.length > 4 ? "…" : ""}`,
+      raw: trimmed,
+    };
+  }
+
+  // Chat-completion request (OpenAI / Anthropic / OpenRouter)
+  if (Array.isArray((obj as { messages?: unknown[] }).messages)) {
+    const msgs = (obj as { messages: { role?: string; content?: unknown }[] }).messages;
+    const text = msgs
+      .filter((m) => m && m.role !== "assistant")
+      .map((m) => messageText(m.content))
+      .filter(Boolean)
+      .join("\n\n");
+    if (text) return { kind: "prompt", label: null, preview: text, raw: trimmed };
+  }
+
+  // Gemini request (contents[].parts[].text)
+  if (Array.isArray((obj as { contents?: unknown[] }).contents)) {
+    const contents = (obj as { contents: { parts?: { text?: string }[] }[] }).contents;
+    const text = contents
+      .map((c) => (Array.isArray(c?.parts) ? c.parts.map((p) => p?.text).filter(Boolean).join(" ") : ""))
+      .filter(Boolean)
+      .join("\n\n");
+    if (text) return { kind: "prompt", label: null, preview: text, raw: trimmed };
+  }
+
+  if (typeof (obj as { prompt?: unknown }).prompt === "string") {
+    return { kind: "prompt", label: null, preview: (obj as { prompt: string }).prompt, raw: trimmed };
+  }
+  if (typeof (obj as { input?: unknown }).input === "string") {
+    return { kind: "prompt", label: null, preview: (obj as { input: string }).input, raw: trimmed };
+  }
+
+  return { kind: "structured", label: "Structured payload", preview: Object.keys(obj).join(", "), raw: trimmed };
+}
+
+function prettyRaw(raw: string | null): string {
+  if (!raw) return "";
+  let out = raw;
+  try {
+    out = JSON.stringify(JSON.parse(raw), null, 2);
+  } catch {
+    /* keep as-is */
+  }
+  return out.length > 6000 ? `${out.slice(0, 6000)}\n… (truncated)` : out;
+}
+
+function SearchHit({ hit, open, onToggle }: { hit: PromptSearchHit; open: boolean; onToggle: () => void }) {
+  const sim = Math.round(hit.similarity * 100);
+  const date = hit.ts ? new Date(hit.ts).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
+  const parsed = parsePayload(hit.text);
+  const isPrompt = parsed.kind === "prompt" || parsed.kind === "text";
+
+  return (
+    <div className="border" style={{ backgroundColor: "var(--brutalist-grid)", borderColor: open ? ACCENT : "var(--brutalist-border)" }}>
+      {/* HEADER */}
+      <div role="button" tabIndex={0} onClick={onToggle} className="w-full text-left px-4 py-3 block" style={{ cursor: "pointer" }}>
+        <div className="flex items-center gap-3 flex-wrap">
+          {open ? <ChevronDown className="h-4 w-4 shrink-0" style={{ color: ACCENT }} /> : <ChevronRight className="h-4 w-4 shrink-0" style={{ color: MUTED }} />}
+          <span className="font-mono font-bold text-sm" style={{ color: ACCENT, minWidth: "2.75rem" }}>{sim}%</span>
+          <ClassBadge value={hit.classification} />
+          {hit.riskLevel && <RiskBadge level={hit.riskLevel as RiskLevel} />}
+          {parsed.label && (
+            <span className="flex items-center gap-1 text-xs font-mono px-2 py-0.5 border tracking-widest" style={{ color: MUTED, borderColor: "var(--brutalist-border)" }}>
+              <Code2 className="h-3 w-3" /> {parsed.label.toUpperCase()}
+            </span>
+          )}
+          {hit.categories?.map((c) => (
+            <span key={c} className="text-xs font-mono px-2 py-0.5 border" style={{ color: RED, borderColor: RED }}>{c}</span>
+          ))}
+          <span className="ml-auto text-xs tracking-widest font-mono" style={{ color: MUTED }}>
+            {hit.userId ?? "unknown"} · {hit.model ?? "—"} · {date}
+          </span>
+        </div>
+
+        {/* PREVIEW (clamped when collapsed) */}
+        <p
+          className="mt-2 text-sm font-mono pl-7"
+          style={{
+            color: isPrompt ? FG : MUTED,
+            fontStyle: isPrompt ? "normal" : "italic",
+            opacity: parsed.kind === "empty" ? 0.5 : 1,
+            whiteSpace: open && isPrompt ? "pre-wrap" : "normal",
+            display: open ? "block" : "-webkit-box",
+            WebkitLineClamp: open ? "unset" : 2,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+          }}
+        >
+          {parsed.preview}
+        </p>
       </div>
 
-      <PromptDrawer
-        prompt={selectedPrompt}
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-      />
-    </AppLayout>
+      {/* EXPANDED DETAIL */}
+      {open && (
+        <div className="px-4 pb-4 pl-11">
+          <div className="flex items-center gap-3 text-xs font-mono tracking-widest mb-2" style={{ color: MUTED }}>
+            {hit.tokensIn != null && <span>{fmtTokens(hit.tokensIn)} TOKENS</span>}
+            {hit.provider && <span>{hit.provider.toUpperCase()}</span>}
+            {hit.sensitivityScore != null && <span>SENSITIVITY {hit.sensitivityScore}</span>}
+            <span>REF {hit.eventRef.slice(0, 8)}</span>
+          </div>
+          {parsed.raw && (
+            <details>
+              <summary className="text-xs font-bold tracking-widest cursor-pointer" style={{ color: ACCENT }}>RAW PAYLOAD</summary>
+              <pre className="mt-2 text-xs p-3 overflow-auto max-h-80" style={{ backgroundColor: "var(--brutalist-bg)", border: "1px solid var(--brutalist-border)", color: MUTED }}>
+                {prettyRaw(parsed.raw)}
+              </pre>
+            </details>
+          )}
+        </div>
+      )}
+    </div>
   );
 }

@@ -127,6 +127,42 @@ export interface RiskTrendPoint {
   unknown: number;
 }
 
+export interface PromptUserRow {
+  userId: string;
+  totalEvents: number;
+  personalEvents: number;
+  ambiguousEvents: number;
+  professionalEvents: number;
+  sensitiveEvents: number;
+  capturedEvents: number;
+  avgSensitivity: number;
+}
+
+export interface SensitiveCategory {
+  category: string;
+  count: number;
+}
+
+export interface PromptSearchHit {
+  eventRef: string;
+  userId: string | null;
+  similarity: number;
+  text: string | null;
+  classification: string | null;
+  riskLevel: string | null;
+  sensitivityScore: number | null;
+  categories: string[] | null;
+  model: string | null;
+  provider: string | null;
+  tokensIn: number | null;
+  ts: string | null;
+}
+
+export interface PromptSearchResult {
+  query: string;
+  results: PromptSearchHit[];
+}
+
 class AnalyticsService {
   private getAuthHeader(): HeadersInit {
     const token = authService.getToken();
@@ -263,6 +299,32 @@ class AnalyticsService {
     const url = `${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.riskTimeseries}?days=${days}`;
     const response = await fetch(url, { headers: { ...this.getAuthHeader() } });
     if (!response.ok) throw new Error('Failed to fetch risk timeseries');
+    return response.json();
+  }
+
+  async getPromptUsers(): Promise<PromptUserRow[]> {
+    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.promptUsers}`, {
+      headers: { ...this.getAuthHeader() },
+    });
+    if (!response.ok) throw new Error('Failed to fetch prompt users');
+    return response.json();
+  }
+
+  async getPromptCategories(): Promise<SensitiveCategory[]> {
+    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.promptCategories}`, {
+      headers: { ...this.getAuthHeader() },
+    });
+    if (!response.ok) throw new Error('Failed to fetch prompt categories');
+    return response.json();
+  }
+
+  async searchPrompts(query: string, k = 10): Promise<PromptSearchResult> {
+    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.content.search}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...this.getAuthHeader() },
+      body: JSON.stringify({ query, k }),
+    });
+    if (!response.ok) throw new Error('Failed to search prompts');
     return response.json();
   }
 }
