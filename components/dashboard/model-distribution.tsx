@@ -1,7 +1,7 @@
 "use client";
 
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
-import { modelUsage } from "@/lib/mock";
+import { useAnalyticsSummary } from "@/lib/hooks/use-analytics";
 
 const COLORS = [
   "#9b7fc9",
@@ -12,11 +12,38 @@ const COLORS = [
 ];
 
 export function ModelDistribution() {
-  const data = modelUsage.map((model, index) => ({
+  const { data: summary, isLoading } = useAnalyticsSummary();
+
+  if (isLoading || !summary) {
+    return (
+      <div
+        className="border overflow-hidden animate-pulse"
+        style={{
+          backgroundColor: "var(--brutalist-bg)",
+          borderColor: "var(--brutalist-border)",
+          height: "450px",
+        }}
+      >
+        <div
+          className="p-6 border-b"
+          style={{
+            backgroundColor: "var(--brutalist-grid)",
+            borderColor: "var(--brutalist-border)",
+          }}
+        >
+          <div className="h-6 w-48 bg-gray-300 rounded" />
+        </div>
+      </div>
+    );
+  }
+
+  const totalCount = summary.byModel.reduce((sum, m) => sum + m.count, 0);
+  const data = summary.byModel.map((model, index) => ({
     name: model.model,
-    value: model.requests,
+    value: model.count,
     color: COLORS[index % COLORS.length],
-    percentage: model.share
+    percentage: ((model.count / totalCount) * 100).toFixed(1),
+    costUsd: model.costUsd
   }));
 
   return (
@@ -90,6 +117,9 @@ export function ModelDistribution() {
                       </div>
                       <div style={{ color: "var(--brutalist-muted)" }} className="text-9px mt-1">
                         {payload[0].payload.percentage}% of total
+                      </div>
+                      <div style={{ color: "var(--brutalist-muted)" }} className="text-9px mt-1">
+                        ${payload[0].payload.costUsd?.toFixed(2)} cost
                       </div>
                     </div>
                   );

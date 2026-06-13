@@ -1,27 +1,37 @@
-import { Users, MessageSquare, MessageCircle, Database, AlertTriangle, ShieldAlert } from "lucide-react";
-import { users, prompts, modelUsage, riskEvents } from "@/lib/mock";
+"use client";
+
+import { Users, MessageSquare, Database, DollarSign, Leaf, AlertTriangle } from "lucide-react";
+import { useAnalyticsSummary } from "@/lib/hooks/use-analytics";
 
 export function KPICards() {
-  const activeUsers = users.filter(u => {
-    const lastActivity = new Date(u.lastActivity);
-    const thirtyDaysAgo = new Date();
-    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-    return lastActivity >= thirtyDaysAgo;
-  }).length;
+  const { data: summary, isLoading } = useAnalyticsSummary();
 
-  const totalPrompts = prompts.length;
-  const totalConversations = new Set(prompts.map(p => p.conversationId)).size;
-  const modelsUsed = modelUsage.length;
-  const sensitivePrompts = prompts.filter(p => p.riskLevel === "high" || p.riskLevel === "medium").length;
-  const riskScore = Math.round((sensitivePrompts / totalPrompts) * 100);
+  if (isLoading || !summary) {
+    return (
+      <div className="space-y-4">
+        {[...Array(6)].map((_, idx) => (
+          <div
+            key={idx}
+            className="animate-pulse"
+            style={{
+              backgroundColor: "var(--brutalist-grid)",
+              border: `1px solid var(--brutalist-border)`,
+              padding: "1rem",
+              height: "80px",
+            }}
+          />
+        ))}
+      </div>
+    );
+  }
 
   const cards = [
-    { label: "Active Users", value: activeUsers, icon: Users, trend: "+12%" },
-    { label: "Total Prompts", value: totalPrompts, icon: MessageSquare, trend: "+18%" },
-    { label: "Conversations", value: totalConversations, icon: MessageCircle, trend: "+8%" },
-    { label: "Models", value: modelsUsed, icon: Database },
-    { label: "At Risk", value: sensitivePrompts, icon: AlertTriangle },
-    { label: "Risk Score", value: `${riskScore}%`, icon: ShieldAlert },
+    { label: "Active Users", value: summary.activeUsers, icon: Users },
+    { label: "Total Events", value: summary.eventCount.toLocaleString(), icon: MessageSquare },
+    { label: "Models Used", value: summary.byModel.length, icon: Database },
+    { label: "Total Cost", value: `$${summary.totalCostUsd.toFixed(2)}`, icon: DollarSign },
+    { label: "CO2 Impact", value: `${summary.totalCo2g.toFixed(1)}g`, icon: Leaf },
+    { label: "Shadow Tools", value: summary.shadowToolCount, icon: AlertTriangle },
   ];
 
   return (

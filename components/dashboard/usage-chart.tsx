@@ -1,13 +1,20 @@
 "use client";
 
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { usageMetrics } from "@/lib/mock";
+import { useAnalyticsSummary } from "@/lib/hooks/use-analytics";
 
 export function UsageChart() {
-  const data = usageMetrics.map(metric => ({
-    date: new Date(metric.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-    prompts: metric.prompts
-  }));
+  const { data: summary, isLoading } = useAnalyticsSummary();
+
+  // Generate placeholder data for the last 30 days
+  const data = Array.from({ length: 30 }, (_, i) => {
+    const date = new Date();
+    date.setDate(date.getDate() - (29 - i));
+    return {
+      date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      prompts: 0
+    };
+  });
 
   return (
     <div
@@ -34,11 +41,36 @@ export function UsageChart() {
           className="text-xs tracking-widest mt-1"
           style={{ color: "var(--brutalist-muted)" }}
         >
-          Last 30 days
+          Last 30 days (Historical data not yet available)
         </p>
       </div>
 
-      <div className="p-6">
+      <div className="p-6 flex items-center justify-center" style={{ minHeight: "300px" }}>
+        <div className="text-center">
+          <p
+            className="text-sm font-bold tracking-widest"
+            style={{ color: "var(--brutalist-muted)" }}
+          >
+            HISTORICAL USAGE DATA
+          </p>
+          <p
+            className="text-xs tracking-widest mt-2"
+            style={{ color: "var(--brutalist-muted)" }}
+          >
+            Feature coming soon
+          </p>
+          {summary && (
+            <p
+              className="text-2xl font-bold font-mono mt-4"
+              style={{ color: "var(--brutalist-accent)" }}
+            >
+              {summary.eventCount.toLocaleString()} total events
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* <div className="p-6">
         <ResponsiveContainer width="100%" height={300}>
           <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
             <defs>
@@ -107,7 +139,7 @@ export function UsageChart() {
             />
           </AreaChart>
         </ResponsiveContainer>
-      </div>
+      </div> */}
     </div>
   );
 }
