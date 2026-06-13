@@ -10,6 +10,7 @@ export interface Recommendation {
   finding: string;
   recommendation: string;
   metric: string;
+  steps?: string[];
 }
 
 export interface RecommendationsResult {

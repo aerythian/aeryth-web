@@ -97,7 +97,7 @@ export default function PromptsPage() {
 
   return (
     <AppLayout>
-      <div className="max-w-7xl mx-auto space-y-8">
+      <div className="max-w-[1260px] mx-auto space-y-8">
         {/* HEADER */}
         <div>
           <div className="flex items-center gap-3">
@@ -109,6 +109,9 @@ export default function PromptsPage() {
           </p>
         </div>
 
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        {/* LEFT COLUMN — analytics */}
+        <div className="space-y-8">
         {/* SENSITIVE CATEGORIES — click a bar to search that category */}
         <div className="border-2" style={cardStyle}>
           <div className="p-5 border-b-2" style={barStyle}>
@@ -206,8 +209,9 @@ export default function PromptsPage() {
             </div>
           )}
         </div>
+        </div>
 
-        {/* SEMANTIC SEARCH */}
+        {/* SEMANTIC SEARCH — right column */}
         <div ref={searchRef} className="border-2" style={cardStyle}>
           <div className="p-5 border-b-2" style={barStyle}>
             <div className="flex items-center gap-2">
@@ -284,6 +288,7 @@ export default function PromptsPage() {
               )}
             </div>
           </div>
+        </div>
         </div>
       </div>
     </AppLayout>
