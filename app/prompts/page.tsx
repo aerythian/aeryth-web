@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { MessageSquare, Search, ShieldAlert, UserX, Sparkles, Loader2, Code2, ChevronDown, ChevronRight } from "lucide-react";
 import { AppLayout } from "@/components/layout/app-layout";
@@ -61,7 +61,9 @@ export default function PromptsPage() {
   const search = usePromptSearch();
 
   const [query, setQuery] = useState("");
+  const [scope, setScope] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
 
   const userRows = useMemo(
     () => [...(users ?? [])].map((u) => ({ ...u, score: personalScore(u) })).sort((a, b) => b.score - a.score),
@@ -73,12 +75,22 @@ export default function PromptsPage() {
     [categories],
   );
 
+  const runSearch = (q: string, userId?: string) => {
+    const t = q.trim();
+    if (!t) return;
+    setQuery(t);
+    setExpanded(null);
+    setScope(userId ?? null);
+    search.mutate({ query: t, k: 12, userId });
+    if (typeof window !== "undefined") {
+      requestAnimationFrame(() => searchRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+  };
+
   const submitSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    const q = query.trim();
-    if (!q) return;
-    setExpanded(null);
-    search.mutate({ query: q, k: 12 });
+    setScope(null);
+    runSearch(query);
   };
 
   const hits = search.data?.results ?? [];
@@ -97,8 +109,106 @@ export default function PromptsPage() {
           </p>
         </div>
 
-        {/* SEMANTIC SEARCH */}
+        {/* SENSITIVE CATEGORIES — click a bar to search that category */}
         <div className="border-2" style={cardStyle}>
+          <div className="p-5 border-b-2" style={barStyle}>
+            <div className="flex items-center gap-2">
+              <ShieldAlert className="h-4 w-4" style={{ color: RED }} />
+              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>SENSITIVE CATEGORIES</h2>
+            </div>
+            <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Data types flagged by the AI judge · click a bar to search</p>
+          </div>
+          <div className="p-5">
+            {catsLoading ? (
+              <div className="h-[280px] animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+            ) : catData.length === 0 ? (
+              <div className="h-[280px] flex items-center justify-center text-center text-xs tracking-widest px-4" style={{ color: MUTED }}>
+                NO SENSITIVE CATEGORIES DETECTED YET<br />(populated by full-mode LLM judging)
+              </div>
+            ) : (
+              <ResponsiveContainer width="100%" height={Math.max(160, catData.length * 36)}>
+                <BarChart data={catData} layout="vertical" margin={{ left: 12, right: 16 }}>
+                  <XAxis type="number" stroke={MUTED} fontSize={11} tickLine={false} axisLine={false} allowDecimals={false} />
+                  <YAxis type="category" dataKey="label" stroke={MUTED} fontSize={10} width={110} tickLine={false} axisLine={false} />
+                  <Tooltip
+                    cursor={{ fill: "var(--brutalist-grid)" }}
+                    content={({ active, payload }) =>
+                      active && payload?.length ? (
+                        <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: RED }}>
+                          <div style={{ color: FG }} className="font-bold">{payload[0].payload.label}</div>
+                          <div className="font-mono mt-1" style={{ color: RED }}>{payload[0].payload.count} prompts · click to search</div>
+                        </div>
+                      ) : null
+                    }
+                  />
+                  <Bar
+                    dataKey="count"
+                    fill={RED}
+                    cursor="pointer"
+                    onClick={(d: { category?: string }) => d?.category && runSearch(d.category)}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            )}
+          </div>
+        </div>
+
+        {/* PERSONAL-USE LEADERBOARD — click a user to search their prompts */}
+        <div className="border-2" style={cardStyle}>
+          <div className="p-5 border-b-2" style={barStyle}>
+            <div className="flex items-center gap-2">
+              <UserX className="h-4 w-4" style={{ color: ACCENT }} />
+              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>PERSONAL-USE LEADERBOARD</h2>
+            </div>
+            <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Users by personal &amp; sensitive prompt volume · click a user to view their prompts</p>
+          </div>
+          {usersLoading ? (
+            <div className="p-5 space-y-3">
+              {[...Array(5)].map((_, i) => (
+                <div key={i} className="h-10 animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+              ))}
+            </div>
+          ) : userRows.length === 0 ? (
+            <div className="p-10 text-center text-xs tracking-widest" style={{ color: MUTED }}>NO PERSONAL USE DETECTED</div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th style={{ textAlign: "right" }}>Personal</th>
+                    <th style={{ textAlign: "right" }}>Ambiguous</th>
+                    <th style={{ textAlign: "right" }}>Sensitive</th>
+                    <th style={{ textAlign: "right" }}>Total</th>
+                    <th style={{ textAlign: "right" }}>Level</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {userRows.map((u) => (
+                    <tr key={u.userId} onClick={() => runSearch(u.userId, u.userId)} style={{ cursor: "pointer" }}>
+                      <td>
+                        <div className="flex items-center gap-2">
+                          <UserAvatar name={u.userId} />
+                          <span style={{ fontWeight: 600, color: FG }}>{u.userId}</span>
+                        </div>
+                      </td>
+                      <td style={{ textAlign: "right", fontFamily: "monospace", fontWeight: 700, color: RED }}>{u.personalEvents}</td>
+                      <td style={{ textAlign: "right", fontFamily: "monospace", color: AMBER }}>{u.ambiguousEvents}</td>
+                      <td style={{ textAlign: "right", fontFamily: "monospace", fontWeight: 700, color: u.sensitiveEvents > 0 ? RED : MUTED }}>{u.sensitiveEvents}</td>
+                      <td style={{ textAlign: "right", fontFamily: "monospace", color: MUTED }}>{u.totalEvents}</td>
+                      <td style={{ textAlign: "right" }}>
+                        <RiskBadge level={scoreLevel(u.score)} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+
+        {/* SEMANTIC SEARCH */}
+        <div ref={searchRef} className="border-2" style={cardStyle}>
           <div className="p-5 border-b-2" style={barStyle}>
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4" style={{ color: ACCENT }} />
@@ -131,6 +241,21 @@ export default function PromptsPage() {
               </button>
             </form>
 
+            {/* SCOPE INDICATOR */}
+            {scope && (
+              <div className="mt-3 flex items-center gap-2 text-xs tracking-widest" style={{ color: MUTED }}>
+                <span>SCOPED TO USER</span>
+                <span className="font-mono px-2 py-0.5 border" style={{ color: ACCENT, borderColor: ACCENT }}>{scope}</span>
+                <button
+                  onClick={() => { setScope(null); runSearch(query); }}
+                  className="px-2 py-0.5 border text-xs"
+                  style={{ color: MUTED, borderColor: "var(--brutalist-border)" }}
+                >
+                  SEARCH ALL ✕
+                </button>
+              </div>
+            )}
+
             {/* RESULTS */}
             <div className="mt-5">
               {search.isPending ? (
@@ -141,7 +266,7 @@ export default function PromptsPage() {
                 <div className="py-10 text-center text-xs tracking-widest" style={{ color: RED }}>SEARCH FAILED</div>
               ) : !search.data ? (
                 <div className="py-12 text-center text-xs tracking-widest" style={{ color: MUTED }}>
-                  ENTER A QUERY TO SEARCH CAPTURED PROMPTS
+                  ENTER A QUERY, OR CLICK A CATEGORY / USER ABOVE
                 </div>
               ) : hits.length === 0 ? (
                 <div className="py-12 text-center text-xs tracking-widest" style={{ color: MUTED }}>
@@ -150,7 +275,7 @@ export default function PromptsPage() {
               ) : (
                 <div className="space-y-2">
                   <div className="text-xs tracking-widest mb-3" style={{ color: MUTED }}>
-                    {hits.length} RESULTS FOR &ldquo;{search.data.query}&rdquo;
+                    {hits.length} RESULTS {scope ? `FOR USER ${scope.toUpperCase()}` : `FOR “${search.data.query}”`}
                   </div>
                   {hits.map((h) => (
                     <SearchHit key={h.eventRef} hit={h} open={expanded === h.eventRef} onToggle={() => setExpanded(expanded === h.eventRef ? null : h.eventRef)} />
@@ -158,102 +283,6 @@ export default function PromptsPage() {
                 </div>
               )}
             </div>
-          </div>
-        </div>
-
-        {/* SENSITIVE CATEGORIES + PERSONAL-USE LEADERBOARD */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-          {/* CATEGORIES */}
-          <div className="lg:col-span-2 border-2" style={cardStyle}>
-            <div className="p-5 border-b-2" style={barStyle}>
-              <div className="flex items-center gap-2">
-                <ShieldAlert className="h-4 w-4" style={{ color: RED }} />
-                <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>SENSITIVE CATEGORIES</h2>
-              </div>
-              <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Data types flagged by the AI judge</p>
-            </div>
-            <div className="p-5">
-              {catsLoading ? (
-                <div className="h-[300px] animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
-              ) : catData.length === 0 ? (
-                <div className="h-[300px] flex items-center justify-center text-center text-xs tracking-widest px-4" style={{ color: MUTED }}>
-                  NO SENSITIVE CATEGORIES DETECTED YET<br />(populated by full-mode LLM judging)
-                </div>
-              ) : (
-                <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={catData} layout="vertical" margin={{ left: 12, right: 16 }}>
-                    <XAxis type="number" stroke={MUTED} fontSize={11} tickLine={false} axisLine={false} allowDecimals={false} />
-                    <YAxis type="category" dataKey="label" stroke={MUTED} fontSize={10} width={110} tickLine={false} axisLine={false} />
-                    <Tooltip
-                      cursor={{ fill: "var(--brutalist-grid)" }}
-                      content={({ active, payload }) =>
-                        active && payload?.length ? (
-                          <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: RED }}>
-                            <div style={{ color: FG }} className="font-bold">{payload[0].payload.label}</div>
-                            <div className="font-mono mt-1" style={{ color: RED }}>{payload[0].payload.count} prompts</div>
-                          </div>
-                        ) : null
-                      }
-                    />
-                    <Bar dataKey="count" fill={RED} />
-                  </BarChart>
-                </ResponsiveContainer>
-              )}
-            </div>
-          </div>
-
-          {/* PERSONAL-USE LEADERBOARD */}
-          <div className="lg:col-span-3 border-2" style={cardStyle}>
-            <div className="p-5 border-b-2" style={barStyle}>
-              <div className="flex items-center gap-2">
-                <UserX className="h-4 w-4" style={{ color: ACCENT }} />
-                <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>PERSONAL-USE LEADERBOARD</h2>
-              </div>
-              <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Users by personal &amp; sensitive prompt volume</p>
-            </div>
-            {usersLoading ? (
-              <div className="p-5 space-y-3">
-                {[...Array(5)].map((_, i) => (
-                  <div key={i} className="h-10 animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
-                ))}
-              </div>
-            ) : userRows.length === 0 ? (
-              <div className="p-10 text-center text-xs tracking-widest" style={{ color: MUTED }}>NO PERSONAL USE DETECTED</div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>User</th>
-                      <th style={{ textAlign: "right" }}>Personal</th>
-                      <th style={{ textAlign: "right" }}>Ambiguous</th>
-                      <th style={{ textAlign: "right" }}>Sensitive</th>
-                      <th style={{ textAlign: "right" }}>Total</th>
-                      <th style={{ textAlign: "right" }}>Level</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {userRows.map((u) => (
-                      <tr key={u.userId}>
-                        <td>
-                          <div className="flex items-center gap-2">
-                            <UserAvatar name={u.userId} />
-                            <span style={{ fontWeight: 600, color: FG }}>{u.userId}</span>
-                          </div>
-                        </td>
-                        <td style={{ textAlign: "right", fontFamily: "monospace", fontWeight: 700, color: RED }}>{u.personalEvents}</td>
-                        <td style={{ textAlign: "right", fontFamily: "monospace", color: AMBER }}>{u.ambiguousEvents}</td>
-                        <td style={{ textAlign: "right", fontFamily: "monospace", fontWeight: 700, color: u.sensitiveEvents > 0 ? RED : MUTED }}>{u.sensitiveEvents}</td>
-                        <td style={{ textAlign: "right", fontFamily: "monospace", color: MUTED }}>{u.totalEvents}</td>
-                        <td style={{ textAlign: "right" }}>
-                          <RiskBadge level={scoreLevel(u.score)} />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
           </div>
         </div>
       </div>
