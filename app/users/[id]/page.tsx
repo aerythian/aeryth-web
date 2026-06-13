@@ -2,9 +2,9 @@
 
 import { use } from "react";
 import { AppLayout } from "@/components/layout/app-layout";
-import { UserAvatar } from "@/components/user-avatar";
-import { RiskBadge } from "@/components/risk-badge";
-import { ModelBadge } from "@/components/model-badge";
+import { UserAvatar } from "@/components/common/user-avatar";
+import { RiskBadge } from "@/components/common/risk-badge";
+import { ModelBadge } from "@/components/common/model-badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";

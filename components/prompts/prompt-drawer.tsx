@@ -9,8 +9,8 @@ import {
 } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { RiskBadge } from "@/components/risk-badge";
-import { ModelBadge } from "@/components/model-badge";
+import { RiskBadge } from "@/components/common/risk-badge";
+import { ModelBadge } from "@/components/common/model-badge";
 import { Prompt } from "@/lib/types";
 import { users } from "@/lib/mock";
 import { Calendar, User, FileText, Sparkles } from "lucide-react";

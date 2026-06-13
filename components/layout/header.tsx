@@ -1,8 +1,8 @@
 "use client";
 
-import { SearchInput } from "@/components/search-input";
-import { ThemeToggleBrutalist } from "@/components/theme-toggle-brutalist";
-import { UserAvatar } from "@/components/user-avatar";
+import { SearchInput } from "@/components/common/search-input";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { UserAvatar } from "@/components/common/user-avatar";
 import { LogOut, User, Settings } from "lucide-react";
 import { useState, useEffect } from "react";
 import { authService } from "@/lib/services/auth.service";
@@ -42,7 +42,7 @@ export function Header() {
       />
 
       <div className="flex items-center gap-3">
-        <ThemeToggleBrutalist />
+        <ThemeToggle />
 
         <div className="text-right hidden md:block text-xs" style={{ color: "var(--brutalist-muted)" }}>
           <div className="font-bold tracking-widest">{displayName}</div>

@@ -3,9 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AppLayout } from "@/components/layout/app-layout";
-import { SearchInput } from "@/components/search-input";
-import { UserAvatar } from "@/components/user-avatar";
-import { RiskBadge } from "@/components/risk-badge";
+import { SearchInput } from "@/components/common/search-input";
+import { UserAvatar } from "@/components/common/user-avatar";
+import { RiskBadge } from "@/components/common/risk-badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { users } from "@/lib/mock";
 import { RiskLevel } from "@/lib/types";

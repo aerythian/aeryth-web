@@ -25,9 +25,9 @@ export function Sidebar() {
 
   return (
     <div
-      style={{ width: "240px" }}
       className="flex flex-col border-r"
       style={{
+        width: "240px",
         backgroundColor: "var(--brutalist-grid)",
         borderColor: "var(--brutalist-border)",
       }}

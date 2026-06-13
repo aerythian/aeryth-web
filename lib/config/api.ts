@@ -9,6 +9,7 @@ export const API_CONFIG = {
     },
     analytics: {
       summary: '/api/analytics/summary',
+      timeseries: '/api/analytics/timeseries',
       mode: '/api/analytics/mode',
       events: '/api/analytics/events',
     },

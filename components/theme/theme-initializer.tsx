@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { type PropsWithChildren, useEffect } from "react";
 
-export function ThemeInitializer({ children }: { children: React.ReactNode }) {
+export function ThemeInitializer({ children }: PropsWithChildren) {
   useEffect(() => {
     // Initialize theme on mount
     const stored = localStorage.getItem("theme") as "light" | "dark" | null;

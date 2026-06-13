@@ -1,9 +1,9 @@
 "use client";
 
 import { AppLayout } from "@/components/layout/app-layout";
-import { MetricCard } from "@/components/metric-card";
-import { RiskBadge } from "@/components/risk-badge";
-import { UserAvatar } from "@/components/user-avatar";
+import { MetricCard } from "@/components/common/metric-card";
+import { RiskBadge } from "@/components/common/risk-badge";
+import { UserAvatar } from "@/components/common/user-avatar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
