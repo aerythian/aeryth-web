@@ -3,14 +3,14 @@
 import { SearchInput } from "@/components/common/search-input";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { UserAvatar } from "@/components/common/user-avatar";
-import { LogOut, User, Settings } from "lucide-react";
+import { LogOut, User } from "lucide-react";
 import { useState, useEffect } from "react";
 import { authService } from "@/lib/services/auth.service";
 import { useRouter } from "next/navigation";
 
 export function Header() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [user, setUser] = useState<{ firstName: string; lastName: string; email: string } | null>(null);
+  const [user, setUser] = useState<{ firstName: string; lastName: string; email: string; role?: string } | null>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -27,6 +27,8 @@ export function Header() {
 
   const displayName = user ? `${user.firstName.toUpperCase()} ${user.lastName.toUpperCase()}` : 'GUEST USER';
   const displayEmail = user ? user.email.toUpperCase() : '';
+  const role = user?.role?.toLowerCase();
+  const roleLabel = role === 'admin' ? 'ADMIN' : role === 'dpo' ? 'DPO' : null;
 
   return (
     <header
@@ -60,7 +62,9 @@ export function Header() {
             }}
           >
             <UserAvatar name={displayName} className="h-5 w-5" />
-            <span className="text-xs font-bold tracking-widest">MENU</span>
+            {roleLabel && (
+              <span className="text-xs font-bold tracking-widest">({roleLabel})</span>
+            )}
           </button>
 
           {dropdownOpen && (
@@ -80,16 +84,6 @@ export function Header() {
               >
                 <User className="inline mr-2 h-3 w-3" />
                 PROFILE
-              </button>
-              <button
-                className="w-full text-left px-4 py-2 border-b text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
-                style={{
-                  borderColor: "var(--brutalist-border)",
-                  color: "var(--brutalist-fg)",
-                }}
-              >
-                <Settings className="inline mr-2 h-3 w-3" />
-                SETTINGS
               </button>
               <button
                 onClick={handleLogout}
