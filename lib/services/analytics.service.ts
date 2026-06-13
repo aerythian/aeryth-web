@@ -19,6 +19,13 @@ export interface AnalyticsSummary {
   }[];
 }
 
+export interface UsageTrendPoint {
+  date: string;
+  eventCount: number;
+  costUsd: number;
+  tokens: number;
+}
+
 class AnalyticsService {
   private getAuthHeader(): HeadersInit {
     const token = authService.getToken();
@@ -34,6 +41,21 @@ class AnalyticsService {
 
     if (!response.ok) {
       throw new Error('Failed to fetch analytics summary');
+    }
+
+    return response.json();
+  }
+
+  async getTimeseries(days = 30): Promise<UsageTrendPoint[]> {
+    const url = `${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.timeseries}?days=${days}`;
+    const response = await fetch(url, {
+      headers: {
+        ...this.getAuthHeader(),
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to fetch usage timeseries');
     }
 
     return response.json();

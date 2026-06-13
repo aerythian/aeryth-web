@@ -1,8 +1,8 @@
 "use client";
 
 import { AppLayout } from "@/components/layout/app-layout";
-import { ModelBadge } from "@/components/model-badge";
-import { MetricCard } from "@/components/metric-card";
+import { ModelBadge } from "@/components/common/model-badge";
+import { MetricCard } from "@/components/common/metric-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Line, LineChart, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";

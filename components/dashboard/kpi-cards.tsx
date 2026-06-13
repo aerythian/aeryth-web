@@ -3,7 +3,7 @@
 import { Users, MessageSquare, Database, DollarSign, Leaf, AlertTriangle } from "lucide-react";
 import { useAnalyticsSummary } from "@/lib/hooks/use-analytics";
 
-export function KPICards() {
+export function KpiCards() {
   const { data: summary, isLoading } = useAnalyticsSummary();
 
   if (isLoading || !summary) {
@@ -63,14 +63,6 @@ export function KPICards() {
             >
               {card.value}
             </div>
-            {card.trend && (
-              <div
-                className="text-xs mt-2"
-                style={{ color: "var(--brutalist-accent)" }}
-              >
-                {card.trend}
-              </div>
-            )}
           </div>
         );
       })}
