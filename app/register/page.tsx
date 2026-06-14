@@ -4,6 +4,7 @@ import { useState, FormEvent, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { authService } from '@/lib/services/auth.service';
 import { AeryLogo } from '@/components/common/aery-logo';
+import { AuthBackdrop, AuthEye } from '@/components/common/auth-backdrop';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -32,8 +33,10 @@ export default function RegisterPage() {
 
     try {
       await authService.register(formData);
+      // New user → guided onboarding (workspace + device + connect). Honors an
+      // explicit redirect target if one was passed.
       const redirect = searchParams.get('redirect');
-      router.push(redirect ? decodeURIComponent(redirect) : '/');
+      router.push(redirect ? decodeURIComponent(redirect) : '/onboarding');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred during registration');
     } finally {
@@ -54,13 +57,15 @@ export default function RegisterPage() {
 
   return (
     <div
-      className="min-h-screen flex items-center justify-center px-4 py-12"
+      className="relative min-h-screen flex items-center justify-center px-4 py-12 overflow-hidden"
       style={{ backgroundColor: 'var(--brutalist-grid)' }}
     >
+      <AuthBackdrop />
       <div
-        className="w-full max-w-md border-2"
+        className="relative z-10 w-full max-w-md border-2"
         style={{ backgroundColor: 'var(--brutalist-bg)', borderColor: 'var(--brutalist-border)' }}
       >
+        <AuthEye />
         {/* HEADER BAR */}
         <div
           className="flex items-center justify-between px-6 h-16 border-b-2"
