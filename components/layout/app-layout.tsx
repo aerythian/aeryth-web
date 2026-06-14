@@ -1,11 +1,27 @@
 "use client";
-import { type PropsWithChildren } from "react";
+import { type PropsWithChildren, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { Sidebar } from "./sidebar";
 import { Header } from "./header";
 import { AuthGuard } from "@/components/auth/auth-guard";
 import { FloatingChat } from "@/components/insights/floating-chat";
+import { useCurrentUser } from "@/lib/hooks/use-current-user";
+
+/** Regular users may only reach the dashboard, their API keys and their profile. */
+function allowedForUser(pathname: string): boolean {
+  return pathname === "/" || pathname.startsWith("/keys") || pathname.startsWith("/profile");
+}
 
 export function AppLayout({ children }: PropsWithChildren) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { isUser, isPrivileged, ready } = useCurrentUser();
+  const blocked = ready && isUser && !allowedForUser(pathname);
+
+  useEffect(() => {
+    if (blocked) router.replace("/");
+  }, [blocked, router]);
+
   return (
     <AuthGuard>
       <div className="flex h-screen overflow-hidden" style={{ backgroundColor: "var(--brutalist-bg)" }}>
@@ -19,10 +35,11 @@ export function AppLayout({ children }: PropsWithChildren) {
               borderColor: "var(--brutalist-border)",
             }}
           >
-            {children}
+            {blocked ? null : children}
           </main>
         </div>
-        <FloatingChat />
+        {/* AI data agent is a privileged analytics feature. */}
+        {isPrivileged && <FloatingChat />}
       </div>
     </AuthGuard>
   );

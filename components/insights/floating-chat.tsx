@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MessageSquare, X, Send, Bot, User as UserIcon, Loader2, Wrench, Sparkles } from "lucide-react";
+import { MessageSquare, X, Send, Bot, User as UserIcon, Wrench, Sparkles } from "lucide-react";
 import { MessageContent } from "@/components/insights/message-content";
 import { useDataChat } from "@/lib/hooks/use-insights";
 import type { ToolCall } from "@/lib/services/insights.service";
@@ -139,8 +139,10 @@ export function FloatingChat() {
                 <div className="h-7 w-7 flex items-center justify-center border shrink-0" style={{ borderColor: ACCENT, color: ACCENT }}>
                   <Bot className="h-4 w-4" />
                 </div>
-                <div className="flex items-center gap-2 text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-                  <Loader2 className="h-4 w-4 animate-spin" /> QUERYING YOUR DATA…
+                <div className="flex items-center gap-1 mt-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full animate-bounce [animation-delay:-0.3s]" style={{ backgroundColor: ACCENT }} />
+                  <span className="h-1.5 w-1.5 rounded-full animate-bounce [animation-delay:-0.15s]" style={{ backgroundColor: ACCENT }} />
+                  <span className="h-1.5 w-1.5 rounded-full animate-bounce" style={{ backgroundColor: ACCENT }} />
                 </div>
               </div>
             )}

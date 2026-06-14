@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Lightbulb, Send, Sparkles, RefreshCw, Loader2, Wrench, Bot, User as UserIcon, ChevronDown, ChevronRight, ListChecks } from "lucide-react";
+import { Lightbulb, Send, Sparkles, RefreshCw, Wrench, Bot, User as UserIcon, ChevronDown, ChevronRight, ListChecks } from "lucide-react";
 import { AppLayout } from "@/components/layout/app-layout";
 import { MessageContent } from "@/components/insights/message-content";
 import { useRecommendations, useDataChat } from "@/lib/hooks/use-insights";
@@ -40,10 +40,12 @@ export default function InsightsPage() {
   const [openRec, setOpenRec] = useState<number | null>(null);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [input, setInput] = useState("");
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    // Scroll the thread container only — never the whole page.
+    const el = threadRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, [messages, chat.isPending]);
 
   const send = (q: string) => {
@@ -203,7 +205,7 @@ export default function InsightsPage() {
           </div>
 
           {/* THREAD */}
-          <div className="p-5 space-y-4 min-h-[200px] max-h-[600px] overflow-y-auto">
+          <div ref={threadRef} className="p-5 space-y-4 min-h-[200px] max-h-[600px] overflow-y-auto">
             {messages.length === 0 && (
               <div className="py-6">
                 <p className="text-xs tracking-widest mb-3" style={{ color: MUTED }}>TRY ASKING</p>
@@ -262,12 +264,13 @@ export default function InsightsPage() {
                 <div className="h-7 w-7 flex items-center justify-center border shrink-0" style={{ borderColor: ACCENT, color: ACCENT }}>
                   <Bot className="h-4 w-4" />
                 </div>
-                <div className="flex items-center gap-2 text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-                  <Loader2 className="h-4 w-4 animate-spin" /> QUERYING YOUR DATA…
+                <div className="flex items-center gap-1 mt-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full animate-bounce [animation-delay:-0.3s]" style={{ backgroundColor: ACCENT }} />
+                  <span className="h-1.5 w-1.5 rounded-full animate-bounce [animation-delay:-0.15s]" style={{ backgroundColor: ACCENT }} />
+                  <span className="h-1.5 w-1.5 rounded-full animate-bounce" style={{ backgroundColor: ACCENT }} />
                 </div>
               </div>
             )}
-            <div ref={bottomRef} />
           </div>
 
           {/* INPUT */}
