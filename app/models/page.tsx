@@ -281,7 +281,7 @@ export default function ModelsPage() {
                           <div style={{ color: FG }} className="font-bold mb-1">{label}</div>
                           {payload.map((s) => (
                             <div key={String(s.dataKey)} className="font-mono" style={{ color: s.color }}>
-                              {s.dataKey}: {s.value}
+                              {String(s.dataKey)}: {s.value}
                             </div>
                           ))}
                         </div>

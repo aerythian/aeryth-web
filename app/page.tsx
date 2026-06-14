@@ -3,11 +3,13 @@ import { KpiCards } from "@/components/dashboard/kpi-cards";
 import { UsageChart } from "@/components/dashboard/usage-chart";
 import { ModelDistribution } from "@/components/dashboard/model-distribution";
 import { TopUsersTable } from "@/components/dashboard/top-users-table";
+import { TeamFilterProvider, TeamFilterBar } from "@/components/dashboard/team-filter";
 
 export default function DashboardPage() {
   return (
     <AppLayout>
-      <main className="overflow-x-hidden w-full max-w-full">
+      <TeamFilterProvider>
+        <main className="overflow-x-hidden w-full max-w-full">
         {/* HERO */}
         <div className="w-full py-20 md:py-28 px-6">
           <div className="max-w-4xl mx-auto">
@@ -18,11 +20,12 @@ export default function DashboardPage() {
               Aery
             </h1>
             <p
-              className="text-lg md:text-xl font-light tracking-wide"
+              className="text-lg md:text-xl font-light tracking-wide mb-8"
               style={{ color: "var(--brutalist-muted)" }}
             >
               Monitor and analyze AI usage across your organization
             </p>
+            <TeamFilterBar />
           </div>
         </div>
 
@@ -97,6 +100,7 @@ export default function DashboardPage() {
           </div>
         </div>
       </main>
+      </TeamFilterProvider>
     </AppLayout>
   );
 }

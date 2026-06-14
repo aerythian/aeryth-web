@@ -10,19 +10,52 @@ import {
   ShieldAlert,
   Key,
   Settings,
+<<<<<<< Updated upstream
   Sparkles,
+=======
+  FolderKanban,
+  Building2,
+  Zap,
+>>>>>>> Stashed changes
 } from "lucide-react";
 
 const navigation = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
+  { name: "Workspaces", href: "/workspaces", icon: FolderKanban },
   { name: "Users", href: "/users", icon: Users },
   { name: "Models", href: "/models", icon: Database },
   { name: "Prompts", href: "/prompts", icon: MessageSquare },
   { name: "Risk", href: "/risk", icon: ShieldAlert },
   { name: "Insights", href: "/insights", icon: Sparkles },
   { name: "API Keys", href: "/keys", icon: Key },
+];
+
+const orgNavigation = [
+  { name: "Organization", href: "/organization", icon: Building2 },
+  { name: "Pricing", href: "/pricing", icon: Zap },
   { name: "Settings", href: "/settings", icon: Settings },
 ];
+
+type NavItem = { name: string; href: string; icon: React.ComponentType<{ className?: string }> };
+
+function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
+  const isActive = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
+  const Icon = item.icon;
+  return (
+    <Link
+      href={item.href}
+      style={{
+        backgroundColor: isActive ? "var(--brutalist-accent)" : "var(--brutalist-bg)",
+        color: isActive ? "var(--brutalist-bg)" : "var(--brutalist-muted)",
+        borderColor: "var(--brutalist-border)",
+      }}
+      className="flex items-center gap-3 px-4 py-3 border-b text-sm font-medium transition-all duration-100 hover:text-[var(--brutalist-fg)] hover:bg-[var(--brutalist-grid)]"
+    >
+      <Icon className="h-4 w-4" />
+      <span>{item.name}</span>
+    </Link>
+  );
+}
 
 export function Sidebar() {
   const pathname = usePathname();
@@ -51,27 +84,25 @@ export function Sidebar() {
       </div>
 
       {/* NAVIGATION */}
-      <nav className="flex-1" style={{ backgroundColor: "var(--brutalist-bg)" }}>
-        {navigation.map((item) => {
-          const isActive = pathname === item.href;
-          const Icon = item.icon;
+      <nav className="flex-1 overflow-y-auto" style={{ backgroundColor: "var(--brutalist-bg)" }}>
+        {navigation.map((item) => (
+          <NavLink key={item.name} item={item} pathname={pathname} />
+        ))}
 
-          return (
-            <Link
-              key={item.name}
-              href={item.href}
-              style={{
-                backgroundColor: isActive ? "var(--brutalist-accent)" : "var(--brutalist-bg)",
-                color: isActive ? "var(--brutalist-bg)" : "var(--brutalist-muted)",
-                borderColor: "var(--brutalist-border)",
-              }}
-              className="flex items-center gap-3 px-4 py-3 border-b text-sm font-medium transition-all duration-100 hover:text-[var(--brutalist-fg)] hover:bg-[var(--brutalist-grid)]"
-            >
-              <Icon className="h-4 w-4" />
-              <span>{item.name}</span>
-            </Link>
-          );
-        })}
+        {/* ORG SECTION */}
+        <div
+          className="px-4 py-2 border-y text-9px font-bold tracking-widest"
+          style={{
+            backgroundColor: "var(--brutalist-grid)",
+            borderColor: "var(--brutalist-border)",
+            color: "var(--brutalist-muted)",
+          }}
+        >
+          ACCOUNT
+        </div>
+        {orgNavigation.map((item) => (
+          <NavLink key={item.name} item={item} pathname={pathname} />
+        ))}
       </nav>
 
       {/* FOOTER */}

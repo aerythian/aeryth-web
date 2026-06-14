@@ -169,8 +169,10 @@ class AnalyticsService {
     return token ? { Authorization: `Bearer ${token}` } : {};
   }
 
-  async getSummary(): Promise<AnalyticsSummary> {
-    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.summary}`, {
+  async getSummary(userIds?: string[] | null): Promise<AnalyticsSummary> {
+    // Optional team filter: restrict the summary to a team's member ids.
+    const qs = userIds && userIds.length ? `?userIds=${encodeURIComponent(userIds.join(','))}` : '';
+    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.summary}${qs}`, {
       headers: {
         ...this.getAuthHeader(),
       },

@@ -36,5 +36,14 @@ export const API_CONFIG = {
       chat: '/api/ai/insights/chat',
       recommendations: '/api/ai/insights/recommendations',
     },
+    org: {
+      account: '/api/accounts',
+      workspaces: '/api/workspaces',
+      members: '/api/members',
+      ingestKeys: '/api/keys', // ingestion keys (DELETE /:id revokes)
+    },
   },
 };
+
+/** Base host the ingestion proxy POSTs events to. Used to render copy-paste install commands. */
+export const INGEST_HOST = process.env.NEXT_PUBLIC_INGEST_HOST || 'ingest.aery.dev';

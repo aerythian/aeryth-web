@@ -1,0 +1,78 @@
+"use client";
+
+import { Building2, FolderKanban, KeyRound, ChevronRight } from "lucide-react";
+import { card, grid } from "@/lib/brutalist";
+
+/**
+ * In-context definition of the resource hierarchy (PRD §3ter), so the vocabulary
+ * (Organization / Workspace / Ingestion key) is never ambiguous on screen.
+ * `highlight` emphasizes the level the current page is about.
+ */
+type Level = "organization" | "workspace" | "key";
+
+const LEVELS: { id: Level; icon: typeof Building2; title: string; def: string }[] = [
+  {
+    id: "organization",
+    icon: Building2,
+    title: "ORGANIZATION",
+    def: "Your billing account. Plan, quota & members live here.",
+  },
+  {
+    id: "workspace",
+    icon: FolderKanban,
+    title: "TEAM (WORKSPACE)",
+    def: "A team — Data, RH, Dev… Holds its members. Filter the dashboard by it.",
+  },
+  {
+    id: "key",
+    icon: KeyRound,
+    title: "INGESTION KEY",
+    def: "Connects one machine/member. Routes & attributes its traffic.",
+  },
+];
+
+export function HierarchyBanner({ highlight }: { highlight?: Level }) {
+  return (
+    <div className="border-2" style={card}>
+      <div className="px-4 py-2 border-b-2 text-9px font-bold tracking-widest" style={{ ...grid, color: "var(--brutalist-muted)" }}>
+        HOW IT FITS TOGETHER
+      </div>
+      <div className="flex flex-col sm:flex-row">
+        {LEVELS.map((lvl, i) => {
+          const Icon = lvl.icon;
+          const active = highlight === lvl.id;
+          return (
+            <div key={lvl.id} className="flex items-stretch flex-1">
+              <div
+                className="flex-1 p-4"
+                style={{
+                  backgroundColor: active ? "var(--brutalist-accent)" : "var(--brutalist-bg)",
+                  color: active ? "var(--brutalist-bg)" : "var(--brutalist-fg)",
+                }}
+              >
+                <div className="flex items-center gap-2 mb-1">
+                  <Icon className="h-4 w-4" style={{ color: active ? "var(--brutalist-bg)" : "var(--brutalist-accent)" }} />
+                  <span className="text-xs font-bold tracking-widest">{lvl.title}</span>
+                </div>
+                <p
+                  className="text-9px tracking-wide leading-relaxed"
+                  style={{ color: active ? "var(--brutalist-bg)" : "var(--brutalist-muted)" }}
+                >
+                  {lvl.def}
+                </p>
+              </div>
+              {i < LEVELS.length - 1 && (
+                <div
+                  className="flex items-center justify-center px-1 border-x"
+                  style={{ borderColor: "var(--brutalist-border)", backgroundColor: "var(--brutalist-grid)" }}
+                >
+                  <ChevronRight className="h-4 w-4" style={{ color: "var(--brutalist-accent)" }} />
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

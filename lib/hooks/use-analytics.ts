@@ -1,10 +1,11 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { analyticsService } from '../services/analytics.service';
 
-export function useAnalyticsSummary() {
+export function useAnalyticsSummary(userIds?: string[] | null) {
+  const ids = userIds && userIds.length ? userIds : null;
   return useQuery({
-    queryKey: ['analytics', 'summary'],
-    queryFn: () => analyticsService.getSummary(),
+    queryKey: ['analytics', 'summary', ids],
+    queryFn: () => analyticsService.getSummary(ids),
     staleTime: 30 * 1000, // 30 seconds
     refetchInterval: 60 * 1000, // Refetch every minute
   });

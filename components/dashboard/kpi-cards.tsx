@@ -2,9 +2,11 @@
 
 import { Users, MessageSquare, Database, DollarSign, Leaf, AlertTriangle } from "lucide-react";
 import { useAnalyticsSummary } from "@/lib/hooks/use-analytics";
+import { useTeamFilter } from "@/components/dashboard/team-filter";
 
 export function KpiCards() {
-  const { data: summary, isLoading } = useAnalyticsSummary();
+  const { userIds } = useTeamFilter();
+  const { data: summary, isLoading } = useAnalyticsSummary(userIds);
 
   if (isLoading || !summary) {
     return (
