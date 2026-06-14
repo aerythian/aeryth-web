@@ -38,7 +38,7 @@ export default function WorkspacesPage() {
             </h1>
           </div>
           <p className="text-xs tracking-widest mt-2" style={{ color: "var(--brutalist-muted)" }}>
-            A workspace is an isolated project inside your organization
+            A workspace is an isolated team inside your organization
           </p>
         </div>
 
@@ -50,13 +50,13 @@ export default function WorkspacesPage() {
           <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
             <Plus className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
             <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
-              NEW PROJECT
+              NEW WORKSPACE
             </h2>
           </div>
           <form onSubmit={handleCreate} className="p-5 flex flex-col sm:flex-row gap-3 sm:items-end">
             <div className="flex-1 space-y-2">
               <label className="block text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
-                Project name
+                Name
               </label>
               <input
                 value={name}
@@ -74,7 +74,7 @@ export default function WorkspacesPage() {
               style={accentBtn}
             >
               <Plus className="h-4 w-4" />
-              {create.isPending ? "CREATING..." : "CREATE PROJECT ▸"}
+              {create.isPending ? "CREATING..." : "CREATE WORKSPACE ▸"}
             </button>
           </form>
           {create.isError && (
@@ -94,7 +94,7 @@ export default function WorkspacesPage() {
         <div className="border-2" style={card}>
           <div className="p-5 border-b-2" style={grid}>
             <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
-              YOUR PROJECTS {workspaces ? `[ ${workspaces.length} ]` : ""}
+              YOUR WORKSPACES {workspaces ? `[ ${workspaces.length} ]` : ""}
             </h2>
           </div>
 
@@ -131,7 +131,10 @@ function WorkspaceRow({ ws, striped }: { ws: Workspace; striped: boolean }) {
       href={`/workspaces/${ws.id}`}
       onClick={() => workspaceService.setCurrentWorkspaceId(ws.id)}
       className="flex items-center gap-4 px-5 py-4 border-b group transition-all hover:bg-[var(--brutalist-grid)]"
-      style={{ backgroundColor: striped ? "var(--brutalist-grid)" : "var(--brutalist-bg)", borderColor: "var(--brutalist-border)" }}
+      style={{
+        backgroundColor: striped ? "var(--brutalist-grid)" : "var(--brutalist-bg)",
+        borderColor: "var(--brutalist-border)",
+      }}
     >
       <div
         className="h-10 w-10 border-2 flex items-center justify-center font-bold"
@@ -147,11 +150,17 @@ function WorkspaceRow({ ws, striped }: { ws: Workspace; striped: boolean }) {
           {ws.id} · {ws.keyCount} KEY{ws.keyCount === 1 ? "" : "S"} · {ws.eventCount.toLocaleString()} EVENTS
         </div>
       </div>
-      <div className="flex items-center gap-2 text-9px font-bold tracking-widest" style={{ color: connected ? OK : "var(--brutalist-muted)" }}>
+      <div
+        className="flex items-center gap-2 text-9px font-bold tracking-widest"
+        style={{ color: connected ? OK : "var(--brutalist-muted)" }}
+      >
         {connected ? <CheckCircle2 className="h-3.5 w-3.5" /> : <CircleDot className="h-3.5 w-3.5" />}
         {connected ? "CONNECTED" : "WAITING FOR FIRST EVENT"}
       </div>
-      <ChevronRight className="h-5 w-5 transition-transform group-hover:translate-x-1" style={{ color: "var(--brutalist-muted)" }} />
+      <ChevronRight
+        className="h-5 w-5 transition-transform group-hover:translate-x-1"
+        style={{ color: "var(--brutalist-muted)" }}
+      />
     </Link>
   );
 }

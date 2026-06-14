@@ -42,14 +42,47 @@ export function TeamFilterBar() {
   const { teamId, setTeamId } = useTeamFilter();
   const { data: workspaces } = useWorkspaces();
 
-  const options = [{ id: null as string | null, name: "ALL TEAMS" }, ...(workspaces ?? []).map((w) => ({ id: w.id, name: w.name.toUpperCase() }))];
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+
+  const q = query.trim().toUpperCase();
+  const teams = (workspaces ?? []).map((w) => ({ id: w.id as string | null, name: w.name.toUpperCase() }));
+  // "ALL TEAMS" is always available; the search only narrows the actual teams.
+  const filteredTeams = q ? teams.filter((t) => t.name.includes(q)) : teams;
+  const options = [{ id: null as string | null, name: "ALL TEAMS" }, ...filteredTeams];
+
+  const toggleSearch = () => {
+    setSearchOpen((v) => {
+      if (v) setQuery(""); // closing clears the filter
+      return !v;
+    });
+  };
 
   return (
     <div className="flex items-center gap-2 flex-wrap">
-      <Filter className="h-4 w-4" style={{ color: "var(--brutalist-muted)" }} />
-      <span className="text-9px font-bold tracking-widest mr-1" style={{ color: "var(--brutalist-muted)" }}>
-        TEAM
-      </span>
+      <button
+        onClick={toggleSearch}
+        title={searchOpen ? "Close team search" : "Search teams"}
+        aria-label={searchOpen ? "Close team search" : "Search teams"}
+        className="flex items-center justify-center p-1 transition-colors"
+        style={{ background: "transparent", border: "none", color: searchOpen ? "var(--brutalist-accent)" : "var(--brutalist-muted)" }}
+      >
+        <Filter className="h-4 w-4" />
+      </button>
+      {searchOpen ? (
+        <input
+          autoFocus
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="SEARCH TEAMS…"
+          className="px-2 py-1.5 border-2 text-9px font-bold tracking-widest focus:outline-none w-40"
+          style={field}
+        />
+      ) : (
+        <span className="text-9px font-bold tracking-widest mr-1" style={{ color: "var(--brutalist-muted)" }}>
+          TEAM
+        </span>
+      )}
       {options.map((o) => {
         const active = teamId === o.id;
         return (

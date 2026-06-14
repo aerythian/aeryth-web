@@ -20,21 +20,24 @@ const LEVELS: { id: Level; icon: typeof Building2; title: string; def: string }[
   {
     id: "workspace",
     icon: FolderKanban,
-    title: "TEAM (WORKSPACE)",
-    def: "A team — Data, RH, Dev… Holds its members. Filter the dashboard by it.",
+    title: "WORKSPACES",
+    def: "A team — HR, Engineering… Holds its members. Filter the dashboard by it.",
   },
   {
     id: "key",
     icon: KeyRound,
-    title: "INGESTION KEY",
-    def: "Connects one machine/member. Routes & attributes its traffic.",
+    title: "MEMBERS - INGESTION KEYS",
+    def: "Create machine member associations. Route & attribute traffic.",
   },
 ];
 
 export function HierarchyBanner({ highlight }: { highlight?: Level }) {
   return (
     <div className="border-2" style={card}>
-      <div className="px-4 py-2 border-b-2 text-9px font-bold tracking-widest" style={{ ...grid, color: "var(--brutalist-muted)" }}>
+      <div
+        className="px-4 py-2 border-b-2 text-9px font-bold tracking-widest"
+        style={{ ...grid, color: "var(--brutalist-muted)" }}
+      >
         HOW IT FITS TOGETHER
       </div>
       <div className="flex flex-col sm:flex-row">
@@ -51,7 +54,10 @@ export function HierarchyBanner({ highlight }: { highlight?: Level }) {
                 }}
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <Icon className="h-4 w-4" style={{ color: active ? "var(--brutalist-bg)" : "var(--brutalist-accent)" }} />
+                  <Icon
+                    className="h-4 w-4"
+                    style={{ color: active ? "var(--brutalist-bg)" : "var(--brutalist-accent)" }}
+                  />
                   <span className="text-xs font-bold tracking-widest">{lvl.title}</span>
                 </div>
                 <p

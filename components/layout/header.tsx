@@ -1,6 +1,5 @@
 "use client";
 
-import { SearchInput } from "@/components/common/search-input";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { WorkspaceSwitcher } from "@/components/layout/workspace-switcher";
@@ -41,10 +40,6 @@ export function Header() {
     >
       <div className="flex items-center gap-3 flex-1 min-w-0">
         <WorkspaceSwitcher />
-        <SearchInput
-          placeholder="SEARCH USERS / PROMPTS / MODELS..."
-          className="flex-1 max-w-md hidden lg:block"
-        />
       </div>
 
       <div className="flex items-center gap-3">
@@ -80,6 +75,7 @@ export function Header() {
               }}
             >
               <button
+                onClick={() => { setDropdownOpen(false); router.push('/profile'); }}
                 className="w-full text-left px-4 py-2 border-b text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
                 style={{
                   borderColor: "var(--brutalist-border)",

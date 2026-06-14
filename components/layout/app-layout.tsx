@@ -3,6 +3,7 @@ import { type PropsWithChildren } from "react";
 import { Sidebar } from "./sidebar";
 import { Header } from "./header";
 import { AuthGuard } from "@/components/auth/auth-guard";
+import { FloatingChat } from "@/components/insights/floating-chat";
 
 export function AppLayout({ children }: PropsWithChildren) {
   return (
@@ -21,6 +22,7 @@ export function AppLayout({ children }: PropsWithChildren) {
             {children}
           </main>
         </div>
+        <FloatingChat />
       </div>
     </AuthGuard>
   );

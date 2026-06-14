@@ -422,8 +422,12 @@ function TeamCard({
           </h3>
         </div>
         <div className="flex items-center gap-3">
-          <Link href={`/workspaces/${team.id}`} className="text-9px font-bold tracking-widest" style={{ color: "var(--brutalist-accent)" }}>
-            KEYS ▸
+          <Link
+            href={`/workspaces/${team.id}`}
+            className="text-9px font-bold tracking-widest"
+            style={{ color: "var(--brutalist-accent)", borderBottom: "none", backgroundColor: "transparent" }}
+          >
+            CONNECT DEVICES ▸
           </Link>
           <button
             onClick={onDeleteTeam}
