@@ -3,6 +3,7 @@
 import { useState, FormEvent, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { authService } from '@/lib/services/auth.service';
+import { AeryLogo } from '@/components/common/aery-logo';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -51,7 +52,7 @@ export default function LoginPage() {
           style={{ backgroundColor: 'var(--brutalist-grid)', borderColor: 'var(--brutalist-border)' }}
         >
           <div className="flex items-center gap-2">
-            <span style={{ color: 'var(--brutalist-accent)' }}>◆</span>
+            <AeryLogo size={26} />
             <span className="text-lg font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
               AERY
             </span>

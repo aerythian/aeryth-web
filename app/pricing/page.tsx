@@ -16,19 +16,19 @@ interface Tier {
 const TIERS: Tier[] = [
   {
     plan: "free",
-    price: "$0",
+    price: "€0",
     tagline: "See your consumption",
     features: ["1 user", "10M tokens / month", "7-day retention", "Cost, tokens, models, CO2", "Self-serve proxy install"],
   },
   {
     plan: "starter",
-    price: "$29",
+    price: "€29",
     tagline: "Optimize spend",
     features: ["25 users", "100M tokens / month", "30-day retention", "Optimization & re-routing", "Alerts + CSV export"],
   },
   {
     plan: "business",
-    price: "$199",
+    price: "€199",
     tagline: "Cover a team",
     features: ["Seat-based users", "1B tokens / month", "390-day retention", "Shadow AI inventory", "Team attribution + chargeback"],
   },
@@ -119,7 +119,7 @@ export default function PricingPage() {
                     onClick={() => setPlan.mutate(tier.plan)}
                     className="mt-6 w-full py-3 text-xs font-bold tracking-widest border-2 disabled:opacity-60"
                     style={isCurrent ? ghostBtn : accentBtn}
-                    title={`Plan: ${q.features}`}
+                    title={`Plan: €{q.features}`}
                   >
                     {isCurrent
                       ? "ACTIVE"
@@ -134,10 +134,6 @@ export default function PricingPage() {
             );
           })}
         </div>
-
-        <p className="text-9px tracking-widest text-center" style={{ color: "var(--brutalist-muted)" }}>
-          DEMO — NO REAL PAYMENT. PLAN SWITCH IS LOCAL FOR THE PITCH STORYLINE.
-        </p>
       </div>
     </AppLayout>
   );

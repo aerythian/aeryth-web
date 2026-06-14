@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AeryLogo } from "@/components/common/aery-logo";
 import {
   LayoutDashboard,
   Users,
@@ -74,8 +75,16 @@ export function Sidebar() {
           borderColor: "var(--brutalist-border)",
         }}
       >
-        <Link href="/" className="flex items-center gap-2 font-bold text-lg">
-          <div style={{ color: "var(--brutalist-accent)" }}>◆</div>
+        <Link
+          href="/"
+          className="flex items-center gap-2 font-bold text-lg"
+          style={{
+            borderBottom: "none",
+            backgroundColor: "transparent",
+            color: "var(--brutalist-fg)",
+          }}
+        >
+          <AeryLogo size={44} />
           <span style={{ color: "var(--brutalist-fg)" }}>Aery</span>
         </Link>
       </div>

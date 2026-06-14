@@ -38,7 +38,7 @@ export default function WorkspacesPage() {
             </h1>
           </div>
           <p className="text-xs tracking-widest mt-2" style={{ color: "var(--brutalist-muted)" }}>
-            A workspace is an isolated project inside your organization — data never leaks between them
+            A workspace is an isolated project inside your organization
           </p>
         </div>
 
