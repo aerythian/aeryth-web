@@ -10,13 +10,10 @@ import {
   ShieldAlert,
   Key,
   Settings,
-<<<<<<< Updated upstream
   Sparkles,
-=======
   FolderKanban,
   Building2,
   Zap,
->>>>>>> Stashed changes
 } from "lucide-react";
 
 const navigation = [
