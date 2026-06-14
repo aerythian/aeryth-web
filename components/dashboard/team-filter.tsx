@@ -3,6 +3,7 @@
 import { createContext, useContext, useMemo, useState, type PropsWithChildren } from "react";
 import { Filter } from "lucide-react";
 import { useWorkspaces, useMembers } from "@/lib/hooks/use-workspace";
+import { useCurrentUser } from "@/lib/hooks/use-current-user";
 import { field } from "@/lib/brutalist";
 
 /**
@@ -15,11 +16,13 @@ import { field } from "@/lib/brutalist";
 interface TeamFilterValue {
   teamId: string | null; // null = all teams
   setTeamId: (id: string | null) => void;
-  /** Member ids of the selected team; undefined = no filter (all). */
+  /** Member ids to scope to; undefined = no filter (all). */
   userIds: string[] | undefined;
+  /** When true the bar is hidden and scope is forced (regular users → own data only). */
+  locked: boolean;
 }
 
-const Ctx = createContext<TeamFilterValue>({ teamId: null, setTeamId: () => {}, userIds: undefined });
+const Ctx = createContext<TeamFilterValue>({ teamId: null, setTeamId: () => {}, userIds: undefined, locked: false });
 
 export function useTeamFilter() {
   return useContext(Ctx);
@@ -28,18 +31,27 @@ export function useTeamFilter() {
 export function TeamFilterProvider({ children }: PropsWithChildren) {
   const [teamId, setTeamId] = useState<string | null>(null);
   const { data: members } = useMembers();
+  const { user, isUser } = useCurrentUser();
 
   const userIds = useMemo(() => {
+    // Regular users are locked to their own usage. Events are attributed to a member id,
+    // so scope by the member that matches the signed-in email; fall back to the user id.
+    if (isUser) {
+      const mine = (members ?? [])
+        .filter((m) => m.email?.toLowerCase() === user?.email?.toLowerCase())
+        .map((m) => m.id);
+      return mine.length ? mine : user?.id ? [user.id] : [];
+    }
     if (!teamId) return undefined;
     return (members ?? []).filter((m) => m.workspaceId === teamId).map((m) => m.id);
-  }, [teamId, members]);
+  }, [isUser, user, teamId, members]);
 
-  return <Ctx.Provider value={{ teamId, setTeamId, userIds }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ teamId, setTeamId, userIds, locked: isUser }}>{children}</Ctx.Provider>;
 }
 
 /** Pill bar to pick the team scope. Renders nothing useful until workspaces load. */
 export function TeamFilterBar() {
-  const { teamId, setTeamId } = useTeamFilter();
+  const { teamId, setTeamId, locked } = useTeamFilter();
   const { data: workspaces } = useWorkspaces();
 
   const [searchOpen, setSearchOpen] = useState(false);
@@ -57,6 +69,9 @@ export function TeamFilterBar() {
       return !v;
     });
   };
+
+  // Regular users don't get team/workspace scoping — hide the bar entirely.
+  if (locked) return null;
 
   return (
     <div className="flex items-center gap-2 flex-wrap">

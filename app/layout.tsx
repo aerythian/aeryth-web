@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "AI Usage Observatory",
+  title: "Aery",
   description: "Monitor and analyze AI model usage across your organization",
 };
 

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AeryLogo } from "@/components/common/aery-logo";
+import { useCurrentUser } from "@/lib/hooks/use-current-user";
 import {
   LayoutDashboard,
   Users,
@@ -37,6 +38,9 @@ const orgNavigation = [
   { name: "Pricing", href: "/pricing", icon: Zap },
 ];
 
+/** Regular users only get the dashboard, their API keys and their profile. */
+export const USER_ALLOWED_PATHS = new Set(["/", "/keys", "/profile"]);
+
 type NavItem = { name: string; href: string; icon: React.ComponentType<{ className?: string }> };
 
 function NavLink({ item, pathname, collapsed }: { item: NavItem; pathname: string; collapsed: boolean }) {
@@ -61,7 +65,12 @@ function NavLink({ item, pathname, collapsed }: { item: NavItem; pathname: strin
 
 export function Sidebar() {
   const pathname = usePathname();
+  const { isUser } = useCurrentUser();
   const [collapsed, setCollapsed] = useState(false);
+
+  // Regular users only see Dashboard / API Keys / Profile.
+  const navItems = isUser ? navigation.filter((i) => USER_ALLOWED_PATHS.has(i.href)) : navigation;
+  const orgItems = isUser ? orgNavigation.filter((i) => USER_ALLOWED_PATHS.has(i.href)) : orgNavigation;
 
   // Restore persisted state on mount (client-only, avoids hydration mismatch).
   useEffect(() => {
@@ -109,7 +118,7 @@ export function Sidebar() {
 
       {/* NAVIGATION */}
       <nav className="flex-1 overflow-y-auto" style={{ backgroundColor: "var(--brutalist-bg)" }}>
-        {navigation.map((item) => (
+        {navItems.map((item) => (
           <NavLink key={item.name} item={item} pathname={pathname} collapsed={collapsed} />
         ))}
 
@@ -124,7 +133,7 @@ export function Sidebar() {
         >
           {collapsed ? "•••" : "ACCOUNT"}
         </div>
-        {orgNavigation.map((item) => (
+        {orgItems.map((item) => (
           <NavLink key={item.name} item={item} pathname={pathname} collapsed={collapsed} />
         ))}
       </nav>

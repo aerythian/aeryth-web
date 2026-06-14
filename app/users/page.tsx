@@ -1,22 +1,12 @@
 "use client";
 
 import { Fragment, useMemo, useState } from "react";
-import {
-  Bar,
-  BarChart,
-  Cell,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Users as UsersIcon, DollarSign, Coins, AlertTriangle, ArrowUpDown, ChevronDown, ChevronRight } from "lucide-react";
 import { AppLayout } from "@/components/layout/app-layout";
 import { SearchInput } from "@/components/common/search-input";
 import { UserAvatar } from "@/components/common/user-avatar";
-import { useUsersUsage, useToolStatus, useUserModels } from "@/lib/hooks/use-analytics";
+import { useUsersUsage, useUserModels } from "@/lib/hooks/use-analytics";
 import { useMemberEmail } from "@/lib/hooks/use-workspace";
 import type { UserUsageRow } from "@/lib/services/analytics.service";
 
@@ -25,12 +15,6 @@ const MUTED = "var(--brutalist-muted)";
 const ACCENT = "var(--brutalist-accent)";
 const cardStyle = { backgroundColor: "var(--brutalist-bg)", borderColor: "var(--brutalist-border)" };
 const barStyle = { backgroundColor: "var(--brutalist-grid)", borderColor: "var(--brutalist-border)" };
-
-const STATUS_META: Record<string, { label: string; color: string }> = {
-  approved: { label: "Approved", color: "#3d7d4d" },
-  shadow: { label: "Shadow", color: "#8b5b5b" },
-  unknown: { label: "Unknown", color: "#787870" },
-};
 
 type SortKey = keyof Pick<
   UserUsageRow,
@@ -49,7 +33,6 @@ const COLUMNS: { key: SortKey; label: string; align: "left" | "right" }[] = [
 
 export default function UsersPage() {
   const { data: users, isLoading } = useUsersUsage();
-  const { data: toolStatus } = useToolStatus();
 
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<{ key: SortKey; dir: "asc" | "desc" }>({ key: "costUsd", dir: "desc" });
@@ -94,12 +77,6 @@ export default function UsersPage() {
   const toggleSort = (key: SortKey) =>
     setSort((s) => (s.key === key ? { key, dir: s.dir === "asc" ? "desc" : "asc" } : { key, dir: "desc" }));
 
-  const statusData = (toolStatus ?? []).map((s) => ({
-    ...s,
-    label: STATUS_META[s.status]?.label ?? s.status,
-    color: STATUS_META[s.status]?.color ?? ACCENT,
-  }));
-
   return (
     <AppLayout>
       <div className="max-w-7xl mx-auto space-y-8">
@@ -125,88 +102,39 @@ export default function UsersPage() {
           <Kpi icon={AlertTriangle} label="Shadow Users" value={kpis.shadowUsers} loading={isLoading} accent />
         </div>
 
-        {/* CHARTS: top users by cost + tool-status donut */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 border-2" style={cardStyle}>
-            <div className="p-5 border-b-2" style={barStyle}>
-              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>TOP USERS BY COST</h2>
-              <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Highest AI spend</p>
-            </div>
-            <div className="p-5">
-              {isLoading ? (
-                <div className="h-[320px] animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
-              ) : (
-                <ResponsiveContainer width="100%" height={320}>
-                  <BarChart data={topByCost} layout="vertical" margin={{ left: 12, right: 16 }}>
-                    <XAxis type="number" stroke={MUTED} fontSize={11} tickLine={false} axisLine={false}
-                      tickFormatter={(v) => `$${v}`} />
-                    <YAxis type="category" dataKey="email" stroke={MUTED} fontSize={11} width={140}
-                      tickLine={false} axisLine={false} />
-                    <Tooltip
-                      cursor={{ fill: "var(--brutalist-grid)" }}
-                      content={({ active, payload }) =>
-                        active && payload?.length ? (
-                          <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: ACCENT }}>
-                            <div style={{ color: FG }} className="font-bold">{payload[0].payload.email}</div>
-                            <div style={{ color: ACCENT }} className="font-mono mt-1">
-                              ${Number(payload[0].value).toFixed(2)} · {payload[0].payload.eventCount} events
-                            </div>
-                          </div>
-                        ) : null
-                      }
-                    />
-                    <Bar dataKey="costUsd" fill={ACCENT} />
-                  </BarChart>
-                </ResponsiveContainer>
-              )}
-            </div>
+        {/* TOP USERS BY COST (full width) */}
+        <div className="border-2" style={cardStyle}>
+          <div className="p-5 border-b-2" style={barStyle}>
+            <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>TOP USERS BY COST</h2>
+            <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Highest AI spend</p>
           </div>
-
-          <div className="border-2" style={cardStyle}>
-            <div className="p-5 border-b-2" style={barStyle}>
-              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>TOOL STATUS</h2>
-              <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Approved vs shadow</p>
-            </div>
-            <div className="p-5">
-              {statusData.length === 0 ? (
-                <div className="h-[260px] animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
-              ) : (
-                <>
-                  <ResponsiveContainer width="100%" height={200}>
-                    <PieChart>
-                      <Pie data={statusData} dataKey="count" nameKey="label" cx="50%" cy="50%"
-                        innerRadius={55} outerRadius={85} paddingAngle={2}>
-                        {statusData.map((s) => (
-                          <Cell key={s.status} fill={s.color} stroke="var(--brutalist-bg)" strokeWidth={2} />
-                        ))}
-                      </Pie>
-                      <Tooltip
-                        content={({ active, payload }) =>
-                          active && payload?.length ? (
-                            <div className="border-2 p-2 text-xs" style={{ ...barStyle, borderColor: ACCENT }}>
-                              <span style={{ color: FG }} className="font-bold">
-                                {payload[0].name}: {payload[0].value}
-                              </span>
-                            </div>
-                          ) : null
-                        }
-                      />
-                    </PieChart>
-                  </ResponsiveContainer>
-                  <div className="space-y-2 mt-3">
-                    {statusData.map((s) => (
-                      <div key={s.status} className="flex items-center justify-between text-xs tracking-widest">
-                        <span className="flex items-center gap-2" style={{ color: MUTED }}>
-                          <span className="inline-block h-3 w-3" style={{ backgroundColor: s.color }} />
-                          {s.label.toUpperCase()}
-                        </span>
-                        <span className="font-mono font-bold" style={{ color: FG }}>{s.count}</span>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
-            </div>
+          <div className="p-5">
+            {isLoading ? (
+              <div className="h-[320px] animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+            ) : (
+              <ResponsiveContainer width="100%" height={320}>
+                <BarChart data={topByCost} layout="vertical" margin={{ left: 12, right: 16 }}>
+                  <XAxis type="number" stroke={MUTED} fontSize={11} tickLine={false} axisLine={false}
+                    tickFormatter={(v) => `$${v}`} />
+                  <YAxis type="category" dataKey="email" stroke={MUTED} fontSize={11} width={160}
+                    tickLine={false} axisLine={false} />
+                  <Tooltip
+                    cursor={{ fill: "var(--brutalist-grid)" }}
+                    content={({ active, payload }) =>
+                      active && payload?.length ? (
+                        <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: ACCENT }}>
+                          <div style={{ color: FG }} className="font-bold">{payload[0].payload.email}</div>
+                          <div style={{ color: ACCENT }} className="font-mono mt-1">
+                            ${Number(payload[0].value).toFixed(2)} · {payload[0].payload.eventCount} events
+                          </div>
+                        </div>
+                      ) : null
+                    }
+                  />
+                  <Bar dataKey="costUsd" fill={ACCENT} />
+                </BarChart>
+              </ResponsiveContainer>
+            )}
           </div>
         </div>
 

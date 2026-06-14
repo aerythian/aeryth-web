@@ -7,11 +7,13 @@ import { AlertTicker } from "@/components/dashboard/alert-ticker";
 import { LogOut, User } from "lucide-react";
 import { useState, useEffect } from "react";
 import { authService } from "@/lib/services/auth.service";
+import { useCurrentUser } from "@/lib/hooks/use-current-user";
 import { useRouter } from "next/navigation";
 
 export function Header() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [user, setUser] = useState<{ firstName: string; lastName: string; email: string; role?: string } | null>(null);
+  const { isPrivileged } = useCurrentUser();
   const router = useRouter();
 
   useEffect(() => {
@@ -40,8 +42,8 @@ export function Header() {
       }}
     >
       <div className="flex items-center gap-3 flex-1 min-w-0 h-full">
-        <WorkspaceSwitcher />
-        <AlertTicker />
+        {isPrivileged && <WorkspaceSwitcher />}
+        {isPrivileged && <AlertTicker />}
       </div>
 
       <div className="flex items-center gap-3">
