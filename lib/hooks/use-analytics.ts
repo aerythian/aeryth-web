@@ -11,10 +11,11 @@ export function useAnalyticsSummary(userIds?: string[] | null) {
   });
 }
 
-export function useAnalyticsTimeseries(days = 30) {
+export function useAnalyticsTimeseries(days = 30, userIds?: string[] | null) {
+  const ids = userIds && userIds.length ? userIds : null;
   return useQuery({
-    queryKey: ['analytics', 'timeseries', days],
-    queryFn: () => analyticsService.getTimeseries(days),
+    queryKey: ['analytics', 'timeseries', days, ids],
+    queryFn: () => analyticsService.getTimeseries(days, ids),
     staleTime: 30 * 1000,
     refetchInterval: 60 * 1000,
   });

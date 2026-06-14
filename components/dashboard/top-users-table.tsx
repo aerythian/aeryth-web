@@ -1,13 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { useAnalyticsSummary } from "@/lib/hooks/use-analytics";
+import { useTeamFilter } from "@/components/dashboard/team-filter";
+import { useMemberEmail } from "@/lib/hooks/use-workspace";
 
 export function TopUsersTable() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const { data: summary, isLoading } = useAnalyticsSummary();
+  const { userIds } = useTeamFilter();
+  const emailFor = useMemberEmail();
+  const { data: summary, isLoading } = useAnalyticsSummary(userIds);
 
   if (isLoading || !summary) {
     return (
@@ -62,7 +65,7 @@ export function TopUsersTable() {
                   textTransform: "uppercase",
                 }}
               >
-                User ID
+                User
               </th>
               <th
                 style={{
@@ -110,9 +113,9 @@ export function TopUsersTable() {
                 </td>
                 <td style={{ padding: "1rem", fontSize: "13px", color: "var(--brutalist-fg)" }}>
                   <div className="flex items-center gap-3">
-                    <UserAvatar name={user.userId} />
+                    <UserAvatar name={emailFor(user.userId)} />
                     <div>
-                      <div style={{ fontWeight: "600" }}>{user.userId}</div>
+                      <div style={{ fontWeight: "600" }}>{emailFor(user.userId)}</div>
                     </div>
                   </div>
                 </td>

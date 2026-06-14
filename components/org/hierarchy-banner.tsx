@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Building2, FolderKanban, KeyRound, ChevronRight } from "lucide-react";
 import { card, grid } from "@/lib/brutalist";
 
@@ -9,6 +10,13 @@ import { card, grid } from "@/lib/brutalist";
  * `highlight` emphasizes the level the current page is about.
  */
 type Level = "organization" | "workspace" | "key";
+
+/** Where each level navigates when clicked. */
+const HREF: Record<Level, string> = {
+  organization: "/organization",
+  workspace: "/workspaces",
+  key: "/keys",
+};
 
 const LEVELS: { id: Level; icon: typeof Building2; title: string; def: string }[] = [
   {
@@ -21,7 +29,7 @@ const LEVELS: { id: Level; icon: typeof Building2; title: string; def: string }[
     id: "workspace",
     icon: FolderKanban,
     title: "WORKSPACES",
-    def: "A team — HR, Engineering… Holds its members. Filter the dashboard by it.",
+    def: "A team — Finance, HR, Engineering… Holds members.",
   },
   {
     id: "key",
@@ -46,11 +54,14 @@ export function HierarchyBanner({ highlight }: { highlight?: Level }) {
           const active = highlight === lvl.id;
           return (
             <div key={lvl.id} className="flex items-stretch flex-1">
-              <div
-                className="flex-1 p-4"
+              <Link
+                href={HREF[lvl.id]}
+                title={`Go to ${lvl.title}`}
+                className="flex-1 p-4 transition-shadow hover:shadow-[inset_0_0_0_2px_var(--brutalist-accent)]"
                 style={{
                   backgroundColor: active ? "var(--brutalist-accent)" : "var(--brutalist-bg)",
                   color: active ? "var(--brutalist-bg)" : "var(--brutalist-fg)",
+                  borderBottom: "none",
                 }}
               >
                 <div className="flex items-center gap-2 mb-1">
@@ -66,7 +77,7 @@ export function HierarchyBanner({ highlight }: { highlight?: Level }) {
                 >
                   {lvl.def}
                 </p>
-              </div>
+              </Link>
               {i < LEVELS.length - 1 && (
                 <div
                   className="flex items-center justify-center px-1 border-x"

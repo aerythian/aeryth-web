@@ -74,14 +74,6 @@ export function FloatingChat() {
               <Bot className="h-4 w-4" style={{ color: ACCENT }} />
               <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>CHAT TO YOUR DATA</h2>
             </div>
-            <button
-              onClick={() => setOpen(false)}
-              aria-label="Close chat"
-              className="flex items-center justify-center h-7 w-7 border"
-              style={{ borderColor: BORDER, color: MUTED, backgroundColor: "transparent" }}
-            >
-              <X className="h-4 w-4" />
-            </button>
           </div>
 
           {/* THREAD */}

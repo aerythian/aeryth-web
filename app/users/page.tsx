@@ -17,6 +17,7 @@ import { AppLayout } from "@/components/layout/app-layout";
 import { SearchInput } from "@/components/common/search-input";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { useUsersUsage, useToolStatus, useUserModels } from "@/lib/hooks/use-analytics";
+import { useMemberEmail } from "@/lib/hooks/use-workspace";
 import type { UserUsageRow } from "@/lib/services/analytics.service";
 
 const FG = "var(--brutalist-fg)";
@@ -54,7 +55,12 @@ export default function UsersPage() {
   const [sort, setSort] = useState<{ key: SortKey; dir: "asc" | "desc" }>({ key: "costUsd", dir: "desc" });
   const [expanded, setExpanded] = useState<string | null>(null);
 
-  const rows = users ?? [];
+  const emailFor = useMemberEmail();
+  // Key everything by id under the hood, but carry the email for display.
+  const rows = useMemo(
+    () => (users ?? []).map((u) => ({ ...u, email: emailFor(u.userId) })),
+    [users, emailFor],
+  );
 
   const kpis = useMemo(() => {
     const totalCost = rows.reduce((s, r) => s + r.costUsd, 0);
@@ -75,7 +81,7 @@ export default function UsersPage() {
   );
 
   const visibleRows = useMemo(() => {
-    const filtered = rows.filter((r) => r.userId.toLowerCase().includes(search.toLowerCase()));
+    const filtered = rows.filter((r) => r.email.toLowerCase().includes(search.toLowerCase()));
     const dir = sort.dir === "asc" ? 1 : -1;
     return [...filtered].sort((a, b) => {
       const av = a[sort.key];
@@ -134,14 +140,14 @@ export default function UsersPage() {
                   <BarChart data={topByCost} layout="vertical" margin={{ left: 12, right: 16 }}>
                     <XAxis type="number" stroke={MUTED} fontSize={11} tickLine={false} axisLine={false}
                       tickFormatter={(v) => `$${v}`} />
-                    <YAxis type="category" dataKey="userId" stroke={MUTED} fontSize={11} width={90}
+                    <YAxis type="category" dataKey="email" stroke={MUTED} fontSize={11} width={140}
                       tickLine={false} axisLine={false} />
                     <Tooltip
                       cursor={{ fill: "var(--brutalist-grid)" }}
                       content={({ active, payload }) =>
                         active && payload?.length ? (
                           <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: ACCENT }}>
-                            <div style={{ color: FG }} className="font-bold">{payload[0].payload.userId}</div>
+                            <div style={{ color: FG }} className="font-bold">{payload[0].payload.email}</div>
                             <div style={{ color: ACCENT }} className="font-mono mt-1">
                               ${Number(payload[0].value).toFixed(2)} · {payload[0].payload.eventCount} events
                             </div>
@@ -253,8 +259,8 @@ export default function UsersPage() {
                               ) : (
                                 <ChevronRight className="h-4 w-4 shrink-0" style={{ color: MUTED }} />
                               )}
-                              <UserAvatar name={u.userId} />
-                              <span style={{ fontWeight: 600, color: FG }}>{u.userId}</span>
+                              <UserAvatar name={u.email} />
+                              <span style={{ fontWeight: 600, color: FG }}>{u.email}</span>
                             </div>
                           </td>
                           <td style={{ textAlign: "right", fontFamily: "monospace" }}>{u.eventCount}</td>
@@ -275,7 +281,7 @@ export default function UsersPage() {
                         {isOpen && (
                           <tr>
                             <td colSpan={COLUMNS.length} style={{ padding: 0 }}>
-                              <UserModelsPanel userId={u.userId} totalCost={u.costUsd} />
+                              <UserModelsPanel userId={u.userId} email={u.email} totalCost={u.costUsd} />
                             </td>
                           </tr>
                         )}
@@ -299,13 +305,13 @@ export default function UsersPage() {
   );
 }
 
-function UserModelsPanel({ userId, totalCost }: { userId: string; totalCost: number }) {
+function UserModelsPanel({ userId, email, totalCost }: { userId: string; email: string; totalCost: number }) {
   const { data: models, isLoading } = useUserModels(userId);
 
   return (
     <div className="p-5" style={{ backgroundColor: "var(--brutalist-grid)", borderTop: `1px solid var(--brutalist-accent)` }}>
       <div className="text-xs font-bold tracking-widest mb-3" style={{ color: MUTED }}>
-        MODELS USED BY {userId.toUpperCase()}
+        MODELS USED BY {email.toUpperCase()}
       </div>
       {isLoading ? (
         <div className="space-y-2">

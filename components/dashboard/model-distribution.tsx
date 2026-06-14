@@ -2,6 +2,7 @@
 
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { useAnalyticsSummary } from "@/lib/hooks/use-analytics";
+import { useTeamFilter } from "@/components/dashboard/team-filter";
 
 const COLORS = [
   "#9b7fc9",
@@ -12,7 +13,8 @@ const COLORS = [
 ];
 
 export function ModelDistribution() {
-  const { data: summary, isLoading } = useAnalyticsSummary();
+  const { userIds } = useTeamFilter();
+  const { data: summary, isLoading } = useAnalyticsSummary(userIds);
 
   if (isLoading || !summary) {
     return (

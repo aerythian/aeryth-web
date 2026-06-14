@@ -27,6 +27,7 @@ import {
   useRiskTimeseries,
   useUserShadowHosts,
 } from "@/lib/hooks/use-analytics";
+import { useMemberEmail } from "@/lib/hooks/use-workspace";
 import type { RiskLevel } from "@/lib/types";
 
 const FG = "var(--brutalist-fg)";
@@ -56,6 +57,7 @@ export default function RiskCenterPage() {
   const { data: summary, isLoading } = useRiskSummary();
   const { data: hosts } = useShadowHosts();
   const { data: offenders } = useShadowUsers();
+  const emailFor = useMemberEmail();
   const { data: providers } = useRiskByProvider();
   const { data: trend } = useRiskTimeseries(30);
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -329,8 +331,8 @@ export default function RiskCenterPage() {
                               ) : (
                                 <ChevronRight className="h-4 w-4 shrink-0" style={{ color: MUTED }} />
                               )}
-                              <UserAvatar name={u.userId} />
-                              <span style={{ fontWeight: 600, color: FG }}>{u.userId}</span>
+                              <UserAvatar name={emailFor(u.userId)} />
+                              <span style={{ fontWeight: 600, color: FG }}>{emailFor(u.userId)}</span>
                             </div>
                           </td>
                           <td style={{ textAlign: "right", fontFamily: "monospace", fontWeight: 700, color: RED }}>{u.shadowCount}</td>
@@ -345,7 +347,7 @@ export default function RiskCenterPage() {
                         {isOpen && (
                           <tr>
                             <td colSpan={7} style={{ padding: 0 }}>
-                              <ShadowHostsPanel userId={u.userId} totalExposed={u.shadowTokensIn} />
+                              <ShadowHostsPanel userId={u.userId} email={emailFor(u.userId)} totalExposed={u.shadowTokensIn} />
                             </td>
                           </tr>
                         )}
@@ -362,13 +364,13 @@ export default function RiskCenterPage() {
   );
 }
 
-function ShadowHostsPanel({ userId, totalExposed }: { userId: string; totalExposed: number }) {
+function ShadowHostsPanel({ userId, email, totalExposed }: { userId: string; email: string; totalExposed: number }) {
   const { data: hosts, isLoading } = useUserShadowHosts(userId);
 
   return (
     <div className="p-5" style={{ backgroundColor: "var(--brutalist-grid)", borderTop: `1px solid ${RED}` }}>
       <div className="text-xs font-bold tracking-widest mb-3" style={{ color: MUTED }}>
-        UNAPPROVED TOOLS USED BY {userId.toUpperCase()}
+        UNAPPROVED TOOLS USED BY {email.toUpperCase()}
       </div>
       {isLoading ? (
         <div className="space-y-2">

@@ -4,6 +4,7 @@ import { UsageChart } from "@/components/dashboard/usage-chart";
 import { ModelDistribution } from "@/components/dashboard/model-distribution";
 import { TopUsersTable } from "@/components/dashboard/top-users-table";
 import { TeamFilterProvider, TeamFilterBar } from "@/components/dashboard/team-filter";
+import { AeryLogo } from "@/components/common/aery-logo";
 
 export default function DashboardPage() {
   return (
@@ -14,9 +15,10 @@ export default function DashboardPage() {
           <div className="w-full py-20 md:py-28 px-6">
             <div className="max-w-4xl mx-auto">
               <h1
-                className="text-5xl md:text-6xl font-bold tracking-tight mb-3"
+                className="text-5xl md:text-6xl font-bold tracking-tight mb-3 flex items-center gap-4"
                 style={{ color: "var(--brutalist-fg)" }}
               >
+                <AeryLogo size={72} />
                 Aery
               </h1>
               <p
@@ -65,26 +67,6 @@ export default function DashboardPage() {
                 Active Users
               </h2>
               <TopUsersTable />
-            </div>
-          </div>
-
-          {/* RISK CENTER SECTION */}
-          <div className="px-6 py-24">
-            <div className="max-w-7xl mx-auto">
-              <h2 className="text-3xl font-bold tracking-tight mb-12" style={{ color: "var(--brutalist-fg)" }}>
-                Risk Overview
-              </h2>
-              <div
-                className="border p-8"
-                style={{
-                  backgroundColor: "var(--brutalist-bg)",
-                  borderColor: "var(--brutalist-border)",
-                }}
-              >
-                <p className="text-sm tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
-                  Risk monitoring and compliance dashboard coming soon
-                </p>
-              </div>
             </div>
           </div>
         </main>

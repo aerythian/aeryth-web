@@ -117,8 +117,6 @@ export default function WorkspaceDetailPage({ params }: PageProps) {
                 backgroundColor: "var(--brutalist-bg)",
               }}
             >
-              {connected ? <CheckCircle2 className="h-3.5 w-3.5" /> : <CircleDot className="h-3.5 w-3.5" />}
-              {connected ? "CONNECTED" : "WAITING FOR FIRST EVENT"}
             </div>
           </div>
         </div>

@@ -3,6 +3,7 @@
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { WorkspaceSwitcher } from "@/components/layout/workspace-switcher";
+import { AlertTicker } from "@/components/dashboard/alert-ticker";
 import { LogOut, User } from "lucide-react";
 import { useState, useEffect } from "react";
 import { authService } from "@/lib/services/auth.service";
@@ -38,8 +39,9 @@ export function Header() {
         borderColor: "var(--brutalist-border)",
       }}
     >
-      <div className="flex items-center gap-3 flex-1 min-w-0">
+      <div className="flex items-center gap-3 flex-1 min-w-0 h-full">
         <WorkspaceSwitcher />
+        <AlertTicker />
       </div>
 
       <div className="flex items-center gap-3">

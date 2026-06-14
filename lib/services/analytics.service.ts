@@ -185,8 +185,9 @@ class AnalyticsService {
     return response.json();
   }
 
-  async getTimeseries(days = 30): Promise<UsageTrendPoint[]> {
-    const url = `${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.timeseries}?days=${days}`;
+  async getTimeseries(days = 30, userIds?: string[] | null): Promise<UsageTrendPoint[]> {
+    const team = userIds && userIds.length ? `&userIds=${encodeURIComponent(userIds.join(','))}` : '';
+    const url = `${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.timeseries}?days=${days}${team}`;
     const response = await fetch(url, {
       headers: {
         ...this.getAuthHeader(),

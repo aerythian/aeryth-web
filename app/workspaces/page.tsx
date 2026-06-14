@@ -154,8 +154,6 @@ function WorkspaceRow({ ws, striped }: { ws: Workspace; striped: boolean }) {
         className="flex items-center gap-2 text-9px font-bold tracking-widest"
         style={{ color: connected ? OK : "var(--brutalist-muted)" }}
       >
-        {connected ? <CheckCircle2 className="h-3.5 w-3.5" /> : <CircleDot className="h-3.5 w-3.5" />}
-        {connected ? "CONNECTED" : "WAITING FOR FIRST EVENT"}
       </div>
       <ChevronRight
         className="h-5 w-5 transition-transform group-hover:translate-x-1"

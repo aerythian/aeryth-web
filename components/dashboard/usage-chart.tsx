@@ -2,9 +2,11 @@
 
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useAnalyticsTimeseries } from "@/lib/hooks/use-analytics";
+import { useTeamFilter } from "@/components/dashboard/team-filter";
 
 export function UsageChart() {
-  const { data: timeseries, isLoading } = useAnalyticsTimeseries(30);
+  const { userIds } = useTeamFilter();
+  const { data: timeseries, isLoading } = useAnalyticsTimeseries(30, userIds);
 
   const data = (timeseries ?? []).map((point) => ({
     ...point,

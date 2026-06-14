@@ -7,6 +7,7 @@ import { AppLayout } from "@/components/layout/app-layout";
 import { UserAvatar } from "@/components/common/user-avatar";
 import { RiskBadge } from "@/components/common/risk-badge";
 import { usePromptUsers, usePromptCategories, usePromptSearch } from "@/lib/hooks/use-analytics";
+import { useMemberEmail } from "@/lib/hooks/use-workspace";
 import type { PromptSearchHit } from "@/lib/services/analytics.service";
 import type { RiskLevel } from "@/lib/types";
 
@@ -59,6 +60,7 @@ export default function PromptsPage() {
   const { data: users, isLoading: usersLoading } = usePromptUsers();
   const { data: categories, isLoading: catsLoading } = usePromptCategories();
   const search = usePromptSearch();
+  const emailFor = useMemberEmail();
 
   const [query, setQuery] = useState("");
   const [scope, setScope] = useState<string | null>(null);
@@ -110,10 +112,8 @@ export default function PromptsPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-        {/* LEFT COLUMN — analytics */}
-        <div className="space-y-8">
         {/* SENSITIVE CATEGORIES — click a bar to search that category */}
-        <div className="border-2" style={cardStyle}>
+        <div className="border-2 order-2" style={cardStyle}>
           <div className="p-5 border-b-2" style={barStyle}>
             <div className="flex items-center gap-2">
               <ShieldAlert className="h-4 w-4" style={{ color: RED }} />
@@ -157,7 +157,7 @@ export default function PromptsPage() {
         </div>
 
         {/* PERSONAL-USE LEADERBOARD — click a user to search their prompts */}
-        <div className="border-2" style={cardStyle}>
+        <div className="border-2 order-1" style={cardStyle}>
           <div className="p-5 border-b-2" style={barStyle}>
             <div className="flex items-center gap-2">
               <UserX className="h-4 w-4" style={{ color: ACCENT }} />
@@ -191,8 +191,8 @@ export default function PromptsPage() {
                     <tr key={u.userId} onClick={() => runSearch(u.userId, u.userId)} style={{ cursor: "pointer" }}>
                       <td>
                         <div className="flex items-center gap-2">
-                          <UserAvatar name={u.userId} />
-                          <span style={{ fontWeight: 600, color: FG }}>{u.userId}</span>
+                          <UserAvatar name={emailFor(u.userId)} />
+                          <span style={{ fontWeight: 600, color: FG }}>{emailFor(u.userId)}</span>
                         </div>
                       </td>
                       <td style={{ textAlign: "right", fontFamily: "monospace", fontWeight: 700, color: RED }}>{u.personalEvents}</td>
@@ -209,10 +209,9 @@ export default function PromptsPage() {
             </div>
           )}
         </div>
-        </div>
 
-        {/* SEMANTIC SEARCH — right column */}
-        <div ref={searchRef} className="border-2" style={cardStyle}>
+        {/* SEMANTIC SEARCH — full width, on top */}
+        <div ref={searchRef} className="border-2 lg:col-span-2 order-first" style={cardStyle}>
           <div className="p-5 border-b-2" style={barStyle}>
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4" style={{ color: ACCENT }} />
@@ -249,7 +248,7 @@ export default function PromptsPage() {
             {scope && (
               <div className="mt-3 flex items-center gap-2 text-xs tracking-widest" style={{ color: MUTED }}>
                 <span>SCOPED TO USER</span>
-                <span className="font-mono px-2 py-0.5 border" style={{ color: ACCENT, borderColor: ACCENT }}>{scope}</span>
+                <span className="font-mono px-2 py-0.5 border" style={{ color: ACCENT, borderColor: ACCENT }}>{emailFor(scope)}</span>
                 <button
                   onClick={() => { setScope(null); runSearch(query); }}
                   className="px-2 py-0.5 border text-xs"
@@ -279,10 +278,10 @@ export default function PromptsPage() {
               ) : (
                 <div className="space-y-2">
                   <div className="text-xs tracking-widest mb-3" style={{ color: MUTED }}>
-                    {hits.length} RESULTS {scope ? `FOR USER ${scope.toUpperCase()}` : `FOR “${search.data.query}”`}
+                    {hits.length} RESULTS {scope ? `FOR ${emailFor(scope).toUpperCase()}` : `FOR “${search.data.query}”`}
                   </div>
                   {hits.map((h) => (
-                    <SearchHit key={h.eventRef} hit={h} open={expanded === h.eventRef} onToggle={() => setExpanded(expanded === h.eventRef ? null : h.eventRef)} />
+                    <SearchHit key={h.eventRef} hit={h} emailFor={emailFor} open={expanded === h.eventRef} onToggle={() => setExpanded(expanded === h.eventRef ? null : h.eventRef)} />
                   ))}
                 </div>
               )}
@@ -386,7 +385,7 @@ function prettyRaw(raw: string | null): string {
   return out.length > 6000 ? `${out.slice(0, 6000)}\n… (truncated)` : out;
 }
 
-function SearchHit({ hit, open, onToggle }: { hit: PromptSearchHit; open: boolean; onToggle: () => void }) {
+function SearchHit({ hit, emailFor, open, onToggle }: { hit: PromptSearchHit; emailFor: (id: string | null | undefined) => string; open: boolean; onToggle: () => void }) {
   const sim = Math.round(hit.similarity * 100);
   const date = hit.ts ? new Date(hit.ts).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
   const parsed = parsePayload(hit.text);
@@ -410,7 +409,7 @@ function SearchHit({ hit, open, onToggle }: { hit: PromptSearchHit; open: boolea
             <span key={c} className="text-xs font-mono px-2 py-0.5 border" style={{ color: RED, borderColor: RED }}>{c}</span>
           ))}
           <span className="ml-auto text-xs tracking-widest font-mono" style={{ color: MUTED }}>
-            {hit.userId ?? "unknown"} · {hit.model ?? "—"} · {date}
+            {emailFor(hit.userId)} · {hit.model ?? "—"} · {date}
           </span>
         </div>
 

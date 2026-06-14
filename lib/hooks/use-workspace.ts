@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   workspaceService,
@@ -93,6 +94,22 @@ export function useRevokeIngestKey(workspaceId: string) {
 
 export function useMembers() {
   return useQuery({ queryKey: QK.members, queryFn: () => workspaceService.listMembers(), staleTime: 30_000 });
+}
+
+/**
+ * Resolver: usage stats key events by member id, but the UI should show the email.
+ * Returns `(id) => email`, falling back gracefully when an id has no matching member
+ * (already-an-email, machine key, or unattributed traffic).
+ */
+export function useMemberEmail() {
+  const { data: members } = useMembers();
+  return useMemo(() => {
+    const byId = new Map((members ?? []).map((m) => [m.id, m.email]));
+    return (id: string | null | undefined): string => {
+      if (!id) return 'unattributed';
+      return byId.get(id) ?? (id.includes('@') ? id : 'unattributed');
+    };
+  }, [members]);
 }
 
 export function useInviteMember() {
