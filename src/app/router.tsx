@@ -1,20 +1,33 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
-import { AppLayout } from '@/shared/layout/app-layout';
+import { AppLayout } from '@/components/layout/app-layout';
 import { ProtectedRoute } from '@/shared/routing/protected-route';
 import { RoleRoute } from '@/shared/routing/role-route';
 import { LoginPage } from '@/features/auth/routes/login-page';
 import { RegisterPage } from '@/features/auth/routes/register-page';
 import { DashboardPage } from '@/features/dashboard/routes/dashboard-page';
-import { StubPage } from '@/features/_stubs/stub-page';
+import { OnboardingPage } from '@/features/onboarding/routes/onboarding-page';
+import { KeysPage } from '@/features/keys/routes/keys-page';
+import { ProfilePage } from '@/features/profile/routes/profile-page';
+import { WorkspacesPage } from '@/features/workspaces/routes/workspaces-page';
+import { WorkspaceDetailPage } from '@/features/workspaces/routes/workspace-detail-page';
+import { UsersPage } from '@/features/users/routes/users-page';
+import { UserDetailPage } from '@/features/users/routes/user-detail-page';
+import { ModelsPage } from '@/features/models/routes/models-page';
+import { PromptsPage } from '@/features/prompts/routes/prompts-page';
+import { RiskPage } from '@/features/risk/routes/risk-page';
+import { InsightsPage } from '@/features/insights/routes/insights-page';
+import { OrganizationPage } from '@/features/organization/routes/organization-page';
+import { PricingPage } from '@/features/pricing/routes/pricing-page';
+import { SettingsPage } from '@/features/settings/routes/settings-page';
 
 /**
  * Route tree:
  *   - public: /login, /register
- *   - authenticated (ProtectedRoute → AppLayout shell):
- *       · user-accessible: /, /keys, /profile, /onboarding
- *       · privileged-only (RoleRoute): everything else
- *
- * Pages still showing <StubPage> are ported in the page-migration pass.
+ *   - authenticated (ProtectedRoute):
+ *       · /onboarding — standalone wizard, no shell
+ *       · AppLayout shell:
+ *           - user-accessible: /, /keys, /profile
+ *           - privileged-only (RoleRoute): everything else
  */
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -22,30 +35,31 @@ export const router = createBrowserRouter([
   {
     element: <ProtectedRoute />,
     children: [
+      // Standalone (no sidebar/header), e.g. the post-register wizard.
+      { path: 'onboarding', element: <OnboardingPage /> },
       {
         element: <AppLayout />,
         children: [
           // Accessible to every authenticated role.
           { index: true, element: <DashboardPage /> },
-          { path: 'keys', element: <StubPage title="API Keys" /> },
-          { path: 'profile', element: <StubPage title="Profile" /> },
-          { path: 'onboarding', element: <StubPage title="Onboarding" /> },
+          { path: 'keys', element: <KeysPage /> },
+          { path: 'profile', element: <ProfilePage /> },
 
           // Privileged-only (admin / dpo).
           {
             element: <RoleRoute />,
             children: [
-              { path: 'workspaces', element: <StubPage title="Workspaces" /> },
-              { path: 'workspaces/:id', element: <StubPage title="Workspace" /> },
-              { path: 'users', element: <StubPage title="Users" /> },
-              { path: 'users/:id', element: <StubPage title="User" /> },
-              { path: 'models', element: <StubPage title="Models" /> },
-              { path: 'prompts', element: <StubPage title="Prompts" /> },
-              { path: 'risk', element: <StubPage title="Risk" /> },
-              { path: 'insights', element: <StubPage title="Insights" /> },
-              { path: 'organization', element: <StubPage title="Organization" /> },
-              { path: 'pricing', element: <StubPage title="Pricing" /> },
-              { path: 'settings', element: <StubPage title="Settings" /> },
+              { path: 'workspaces', element: <WorkspacesPage /> },
+              { path: 'workspaces/:id', element: <WorkspaceDetailPage /> },
+              { path: 'users', element: <UsersPage /> },
+              { path: 'users/:id', element: <UserDetailPage /> },
+              { path: 'models', element: <ModelsPage /> },
+              { path: 'prompts', element: <PromptsPage /> },
+              { path: 'risk', element: <RiskPage /> },
+              { path: 'insights', element: <InsightsPage /> },
+              { path: 'organization', element: <OrganizationPage /> },
+              { path: 'pricing', element: <PricingPage /> },
+              { path: 'settings', element: <SettingsPage /> },
             ],
           },
         ],
