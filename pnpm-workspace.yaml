@@ -1,0 +1,4 @@
+# Dependency build-script allowlist (pnpm blocks postinstall scripts by default).
+# esbuild ships a platform binary it links via a postinstall step; Vite needs it.
+allowBuilds:
+  esbuild: true

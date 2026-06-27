@@ -1,16 +1,20 @@
-# Dev image pour Next.js (ai-observatory).
-# Les deps sont installées dans une COUCHE Docker cachée: npm ci ne se relance
-# QUE si package.json / package-lock.json changent. Rebuild quasi-instant sinon.
+# Dev image for the Vite + React frontend (aeryth-web).
+# Deps install in a cached Docker layer: pnpm install re-runs only when the
+# manifests / lockfile change. Source is bind-mounted at runtime for HMR.
 FROM node:22-alpine
 WORKDIR /app
 
-# Couche deps (cachée tant que les manifests ne bougent pas).
-COPY package.json package-lock.json* ./
-RUN npm ci --no-audit --no-fund
+# Activate the pnpm version pinned in package.json's "packageManager" field.
+RUN corepack enable
 
-# Le code source est monté en volume au runtime (HMR). On copie quand même
-# pour que l'image soit autonome si lancée sans bind-mount.
+# Deps layer (cached as long as the manifests don't change).
+# pnpm-workspace.yaml carries the build-script allowlist (esbuild) used at install.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+
+# Copy the rest so the image is self-contained if run without a bind mount.
 COPY . .
 
 EXPOSE 3000
-CMD ["npm", "run", "dev", "--", "-p", "3000", "-H", "0.0.0.0"]
+# host/port/polling are configured in vite.config.ts.
+CMD ["pnpm", "dev"]
