@@ -42,3 +42,6 @@ next-env.d.ts
 
 # build output
 /dist
+
+# pnpm local content-addressable store (huge, machine-local)
+.pnpm-store/
