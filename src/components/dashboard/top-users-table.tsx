@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { UserAvatar } from "@/components/common/user-avatar";
+import { UserAvatar } from "@/design-system/common/user-avatar";
 import { useAnalyticsSummary } from "@/lib/hooks/use-analytics";
 import { useTeamFilter } from "@/components/dashboard/team-filter";
 import { useMemberEmail } from "@/lib/hooks/use-workspace";

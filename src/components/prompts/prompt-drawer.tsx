@@ -4,11 +4,11 @@ import {
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "@/components/ui/sheet";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { RiskBadge } from "@/components/common/risk-badge";
-import { ModelBadge } from "@/components/common/model-badge";
+} from "@/design-system/ui/sheet";
+import { Badge } from "@/design-system/ui/badge";
+import { Separator } from "@/design-system/ui/separator";
+import { RiskBadge } from "@/design-system/common/risk-badge";
+import { ModelBadge } from "@/design-system/common/model-badge";
 import { Prompt } from "@/lib/types";
 import { users } from "@/lib/mock";
 import { Calendar, User, FileText, Sparkles } from "lucide-react";

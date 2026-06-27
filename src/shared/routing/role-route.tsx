@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { useCurrentUser } from '@/features/auth/hooks/use-auth';
+import { useCurrentUser } from '@/components/auth/use-auth';
 
 /** Regular users may only reach the dashboard, their API keys and their profile. */
 export const USER_ALLOWED_PATHS = new Set(['/', '/keys', '/profile']);
