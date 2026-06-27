@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/design-system/ui/card";
-import { Input } from "@/design-system/ui/input";
-import { Button } from "@/design-system/ui/button";
-import { Label } from "@/design-system/ui/label";
-import { Separator } from "@/design-system/ui/separator";
-import { Badge } from "@/design-system/ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui-elements/ui/card";
+import { Input } from "@/ui-elements/ui/input";
+import { Button } from "@/ui-elements/ui/button";
+import { Label } from "@/ui-elements/ui/label";
+import { Separator } from "@/ui-elements/ui/separator";
+import { Badge } from "@/ui-elements/ui/badge";
 import { Building2, Link as LinkIcon, Database, Bell } from "lucide-react";
 
 const TABS = [

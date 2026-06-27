@@ -1,8 +1,8 @@
 import { createContext, useContext, useMemo, useState, type PropsWithChildren } from "react";
 import { Filter } from "lucide-react";
-import { useWorkspaces, useMembers } from "@/lib/hooks/use-workspace";
-import { useCurrentUser } from "@/lib/hooks/use-current-user";
-import { field } from "@/lib/brutalist";
+import { useWorkspaces, useMembers } from "@/app/hooks/use-workspace";
+import { useCurrentUser } from "@/app/auth/use-current-user";
+import { field } from "@/ui-elements/brutalist";
 
 /**
  * Dashboard team filter. Holds the selected team (workspace) and exposes the

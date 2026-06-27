@@ -1,6 +1,6 @@
-import { apiClient } from '@/shared/api/client';
-import { endpoints } from '@/shared/api/endpoints';
-import type { AuthUser } from '@/shared/auth/auth-store';
+import { apiClient } from '@/app/api/client';
+import { endpoints } from '@/app/api/endpoints';
+import type { AuthUser } from '@/app/auth/auth-store';
 
 export interface LoginCredentials {
   email: string;

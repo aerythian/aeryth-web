@@ -17,8 +17,8 @@ import {
   ZAxis,
 } from "recharts";
 import { Database, Layers, Hash, DollarSign, Crown, ArrowUpDown } from "lucide-react";
-import { useModelsUsage, useModelsTimeseries } from "@/lib/hooks/use-analytics";
-import type { ModelUsageRow } from "@/lib/services/analytics.service";
+import { useModelsUsage, useModelsTimeseries } from "@/app/hooks/use-analytics";
+import type { ModelUsageRow } from "@/app/api/analytics";
 
 const FG = "var(--brutalist-fg)";
 const MUTED = "var(--brutalist-muted)";

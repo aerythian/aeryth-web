@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Lightbulb, Send, Sparkles, RefreshCw, Wrench, Bot, User as UserIcon, ChevronDown, ChevronRight, ListChecks } from "lucide-react";
 import { MessageContent } from "@/components/insights/message-content";
-import { useRecommendations, useDataChat } from "@/lib/hooks/use-insights";
-import type { Severity, ToolCall } from "@/lib/services/insights.service";
+import { useRecommendations, useDataChat } from "@/components/insights/use-insights";
+import type { Severity, ToolCall } from "@/components/insights/insights.api";
 
 const FG = "var(--brutalist-fg)";
 const MUTED = "var(--brutalist-muted)";

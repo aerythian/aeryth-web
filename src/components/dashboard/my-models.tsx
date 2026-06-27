@@ -1,6 +1,6 @@
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Database } from "lucide-react";
-import { useUserModels } from "@/lib/hooks/use-analytics";
+import { useUserModels } from "@/app/hooks/use-analytics";
 import { useTeamFilter } from "./team-filter";
 
 const FG = "var(--brutalist-fg)";

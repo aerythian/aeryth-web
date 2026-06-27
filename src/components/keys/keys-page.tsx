@@ -1,7 +1,7 @@
 import { FormEvent, useState } from "react";
 import { Key, Plus, Copy, Check, Trash2, Sparkles, ShieldCheck, AlertTriangle, Eye, EyeOff } from "lucide-react";
-import { useApiKeys, useProvisionKey, useAddKey, useRevokeKey } from "@/lib/hooks/use-keys";
-import type { ApiKeyView, ProvisionedKey } from "@/lib/services/keys.service";
+import { useApiKeys, useProvisionKey, useAddKey, useRevokeKey } from "@/components/keys/use-keys";
+import type { ApiKeyView, ProvisionedKey } from "@/components/keys/keys.api";
 
 const card = {
   backgroundColor: "var(--brutalist-bg)",

@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { ChevronDown, FolderKanban, Plus, Check } from "lucide-react";
-import { useWorkspaces } from "@/lib/hooks/use-workspace";
-import { workspaceService } from "@/lib/services/workspace.service";
+import { useWorkspaces } from "@/app/hooks/use-workspace";
+import { workspaceService } from "@/app/api/workspace";
 
 export function WorkspaceSwitcher() {
   const { data: workspaces } = useWorkspaces();

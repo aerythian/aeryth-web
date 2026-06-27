@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageSquare, X, Send, Bot, User as UserIcon, Wrench, Sparkles } from "lucide-react";
 import { MessageContent } from "@/components/insights/message-content";
-import { useDataChat } from "@/lib/hooks/use-insights";
-import type { ToolCall } from "@/lib/services/insights.service";
+import { useDataChat } from "@/components/insights/use-insights";
+import type { ToolCall } from "@/components/insights/insights.api";
 
 const FG = "var(--brutalist-fg)";
 const MUTED = "var(--brutalist-muted)";

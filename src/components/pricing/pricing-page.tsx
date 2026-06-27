@@ -1,7 +1,8 @@
 import { Check, Zap } from "lucide-react";
-import { useAccount, useSetPlan } from "@/lib/hooks/use-workspace";
-import type { Plan } from "@/lib/services/workspace.service";
-import { card, grid, accentBtn, ghostBtn } from "@/lib/brutalist";
+import { useAccount, useSetPlan } from "@/app/hooks/use-workspace";
+import type { Plan } from "@/types";
+import { PLAN_ORDER } from "@/core/plans";
+import { card, grid, accentBtn, ghostBtn } from "@/ui-elements/brutalist";
 
 interface Tier {
   plan: Plan;
@@ -37,7 +38,6 @@ const TIERS: Tier[] = [
   },
 ];
 
-const ORDER: Plan[] = ["free", "starter", "business", "enterprise"];
 
 export function PricingPage() {
   const { data: account } = useAccount();
@@ -62,7 +62,7 @@ export function PricingPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
           {TIERS.map((tier) => {
             const isCurrent = tier.plan === current;
-            const isDowngrade = ORDER.indexOf(tier.plan) < ORDER.indexOf(current);
+            const isDowngrade = PLAN_ORDER.indexOf(tier.plan) < PLAN_ORDER.indexOf(current);
             return (
               <div
                 key={tier.plan}

@@ -1,11 +1,11 @@
 import { Fragment, useMemo, useState } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Users as UsersIcon, DollarSign, Coins, AlertTriangle, ArrowUpDown, ChevronDown, ChevronRight } from "lucide-react";
-import { SearchInput } from "@/design-system/common/search-input";
-import { UserAvatar } from "@/design-system/common/user-avatar";
-import { useUsersUsage, useUserModels } from "@/lib/hooks/use-analytics";
-import { useMemberEmail } from "@/lib/hooks/use-workspace";
-import type { UserUsageRow } from "@/lib/services/analytics.service";
+import { SearchInput } from "@/ui-elements/common/search-input";
+import { UserAvatar } from "@/ui-elements/common/user-avatar";
+import { useUsersUsage, useUserModels } from "@/app/hooks/use-analytics";
+import { useMemberEmail } from "@/app/hooks/use-workspace";
+import type { UserUsageRow } from "@/app/api/analytics";
 
 const FG = "var(--brutalist-fg)";
 const MUTED = "var(--brutalist-muted)";

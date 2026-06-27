@@ -1,5 +1,5 @@
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { useAnalyticsTimeseries } from "@/lib/hooks/use-analytics";
+import { useAnalyticsTimeseries } from "@/app/hooks/use-analytics";
 import { useTeamFilter } from "@/components/dashboard/team-filter";
 
 export function UsageChart() {

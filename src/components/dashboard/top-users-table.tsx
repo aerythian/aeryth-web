@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { UserAvatar } from "@/design-system/common/user-avatar";
-import { useAnalyticsSummary } from "@/lib/hooks/use-analytics";
+import { UserAvatar } from "@/ui-elements/common/user-avatar";
+import { useAnalyticsSummary } from "@/app/hooks/use-analytics";
 import { useTeamFilter } from "@/components/dashboard/team-filter";
-import { useMemberEmail } from "@/lib/hooks/use-workspace";
+import { useMemberEmail } from "@/app/hooks/use-workspace";
 
 export function TopUsersTable() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);

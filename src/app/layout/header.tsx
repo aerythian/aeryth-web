@@ -1,29 +1,31 @@
-import { ThemeToggle } from "@/shared/theme/theme-toggle";
-import { UserAvatar } from "@/design-system/common/user-avatar";
+import { ThemeToggle } from "@/ui-elements/theme-toggle";
+import { UserAvatar } from "@/ui-elements/common/user-avatar";
 import { WorkspaceSwitcher } from "@/app/layout/workspace-switcher";
 import { AlertTicker } from "@/components/dashboard/alert-ticker";
 import { LogOut, User } from "lucide-react";
 import { useState, useEffect } from "react";
-import { authService } from "@/lib/services/auth.service";
-import { useCurrentUser } from "@/lib/hooks/use-current-user";
+import { authStore } from "@/app/auth/auth-store";
+import { useCurrentUser } from "@/app/auth/use-current-user";
 import { useNavigate } from "react-router-dom";
+import { useLogout } from "@/components/auth/use-auth";
 
 export function Header() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [user, setUser] = useState<{ firstName: string; lastName: string; email: string; role?: string } | null>(null);
   const { isPrivileged } = useCurrentUser();
   const navigate = useNavigate();
+  const logout = useLogout();
 
   useEffect(() => {
-    const currentUser = authService.getUser();
+    const currentUser = authStore.getUser();
     if (currentUser) {
       setUser(currentUser);
     }
   }, []);
 
-  const handleLogout = async () => {
-    await authService.logout();
-    navigate('/login');
+  const handleLogout = () => {
+    setDropdownOpen(false);
+    logout.mutate();
   };
 
   const displayName = user ? `${user.firstName.toUpperCase()} ${user.lastName.toUpperCase()}` : 'GUEST USER';

@@ -2,7 +2,7 @@ import { Outlet } from "react-router-dom";
 import { Sidebar } from "./sidebar";
 import { Header } from "./header";
 import { FloatingChat } from "@/components/insights/floating-chat";
-import { useCurrentUser } from "@/lib/hooks/use-current-user";
+import { useCurrentUser } from "@/app/auth/use-current-user";
 
 /**
  * App shell rendered by the protected layout route: sidebar + header framing the

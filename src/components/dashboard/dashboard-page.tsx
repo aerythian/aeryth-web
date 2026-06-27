@@ -5,8 +5,8 @@ import { TopUsersTable } from "@/components/dashboard/top-users-table";
 import { MyModels } from "@/components/dashboard/my-models";
 import { MyRisk } from "@/components/dashboard/my-risk";
 import { TeamFilterProvider, TeamFilterBar } from "@/components/dashboard/team-filter";
-import { AeryLogo } from "@/design-system/common/aery-logo";
-import { useCurrentUser } from "@/lib/hooks/use-current-user";
+import { AeryLogo } from "@/ui-elements/common/aery-logo";
+import { useCurrentUser } from "@/app/auth/use-current-user";
 
 export function DashboardPage() {
   return (

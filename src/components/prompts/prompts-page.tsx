@@ -1,12 +1,12 @@
 import { useMemo, useRef, useState } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { MessageSquare, Search, ShieldAlert, UserX, Sparkles, Loader2, Code2, ChevronDown, ChevronRight } from "lucide-react";
-import { UserAvatar } from "@/design-system/common/user-avatar";
-import { RiskBadge } from "@/design-system/common/risk-badge";
-import { usePromptUsers, usePromptCategories, usePromptSearch } from "@/lib/hooks/use-analytics";
-import { useMemberEmail } from "@/lib/hooks/use-workspace";
-import type { PromptSearchHit } from "@/lib/services/analytics.service";
-import type { RiskLevel } from "@/lib/types";
+import { UserAvatar } from "@/ui-elements/common/user-avatar";
+import { RiskBadge } from "@/ui-elements/common/risk-badge";
+import { usePromptUsers, usePromptCategories, usePromptSearch } from "@/app/hooks/use-analytics";
+import { useMemberEmail } from "@/app/hooks/use-workspace";
+import type { PromptSearchHit } from "@/app/api/analytics";
+import type { RiskLevel } from "@/types";
 
 const FG = "var(--brutalist-fg)";
 const MUTED = "var(--brutalist-muted)";

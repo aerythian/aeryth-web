@@ -11,16 +11,16 @@ import {
   useRemoveMember,
   useSetMemberRole,
   useMoveMember,
-} from "@/lib/hooks/use-workspace";
-import { useAnalyticsSummary } from "@/lib/hooks/use-analytics";
+} from "@/app/hooks/use-workspace";
+import { useAnalyticsSummary } from "@/app/hooks/use-analytics";
 import { HierarchyBanner } from "@/components/organization/hierarchy-banner";
 import {
-  PLAN_QUOTAS,
   type Member,
   type MemberRole,
   type Workspace,
-} from "@/lib/services/workspace.service";
-import { card, grid, field, accentBtn, DANGER, OK } from "@/lib/brutalist";
+} from "@/app/api/workspace";
+import { PLAN_QUOTAS } from "@/core/plans";
+import { card, grid, field, accentBtn, DANGER, OK } from "@/ui-elements/brutalist";
 
 const ASSIGNABLE_ROLES: MemberRole[] = ["admin", "member", "dpo"];
 type Tab = "members" | "teams";

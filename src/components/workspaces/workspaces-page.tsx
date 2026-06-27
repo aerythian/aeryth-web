@@ -2,10 +2,10 @@ import { FormEvent, useState } from "react";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { FolderKanban, Plus, ChevronRight, AlertTriangle } from "lucide-react";
-import { useWorkspaces, useCreateWorkspace } from "@/lib/hooks/use-workspace";
-import { workspaceService, type Workspace } from "@/lib/services/workspace.service";
+import { useWorkspaces, useCreateWorkspace } from "@/app/hooks/use-workspace";
+import { workspaceService, type Workspace } from "@/app/api/workspace";
 import { HierarchyBanner } from "@/components/organization/hierarchy-banner";
-import { card, grid, field, accentBtn, OK } from "@/lib/brutalist";
+import { card, grid, field, accentBtn, OK } from "@/ui-elements/brutalist";
 
 export function WorkspacesPage() {
   const navigate = useNavigate();

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLocation } from "react-router-dom";
-import { AeryLogo } from "@/design-system/common/aery-logo";
-import { useCurrentUser } from "@/lib/hooks/use-current-user";
+import { AeryLogo } from "@/ui-elements/common/aery-logo";
+import { useCurrentUser } from "@/app/auth/use-current-user";
 import {
   LayoutDashboard,
   Users,

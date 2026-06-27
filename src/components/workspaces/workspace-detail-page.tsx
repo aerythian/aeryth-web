@@ -20,10 +20,10 @@ import {
   useCreateIngestKey,
   useRevokeIngestKey,
   useMembers,
-} from "@/lib/hooks/use-workspace";
-import type { IngestKeyView, MintedIngestKey } from "@/lib/services/workspace.service";
+} from "@/app/hooks/use-workspace";
+import type { IngestKeyView, MintedIngestKey } from "@/app/api/workspace";
 import { HierarchyBanner } from "@/components/organization/hierarchy-banner";
-import { card, grid, field, accentBtn, DANGER, OK } from "@/lib/brutalist";
+import { card, grid, field, accentBtn, DANGER, OK } from "@/ui-elements/brutalist";
 
 export function WorkspaceDetailPage() {
   const { id } = useParams() as { id: string };

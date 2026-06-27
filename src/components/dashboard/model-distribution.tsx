@@ -1,5 +1,5 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
-import { useAnalyticsSummary } from "@/lib/hooks/use-analytics";
+import { useAnalyticsSummary } from "@/app/hooks/use-analytics";
 import { useTeamFilter } from "@/components/dashboard/team-filter";
 
 const COLORS = [

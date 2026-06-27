@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { Button, Input, Logo, colors, status } from '@/design-system';
-import { authStore } from '@/shared/auth/auth-store';
-import { ApiError } from '@/shared/api/client';
+import { Button, Input, Logo, colors, status } from '@/ui-elements';
+import { authStore } from '@/app/auth/auth-store';
+import { ApiError } from '@/app/api/client';
 import { useRegister } from './use-auth';
 import { AuthBackdrop, AuthEye } from './auth-backdrop';
 

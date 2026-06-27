@@ -12,15 +12,15 @@ import {
   CheckCircle2,
   FolderKanban,
 } from "lucide-react";
-import { authService } from "@/lib/services/auth.service";
-import { analyticsService } from "@/lib/services/analytics.service";
+import { authStore } from "@/app/auth/auth-store";
+import { analyticsService } from "@/app/api/analytics";
 import {
   workspaceService,
   type MintedIngestKey,
   type Workspace,
-} from "@/lib/services/workspace.service";
-import { AeryLogo } from "@/design-system/common/aery-logo";
-import { card, grid, field, accentBtn, DANGER, OK } from "@/lib/brutalist";
+} from "@/app/api/workspace";
+import { AeryLogo } from "@/ui-elements/common/aery-logo";
+import { card, grid, field, accentBtn, DANGER, OK } from "@/ui-elements/brutalist";
 
 type Step = 0 | 1 | 2 | 3;
 
@@ -32,7 +32,7 @@ export function OnboardingPage() {
 
   // Auth gate — onboarding is for a logged-in user.
   useEffect(() => {
-    if (!authService.isAuthenticated()) navigate("/login?redirect=%2Fonboarding", { replace: true });
+    if (!authStore.isAuthenticated()) navigate("/login?redirect=%2Fonboarding", { replace: true });
   }, [navigate]);
 
   // Step 1 — workspace
@@ -44,7 +44,7 @@ export function OnboardingPage() {
   // Prefill a sensible default workspace name from the user, and skip step 1 if
   // a workspace already exists (returning user landing here by accident).
   useEffect(() => {
-    const u = authService.getUser();
+    const u = authStore.getUser();
     if (u?.email) setWsName(`${u.email.split("@")[0]}-workspace`);
     void workspaceService
       .listWorkspaces()
@@ -86,7 +86,7 @@ export function OnboardingPage() {
     setError("");
     try {
       // Attribute the key to the current user if they exist as a member, else machine key.
-      const me = authService.getUser();
+      const me = authStore.getUser();
       let memberId: string | null = null;
       try {
         const members = await workspaceService.listMembers();

@@ -4,13 +4,13 @@ import {
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "@/design-system/ui/sheet";
-import { Badge } from "@/design-system/ui/badge";
-import { Separator } from "@/design-system/ui/separator";
-import { RiskBadge } from "@/design-system/common/risk-badge";
-import { ModelBadge } from "@/design-system/common/model-badge";
-import { Prompt } from "@/lib/types";
-import { users } from "@/lib/mock";
+} from "@/ui-elements/ui/sheet";
+import { Badge } from "@/ui-elements/ui/badge";
+import { Separator } from "@/ui-elements/ui/separator";
+import { RiskBadge } from "@/ui-elements/common/risk-badge";
+import { ModelBadge } from "@/ui-elements/common/model-badge";
+import { Prompt } from "@/types";
+import { users } from "@/app/api/mock";
 import { Calendar, User, FileText, Sparkles } from "lucide-react";
 
 interface PromptDrawerProps {

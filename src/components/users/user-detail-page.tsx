@@ -1,12 +1,12 @@
 import { useParams } from "react-router-dom";
-import { UserAvatar } from "@/design-system/common/user-avatar";
-import { RiskBadge } from "@/design-system/common/risk-badge";
-import { ModelBadge } from "@/design-system/common/model-badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/design-system/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/design-system/ui/table";
+import { UserAvatar } from "@/ui-elements/common/user-avatar";
+import { RiskBadge } from "@/ui-elements/common/risk-badge";
+import { ModelBadge } from "@/ui-elements/common/model-badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui-elements/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/ui-elements/ui/table";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
-import { users, prompts } from "@/lib/mock";
-import { RiskLevel } from "@/lib/types";
+import { users, prompts } from "@/app/api/mock";
+import { RiskLevel } from "@/types";
 import { Mail, Calendar, TrendingUp } from "lucide-react";
 
 export function UserDetailPage() {

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertTriangle, ShieldAlert, Gauge, UserX, Activity, ChevronLeft, ChevronRight, X, CheckCircle2, Pause, Play } from "lucide-react";
-import { useRiskSummary, useAnalyticsSummary } from "@/lib/hooks/use-analytics";
-import { useAccount } from "@/lib/hooks/use-workspace";
-import { PLAN_QUOTAS } from "@/lib/services/workspace.service";
+import { useRiskSummary, useAnalyticsSummary } from "@/app/hooks/use-analytics";
+import { useAccount } from "@/app/hooks/use-workspace";
+import { PLAN_QUOTAS } from "@/core/plans";
 
 type Severity = "critical" | "high" | "medium" | "info";
 

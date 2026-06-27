@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { authStore, type AuthUser } from '@/shared/auth/auth-store';
+import { authStore, type AuthUser } from '@/app/auth/auth-store';
 import { authApi, type LoginCredentials, type RegisterData } from './auth.api';
 
 export type Role = 'user' | 'admin' | 'dpo';

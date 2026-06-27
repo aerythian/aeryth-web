@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Building2, FolderKanban, KeyRound, ChevronRight } from "lucide-react";
-import { card, grid } from "@/lib/brutalist";
+import { card, grid } from "@/ui-elements/brutalist";
 
 /**
  * In-context definition of the resource hierarchy (PRD §3ter), so the vocabulary

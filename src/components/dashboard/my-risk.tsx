@@ -1,5 +1,5 @@
 import { ShieldAlert, CheckCircle2 } from "lucide-react";
-import { useUserShadowHosts } from "@/lib/hooks/use-analytics";
+import { useUserShadowHosts } from "@/app/hooks/use-analytics";
 import { useTeamFilter } from "./team-filter";
 
 const FG = "var(--brutalist-fg)";
