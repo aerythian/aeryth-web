@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { User, Mail, Building2, IdCard, Briefcase, ShieldCheck, Calendar, Save, RotateCcw, Pencil, X, Loader2, Check } from "lucide-react";
-import { useProfile, useUpdateProfile } from "@/components/profile/use-profile";
-import type { Profile, UpdateProfileInput } from "@/components/profile/profile.api";
+import { useProfile, useUpdateProfile } from "@/app/hooks/use-profile";
+import type { Profile, UpdateProfileInput } from "@/app/api/profile";
 import { card, grid, field, accentBtn, ghostBtn, DANGER, OK } from "@/ui-elements/brutalist";
 
 const FG = "var(--brutalist-fg)";

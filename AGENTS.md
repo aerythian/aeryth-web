@@ -11,14 +11,14 @@ for server state, **pnpm** via corepack (`pnpm install|dev|build|lint`). Alias `
 ```
 src/
   app/                # this application: wiring + everything tied to OUR backend/auth/shell
-    api/              # backend layer: client, endpoints, typed services, mock/
+    api/              # ALL backend communication: client, endpoints, every service, mock/
     auth/             # store, guards, current-user, access rules
-    hooks/            # TanStack Query hooks
+    hooks/            # ALL data hooks (TanStack Query wrappers over api/)
     layout/           # app shell (header, sidebar, …)
     theme/            # provider + toggle (light/dark/system, live OS detection)
     routes/           # route tree   ·   query-client.ts (QueryClient config)
   App.tsx             # single entry: mounts the app, inlines the provider stack + router
-  components/<domain>/ # one flat folder per domain: <domain>-page.tsx + its sub-components
+  components/<domain>/ # UI only: <domain>-page.tsx + sub-components. NO api/hooks here
   ui-elements/        # design system — app-agnostic UI (ui/ components/ common/ styles/ tokens.ts)
   core/               # thin client-side business rules (plans/quota)
   shared/lib/         # self-contained modules with logic (logger)
@@ -30,6 +30,10 @@ src/
 
 - **No `features/`, no one-line wrapper layers.** Domain UI is just `components/<domain>/`. An
   abstraction must earn its place by removing real cognitive load.
+- **All API + data hooks live in `app/api/` + `app/hooks/` — no exceptions.** Not
+  "centralize the shared ones": a per-domain rule ("move it once a second domain imports it")
+  relies on someone noticing, so it rots. One fixed home means there's no placement decision to
+  get wrong and nothing to drift. `components/<domain>/` is UI only.
 - **`app/` = OUR app; `ui-elements/` = app-agnostic.** If a component needs `useTheme`, our
   API, or our routes, it isn't agnostic — it lives in `app/` (e.g. theme toggle).
 - **`core/` is thin** (backend owns real logic). **`lib/` = modules with logic; `utils/` = junk

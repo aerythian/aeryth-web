@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { insightsService, type ChatTurn, type RecommendationsResult } from '@/components/insights/insights.api';
+import { insightsService, type ChatTurn, type RecommendationsResult } from '@/app/api/insights';
 
 // Recommendations are slow/rate-limited to generate, so cache the last result in
 // localStorage for 12h. The query is seeded from cache (no fetch + never stuck on the

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { profileService, type Profile, type UpdateProfileInput } from '@/components/profile/profile.api';
+import { profileService, type Profile, type UpdateProfileInput } from '@/app/api/profile';
 import { authStore } from '@/app/auth/auth-store';
 
 const QK = { profile: ['user', 'profile'] as const };

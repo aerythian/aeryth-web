@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 import { authStore } from "@/app/auth/auth-store";
 import { useCurrentUser } from "@/app/auth/use-current-user";
 import { useNavigate } from "react-router-dom";
-import { useLogout } from "@/components/auth/use-auth";
+import { useLogout } from "@/app/hooks/use-auth";
 
 export function Header() {
   const [dropdownOpen, setDropdownOpen] = useState(false);

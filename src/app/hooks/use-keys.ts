@@ -3,7 +3,7 @@ import {
   keysService,
   type AddKeyInput,
   type ProvisionKeyInput,
-} from '@/components/keys/keys.api';
+} from '@/app/api/keys';
 
 const KEYS_QUERY_KEY = ['ai', 'keys'] as const;
 

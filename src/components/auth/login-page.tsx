@@ -3,7 +3,7 @@ import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { Button, Input, Logo, colors, status } from '@/ui-elements';
 import { authStore } from '@/app/auth/auth-store';
 import { ApiError } from '@/app/api/client';
-import { useLogin } from './use-auth';
+import { useLogin } from '@/app/hooks/use-auth';
 import { AuthBackdrop, AuthEye } from './auth-backdrop';
 
 export function LoginPage() {
