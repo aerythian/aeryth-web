@@ -2,7 +2,8 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { User, Mail, Building2, IdCard, Briefcase, ShieldCheck, Calendar, Save, RotateCcw, Pencil, X, Loader2, Check } from "lucide-react";
 import { useProfile, useUpdateProfile } from "@/app/hooks/use-profile";
 import type { Profile, UpdateProfileInput } from "@/app/api/profile";
-import { card, grid, field, accentBtn, ghostBtn, DANGER, OK } from "@/ui-elements/brutalist";
+import { grid, field, accentBtn, ghostBtn, DANGER, OK } from "@/ui-elements/brutalist";
+import { Card } from "@/ui-elements";
 
 const FG = "var(--brutalist-fg)";
 const MUTED = "var(--brutalist-muted)";
@@ -102,19 +103,19 @@ export function ProfilePage() {
       </div>
 
       {isLoading ? (
-        <div className="border-2 p-10 space-y-4" style={card}>
+        <Card className="p-10 space-y-4">
           {[...Array(4)].map((_, i) => (
             <div key={i} className="h-10 animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
           ))}
-        </div>
+        </Card>
       ) : isError || !profile ? (
-        <div className="border-2 p-10 text-center text-xs font-bold tracking-widest" style={{ ...card, color: DANGER }}>
+        <Card className="p-10 text-center text-xs font-bold tracking-widest" style={{ color: DANGER }}>
           COULD NOT LOAD PROFILE — {(error as Error)?.message?.toUpperCase() ?? "UNKNOWN ERROR"}
-        </div>
+        </Card>
       ) : (
         <>
           {/* IDENTITY CARD */}
-          <div className="border-2" style={card}>
+          <Card>
             <div className="p-5 border-b-2 flex items-center justify-between gap-4" style={grid}>
               <div className="flex items-center gap-4 min-w-0">
                 <div
@@ -143,10 +144,10 @@ export function ProfilePage() {
               <ReadField icon={Building2} label="ORGANIZATION" value={profile.orgId ?? "—"} mono />
               <ReadField icon={Calendar} label="MEMBER SINCE" value={fmtDate(profile.createdAt)} />
             </div>
-          </div>
+          </Card>
 
           {/* EDITABLE DETAILS */}
-          <div className="border-2" style={card}>
+          <Card>
             <div className="p-5 border-b-2 flex items-center justify-between" style={grid}>
               <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>DETAILS</h2>
               {!editing ? (
@@ -210,7 +211,7 @@ export function ProfilePage() {
                 </div>
               )}
             </form>
-          </div>
+          </Card>
         </>
       )}
     </div>

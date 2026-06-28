@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
-import { Button, Input, Logo, colors, status } from '@/ui-elements';
+import { Button, Card, Input, Logo, colors, status } from '@/ui-elements';
 import { authStore } from '@/app/auth/auth-store';
 import { ApiError } from '@/app/api/client';
 import { useLogin } from '@/app/hooks/use-auth';
@@ -35,7 +35,7 @@ export function LoginPage() {
   return (
     <div className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden" style={{ backgroundColor: colors.grid }}>
       <AuthBackdrop />
-      <div className="relative z-10 w-full max-w-md border-2" style={{ backgroundColor: colors.bg, borderColor: colors.border }}>
+      <Card className="relative z-10 w-full max-w-md">
         <AuthEye />
         {/* HEADER BAR */}
         <div className="flex items-center justify-between px-6 h-16 border-b-2" style={{ backgroundColor: colors.grid, borderColor: colors.border }}>
@@ -104,7 +104,7 @@ export function LoginPage() {
             </p>
           </div>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

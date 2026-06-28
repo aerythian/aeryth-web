@@ -23,7 +23,8 @@ import {
 } from "@/app/hooks/use-workspace";
 import type { IngestKeyView, MintedIngestKey } from "@/app/api/workspace";
 import { HierarchyBanner } from "@/components/organization/hierarchy-banner";
-import { card, grid, field, accentBtn, DANGER, OK } from "@/ui-elements/brutalist";
+import { Button, Card, Input } from "@/ui-elements";
+import { grid, field, accentBtn, DANGER, OK } from "@/ui-elements/brutalist";
 
 export function WorkspaceDetailPage() {
   const { id } = useParams() as { id: string };
@@ -124,7 +125,7 @@ export function WorkspaceDetailPage() {
       )}
 
       {/* GENERATE KEY */}
-      <div className="border-2" style={card}>
+      <Card>
         <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
           <Plus className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
           <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
@@ -136,18 +137,12 @@ export function WorkspaceDetailPage() {
             The local proxy forwards real LLM traffic. Paste your OpenRouter key (sk-or-…) so calls reach OpenRouter and usage gets attributed. Leave blank to auto-provision one (needs OPENROUTER_PROVISIONING_KEY).
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <label className="block text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
-                Label
-              </label>
-              <input
-                value={label}
-                onChange={(e) => setLabel(e.target.value)}
-                placeholder="Laptop — Alice"
-                className="w-full px-3 py-2 border-2 focus:outline-none"
-                style={field}
-              />
-            </div>
+            <Input
+              label="Label"
+              value={label}
+              onChange={(e) => setLabel(e.target.value)}
+              placeholder="Laptop — Alice"
+            />
             <div className="space-y-2">
               <label className="block text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
                 Attribute to member (optional)
@@ -167,19 +162,14 @@ export function WorkspaceDetailPage() {
               </select>
             </div>
           </div>
-          <div className="space-y-2">
-            <label className="block text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
-              OpenRouter key (optional)
-            </label>
-            <input
-              value={openRouterKey}
-              onChange={(e) => setOpenRouterKey(e.target.value)}
-              placeholder="sk-or-v1-…"
-              type="password"
-              className="w-full px-3 py-2 border-2 focus:outline-none font-mono"
-              style={field}
-            />
-          </div>
+          <Input
+            label="OpenRouter key (optional)"
+            value={openRouterKey}
+            onChange={(e) => setOpenRouterKey(e.target.value)}
+            placeholder="sk-or-v1-…"
+            type="password"
+            className="font-mono"
+          />
           {createKey.isError && (
             <div
               className="px-3 py-2 text-xs font-bold tracking-widest border-2 flex items-start gap-2"
@@ -189,20 +179,21 @@ export function WorkspaceDetailPage() {
               <span>{(createKey.error as Error).message.toUpperCase()}</span>
             </div>
           )}
-          <button
+          <Button
             type="submit"
             disabled={createKey.isPending}
-            className="w-full py-3 text-xs font-bold tracking-widest border-2 flex items-center justify-center gap-2 disabled:opacity-50"
-            style={accentBtn}
+            variant="accent"
+            size="lg"
+            className="flex"
           >
             <Key className="h-4 w-4" />
             {createKey.isPending ? "GENERATING..." : "GENERATE KEY ▸"}
-          </button>
+          </Button>
         </form>
-      </div>
+      </Card>
 
       {/* KEY LIST */}
-      <div className="border-2" style={card}>
+      <Card>
         <div className="p-5 border-b-2" style={grid}>
           <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
             INGESTION KEYS {keys ? `[ ${activeKeys.length} ACTIVE / ${keys.length} TOTAL ]` : ""}
@@ -259,7 +250,7 @@ export function WorkspaceDetailPage() {
             </table>
           </div>
         )}
-      </div>
+      </Card>
     </div>
   );
 }
@@ -296,7 +287,7 @@ function MintedKeyPanel({
   };
 
   return (
-    <div className="border-2 p-6 space-y-5" style={{ ...card, borderColor: "var(--brutalist-accent)" }}>
+    <Card className="p-6 space-y-5" style={{ borderColor: "var(--brutalist-accent)" }}>
       <div>
         <div className="flex items-center gap-2 mb-1">
           <ShieldCheck className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
@@ -399,7 +390,7 @@ function MintedKeyPanel({
       <button onClick={onDismiss} className="text-9px font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
         ▸ DISMISS (I&apos;VE SAVED IT)
       </button>
-    </div>
+    </Card>
   );
 }
 

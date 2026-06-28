@@ -2,7 +2,8 @@ import { Check, Zap } from "lucide-react";
 import { useAccount, useSetPlan } from "@/app/hooks/use-workspace";
 import type { Plan } from "@/types";
 import { PLAN_ORDER } from "@/core/plans";
-import { card, grid, accentBtn, ghostBtn } from "@/ui-elements/brutalist";
+import { grid, accentBtn, ghostBtn } from "@/ui-elements/brutalist";
+import { Card } from "@/ui-elements";
 
 interface Tier {
   plan: Plan;
@@ -64,10 +65,10 @@ export function PricingPage() {
             const isCurrent = tier.plan === current;
             const isDowngrade = PLAN_ORDER.indexOf(tier.plan) < PLAN_ORDER.indexOf(current);
             return (
-              <div
+              <Card
                 key={tier.plan}
-                className="border-2 flex flex-col"
-                style={{ ...card, borderColor: isCurrent ? "var(--brutalist-accent)" : "var(--brutalist-border)" }}
+                className="flex flex-col"
+                style={{ borderColor: isCurrent ? "var(--brutalist-accent)" : "var(--brutalist-border)" }}
               >
                 <div className="p-5 border-b-2" style={grid}>
                   <div className="flex items-center justify-between">
@@ -125,7 +126,7 @@ export function PricingPage() {
                       : "UPGRADE ▸"}
                   </button>
                 </div>
-              </div>
+              </Card>
             );
           })}
         </div>

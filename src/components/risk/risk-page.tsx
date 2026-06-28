@@ -16,6 +16,7 @@ import {
 import { ShieldAlert, Activity, Percent, Users as UsersIcon, Globe, Database, UserX, ChevronDown, ChevronRight } from "lucide-react";
 import { UserAvatar } from "@/ui-elements/common/user-avatar";
 import { RiskBadge } from "@/ui-elements/common/risk-badge";
+import { Card } from "@/ui-elements";
 import {
   useRiskSummary,
   useShadowHosts,
@@ -32,7 +33,6 @@ const MUTED = "var(--brutalist-muted)";
 const ACCENT = "var(--brutalist-accent)";
 const RED = "#8b5b5b";
 const GREEN = "#3d7d4d";
-const cardStyle = { backgroundColor: "var(--brutalist-bg)", borderColor: "var(--brutalist-border)" };
 const barStyle = { backgroundColor: "var(--brutalist-grid)", borderColor: "var(--brutalist-border)" };
 
 const CLASS_META: Record<string, { label: string; color: string }> = {
@@ -122,7 +122,7 @@ export function RiskPage() {
 
         {/* SHADOW-AI RATE OVER TIME + DATA CLASSIFICATION */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 border-2" style={cardStyle}>
+          <Card className="lg:col-span-2">
             <div className="p-5 border-b-2" style={barStyle}>
               <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>SHADOW-AI RATE OVER TIME</h2>
               <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>% of daily traffic going to unapproved tools — last 30 days</p>
@@ -159,10 +159,10 @@ export function RiskPage() {
                 </ResponsiveContainer>
               )}
             </div>
-          </div>
+          </Card>
 
           {/* DATA CLASSIFICATION (AI-judged) */}
-          <div className="border-2" style={cardStyle}>
+          <Card>
             <div className="p-5 border-b-2" style={barStyle}>
               <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>DATA CLASSIFICATION</h2>
               <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>AI-judged: professional vs personal</p>
@@ -206,12 +206,12 @@ export function RiskPage() {
                 </>
               )}
             </div>
-          </div>
+          </Card>
         </div>
 
         {/* OFF-CHANNEL PROVIDER + UNAPPROVED DESTINATIONS */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="border-2" style={cardStyle}>
+          <Card>
             <div className="p-5 border-b-2" style={barStyle}>
               <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>OFF-CHANNEL ACCESS</h2>
               <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Approved vs shadow requests per provider</p>
@@ -248,9 +248,9 @@ export function RiskPage() {
                 </>
               )}
             </div>
-          </div>
+          </Card>
 
-          <div className="border-2" style={cardStyle}>
+          <Card>
             <div className="p-5 border-b-2" style={barStyle}>
               <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>UNAPPROVED DESTINATIONS</h2>
               <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Data exposed (prompt tokens) per shadow host</p>
@@ -283,11 +283,11 @@ export function RiskPage() {
                 </ResponsiveContainer>
               )}
             </div>
-          </div>
+          </Card>
         </div>
 
         {/* EXPOSURE-RISK LEADERBOARD */}
-        <div className="border-2" style={cardStyle}>
+        <Card>
           <div className="p-5 border-b-2" style={barStyle}>
             <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>EXPOSURE-RISK LEADERBOARD</h2>
             <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Composite risk: shadow volume + data exposed + personal use</p>
@@ -354,7 +354,7 @@ export function RiskPage() {
               </table>
             </div>
           )}
-        </div>
+        </Card>
       </div>
   );
 }

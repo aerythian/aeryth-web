@@ -19,11 +19,11 @@ import {
 import { Database, Layers, Hash, DollarSign, Crown, ArrowUpDown } from "lucide-react";
 import { useModelsUsage, useModelsTimeseries } from "@/app/hooks/use-analytics";
 import type { ModelUsageRow } from "@/app/api/analytics";
+import { Card } from "@/ui-elements";
 
 const FG = "var(--brutalist-fg)";
 const MUTED = "var(--brutalist-muted)";
 const ACCENT = "var(--brutalist-accent)";
-const cardStyle = { backgroundColor: "var(--brutalist-bg)", borderColor: "var(--brutalist-border)" };
 const barStyle = { backgroundColor: "var(--brutalist-grid)", borderColor: "var(--brutalist-border)" };
 
 const PALETTE = ["#9b7fc9", "#5b8def", "#10b981", "#d4915d", "#ec6f9b", "#8b5b5b"];
@@ -151,7 +151,7 @@ export function ModelsPage() {
 
         {/* BAR + PROVIDER DONUT */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 border-2" style={cardStyle}>
+          <Card className="lg:col-span-2">
             <div className="p-5 border-b-2 flex items-center justify-between gap-3" style={barStyle}>
               <div>
                 <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>MODELS BY {barMetric === "costUsd" ? "COST" : "REQUESTS"}</h2>
@@ -206,9 +206,9 @@ export function ModelsPage() {
                 </ResponsiveContainer>
               )}
             </div>
-          </div>
+          </Card>
 
-          <div className="border-2" style={cardStyle}>
+          <Card>
             <div className="p-5 border-b-2" style={barStyle}>
               <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>BY PROVIDER</h2>
               <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Requests share</p>
@@ -252,11 +252,11 @@ export function ModelsPage() {
                 </>
               )}
             </div>
-          </div>
+          </Card>
         </div>
 
         {/* USAGE TREND MULTI-LINE */}
-        <div className="border-2" style={cardStyle}>
+        <Card>
           <div className="p-5 border-b-2" style={barStyle}>
             <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>USAGE TREND</h2>
             <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Requests per day, top 5 models — last 30 days</p>
@@ -299,10 +299,10 @@ export function ModelsPage() {
               ))}
             </div>
           </div>
-        </div>
+        </Card>
 
         {/* EFFICIENCY SCATTER */}
-        <div className="border-2" style={cardStyle}>
+        <Card>
           <div className="p-5 border-b-2" style={barStyle}>
             <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>EFFICIENCY</h2>
             <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
@@ -343,10 +343,10 @@ export function ModelsPage() {
               </ResponsiveContainer>
             )}
           </div>
-        </div>
+        </Card>
 
         {/* LEADERBOARD */}
-        <div className="border-2" style={cardStyle}>
+        <Card>
           <div className="p-5 border-b-2" style={barStyle}>
             <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
               MODEL LEADERBOARD {models ? `[ ${rows.length} ]` : ""}
@@ -397,7 +397,7 @@ export function ModelsPage() {
               </table>
             </div>
           )}
-        </div>
+        </Card>
       </div>
   );
 }

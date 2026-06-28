@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Lightbulb, Send, Sparkles, RefreshCw, Wrench, Bot, User as UserIcon, ChevronDown, ChevronRight, ListChecks } from "lucide-react";
 import { MessageContent } from "@/components/insights/message-content";
+import { Card } from "@/ui-elements";
 import { useRecommendations, useDataChat } from "@/app/hooks/use-insights";
 import type { Severity, ToolCall } from "@/app/api/insights";
 
 const FG = "var(--brutalist-fg)";
 const MUTED = "var(--brutalist-muted)";
 const ACCENT = "var(--brutalist-accent)";
-const cardStyle = { backgroundColor: "var(--brutalist-bg)", borderColor: "var(--brutalist-border)" };
 const barStyle = { backgroundColor: "var(--brutalist-grid)", borderColor: "var(--brutalist-border)" };
 
 const SEV_META: Record<Severity, { color: string; label: string }> = {
@@ -83,7 +83,7 @@ export function InsightsPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         {/* RECOMMENDATIONS */}
-        <div className="border-2" style={cardStyle}>
+        <Card>
           <div className="p-5 border-b-2 flex items-center justify-between" style={barStyle}>
             <div>
               <div className="flex items-center gap-2">
@@ -126,7 +126,7 @@ export function InsightsPage() {
                   const isOpen = openRec === i;
                   const hasSteps = (r.steps?.length ?? 0) > 0;
                   return (
-                    <div key={i} className="border-2 flex flex-col" style={{ ...cardStyle, borderLeft: `4px solid ${sev.color}` }}>
+                    <Card key={i} className="flex flex-col" style={{ borderLeft: `4px solid ${sev.color}` }}>
                       <div
                         role="button"
                         tabIndex={0}
@@ -180,16 +180,16 @@ export function InsightsPage() {
                           )}
                         </div>
                       )}
-                    </div>
+                    </Card>
                   );
                 })}
               </div>
             )}
           </div>
-        </div>
+        </Card>
 
         {/* CHAT TO YOUR DATA */}
-        <div className="border-2" style={cardStyle}>
+        <Card>
           <div className="p-5 border-b-2" style={barStyle}>
             <div className="flex items-center gap-2">
               <Bot className="h-4 w-4" style={{ color: ACCENT }} />
@@ -292,7 +292,7 @@ export function InsightsPage() {
               </button>
             </form>
           </div>
-        </div>
+        </Card>
         </div>
       </div>
   );

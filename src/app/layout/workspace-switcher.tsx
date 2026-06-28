@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ChevronDown, FolderKanban, Plus, Check } from "lucide-react";
 import { useWorkspaces } from "@/app/hooks/use-workspace";
 import { workspaceService } from "@/app/api/workspace";
+import { Button } from "@/ui-elements";
 
 export function WorkspaceSwitcher() {
   const { data: workspaces } = useWorkspaces();
@@ -35,17 +36,18 @@ export function WorkspaceSwitcher() {
 
   return (
     <div className="relative" ref={ref}>
-      <button
+      <Button
+        variant="ghost"
+        size="sm"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 px-3 py-2 border-2 transition-all duration-100 max-w-[200px]"
-        style={{ backgroundColor: "var(--brutalist-bg)", borderColor: "var(--brutalist-border)", color: "var(--brutalist-fg)" }}
+        className="max-w-[200px]"
       >
         <FolderKanban className="h-4 w-4 shrink-0" style={{ color: "var(--brutalist-accent)" }} />
         <span className="text-xs font-bold tracking-widest truncate">
           {current ? current.name.toUpperCase() : "NO WORKSPACE"}
         </span>
         <ChevronDown className="h-3 w-3 shrink-0" style={{ color: "var(--brutalist-muted)" }} />
-      </button>
+      </Button>
 
       {open && (
         <div

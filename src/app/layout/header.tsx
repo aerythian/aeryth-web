@@ -8,6 +8,7 @@ import { authStore } from "@/app/auth/auth-store";
 import { useCurrentUser } from "@/app/auth/use-current-user";
 import { useNavigate } from "react-router-dom";
 import { useLogout } from "@/app/hooks/use-auth";
+import { Button } from "@/ui-elements";
 
 export function Header() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -55,20 +56,16 @@ export function Header() {
         </div>
 
         <div className="relative">
-          <button
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={() => setDropdownOpen(!dropdownOpen)}
-            className="flex items-center gap-2 px-3 py-2 border-2 transition-all duration-100"
-            style={{
-              backgroundColor: "var(--brutalist-bg)",
-              borderColor: "var(--brutalist-border)",
-              color: "var(--brutalist-fg)",
-            }}
           >
             <UserAvatar name={displayName} className="h-5 w-5" />
             {roleLabel && (
               <span className="text-xs font-bold tracking-widest">({roleLabel})</span>
             )}
-          </button>
+          </Button>
 
           {dropdownOpen && (
             <div

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageSquare, X, Send, Bot, User as UserIcon, Wrench, Sparkles } from "lucide-react";
 import { MessageContent } from "@/components/insights/message-content";
+import { Card } from "@/ui-elements";
 import { useDataChat } from "@/app/hooks/use-insights";
 import type { ToolCall } from "@/app/api/insights";
 
@@ -55,8 +56,8 @@ export function FloatingChat() {
     <>
       {/* PANEL */}
       {open && (
-        <div
-          className="fixed z-50 flex flex-col border-2 shadow-2xl"
+        <Card
+          className="fixed z-50 flex flex-col shadow-2xl"
           style={{
             bottom: "5.5rem",
             right: "1.5rem",
@@ -168,7 +169,7 @@ export function FloatingChat() {
               </button>
             </form>
           </div>
-        </div>
+        </Card>
       )}
 
       {/* FLOATING BUTTON */}

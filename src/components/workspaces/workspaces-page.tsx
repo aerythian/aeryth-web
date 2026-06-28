@@ -5,7 +5,8 @@ import { FolderKanban, Plus, ChevronRight, AlertTriangle } from "lucide-react";
 import { useWorkspaces, useCreateWorkspace } from "@/app/hooks/use-workspace";
 import { workspaceService, type Workspace } from "@/app/api/workspace";
 import { HierarchyBanner } from "@/components/organization/hierarchy-banner";
-import { card, grid, field, accentBtn, OK } from "@/ui-elements/brutalist";
+import { Card, Input } from "@/ui-elements";
+import { grid, accentBtn, OK } from "@/ui-elements/brutalist";
 
 export function WorkspacesPage() {
   const navigate = useNavigate();
@@ -42,7 +43,7 @@ export function WorkspacesPage() {
       <HierarchyBanner highlight="workspace" />
 
       {/* CREATE */}
-      <div className="border-2" style={card}>
+      <Card>
         <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
           <Plus className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
           <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
@@ -50,17 +51,13 @@ export function WorkspacesPage() {
           </h2>
         </div>
         <form onSubmit={handleCreate} className="p-5 flex flex-col sm:flex-row gap-3 sm:items-end">
-          <div className="flex-1 space-y-2">
-            <label className="block text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
-              Name
-            </label>
-            <input
+          <div className="flex-1">
+            <Input
+              label="Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
               placeholder="acme-prod"
-              className="w-full px-3 py-2 border-2 focus:outline-none"
-              style={field}
             />
           </div>
           <button
@@ -84,10 +81,10 @@ export function WorkspacesPage() {
             </div>
           </div>
         )}
-      </div>
+      </Card>
 
       {/* LIST */}
-      <div className="border-2" style={card}>
+      <Card>
         <div className="p-5 border-b-2" style={grid}>
           <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
             YOUR WORKSPACES {workspaces ? `[ ${workspaces.length} ]` : ""}
@@ -114,7 +111,7 @@ export function WorkspacesPage() {
             ))}
           </div>
         )}
-      </div>
+      </Card>
     </div>
   );
 }

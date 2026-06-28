@@ -20,7 +20,8 @@ import {
   type Workspace,
 } from "@/app/api/workspace";
 import { AeryLogo } from "@/ui-elements/common/aery-logo";
-import { card, grid, field, accentBtn, DANGER, OK } from "@/ui-elements/brutalist";
+import { Button, Card, Input } from "@/ui-elements";
+import { grid, field, accentBtn, DANGER, OK } from "@/ui-elements/brutalist";
 
 type Step = 0 | 1 | 2 | 3;
 
@@ -161,7 +162,7 @@ export function OnboardingPage() {
         <Stepper current={step} />
 
         {/* PANEL */}
-        <div className="border-2" style={card}>
+        <Card>
           {step === 0 && (
             <StepShell
               icon={<FolderKanban className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />}
@@ -169,24 +170,18 @@ export function OnboardingPage() {
               subtitle="A workspace isolates one project / team. You can add more later."
             >
               <form onSubmit={createWorkspace} className="space-y-4">
-                <div className="space-y-2">
-                  <label className="block text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
-                    Workspace name
-                  </label>
-                  <input
-                    value={wsName}
-                    onChange={(e) => setWsName(e.target.value)}
-                    required
-                    placeholder="acme-prod"
-                    className="w-full px-3 py-2 border-2 focus:outline-none"
-                    style={field}
-                  />
-                </div>
+                <Input
+                  label="Workspace name"
+                  value={wsName}
+                  onChange={(e) => setWsName(e.target.value)}
+                  required
+                  placeholder="acme-prod"
+                />
                 {error && <ErrorBox msg={error} />}
-                <button type="submit" disabled={busy} className="w-full py-3 text-xs font-bold tracking-widest border-2 flex items-center justify-center gap-2 disabled:opacity-50" style={accentBtn}>
+                <Button type="submit" size="lg" disabled={busy}>
                   {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
                   {busy ? "CREATING..." : "CREATE & CONTINUE ▸"}
-                </button>
+                </Button>
               </form>
             </StepShell>
           )}
@@ -215,10 +210,10 @@ export function OnboardingPage() {
                   </p>
                 </div>
                 {error && <ErrorBox msg={error} />}
-                <button type="submit" disabled={busy} className="w-full py-3 text-xs font-bold tracking-widest border-2 flex items-center justify-center gap-2 disabled:opacity-50" style={accentBtn}>
+                <Button type="submit" size="lg" disabled={busy}>
                   {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Key className="h-4 w-4" />}
                   {busy ? "REGISTERING..." : "REGISTER DEVICE ▸"}
-                </button>
+                </Button>
               </form>
             </StepShell>
           )}
@@ -257,13 +252,13 @@ export function OnboardingPage() {
                 <CheckCircle2 className="h-4 w-4" />
                 DEVICE CONNECTED — EVENTS FLOWING
               </div>
-              <button onClick={() => navigate("/")} className="w-full py-3 text-xs font-bold tracking-widest border-2 flex items-center justify-center gap-2" style={accentBtn}>
+              <Button size="lg" onClick={() => navigate("/")}>
                 <ArrowRight className="h-4 w-4" />
                 GO TO DASHBOARD ▸
-              </button>
+              </Button>
             </StepShell>
           )}
-        </div>
+        </Card>
       </div>
     </div>
   );

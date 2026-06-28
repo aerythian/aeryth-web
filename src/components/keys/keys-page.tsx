@@ -2,11 +2,8 @@ import { FormEvent, useState } from "react";
 import { Key, Plus, Copy, Check, Trash2, Sparkles, ShieldCheck, AlertTriangle, Eye, EyeOff } from "lucide-react";
 import { useApiKeys, useProvisionKey, useAddKey, useRevokeKey } from "@/app/hooks/use-keys";
 import type { ApiKeyView, ProvisionedKey } from "@/app/api/keys";
+import { Card, Button, Input } from "@/ui-elements";
 
-const card = {
-  backgroundColor: "var(--brutalist-bg)",
-  borderColor: "var(--brutalist-border)",
-};
 const grid = {
   backgroundColor: "var(--brutalist-grid)",
   borderColor: "var(--brutalist-border)",
@@ -21,20 +18,6 @@ const accentBtn = {
   borderColor: "var(--brutalist-accent)",
   color: "var(--brutalist-bg)",
 };
-
-function Field({
-  label,
-  ...props
-}: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <div className="space-y-2">
-      <label className="block text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
-        {label}
-      </label>
-      <input {...props} className="w-full px-3 py-2 border-2 focus:outline-none" style={fieldStyle} />
-    </div>
-  );
-}
 
 function ErrorLine({ message }: { message: string }) {
   return (
@@ -119,7 +102,7 @@ export function KeysPage() {
 
       {/* ONE-TIME SECRET REVEAL */}
       {revealed && (
-        <div className="border-2 p-6" style={{ ...card, borderColor: "var(--brutalist-accent)" }}>
+        <Card className="p-6" style={{ borderColor: "var(--brutalist-accent)" }}>
           <div className="flex items-center gap-2 mb-3">
             <ShieldCheck className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
             <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
@@ -164,13 +147,13 @@ export function KeysPage() {
           >
             ▸ DISMISS (I'VE SAVED IT)
           </button>
-        </div>
+        </Card>
       )}
 
       {/* TWO ACTIONS */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* PROVISION */}
-        <div className="border-2" style={card}>
+        <Card>
           <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
             <Sparkles className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
             <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
@@ -181,13 +164,13 @@ export function KeysPage() {
             <p className="text-9px tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
               Mints a managed OpenRouter key, tracked against your usage.
             </p>
-            <Field
+            <Input
               label="Label (optional)"
               placeholder="OpenRouter — laptop"
               value={provName}
               onChange={(e) => setProvName(e.target.value)}
             />
-            <Field
+            <Input
               label="Monthly limit USD (optional)"
               type="number"
               min={0}
@@ -197,20 +180,20 @@ export function KeysPage() {
               onChange={(e) => setProvLimit(e.target.value)}
             />
             {provision.isError && <ErrorLine message={(provision.error as Error).message} />}
-            <button
+            <Button
               type="submit"
+              variant="accent"
+              size="lg"
               disabled={provision.isPending}
-              className="w-full py-3 text-xs font-bold tracking-widest border-2 flex items-center justify-center gap-2 disabled:opacity-50"
-              style={accentBtn}
             >
               <Sparkles className="h-4 w-4" />
               {provision.isPending ? "GENERATING..." : "GENERATE KEY ▸"}
-            </button>
+            </Button>
           </form>
-        </div>
+        </Card>
 
         {/* BYOK */}
-        <div className="border-2" style={card}>
+        <Card>
           <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
             <Plus className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
             <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
@@ -222,14 +205,14 @@ export function KeysPage() {
               Register an existing provider key. Stored encrypted, never shown again.
             </p>
             <div className="grid grid-cols-2 gap-4">
-              <Field
+              <Input
                 label="Provider"
                 required
                 placeholder="anthropic"
                 value={byokProvider}
                 onChange={(e) => setByokProvider(e.target.value)}
               />
-              <Field
+              <Input
                 label="Label"
                 required
                 placeholder="Anthropic — personal"
@@ -237,7 +220,7 @@ export function KeysPage() {
                 onChange={(e) => setByokName(e.target.value)}
               />
             </div>
-            <Field
+            <Input
               label="API Key Secret"
               required
               type="password"
@@ -246,7 +229,7 @@ export function KeysPage() {
               value={byokSecret}
               onChange={(e) => setByokSecret(e.target.value)}
             />
-            <Field
+            <Input
               label="Monthly limit USD (optional)"
               type="number"
               min={0}
@@ -256,21 +239,21 @@ export function KeysPage() {
               onChange={(e) => setByokLimit(e.target.value)}
             />
             {addKey.isError && <ErrorLine message={(addKey.error as Error).message} />}
-            <button
+            <Button
               type="submit"
+              variant="accent"
+              size="lg"
               disabled={addKey.isPending}
-              className="w-full py-3 text-xs font-bold tracking-widest border-2 flex items-center justify-center gap-2 disabled:opacity-50"
-              style={accentBtn}
             >
               <Plus className="h-4 w-4" />
               {addKey.isPending ? "ADDING..." : "ADD KEY ▸"}
-            </button>
+            </Button>
           </form>
-        </div>
+        </Card>
       </div>
 
       {/* KEY LIST */}
-      <div className="border-2" style={card}>
+      <Card>
         <div className="p-5 border-b-2" style={grid}>
           <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
             YOUR KEYS {keys ? `[ ${keys.length} ]` : ""}
@@ -320,7 +303,7 @@ export function KeysPage() {
             </table>
           </div>
         )}
-      </div>
+      </Card>
     </div>
   );
 }

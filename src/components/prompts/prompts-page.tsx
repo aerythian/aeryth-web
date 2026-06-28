@@ -3,6 +3,7 @@ import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recha
 import { MessageSquare, Search, ShieldAlert, UserX, Sparkles, Loader2, Code2, ChevronDown, ChevronRight } from "lucide-react";
 import { UserAvatar } from "@/ui-elements/common/user-avatar";
 import { RiskBadge } from "@/ui-elements/common/risk-badge";
+import { Card } from "@/ui-elements";
 import { usePromptUsers, usePromptCategories, usePromptSearch } from "@/app/hooks/use-analytics";
 import { useMemberEmail } from "@/app/hooks/use-workspace";
 import type { PromptSearchHit } from "@/app/api/analytics";
@@ -109,7 +110,7 @@ export function PromptsPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         {/* SENSITIVE CATEGORIES — click a bar to search that category */}
-        <div className="border-2 order-2" style={cardStyle}>
+        <Card className="order-2">
           <div className="p-5 border-b-2" style={barStyle}>
             <div className="flex items-center gap-2">
               <ShieldAlert className="h-4 w-4" style={{ color: RED }} />
@@ -154,10 +155,10 @@ export function PromptsPage() {
               </ResponsiveContainer>
             )}
           </div>
-        </div>
+        </Card>
 
         {/* PERSONAL-USE LEADERBOARD — click a user to search their prompts */}
-        <div className="border-2 order-1" style={cardStyle}>
+        <Card className="order-1">
           <div className="p-5 border-b-2" style={barStyle}>
             <div className="flex items-center gap-2">
               <UserX className="h-4 w-4" style={{ color: ACCENT }} />
@@ -208,7 +209,7 @@ export function PromptsPage() {
               </table>
             </div>
           )}
-        </div>
+        </Card>
 
         {/* SEMANTIC SEARCH — full width, on top */}
         <div ref={searchRef} className="border-2 lg:col-span-2 order-first" style={cardStyle}>

@@ -1,6 +1,7 @@
 import { Users, MessageSquare, Database, DollarSign, Leaf, AlertTriangle } from "lucide-react";
 import { useAnalyticsSummary } from "@/app/hooks/use-analytics";
 import { useTeamFilter } from "@/components/dashboard/team-filter";
+import { Metric, MetricSkeleton } from "@/ui-elements";
 
 export function KpiCards() {
   const { userIds } = useTeamFilter();
@@ -10,16 +11,7 @@ export function KpiCards() {
     return (
       <div className="space-y-4">
         {[...Array(6)].map((_, idx) => (
-          <div
-            key={idx}
-            className="animate-pulse"
-            style={{
-              backgroundColor: "var(--brutalist-grid)",
-              border: `1px solid var(--brutalist-border)`,
-              padding: "1rem",
-              height: "80px",
-            }}
-          />
+          <MetricSkeleton key={idx} />
         ))}
       </div>
     );
@@ -36,36 +28,9 @@ export function KpiCards() {
 
   return (
     <div className="space-y-4">
-      {cards.map((card, idx) => {
-        const Icon = card.icon;
-        return (
-          <div
-            key={idx}
-            className="group overflow-hidden transition-all duration-300 hover:scale-105"
-            style={{
-              backgroundColor: "var(--brutalist-grid)",
-              border: `1px solid var(--brutalist-border)`,
-              padding: "1rem",
-            }}
-          >
-            <div className="flex items-start justify-between mb-3">
-              <span
-                className="text-xs font-semibold tracking-widest"
-                style={{ color: "var(--brutalist-muted)" }}
-              >
-                {card.label}
-              </span>
-              <Icon className="h-4 w-4" style={{ color: "var(--brutalist-accent)" }} />
-            </div>
-            <div
-              className="text-2xl font-bold font-mono"
-              style={{ color: "var(--brutalist-fg)" }}
-            >
-              {card.value}
-            </div>
-          </div>
-        );
-      })}
+      {cards.map((card, idx) => (
+        <Metric key={idx} label={card.label} value={card.value} icon={card.icon} />
+      ))}
     </div>
   );
 }

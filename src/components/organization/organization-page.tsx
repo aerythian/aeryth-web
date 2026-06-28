@@ -20,7 +20,8 @@ import {
   type Workspace,
 } from "@/app/api/workspace";
 import { PLAN_QUOTAS } from "@/core/plans";
-import { card, grid, field, accentBtn, DANGER, OK } from "@/ui-elements/brutalist";
+import { Card, Input } from "@/ui-elements";
+import { grid, field, accentBtn, DANGER, OK } from "@/ui-elements/brutalist";
 
 const ASSIGNABLE_ROLES: MemberRole[] = ["admin", "member", "dpo"];
 type Tab = "members" | "teams";
@@ -66,7 +67,7 @@ export function OrganizationPage() {
 
         {/* PLAN + QUOTA */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="border-2" style={card}>
+          <Card>
             <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
               <Crown className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
               <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
@@ -95,7 +96,7 @@ export function OrganizationPage() {
                 </>
               )}
             </div>
-          </div>
+          </Card>
 
           <QuotaCard
             title="USERS"
@@ -186,7 +187,7 @@ function MembersTab({ members, workspaces, quotaReached }: { members: Member[]; 
   return (
     <div className="space-y-6">
       {/* ADD MEMBER (org-level) */}
-      <div className="border-2" style={card}>
+      <Card>
         <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
           <UserPlus className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
           <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
@@ -194,18 +195,14 @@ function MembersTab({ members, workspaces, quotaReached }: { members: Member[]; 
           </h2>
         </div>
         <form onSubmit={handleAdd} className="p-5 flex flex-col sm:flex-row gap-3 sm:items-end">
-          <div className="flex-1 space-y-2">
-            <label className="block text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
-              Email
-            </label>
-            <input
+          <div className="flex-1">
+            <Input
+              label="Email"
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="dev@acme.com"
-              className="w-full px-3 py-2 border-2 focus:outline-none"
-              style={field}
             />
           </div>
           <div className="space-y-2 sm:w-44">
@@ -249,10 +246,10 @@ function MembersTab({ members, workspaces, quotaReached }: { members: Member[]; 
         <p className="px-5 pb-5 text-9px tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
           New members start with no team. Assign them in the TEAMS tab.
         </p>
-      </div>
+      </Card>
 
       {/* DIRECTORY */}
-      <div className="border-2" style={card}>
+      <Card>
         <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
           <Users className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
           <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
@@ -272,7 +269,7 @@ function MembersTab({ members, workspaces, quotaReached }: { members: Member[]; 
             onRemove={(id) => removeMember.mutate(id)}
           />
         )}
-      </div>
+      </Card>
     </div>
   );
 }
@@ -304,7 +301,7 @@ function TeamsTab({ members, workspaces }: { members: Member[]; workspaces: Work
   return (
     <div className="space-y-6">
       {/* CREATE TEAM */}
-      <div className="border-2" style={card}>
+      <Card>
         <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
           <Plus className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
           <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
@@ -312,17 +309,13 @@ function TeamsTab({ members, workspaces }: { members: Member[]; workspaces: Work
           </h2>
         </div>
         <form onSubmit={handleCreateTeam} className="p-5 flex flex-col sm:flex-row gap-3 sm:items-end">
-          <div className="flex-1 space-y-2">
-            <label className="block text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
-              Team name
-            </label>
-            <input
+          <div className="flex-1">
+            <Input
+              label="Team name"
               value={teamName}
               onChange={(e) => setTeamName(e.target.value)}
               required
               placeholder="Data / Engineering / Finance…"
-              className="w-full px-3 py-2 border-2 focus:outline-none"
-              style={field}
             />
           </div>
           <button
@@ -335,15 +328,15 @@ function TeamsTab({ members, workspaces }: { members: Member[]; workspaces: Work
             {createWorkspace.isPending ? "CREATING..." : "CREATE TEAM ▸"}
           </button>
         </form>
-      </div>
+      </Card>
 
       {workspaces.length === 0 ? (
-        <div className="border-2 p-10 text-center" style={card}>
+        <Card className="p-10 text-center">
           <FolderKanban className="h-8 w-8 mx-auto mb-3" style={{ color: "var(--brutalist-border)" }} />
           <p className="text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
             NO TEAMS YET — CREATE ONE ABOVE
           </p>
-        </div>
+        </Card>
       ) : (
         workspaces.map((ws) => (
           <TeamCard
@@ -403,7 +396,7 @@ function TeamCard({
   };
 
   return (
-    <div className="border-2" style={card}>
+    <Card>
       <div className="p-4 border-b-2 flex items-center justify-between gap-2" style={grid}>
         <div className="flex items-center gap-2">
           <div
@@ -553,7 +546,7 @@ function TeamCard({
           </table>
         </div>
       )}
-    </div>
+    </Card>
   );
 }
 
@@ -574,7 +567,7 @@ function ErrorLine({ message }: { message: string }) {
 function QuotaCard({ title, value, sub, pct, over }: { title: string; value: string; sub: string; pct: number; over: boolean }) {
   const barColor = over ? DANGER : pct > 80 ? "#b5893d" : OK;
   return (
-    <div className="border-2" style={card}>
+    <Card>
       <div className="p-5 border-b-2" style={grid}>
         <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
           {title}
@@ -591,7 +584,7 @@ function QuotaCard({ title, value, sub, pct, over }: { title: string; value: str
           {sub}
         </p>
       </div>
-    </div>
+    </Card>
   );
 }
 
