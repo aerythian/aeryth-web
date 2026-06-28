@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { KpiCards } from "@/components/dashboard/kpi-cards";
 import { UsageChart } from "@/components/dashboard/usage-chart";
 import { ModelDistribution } from "@/components/dashboard/model-distribution";
@@ -6,6 +7,7 @@ import { MyModels } from "@/components/dashboard/my-models";
 import { MyRisk } from "@/components/dashboard/my-risk";
 import { TeamFilterProvider, TeamFilterBar } from "@/components/dashboard/team-filter";
 import { AeryLogo } from "@/ui-elements/common/aery-logo";
+import { Button, useToast } from "@/ui-elements";
 import { useCurrentUser } from "@/app/auth/use-current-user";
 
 export function DashboardPage() {
@@ -19,6 +21,16 @@ export function DashboardPage() {
 function DashboardInner() {
   const { isUser, user } = useCurrentUser();
   const firstName = user?.firstName?.trim();
+  const toast = useToast();
+
+  // DEMO: fire all four variants on mount so they're all visible (remove when done).
+  useEffect(() => {
+    toast.success("Workspace created", { description: "aeryth-demo is ready to ingest events.", duration: Infinity });
+    toast.error("Save failed", { description: "401 Unauthorized — session expired.", duration: Infinity });
+    toast.warning("Approaching quota", { description: "92% of your monthly token limit used.", duration: Infinity });
+    toast.info("New model available", { description: "gemma-4-31b is now in the catalog.", duration: Infinity });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <main className="overflow-x-hidden w-full max-w-full">
@@ -39,6 +51,25 @@ function DashboardInner() {
           </p>
           {/* Team filter bar hides itself for regular users. */}
           <TeamFilterBar />
+
+          {/* TOAST DEMO — fires a notification in the top-right corner (remove when done). */}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <span className="text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+              TOAST DEMO
+            </span>
+            <Button variant="ghost" size="sm" onClick={() => toast.success("Workspace created", { description: "aeryth-demo is ready to ingest events." })}>
+              Success
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => toast.error("Save failed", { description: "401 Unauthorized — session expired." })}>
+              Error
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => toast.warning("Approaching quota", { description: "92% of your monthly token limit used." })}>
+              Warning
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => toast.info("New model available", { description: "gemma-4-31b is now in the catalog." })}>
+              Info
+            </Button>
+          </div>
         </div>
       </div>
 

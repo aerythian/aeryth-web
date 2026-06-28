@@ -8,6 +8,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/700.css';
 import './ui-elements/styles/globals.css';
 import { ThemeProvider } from './app/theme/theme-provider';
+import { ToastProvider } from './ui-elements';
 import { createQueryClient } from './app/query-client';
 import { router } from './app/routes';
 
@@ -20,7 +21,9 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <RouterProvider router={router} />
+        <ToastProvider>
+          <RouterProvider router={router} />
+        </ToastProvider>
       </ThemeProvider>
     </QueryClientProvider>
   );
