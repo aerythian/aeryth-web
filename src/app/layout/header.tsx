@@ -1,4 +1,4 @@
-import { ThemeToggle } from "@/ui-elements/theme-toggle";
+import { ThemeToggle } from "@/app/theme/theme-toggle";
 import { UserAvatar } from "@/ui-elements/common/user-avatar";
 import { WorkspaceSwitcher } from "@/app/layout/workspace-switcher";
 import { AlertTicker } from "@/components/dashboard/alert-ticker";

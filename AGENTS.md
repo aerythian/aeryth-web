@@ -1,42 +1,48 @@
 # aeryth-web — conventions
 
-Vite + React 19 + TypeScript SPA. **No Next.js, no SSR.** Routing is React Router v7
-(data router), server state is TanStack Query, package manager is **pnpm** (run via
-corepack — `pnpm install`, `pnpm dev`, `pnpm build`, `pnpm lint`).
+Vite + React 19 + TS SPA. **No Next.js/SSR.** React Router v7 (data router), TanStack Query
+for server state, **pnpm** via corepack (`pnpm install|dev|build|lint`). Alias `@/*` → `src/*`.
 
-## Architecture — feature-based modules
+## Structure
 
 ```
 src/
-  app/            # wiring: providers, query-client, router
-  shared/         # cross-cutting: api client, auth store, routing guards, layout, theme, lib
-  design-system/  # reusable brutalist UI primitives + theme tokens (import via "@/design-system")
-  features/<name>/
-    api/          # typed calls built on shared/api/client (apiClient)
-    hooks/        # TanStack Query hooks wrapping the api/
-    components/   # feature-local components
-    routes/       # page components mounted in app/router.tsx
+  app/                # this application: wiring + everything tied to OUR backend/auth/shell
+    api/              # backend layer: client, endpoints, typed services, mock/
+    auth/             # store, guards, current-user, access rules
+    hooks/            # TanStack Query hooks
+    layout/           # app shell (header, sidebar, …)
+    theme/            # provider + toggle (light/dark/system, live OS detection)
+    routes/           # route tree   ·   query-client.ts (QueryClient config)
+  App.tsx             # single entry: mounts the app, inlines the provider stack + router
+  components/<domain>/ # one flat folder per domain: <domain>-page.tsx + its sub-components
+  ui-elements/        # design system — app-agnostic UI (ui/ components/ common/ styles/ tokens.ts)
+  core/               # thin client-side business rules (plans/quota)
+  shared/lib/         # self-contained modules with logic (logger)
+  shared/utils/       # stateless one-off helpers (cn)
+  types/              # shared types
 ```
 
-Path alias: `@/*` → `src/*`.
+## Philosophy — naming must be honest
+
+- **No `features/`, no one-line wrapper layers.** Domain UI is just `components/<domain>/`. An
+  abstraction must earn its place by removing real cognitive load.
+- **`app/` = OUR app; `ui-elements/` = app-agnostic.** If a component needs `useTheme`, our
+  API, or our routes, it isn't agnostic — it lives in `app/` (e.g. theme toggle).
+- **`core/` is thin** (backend owns real logic). **`lib/` = modules with logic; `utils/` = junk
+  drawer.** Don't dump a real module into `utils/`.
 
 ## Rules
 
-- **Data access** goes through `apiClient` (`shared/api/client.ts`) — never call `fetch`
-  directly. It injects the bearer token, throws `ApiError` on non-2xx, and bounces to
-  `/login` on 401. Endpoint paths live in `shared/api/endpoints.ts`.
-- **Server state** is TanStack Query only. No Redux/Zustand unless a real client-state need
-  appears. Query keys come from `shared/lib/query-keys.ts`.
-- **Styling**: import primitives + tokens from `@/design-system`. Keep the brutalist look
-  (CSS variables in `design-system/styles/globals.css`, light/dark via `data-theme`). Prefer
-  the `colors`/`surfaces` tokens over raw `var(--brutalist-*)` strings.
-- **Auth**: token/user persistence is `shared/auth/auth-store.ts`; the React surface is
-  `features/auth/hooks/use-auth.ts` (`useCurrentUser`, `useLogin`, `useRegister`, `useLogout`).
-- **Routing**: add pages under `features/<name>/routes/` and register them in
-  `app/router.tsx`. Authenticated pages sit under `<ProtectedRoute>`; privileged-only pages
-  nest under `<RoleRoute>` (regular `user` is confined to `/`, `/keys`, `/profile`).
-
-## Status
-
-The login → dashboard slice is the canonical reference. Most pages are still `<StubPage>`
-placeholders pending the page-porting pass.
+- **Data**: go through `apiClient` (`app/api/client.ts`) — never raw `fetch`. It adds the bearer
+  token, throws `ApiError` on non-2xx, bounces to `/login` on 401. Paths in `app/api/endpoints.ts`.
+- **Server state**: TanStack Query only (no Redux/Zustand without a real need).
+- **Styling**: import from `@/ui-elements`; keep the brutalist look (CSS vars in
+  `styles/globals.css`, light/dark via `data-theme`). Prefer tokens over raw `var(--brutalist-*)`.
+- **Theme**: `app/theme/theme-provider.tsx` owns it; default `system` auto-detects + tracks the
+  OS live. Read via `useTheme()`, never set `data-theme` by hand.
+- **Auth**: persistence in `app/auth/auth-store.ts`, React surface `use-current-user.ts`, route
+  rules `access.ts`. Authed pages under `<ProtectedRoute>`; privileged under `<RoleRoute>`
+  (regular `user` → `/`, `/keys`, `/profile`).
+- **Logging**: use `logger` from `@/shared/lib/logger`, never raw `console.*` (off in prod,
+  runtime-controllable).
