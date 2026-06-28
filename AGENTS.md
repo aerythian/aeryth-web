@@ -3,6 +3,8 @@
 Vite + React 19 + TS SPA. **No Next.js/SSR.** React Router v7 (data router), TanStack Query
 for server state, **pnpm** via corepack (`pnpm install|dev|build|lint`). Alias `@/*` → `src/*`.
 
+**Commits:** never add a `Co-Authored-By` trailer (no AI/agent co-authors).
+
 ## Structure
 
 ```
