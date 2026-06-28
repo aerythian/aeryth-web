@@ -11,7 +11,7 @@ for server state, **pnpm** via corepack (`pnpm install|dev|build|lint`). Alias `
 ```
 src/
   app/                # this application: wiring + everything tied to OUR backend/auth/shell
-    api/              # ALL backend communication: client, endpoints, every service, mock/
+    api/              # ALL backend communication: client, endpoints, every service
     auth/             # store, guards, current-user, access rules
     hooks/            # ALL data hooks (TanStack Query wrappers over api/)
     layout/           # app shell (header, sidebar, …)

@@ -10,7 +10,6 @@ import { Separator } from "@/ui-elements/ui/separator";
 import { RiskBadge } from "@/ui-elements/common/risk-badge";
 import { ModelBadge } from "@/ui-elements/common/model-badge";
 import { Prompt } from "@/types";
-import { users } from "@/app/api/mock";
 import { Calendar, User, FileText, Sparkles } from "lucide-react";
 
 interface PromptDrawerProps {
@@ -22,7 +21,6 @@ interface PromptDrawerProps {
 export function PromptDrawer({ prompt, open, onClose }: PromptDrawerProps) {
   if (!prompt) return null;
 
-  const user = users.find(u => u.id === prompt.userId);
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleString('en-US', {
       month: 'long',
@@ -53,7 +51,7 @@ export function PromptDrawer({ prompt, open, onClose }: PromptDrawerProps) {
             </div>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <User className="h-4 w-4" />
-              <span>{user?.name || 'Unknown User'}</span>
+              <span>{prompt.userId || 'Unknown User'}</span>
             </div>
             <div className="flex items-center gap-2">
               <ModelBadge model={prompt.model} provider={prompt.provider} />

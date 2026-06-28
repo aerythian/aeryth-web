@@ -11,7 +11,6 @@ import { ProfilePage } from '@/components/profile/profile-page';
 import { WorkspacesPage } from '@/components/workspaces/workspaces-page';
 import { WorkspaceDetailPage } from '@/components/workspaces/workspace-detail-page';
 import { UsersPage } from '@/components/users/users-page';
-import { UserDetailPage } from '@/components/users/user-detail-page';
 import { ModelsPage } from '@/components/models/models-page';
 import { PromptsPage } from '@/components/prompts/prompts-page';
 import { RiskPage } from '@/components/risk/risk-page';
@@ -52,7 +51,6 @@ export const router = createBrowserRouter([
               { path: 'workspaces', element: <WorkspacesPage /> },
               { path: 'workspaces/:id', element: <WorkspaceDetailPage /> },
               { path: 'users', element: <UsersPage /> },
-              { path: 'users/:id', element: <UserDetailPage /> },
               { path: 'models', element: <ModelsPage /> },
               { path: 'prompts', element: <PromptsPage /> },
               { path: 'risk', element: <RiskPage /> },
