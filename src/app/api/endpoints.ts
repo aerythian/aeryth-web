@@ -47,6 +47,3 @@ export const endpoints = {
     ingestKeys: '/api/keys',
   },
 } as const;
-
-/** Back-compat shape consumed by the data services (baseUrl + endpoints). */
-export const API_CONFIG = { baseUrl: API_BASE_URL, endpoints };

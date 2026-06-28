@@ -1,5 +1,5 @@
-import { API_CONFIG } from '@/app/api/endpoints';
-import { authStore } from '@/app/auth/auth-store';
+import { apiClient } from '@/app/api/client';
+import { endpoints } from '@/app/api/endpoints';
 import type { Plan } from '@/types';
 
 /**
@@ -67,157 +67,87 @@ export interface MintedIngestKey extends IngestKeyView {
 
 const LS_CURRENT_WS = 'aery_current_workspace';
 
-class WorkspaceService {
-  private authHeaders(json = false): HeadersInit {
-    const token = authStore.getToken();
-    return {
-      ...(json ? { 'Content-Type': 'application/json' } : {}),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    };
-  }
+const org = endpoints.org;
 
-  /** Single fetch wrapper: throws a readable Error on any non-2xx response. */
-  private async request<T>(path: string, init?: RequestInit & { json?: boolean }): Promise<T> {
-    const res = await fetch(`${API_CONFIG.baseUrl}${path}`, {
-      ...init,
-      headers: { ...this.authHeaders(init?.json), ...(init?.headers ?? {}) },
-    });
-    if (!res.ok) {
-      let message = `${res.status} ${res.statusText}`;
-      try {
-        const body = await res.json();
-        if (body?.message) message = Array.isArray(body.message) ? body.message.join(', ') : body.message;
-      } catch {
-        // non-JSON error body — keep status text
-      }
-      throw new Error(message);
-    }
-    if (res.status === 204) return undefined as T;
-    return res.json() as Promise<T>;
-  }
+/** Backend workspace rows lack UI-only fields (status/counts) — default them. */
+function normalizeWorkspace(w: Partial<Workspace>): Workspace {
+  return {
+    id: w.id!,
+    accountId: w.accountId ?? '',
+    name: w.name ?? 'workspace',
+    status: w.status ?? 'waiting',
+    keyCount: w.keyCount ?? 0,
+    eventCount: w.eventCount ?? 0,
+    createdAt: w.createdAt ?? '',
+  };
+}
 
+export const workspaceService = {
   // --- account / plan -------------------------------------------------------
 
   async getAccount(): Promise<Account> {
-    const a = await this.request<Account & { plan: Plan }>(API_CONFIG.endpoints.org.account);
+    const a = await apiClient.get<Account & { plan: Plan }>(org.account);
     return { id: a.id, name: a.name, plan: a.plan, createdAt: a.createdAt };
-  }
+  },
 
-  async setPlan(plan: Plan): Promise<Account> {
-    return this.request<Account>(`${API_CONFIG.endpoints.org.account}/plan`, {
-      method: 'PATCH',
-      json: true,
-      body: JSON.stringify({ plan }),
-    });
-  }
+  setPlan: (plan: Plan) => apiClient.patch<Account>(`${org.account}/plan`, { plan }),
 
   // --- workspaces -----------------------------------------------------------
 
   async listWorkspaces(): Promise<Workspace[]> {
-    const rows = await this.request<Partial<Workspace>[]>(API_CONFIG.endpoints.org.workspaces);
-    return rows.map((w) => this.normalizeWorkspace(w));
-  }
-
-  /** Backend workspace rows lack UI-only fields (status/counts) — default them. */
-  private normalizeWorkspace(w: Partial<Workspace>): Workspace {
-    return {
-      id: w.id!,
-      accountId: w.accountId ?? '',
-      name: w.name ?? 'workspace',
-      status: w.status ?? 'waiting',
-      keyCount: w.keyCount ?? 0,
-      eventCount: w.eventCount ?? 0,
-      createdAt: w.createdAt ?? '',
-    };
-  }
+    const rows = await apiClient.get<Partial<Workspace>[]>(org.workspaces);
+    return rows.map(normalizeWorkspace);
+  },
 
   async getWorkspace(id: string): Promise<Workspace> {
-    const w = await this.request<Partial<Workspace>>(`${API_CONFIG.endpoints.org.workspaces}/${id}`);
-    return this.normalizeWorkspace(w);
-  }
+    return normalizeWorkspace(await apiClient.get<Partial<Workspace>>(`${org.workspaces}/${id}`));
+  },
 
   async createWorkspace(name: string): Promise<Workspace> {
-    const w = await this.request<Partial<Workspace>>(API_CONFIG.endpoints.org.workspaces, {
-      method: 'POST',
-      json: true,
-      body: JSON.stringify({ name }),
-    });
-    return this.normalizeWorkspace(w);
-  }
+    return normalizeWorkspace(await apiClient.post<Partial<Workspace>>(org.workspaces, { name }));
+  },
 
-  async deleteWorkspace(id: string): Promise<void> {
-    await this.request<{ ok: true }>(`${API_CONFIG.endpoints.org.workspaces}/${id}`, { method: 'DELETE' });
-  }
+  deleteWorkspace: (id: string) => apiClient.delete<void>(`${org.workspaces}/${id}`),
 
   // --- ingestion keys -------------------------------------------------------
 
-  async listKeys(workspaceId: string): Promise<IngestKeyView[]> {
-    return this.request<IngestKeyView[]>(`${API_CONFIG.endpoints.org.workspaces}/${workspaceId}/keys`);
-  }
+  listKeys: (workspaceId: string) =>
+    apiClient.get<IngestKeyView[]>(`${org.workspaces}/${workspaceId}/keys`),
 
-  async createKey(
+  createKey: (
     workspaceId: string,
     label: string,
     memberId: string | null,
     openRouterKey: string | null = null,
-  ): Promise<MintedIngestKey> {
-    return this.request<MintedIngestKey>(`${API_CONFIG.endpoints.org.workspaces}/${workspaceId}/keys`, {
-      method: 'POST',
-      json: true,
-      body: JSON.stringify({ label, memberId, openRouterKey }),
-    });
-  }
+  ) =>
+    apiClient.post<MintedIngestKey>(`${org.workspaces}/${workspaceId}/keys`, {
+      label,
+      memberId,
+      openRouterKey,
+    }),
 
-  async revokeKey(keyId: string): Promise<void> {
-    await this.request<{ ok: true }>(`${API_CONFIG.endpoints.org.ingestKeys}/${keyId}`, { method: 'DELETE' });
-  }
+  revokeKey: (keyId: string) => apiClient.delete<void>(`${org.ingestKeys}/${keyId}`),
 
   // --- members --------------------------------------------------------------
 
-  async listMembers(): Promise<Member[]> {
-    return this.request<Member[]>(API_CONFIG.endpoints.org.members);
-  }
+  listMembers: () => apiClient.get<Member[]>(org.members),
 
   /** Add a member to the org. Optional workspaceId assigns them to a team immediately. */
-  async inviteMember(email: string, role: MemberRole, workspaceId: string | null = null): Promise<Member> {
-    return this.request<Member>(API_CONFIG.endpoints.org.members, {
-      method: 'POST',
-      json: true,
-      body: JSON.stringify({ email, role, workspaceId }),
-    });
-  }
+  inviteMember: (email: string, role: MemberRole, workspaceId: string | null = null) =>
+    apiClient.post<Member>(org.members, { email, role, workspaceId }),
 
-  async removeMember(id: string): Promise<void> {
-    await this.request<{ ok: true }>(`${API_CONFIG.endpoints.org.members}/${id}`, { method: 'DELETE' });
-  }
+  removeMember: (id: string) => apiClient.delete<void>(`${org.members}/${id}`),
 
-  async setMemberRole(id: string, role: MemberRole): Promise<Member> {
-    return this.request<Member>(`${API_CONFIG.endpoints.org.members}/${id}`, {
-      method: 'PATCH',
-      json: true,
-      body: JSON.stringify({ role }),
-    });
-  }
+  setMemberRole: (id: string, role: MemberRole) =>
+    apiClient.patch<Member>(`${org.members}/${id}`, { role }),
 
   /** Assign/move a member to a team, or remove from any team (workspaceId null). */
-  async moveMember(id: string, workspaceId: string | null): Promise<Member> {
-    return this.request<Member>(`${API_CONFIG.endpoints.org.members}/${id}/team`, {
-      method: 'PATCH',
-      json: true,
-      body: JSON.stringify({ workspaceId }),
-    });
-  }
+  moveMember: (id: string, workspaceId: string | null) =>
+    apiClient.patch<Member>(`${org.members}/${id}/team`, { workspaceId }),
 
   // --- current workspace selection (UI scoping, no backend route) -----------
 
-  getCurrentWorkspaceId(): string | null {
-    if (typeof window === 'undefined') return null;
-    return localStorage.getItem(LS_CURRENT_WS);
-  }
+  getCurrentWorkspaceId: (): string | null => localStorage.getItem(LS_CURRENT_WS),
 
-  setCurrentWorkspaceId(id: string): void {
-    if (typeof window !== 'undefined') localStorage.setItem(LS_CURRENT_WS, id);
-  }
-}
-
-export const workspaceService = new WorkspaceService();
+  setCurrentWorkspaceId: (id: string): void => localStorage.setItem(LS_CURRENT_WS, id),
+};

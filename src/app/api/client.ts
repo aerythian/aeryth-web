@@ -64,7 +64,8 @@ async function request<T>(
     let message = res.statusText;
     try {
       const data = await res.json();
-      message = data.message ?? message;
+      // NestJS returns `message` as a string or a string[] (validation errors).
+      message = Array.isArray(data?.message) ? data.message.join(', ') : (data?.message ?? message);
     } catch {
       // non-JSON error body — keep statusText
     }

@@ -1,5 +1,5 @@
-import { API_CONFIG } from '@/app/api/endpoints';
-import { authStore } from '@/app/auth/auth-store';
+import { apiClient } from '@/app/api/client';
+import { endpoints } from '@/app/api/endpoints';
 
 export type ApiKeySource = 'provisioned' | 'byok';
 
@@ -30,65 +30,15 @@ export interface AddKeyInput {
   limitUsd?: number;
 }
 
-class KeysService {
-  private authHeaders(json = false): HeadersInit {
-    const token = authStore.getToken();
-    return {
-      ...(json ? { 'Content-Type': 'application/json' } : {}),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    };
-  }
-
-  private async parse<T>(res: Response): Promise<T> {
-    if (!res.ok) {
-      let message = `Request failed (${res.status})`;
-      try {
-        const body = await res.json();
-        message = body.message || message;
-      } catch {
-        /* non-JSON error body */
-      }
-      throw new Error(message);
-    }
-    // 204 / empty bodies (e.g. revoke returns { ok: true })
-    const text = await res.text();
-    return (text ? JSON.parse(text) : undefined) as T;
-  }
-
-  async list(): Promise<ApiKeyView[]> {
-    const res = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.ai.keys}`, {
-      headers: this.authHeaders(),
-    });
-    return this.parse<ApiKeyView[]>(res);
-  }
+export const keysService = {
+  list: () => apiClient.get<ApiKeyView[]>(endpoints.ai.keys),
 
   /** Mint a brand-new OpenRouter key. Secret is present on the response, once. */
-  async provision(input: ProvisionKeyInput): Promise<ProvisionedKey> {
-    const res = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.ai.provisionKey}`, {
-      method: 'POST',
-      headers: this.authHeaders(true),
-      body: JSON.stringify(input),
-    });
-    return this.parse<ProvisionedKey>(res);
-  }
+  provision: (input: ProvisionKeyInput) =>
+    apiClient.post<ProvisionedKey>(endpoints.ai.provisionKey, input),
 
   /** Register an external (bring-your-own) key. */
-  async addExternal(input: AddKeyInput): Promise<ApiKeyView> {
-    const res = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.ai.keys}`, {
-      method: 'POST',
-      headers: this.authHeaders(true),
-      body: JSON.stringify(input),
-    });
-    return this.parse<ApiKeyView>(res);
-  }
+  addExternal: (input: AddKeyInput) => apiClient.post<ApiKeyView>(endpoints.ai.keys, input),
 
-  async revoke(id: string): Promise<void> {
-    const res = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.ai.keys}/${id}`, {
-      method: 'DELETE',
-      headers: this.authHeaders(),
-    });
-    await this.parse<{ ok: true }>(res);
-  }
-}
-
-export const keysService = new KeysService();
+  revoke: (id: string) => apiClient.delete<void>(`${endpoints.ai.keys}/${id}`),
+};

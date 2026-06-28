@@ -1,28 +1,21 @@
-import { useEffect, useState } from "react";
-import { authStore, type AuthUser as User } from "@/app/auth/auth-store";
+import { useSyncExternalStore } from 'react';
+import { authStore } from '@/app/auth/auth-store';
 
-export type Role = "user" | "admin" | "dpo";
+export type Role = 'user' | 'admin' | 'dpo';
 
 /**
- * Current signed-in user + role helpers, read from the cached auth user.
- * `ready` is false until the client effect has run (avoids SSR/CSR mismatch);
- * gate role-sensitive UI on `ready` so nothing flashes the wrong access level.
+ * Current signed-in user + role helpers, read reactively from `authStore`.
+ * Re-renders on login/logout (same or other tab) via useSyncExternalStore.
  *
- * RBAC: admin and dpo are equivalent — both get every feature. Regular `user`
+ * RBAC: admin and dpo are equivalent — both get every feature. A regular `user`
  * only gets the dashboard (their own data), profile and API keys.
  */
 export function useCurrentUser() {
-  const [user, setUser] = useState<User | null>(null);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    setUser(authStore.getUser());
-    setReady(true);
-  }, []);
+  const user = useSyncExternalStore(authStore.subscribe, authStore.getUser);
 
   const role = (user?.role?.toLowerCase() as Role | undefined) ?? undefined;
-  const isPrivileged = role === "admin" || role === "dpo"; // full access
-  const isUser = ready && role === "user";
+  const isPrivileged = role === 'admin' || role === 'dpo'; // full access
+  const isUser = role === 'user';
 
-  return { user, role, ready, isPrivileged, isUser };
+  return { user, role, isPrivileged, isUser };
 }

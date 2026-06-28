@@ -1,5 +1,5 @@
-import { API_CONFIG } from '@/app/api/endpoints';
-import { authStore } from '@/app/auth/auth-store';
+import { apiClient } from '@/app/api/client';
+import { endpoints } from '@/app/api/endpoints';
 
 export interface AnalyticsSummary {
   totalCostUsd: number;
@@ -163,173 +163,49 @@ export interface PromptSearchResult {
   results: PromptSearchHit[];
 }
 
-class AnalyticsService {
-  private getAuthHeader(): HeadersInit {
-    const token = authStore.getToken();
-    return token ? { Authorization: `Bearer ${token}` } : {};
-  }
+/** Comma-join a team's member ids for the `userIds` query param (undefined when empty). */
+const teamParam = (userIds?: string[] | null) =>
+  userIds && userIds.length ? userIds.join(',') : undefined;
 
-  async getSummary(userIds?: string[] | null): Promise<AnalyticsSummary> {
-    // Optional team filter: restrict the summary to a team's member ids.
-    const qs = userIds && userIds.length ? `?userIds=${encodeURIComponent(userIds.join(','))}` : '';
-    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.summary}${qs}`, {
-      headers: {
-        ...this.getAuthHeader(),
-      },
-    });
+const a = endpoints.analytics;
 
-    if (!response.ok) {
-      throw new Error('Failed to fetch analytics summary');
-    }
+export const analyticsService = {
+  getSummary: (userIds?: string[] | null) =>
+    apiClient.get<AnalyticsSummary>(a.summary, { params: { userIds: teamParam(userIds) } }),
 
-    return response.json();
-  }
+  getTimeseries: (days = 30, userIds?: string[] | null) =>
+    apiClient.get<UsageTrendPoint[]>(a.timeseries, { params: { days, userIds: teamParam(userIds) } }),
 
-  async getTimeseries(days = 30, userIds?: string[] | null): Promise<UsageTrendPoint[]> {
-    const team = userIds && userIds.length ? `&userIds=${encodeURIComponent(userIds.join(','))}` : '';
-    const url = `${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.timeseries}?days=${days}${team}`;
-    const response = await fetch(url, {
-      headers: {
-        ...this.getAuthHeader(),
-      },
-    });
+  getUsers: () => apiClient.get<UserUsageRow[]>(a.users),
 
-    if (!response.ok) {
-      throw new Error('Failed to fetch usage timeseries');
-    }
+  getToolStatus: () => apiClient.get<ToolStatusSlice[]>(a.toolStatus),
 
-    return response.json();
-  }
+  getUserModels: (userId: string) =>
+    apiClient.get<UserModelRow[]>(`${a.users}/${encodeURIComponent(userId)}/models`),
 
-  async getUsers(): Promise<UserUsageRow[]> {
-    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.users}`, {
-      headers: { ...this.getAuthHeader() },
-    });
+  getModels: () => apiClient.get<ModelUsageRow[]>(a.models),
 
-    if (!response.ok) {
-      throw new Error('Failed to fetch user breakdown');
-    }
+  getModelsTimeseries: (days = 30) =>
+    apiClient.get<ModelTrendPoint[]>(a.modelsTimeseries, { params: { days } }),
 
-    return response.json();
-  }
+  getRiskSummary: () => apiClient.get<RiskSummary>(a.riskSummary),
 
-  async getToolStatus(): Promise<ToolStatusSlice[]> {
-    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.toolStatus}`, {
-      headers: { ...this.getAuthHeader() },
-    });
+  getShadowHosts: () => apiClient.get<ShadowHost[]>(a.riskShadowHosts),
 
-    if (!response.ok) {
-      throw new Error('Failed to fetch tool status breakdown');
-    }
+  getShadowUsers: () => apiClient.get<ShadowUser[]>(a.riskShadowUsers),
 
-    return response.json();
-  }
+  getUserShadowHosts: (userId: string) =>
+    apiClient.get<UserShadowHostRow[]>(`${a.users}/${encodeURIComponent(userId)}/shadow-hosts`),
 
-  async getUserModels(userId: string): Promise<UserModelRow[]> {
-    const url = `${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.users}/${encodeURIComponent(userId)}/models`;
-    const response = await fetch(url, { headers: { ...this.getAuthHeader() } });
+  getRiskByProvider: () => apiClient.get<RiskProviderRow[]>(a.riskByProvider),
 
-    if (!response.ok) {
-      throw new Error('Failed to fetch user models');
-    }
+  getRiskTimeseries: (days = 30) =>
+    apiClient.get<RiskTrendPoint[]>(a.riskTimeseries, { params: { days } }),
 
-    return response.json();
-  }
+  getPromptUsers: () => apiClient.get<PromptUserRow[]>(a.promptUsers),
 
-  async getModels(): Promise<ModelUsageRow[]> {
-    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.models}`, {
-      headers: { ...this.getAuthHeader() },
-    });
+  getPromptCategories: () => apiClient.get<SensitiveCategory[]>(a.promptCategories),
 
-    if (!response.ok) {
-      throw new Error('Failed to fetch model breakdown');
-    }
-
-    return response.json();
-  }
-
-  async getModelsTimeseries(days = 30): Promise<ModelTrendPoint[]> {
-    const url = `${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.modelsTimeseries}?days=${days}`;
-    const response = await fetch(url, { headers: { ...this.getAuthHeader() } });
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch model timeseries');
-    }
-
-    return response.json();
-  }
-
-  async getRiskSummary(): Promise<RiskSummary> {
-    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.riskSummary}`, {
-      headers: { ...this.getAuthHeader() },
-    });
-    if (!response.ok) throw new Error('Failed to fetch risk summary');
-    return response.json();
-  }
-
-  async getShadowHosts(): Promise<ShadowHost[]> {
-    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.riskShadowHosts}`, {
-      headers: { ...this.getAuthHeader() },
-    });
-    if (!response.ok) throw new Error('Failed to fetch shadow hosts');
-    return response.json();
-  }
-
-  async getShadowUsers(): Promise<ShadowUser[]> {
-    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.riskShadowUsers}`, {
-      headers: { ...this.getAuthHeader() },
-    });
-    if (!response.ok) throw new Error('Failed to fetch shadow users');
-    return response.json();
-  }
-
-  async getUserShadowHosts(userId: string): Promise<UserShadowHostRow[]> {
-    const url = `${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.users}/${encodeURIComponent(userId)}/shadow-hosts`;
-    const response = await fetch(url, { headers: { ...this.getAuthHeader() } });
-    if (!response.ok) throw new Error('Failed to fetch user shadow hosts');
-    return response.json();
-  }
-
-  async getRiskByProvider(): Promise<RiskProviderRow[]> {
-    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.riskByProvider}`, {
-      headers: { ...this.getAuthHeader() },
-    });
-    if (!response.ok) throw new Error('Failed to fetch risk by provider');
-    return response.json();
-  }
-
-  async getRiskTimeseries(days = 30): Promise<RiskTrendPoint[]> {
-    const url = `${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.riskTimeseries}?days=${days}`;
-    const response = await fetch(url, { headers: { ...this.getAuthHeader() } });
-    if (!response.ok) throw new Error('Failed to fetch risk timeseries');
-    return response.json();
-  }
-
-  async getPromptUsers(): Promise<PromptUserRow[]> {
-    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.promptUsers}`, {
-      headers: { ...this.getAuthHeader() },
-    });
-    if (!response.ok) throw new Error('Failed to fetch prompt users');
-    return response.json();
-  }
-
-  async getPromptCategories(): Promise<SensitiveCategory[]> {
-    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analytics.promptCategories}`, {
-      headers: { ...this.getAuthHeader() },
-    });
-    if (!response.ok) throw new Error('Failed to fetch prompt categories');
-    return response.json();
-  }
-
-  async searchPrompts(query: string, k = 10, userId?: string | null): Promise<PromptSearchResult> {
-    const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.content.search}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...this.getAuthHeader() },
-      body: JSON.stringify({ query, k, ...(userId ? { userId } : {}) }),
-    });
-    if (!response.ok) throw new Error('Failed to search prompts');
-    return response.json();
-  }
-}
-
-export const analyticsService = new AnalyticsService();
+  searchPrompts: (query: string, k = 10, userId?: string | null) =>
+    apiClient.post<PromptSearchResult>(endpoints.content.search, { query, k, ...(userId ? { userId } : {}) }),
+};
