@@ -15,7 +15,8 @@ export class ApiError extends Error {
 interface RequestOptions {
   /** Query params appended to the URL (undefined/null values are skipped). */
   params?: Record<string, string | number | undefined | null>;
-  /** Skip the Authorization header (e.g. login/register). */
+  /** Auth endpoints (login/register): a 401 is a credential error, not an
+   * expired session — skip the clear-and-bounce so the real message surfaces. */
   anonymous?: boolean;
   signal?: AbortSignal;
 }
@@ -38,19 +39,18 @@ async function request<T>(
 ): Promise<T> {
   const headers: Record<string, string> = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
-  if (!opts.anonymous) {
-    const token = authStore.getToken();
-    if (token) headers.Authorization = `Bearer ${token}`;
-  }
 
   const res = await fetch(buildUrl(path, opts.params), {
     method,
     headers,
+    // Session lives in the httpOnly `auth-token` cookie — sent automatically.
+    // No token in JS (XSS can't steal it).
+    credentials: 'include',
     body: body !== undefined ? JSON.stringify(body) : undefined,
     signal: opts.signal,
   });
 
-  // Session expired / invalid token: drop creds and bounce to login once.
+  // Session expired / invalid / revoked: drop the local user flag and bounce to login once.
   if (res.status === 401 && !opts.anonymous) {
     authStore.clear();
     if (!window.location.pathname.startsWith('/login')) {

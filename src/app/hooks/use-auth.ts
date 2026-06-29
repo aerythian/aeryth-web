@@ -19,7 +19,7 @@ export function useLogin() {
   return useMutation({
     mutationFn: (credentials: LoginCredentials) => authApi.login(credentials),
     onSuccess: (data) => {
-      authStore.setToken(data.token);
+      // Token is set as an httpOnly cookie by the backend; we only cache the user.
       authStore.setUser(data.user);
       navigate(getTarget(), { replace: true });
     },
@@ -32,7 +32,7 @@ export function useRegister() {
   return useMutation({
     mutationFn: (data: RegisterData) => authApi.register(data),
     onSuccess: (data) => {
-      authStore.setToken(data.token);
+      // Token is set as an httpOnly cookie by the backend; we only cache the user.
       authStore.setUser(data.user);
       // New accounts land in onboarding.
       navigate('/onboarding', { replace: true });

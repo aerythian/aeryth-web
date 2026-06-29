@@ -1,11 +1,12 @@
 /**
- * Auth persistence — token + cached user in localStorage, the single source of
- * truth for session state. No network here; the auth API layer
- * (components/auth) calls these after a successful login/logout.
+ * Auth state for the UI — the cached user, the single client-side signal for
+ * routing ("is someone logged in?"). The actual session token lives ONLY in the
+ * backend's httpOnly `auth-token` cookie (JS can't read it, so XSS can't steal
+ * it). This store holds no secret — just non-sensitive display/role data.
  *
- * It's an external store: `subscribe` + `getUser`/`getToken` are wired into
+ * It's an external store: `subscribe` + `getUser` are wired into
  * `useSyncExternalStore` (see use-current-user) so the UI reacts to changes —
- * including logins/logouts in another tab via the `storage` event.
+ * including login/logout in another tab via the `storage` event.
  */
 
 export interface AuthUser {
@@ -16,7 +17,6 @@ export interface AuthUser {
   role: string;
 }
 
-const TOKEN_KEY = 'auth_token';
 const USER_KEY = 'user';
 
 const listeners = new Set<() => void>();
@@ -43,13 +43,6 @@ function readUser(): AuthUser | null {
 }
 
 export const authStore = {
-  getToken: (): string | null => localStorage.getItem(TOKEN_KEY),
-
-  setToken(token: string): void {
-    localStorage.setItem(TOKEN_KEY, token);
-    emit();
-  },
-
   getUser: (): AuthUser | null => readUser(),
 
   setUser(user: AuthUser): void {
@@ -58,13 +51,13 @@ export const authStore = {
   },
 
   clear(): void {
-    localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
     emit();
   },
 
+  /** Routing signal only — the cookie is the real proof of auth (enforced server-side). */
   isAuthenticated(): boolean {
-    return !!localStorage.getItem(TOKEN_KEY);
+    return !!localStorage.getItem(USER_KEY);
   },
 
   /** Register a change listener; returns an unsubscribe fn (for useSyncExternalStore). */
@@ -76,5 +69,5 @@ export const authStore = {
 
 // Cross-tab: a login/logout in another tab updates this one.
 window.addEventListener('storage', (e) => {
-  if (e.key === TOKEN_KEY || e.key === USER_KEY || e.key === null) emit();
+  if (e.key === USER_KEY || e.key === null) emit();
 });
