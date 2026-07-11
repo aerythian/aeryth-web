@@ -21,6 +21,10 @@ interface RequestOptions {
   signal?: AbortSignal;
 }
 
+const CSRF_COOKIE = 'csrf-token';
+const CSRF_HEADER = 'X-CSRF-Token';
+const UNSAFE_METHODS = new Set(['POST', 'PATCH', 'PUT', 'DELETE']);
+
 function buildUrl(path: string, params?: RequestOptions['params']): string {
   const url = new URL(`${API_BASE_URL}${path}`);
   if (params) {
@@ -31,6 +35,30 @@ function buildUrl(path: string, params?: RequestOptions['params']): string {
   return url.toString();
 }
 
+function readCookie(name: string): string | null {
+  const prefix = `${encodeURIComponent(name)}=`;
+  const cookie = document.cookie
+    .split('; ')
+    .find((part) => part.startsWith(prefix));
+  return cookie ? decodeURIComponent(cookie.slice(prefix.length)) : null;
+}
+
+async function ensureCsrfToken(signal?: AbortSignal): Promise<string> {
+  const existing = readCookie(CSRF_COOKIE);
+  if (existing) return existing;
+
+  const res = await fetch(buildUrl('/api/auth/csrf'), {
+    method: 'GET',
+    credentials: 'include',
+    signal,
+  });
+  if (!res.ok) throw new ApiError(res.status, 'Unable to initialize CSRF protection');
+
+  const issued = readCookie(CSRF_COOKIE);
+  if (!issued) throw new ApiError(403, 'Missing CSRF token');
+  return issued;
+}
+
 async function request<T>(
   method: string,
   path: string,
@@ -39,6 +67,9 @@ async function request<T>(
 ): Promise<T> {
   const headers: Record<string, string> = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (UNSAFE_METHODS.has(method) && !opts.anonymous) {
+    headers[CSRF_HEADER] = await ensureCsrfToken(opts.signal);
+  }
 
   const res = await fetch(buildUrl(path, opts.params), {
     method,

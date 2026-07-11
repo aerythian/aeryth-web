@@ -17,7 +17,6 @@ export interface RegisterData {
 export interface AuthResponse {
   message: string;
   user: AuthUser;
-  token: string;
 }
 
 export const authApi = {
