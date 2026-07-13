@@ -12,7 +12,7 @@ type Severity = "critical" | "high" | "medium" | "info";
 interface Alert {
   id: string;
   severity: Severity;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
   message: string;
   href: string;
 }

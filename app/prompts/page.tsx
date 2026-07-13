@@ -148,7 +148,10 @@ export default function PromptsPage() {
                     dataKey="count"
                     fill={RED}
                     cursor="pointer"
-                    onClick={(d: { category?: string }) => d?.category && runSearch(d.category)}
+                    onClick={(d) => {
+                      const category = (d as { payload?: { category?: string } }).payload?.category;
+                      if (category) runSearch(category);
+                    }}
                   />
                 </BarChart>
               </ResponsiveContainer>
