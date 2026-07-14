@@ -8,6 +8,8 @@ export interface LoginCredentials {
 }
 
 export interface RegisterData {
+  organizationName: string;
+  organizationIdentifier: string;
   email: string;
   password: string;
   firstName: string;

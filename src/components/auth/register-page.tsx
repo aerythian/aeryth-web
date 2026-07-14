@@ -8,7 +8,14 @@ import { AuthBackdrop, AuthEye } from './auth-backdrop';
 
 export function RegisterPage() {
   const register = useRegister();
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', password: '' });
+  const [form, setForm] = useState({
+    organizationName: '',
+    organizationIdentifier: '',
+    firstName: '',
+    lastName: '',
+    email: '',
+    password: '',
+  });
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -67,6 +74,26 @@ export function RegisterPage() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            <Input
+              id="organizationName"
+              label="Organization name"
+              value={form.organizationName}
+              onChange={set('organizationName')}
+              required
+              autoComplete="organization"
+              placeholder="Acme France"
+            />
+            <Input
+              id="organizationIdentifier"
+              label="Organization identifier"
+              value={form.organizationIdentifier}
+              onChange={set('organizationIdentifier')}
+              required
+              pattern="[A-Za-z0-9][A-Za-z0-9-]{0,61}[A-Za-z0-9]|[A-Za-z0-9]"
+              maxLength={63}
+              autoComplete="off"
+              placeholder="acme-fr"
+            />
             <div className="grid grid-cols-2 gap-4">
               <Input id="firstName" label="First name" value={form.firstName} onChange={set('firstName')} required autoComplete="given-name" />
               <Input id="lastName" label="Last name" value={form.lastName} onChange={set('lastName')} required autoComplete="family-name" />

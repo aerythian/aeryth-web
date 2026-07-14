@@ -59,7 +59,7 @@ export function ModelsPage() {
   const [barMetric, setBarMetric] = useState<"costUsd" | "requests">("costUsd");
   const [sort, setSort] = useState<{ key: SortKey | "per1k"; dir: "asc" | "desc" }>({ key: "costUsd", dir: "desc" });
 
-  const rows = models ?? [];
+  const rows = useMemo(() => models ?? [], [models]);
 
   const kpis = useMemo(() => {
     const totalRequests = rows.reduce((s, r) => s + r.requests, 0);

@@ -42,7 +42,7 @@ export function ModelDistribution() {
     name: model.model,
     value: model.count,
     color: COLORS[index % COLORS.length],
-    percentage: ((model.count / totalCount) * 100).toFixed(1),
+    percentage: (totalCount > 0 ? (model.count / totalCount) * 100 : 0).toFixed(1),
     costUsd: model.costUsd
   }));
 
@@ -86,7 +86,7 @@ export function ModelDistribution() {
               outerRadius={100}
               paddingAngle={2}
               dataKey="value"
-              label={(entry: any) => `${entry.name}`}
+              label={(entry) => `${entry.name ?? ''}`}
               labelLine={false}
             >
               {data.map((entry, index) => (
