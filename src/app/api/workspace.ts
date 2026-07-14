@@ -1,5 +1,6 @@
 import { apiClient } from '@/app/api/client';
 import { endpoints } from '@/app/api/endpoints';
+import { authStore } from '@/app/auth/auth-store';
 import type { Plan } from '@/types';
 
 /**
@@ -66,6 +67,11 @@ export interface MintedIngestKey extends IngestKeyView {
 // --- current-workspace selection (UI-only, no backend route) ----------------
 
 const LS_CURRENT_WS = 'aery_current_workspace';
+
+function currentWorkspaceStorageKey(): string | null {
+  const user = authStore.getUser();
+  return user ? `${LS_CURRENT_WS}:${user.id}` : null;
+}
 
 const org = endpoints.org;
 
@@ -147,7 +153,13 @@ export const workspaceService = {
 
   // --- current workspace selection (UI scoping, no backend route) -----------
 
-  getCurrentWorkspaceId: (): string | null => localStorage.getItem(LS_CURRENT_WS),
+  getCurrentWorkspaceId: (): string | null => {
+    const key = currentWorkspaceStorageKey();
+    return key ? localStorage.getItem(key) : null;
+  },
 
-  setCurrentWorkspaceId: (id: string): void => localStorage.setItem(LS_CURRENT_WS, id),
+  setCurrentWorkspaceId: (id: string): void => {
+    const key = currentWorkspaceStorageKey();
+    if (key) localStorage.setItem(key, id);
+  },
 };
