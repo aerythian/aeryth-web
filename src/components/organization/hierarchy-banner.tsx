@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Building2, FolderKanban, KeyRound, ChevronRight } from 'lucide-react';
 import { card, grid } from '@/ui-elements/brutalist';
+import { useIntl } from 'react-intl';
 
 /**
  * In-context definition of the resource hierarchy (PRD §3ter), so the vocabulary
@@ -16,45 +17,45 @@ const HREF: Record<Level, string> = {
   key: '/keys',
 };
 
-const LEVELS: { id: Level; icon: typeof Building2; title: string; def: string }[] = [
-  {
-    id: 'organization',
-    icon: Building2,
-    title: 'ORGANIZATION',
-    def: 'Your billing account. Plan, quota & members live here.',
-  },
-  {
-    id: 'workspace',
-    icon: FolderKanban,
-    title: 'WORKSPACES',
-    def: 'A team — Finance, HR, Engineering… Holds members.',
-  },
-  {
-    id: 'key',
-    icon: KeyRound,
-    title: 'MEMBERS - INGESTION KEYS',
-    def: 'Create machine member associations. Route & attribute traffic.',
-  },
-];
-
 export function HierarchyBanner({ highlight }: { highlight?: Level }) {
+  const intl = useIntl();
+  const levels: { id: Level; icon: typeof Building2; title: string; def: string }[] = [
+    {
+      id: 'organization',
+      icon: Building2,
+      title: intl.formatMessage({ defaultMessage: 'ORGANIZATION' }),
+      def: intl.formatMessage({ defaultMessage: 'Your billing account. Plan, quota & members live here.' }),
+    },
+    {
+      id: 'workspace',
+      icon: FolderKanban,
+      title: intl.formatMessage({ defaultMessage: 'WORKSPACES' }),
+      def: intl.formatMessage({ defaultMessage: 'A team — Finance, HR, Engineering… Holds members.' }),
+    },
+    {
+      id: 'key',
+      icon: KeyRound,
+      title: intl.formatMessage({ defaultMessage: 'MEMBERS - INGESTION KEYS' }),
+      def: intl.formatMessage({ defaultMessage: 'Create machine member associations. Route & attribute traffic.' }),
+    },
+  ];
   return (
     <div className="border-2" style={card}>
       <div
         className="px-4 py-2 border-b-2 text-9px font-bold tracking-widest"
         style={{ ...grid, color: 'var(--brutalist-muted)' }}
       >
-        HOW IT FITS TOGETHER
+        {intl.formatMessage({ defaultMessage: 'HOW IT FITS TOGETHER' })}
       </div>
       <div className="flex flex-col sm:flex-row">
-        {LEVELS.map((lvl, i) => {
+        {levels.map((lvl, i) => {
           const Icon = lvl.icon;
           const active = highlight === lvl.id;
           return (
             <div key={lvl.id} className="flex items-stretch flex-1">
               <Link
                 to={HREF[lvl.id]}
-                title={`Go to ${lvl.title}`}
+                title={intl.formatMessage({ defaultMessage: 'Go to {destination}' }, { destination: lvl.title })}
                 className="flex-1 p-4 transition-shadow hover:shadow-[inset_0_0_0_2px_var(--brutalist-accent)]"
                 style={{
                   backgroundColor: active ? 'var(--brutalist-accent)' : 'var(--brutalist-bg)',
@@ -76,7 +77,7 @@ export function HierarchyBanner({ highlight }: { highlight?: Level }) {
                   {lvl.def}
                 </p>
               </Link>
-              {i < LEVELS.length - 1 && (
+              {i < levels.length - 1 && (
                 <div
                   className="flex items-center justify-center px-1 border-x"
                   style={{ borderColor: 'var(--brutalist-border)', backgroundColor: 'var(--brutalist-grid)' }}

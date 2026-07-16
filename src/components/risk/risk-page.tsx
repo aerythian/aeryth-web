@@ -37,6 +37,7 @@ import {
 } from '@/app/hooks/use-analytics';
 import { useMemberEmail } from '@/app/hooks/use-workspace';
 import type { RiskLevel } from '@/types';
+import { useIntl } from 'react-intl';
 
 const FG = 'var(--brutalist-fg)';
 const MUTED = 'var(--brutalist-muted)';
@@ -45,15 +46,12 @@ const RED = '#8b5b5b';
 const GREEN = '#3d7d4d';
 const barStyle = { backgroundColor: 'var(--brutalist-grid)', borderColor: 'var(--brutalist-border)' };
 
-const CLASS_META: Record<string, { label: string; color: string }> = {
-  pro: { label: 'Professional', color: GREEN },
-  perso: { label: 'Personal', color: RED },
-  ambigu: { label: 'Ambiguous', color: '#a87d3d' },
-  unclassified: { label: 'Unclassified', color: MUTED },
+const CLASS_COLORS: Record<string, string> = {
+  pro: GREEN,
+  perso: RED,
+  ambigu: '#a87d3d',
+  unclassified: MUTED,
 };
-
-const fmtTokens = (n: number) =>
-  n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)}M` : n >= 1_000 ? `${(n / 1_000).toFixed(0)}k` : `${n}`;
 
 // Composite exposure-risk score per user.
 const riskScore = (u: { shadowCount: number; shadowTokensIn: number; personalUseEvents: number }) =>
@@ -61,6 +59,7 @@ const riskScore = (u: { shadowCount: number; shadowTokensIn: number; personalUse
 const scoreLevel = (s: number): RiskLevel => (s >= 200 ? 'high' : s >= 80 ? 'medium' : 'low');
 
 export function RiskPage() {
+  const intl = useIntl();
   const { data: summary, isLoading } = useRiskSummary();
   const { data: hosts } = useShadowHosts();
   const { data: offenders } = useShadowUsers();
@@ -75,12 +74,12 @@ export function RiskPage() {
       (trend ?? []).map((p) => {
         const total = p.approved + p.shadow + p.unknown;
         return {
-          label: new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+          label: intl.formatDate(p.date, { month: 'short', day: 'numeric' }),
           rate: total > 0 ? (p.shadow / total) * 100 : 0,
           shadow: p.shadow,
         };
       }),
-    [trend],
+    [intl, trend],
   );
 
   const hostData = useMemo(() => [...(hosts ?? [])].slice(0, 8).reverse(), [hosts]);
@@ -104,12 +103,22 @@ export function RiskPage() {
       .map((c) => ({
         key: c.classification,
         count: c.count,
-        label: CLASS_META[c.classification]?.label ?? c.classification,
-        color: CLASS_META[c.classification]?.color ?? MUTED,
+        label:
+          c.classification === 'pro'
+            ? intl.formatMessage({ defaultMessage: 'Professional' })
+            : c.classification === 'perso'
+              ? intl.formatMessage({ defaultMessage: 'Personal' })
+              : c.classification === 'ambigu'
+                ? intl.formatMessage({ defaultMessage: 'Ambiguous' })
+                : c.classification === 'unclassified'
+                  ? intl.formatMessage({ defaultMessage: 'Unclassified' })
+                  : c.classification,
+        color: CLASS_COLORS[c.classification] ?? MUTED,
       }))
       .sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
-  }, [summary]);
+  }, [intl, summary]);
   const classTotal = classData.reduce((s, c) => s + c.count, 0);
+  const formatTokens = (value: number) => intl.formatNumber(value, { notation: 'compact', maximumFractionDigits: 1 });
 
   return (
     <div className="max-w-7xl mx-auto space-y-8">
@@ -118,11 +127,11 @@ export function RiskPage() {
         <div className="flex items-center gap-3">
           <ShieldAlert className="h-7 w-7" style={{ color: ACCENT }} />
           <h1 className="text-3xl font-bold tracking-tight" style={{ color: FG }}>
-            Risk Center
+            {intl.formatMessage({ defaultMessage: 'Risk Center' })}
           </h1>
         </div>
         <p className="text-xs tracking-widest mt-2" style={{ color: MUTED }}>
-          Shadow-AI exposure and data-governance risk
+          {intl.formatMessage({ defaultMessage: 'Shadow AI exposure and data-governance risk' })}
         </p>
       </div>
 
@@ -131,27 +140,47 @@ export function RiskPage() {
         className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px"
         style={{ backgroundColor: 'var(--brutalist-border)' }}
       >
-        <Kpi icon={Activity} label="Total Events" value={summary?.totalEvents ?? 0} loading={isLoading} />
+        <Kpi
+          icon={Activity}
+          label={intl.formatMessage({ defaultMessage: 'Total events' })}
+          value={intl.formatNumber(summary?.totalEvents ?? 0)}
+          loading={isLoading}
+        />
         <Kpi
           icon={Percent}
-          label="Shadow Rate"
-          value={`${((summary?.shadowShare ?? 0) * 100).toFixed(1)}%`}
+          label={intl.formatMessage({ defaultMessage: 'Shadow rate' })}
+          value={intl.formatNumber(summary?.shadowShare ?? 0, { style: 'percent', maximumFractionDigits: 1 })}
           loading={isLoading}
           danger
         />
         <Kpi
           icon={Database}
-          label="Data Exposed"
-          value={`${fmtTokens(summary?.shadowTokensIn ?? 0)} tok`}
+          label={intl.formatMessage({ defaultMessage: 'Data exposed' })}
+          value={intl.formatMessage(
+            { defaultMessage: '{count} tokens' },
+            { count: formatTokens(summary?.shadowTokensIn ?? 0) },
+          )}
           loading={isLoading}
           danger
         />
-        <Kpi icon={Globe} label="Unapproved Tools" value={summary?.shadowHosts ?? 0} loading={isLoading} danger />
-        <Kpi icon={UsersIcon} label="Shadow Users" value={summary?.shadowUsers ?? 0} loading={isLoading} danger />
+        <Kpi
+          icon={Globe}
+          label={intl.formatMessage({ defaultMessage: 'Unapproved tools' })}
+          value={intl.formatNumber(summary?.shadowHosts ?? 0)}
+          loading={isLoading}
+          danger
+        />
+        <Kpi
+          icon={UsersIcon}
+          label={intl.formatMessage({ defaultMessage: 'Shadow users' })}
+          value={intl.formatNumber(summary?.shadowUsers ?? 0)}
+          loading={isLoading}
+          danger
+        />
         <Kpi
           icon={UserX}
-          label="Personal Use"
-          value={`${((summary?.personalUseShare ?? 0) * 100).toFixed(0)}%`}
+          label={intl.formatMessage({ defaultMessage: 'Personal use' })}
+          value={intl.formatNumber(summary?.personalUseShare ?? 0, { style: 'percent', maximumFractionDigits: 0 })}
           loading={isLoading}
           danger
         />
@@ -162,10 +191,12 @@ export function RiskPage() {
         <Card className="lg:col-span-2">
           <div className="p-5 border-b-2" style={barStyle}>
             <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-              SHADOW-AI RATE OVER TIME
+              {intl.formatMessage({ defaultMessage: 'SHADOW AI RATE OVER TIME' })}
             </h2>
             <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-              % of daily traffic going to unapproved tools — last 30 days
+              {intl.formatMessage({
+                defaultMessage: 'Percentage of daily traffic going to unapproved tools — last 30 days',
+              })}
             </p>
           </div>
           <div className="p-5">
@@ -194,7 +225,7 @@ export function RiskPage() {
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
-                    tickFormatter={(v) => `${v.toFixed(0)}%`}
+                    tickFormatter={(v) => intl.formatNumber(v / 100, { style: 'percent', maximumFractionDigits: 0 })}
                   />
                   <Tooltip
                     content={({ active, payload }) =>
@@ -204,7 +235,16 @@ export function RiskPage() {
                             {payload[0].payload.label}
                           </div>
                           <div className="font-mono mt-1" style={{ color: RED }}>
-                            {Number(payload[0].value).toFixed(1)}% shadow · {payload[0].payload.shadow} events
+                            {intl.formatMessage(
+                              { defaultMessage: '{rate} shadow · {count, plural, one {# event} other {# events}}' },
+                              {
+                                rate: intl.formatNumber(Number(payload[0].value) / 100, {
+                                  style: 'percent',
+                                  maximumFractionDigits: 1,
+                                }),
+                                count: payload[0].payload.shadow,
+                              },
+                            )}
                           </div>
                         </div>
                       ) : null
@@ -221,10 +261,10 @@ export function RiskPage() {
         <Card>
           <div className="p-5 border-b-2" style={barStyle}>
             <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-              DATA CLASSIFICATION
+              {intl.formatMessage({ defaultMessage: 'DATA CLASSIFICATION' })}
             </h2>
             <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-              AI-judged: professional vs personal
+              {intl.formatMessage({ defaultMessage: 'AI-assessed: professional vs. personal' })}
             </p>
           </div>
           <div className="p-5">
@@ -253,7 +293,7 @@ export function RiskPage() {
                         active && payload?.length ? (
                           <div className="border-2 p-2 text-xs" style={{ ...barStyle, borderColor: ACCENT }}>
                             <span style={{ color: FG }} className="font-bold">
-                              {payload[0].name}: {payload[0].value}
+                              {payload[0].name}: {intl.formatNumber(Number(payload[0].value))}
                             </span>
                           </div>
                         ) : null
@@ -269,7 +309,11 @@ export function RiskPage() {
                         {c.label.toUpperCase()}
                       </span>
                       <span className="font-mono font-bold" style={{ color: FG }}>
-                        {c.count} · {classTotal > 0 ? ((c.count / classTotal) * 100).toFixed(0) : 0}%
+                        {intl.formatNumber(c.count)} ·{' '}
+                        {intl.formatNumber(classTotal > 0 ? c.count / classTotal : 0, {
+                          style: 'percent',
+                          maximumFractionDigits: 0,
+                        })}
                       </span>
                     </div>
                   ))}
@@ -285,10 +329,10 @@ export function RiskPage() {
         <Card>
           <div className="p-5 border-b-2" style={barStyle}>
             <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-              OFF-CHANNEL ACCESS
+              {intl.formatMessage({ defaultMessage: 'OFF-CHANNEL ACCESS' })}
             </h2>
             <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-              Approved vs shadow requests per provider
+              {intl.formatMessage({ defaultMessage: 'Approved vs. shadow requests by provider' })}
             </p>
           </div>
           <div className="p-5">
@@ -304,7 +348,7 @@ export function RiskPage() {
                       fontSize={11}
                       tickLine={false}
                       axisLine={false}
-                      tickFormatter={(v) => `${(v * 100).toFixed(0)}%`}
+                      tickFormatter={(v) => intl.formatNumber(v, { style: 'percent', maximumFractionDigits: 0 })}
                     />
                     <YAxis
                       type="category"
@@ -324,10 +368,19 @@ export function RiskPage() {
                               {payload[0].payload.provider}
                             </div>
                             <div className="font-mono mt-1" style={{ color: GREEN }}>
-                              {payload[0].payload.approved} approved
+                              {intl.formatMessage(
+                                {
+                                  defaultMessage:
+                                    '{count, plural, one {# approved request} other {# approved requests}}',
+                                },
+                                { count: payload[0].payload.approved },
+                              )}
                             </div>
                             <div className="font-mono" style={{ color: RED }}>
-                              {payload[0].payload.shadow} shadow
+                              {intl.formatMessage(
+                                { defaultMessage: '{count, plural, one {# shadow request} other {# shadow requests}}' },
+                                { count: payload[0].payload.shadow },
+                              )}
                             </div>
                           </div>
                         ) : null
@@ -338,8 +391,8 @@ export function RiskPage() {
                   </BarChart>
                 </ResponsiveContainer>
                 <div className="flex gap-4 mt-3">
-                  <Legend color={GREEN} label="Approved" />
-                  <Legend color={RED} label="Shadow (off-channel)" />
+                  <Legend color={GREEN} label={intl.formatMessage({ defaultMessage: 'Approved' })} />
+                  <Legend color={RED} label={intl.formatMessage({ defaultMessage: 'Shadow (off-channel)' })} />
                 </div>
               </>
             )}
@@ -349,10 +402,10 @@ export function RiskPage() {
         <Card>
           <div className="p-5 border-b-2" style={barStyle}>
             <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-              UNAPPROVED DESTINATIONS
+              {intl.formatMessage({ defaultMessage: 'UNAPPROVED DESTINATIONS' })}
             </h2>
             <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-              Data exposed (prompt tokens) per shadow host
+              {intl.formatMessage({ defaultMessage: 'Data exposed (prompt tokens) by shadow host' })}
             </p>
           </div>
           <div className="p-5">
@@ -363,7 +416,7 @@ export function RiskPage() {
                 className="h-[300px] flex items-center justify-center text-xs tracking-widest"
                 style={{ color: MUTED }}
               >
-                NO SHADOW TRAFFIC
+                {intl.formatMessage({ defaultMessage: 'NO SHADOW TRAFFIC' })}
               </div>
             ) : (
               <ResponsiveContainer width="100%" height={300}>
@@ -374,7 +427,7 @@ export function RiskPage() {
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
-                    tickFormatter={fmtTokens}
+                    tickFormatter={formatTokens}
                   />
                   <YAxis
                     type="category"
@@ -394,8 +447,17 @@ export function RiskPage() {
                             {payload[0].payload.host}
                           </div>
                           <div className="font-mono mt-1" style={{ color: MUTED }}>
-                            {fmtTokens(payload[0].payload.tokensIn)} tok · {payload[0].payload.count} req ·{' '}
-                            {payload[0].payload.userCount} users
+                            {intl.formatMessage(
+                              {
+                                defaultMessage:
+                                  '{tokens} tokens · {requests, plural, one {# request} other {# requests}} · {users, plural, one {# user} other {# users}}',
+                              },
+                              {
+                                tokens: formatTokens(payload[0].payload.tokensIn),
+                                requests: payload[0].payload.count,
+                                users: payload[0].payload.userCount,
+                              },
+                            )}
                           </div>
                         </div>
                       ) : null
@@ -413,10 +475,10 @@ export function RiskPage() {
       <Card>
         <div className="p-5 border-b-2" style={barStyle}>
           <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-            EXPOSURE-RISK LEADERBOARD
+            {intl.formatMessage({ defaultMessage: 'EXPOSURE-RISK LEADERBOARD' })}
           </h2>
           <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-            Composite risk: shadow volume + data exposed + personal use
+            {intl.formatMessage({ defaultMessage: 'Composite risk: shadow volume + data exposed + personal use' })}
           </p>
         </div>
         {!offenders ? (
@@ -427,20 +489,20 @@ export function RiskPage() {
           </div>
         ) : offenderRows.length === 0 ? (
           <div className="p-10 text-center text-xs tracking-widest" style={{ color: MUTED }}>
-            NO RISK USERS
+            {intl.formatMessage({ defaultMessage: 'NO AT-RISK USERS' })}
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table>
               <thead>
                 <tr>
-                  <th>User</th>
-                  <th style={{ textAlign: 'right' }}>Shadow Events</th>
-                  <th style={{ textAlign: 'right' }}>Data Exposed</th>
-                  <th style={{ textAlign: 'right' }}>Personal Use</th>
-                  <th style={{ textAlign: 'right' }}>Tools</th>
-                  <th style={{ textAlign: 'right' }}>Risk Score</th>
-                  <th style={{ textAlign: 'right' }}>Level</th>
+                  <th>{intl.formatMessage({ defaultMessage: 'User' })}</th>
+                  <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Shadow events' })}</th>
+                  <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Data exposed' })}</th>
+                  <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Personal use' })}</th>
+                  <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Tools' })}</th>
+                  <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Risk score' })}</th>
+                  <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Level' })}</th>
                 </tr>
               </thead>
               <tbody>
@@ -461,15 +523,22 @@ export function RiskPage() {
                           </div>
                         </td>
                         <td style={{ textAlign: 'right', fontFamily: 'monospace', fontWeight: 700, color: RED }}>
-                          {u.shadowCount}
+                          {intl.formatNumber(u.shadowCount)}
                         </td>
                         <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>
-                          {fmtTokens(u.shadowTokensIn)} tok
+                          {intl.formatMessage(
+                            { defaultMessage: '{count} tokens' },
+                            { count: formatTokens(u.shadowTokensIn) },
+                          )}
                         </td>
-                        <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{u.personalUseEvents}</td>
-                        <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{u.hostCount}</td>
+                        <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>
+                          {intl.formatNumber(u.personalUseEvents)}
+                        </td>
+                        <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>
+                          {intl.formatNumber(u.hostCount)}
+                        </td>
                         <td style={{ textAlign: 'right', fontFamily: 'monospace', fontWeight: 700, color: ACCENT }}>
-                          {u.score}
+                          {intl.formatNumber(u.score)}
                         </td>
                         <td style={{ textAlign: 'right' }}>
                           <RiskBadge level={scoreLevel(u.score)} />
@@ -499,12 +568,14 @@ export function RiskPage() {
 }
 
 function ShadowHostsPanel({ userId, email, totalExposed }: { userId: string; email: string; totalExposed: number }) {
+  const intl = useIntl();
   const { data: hosts, isLoading } = useUserShadowHosts(userId);
+  const formatTokens = (value: number) => intl.formatNumber(value, { notation: 'compact', maximumFractionDigits: 1 });
 
   return (
     <div className="p-5" style={{ backgroundColor: 'var(--brutalist-grid)', borderTop: `1px solid ${RED}` }}>
       <div className="text-xs font-bold tracking-widest mb-3" style={{ color: MUTED }}>
-        UNAPPROVED TOOLS USED BY {email.toUpperCase()}
+        {intl.formatMessage({ defaultMessage: 'UNAPPROVED TOOLS USED BY {email}' }, { email: email.toUpperCase() })}
       </div>
       {isLoading ? (
         <div className="space-y-2">
@@ -514,7 +585,7 @@ function ShadowHostsPanel({ userId, email, totalExposed }: { userId: string; ema
         </div>
       ) : !hosts || hosts.length === 0 ? (
         <div className="text-xs tracking-widest" style={{ color: MUTED }}>
-          NO SHADOW TOOLS
+          {intl.formatMessage({ defaultMessage: 'NO SHADOW TOOLS' })}
         </div>
       ) : (
         <div className="space-y-2">
@@ -543,17 +614,23 @@ function ShadowHostsPanel({ userId, email, totalExposed }: { userId: string; ema
                 </div>
                 <div className="text-right shrink-0" style={{ minWidth: '5rem' }}>
                   <div className="font-mono font-bold text-sm" style={{ color: RED }}>
-                    {fmtTokens(h.tokensIn)} tok
+                    {intl.formatMessage({ defaultMessage: '{count} tokens' }, { count: formatTokens(h.tokensIn) })}
                   </div>
                   <div className="font-mono" style={{ fontSize: '10px', color: MUTED }}>
-                    {pct.toFixed(0)}% of exposure
+                    {intl.formatMessage(
+                      { defaultMessage: '{percentage} of exposure' },
+                      { percentage: intl.formatNumber(pct / 100, { style: 'percent', maximumFractionDigits: 0 }) },
+                    )}
                   </div>
                 </div>
                 <div
                   className="text-right shrink-0 font-mono"
                   style={{ fontSize: '11px', color: MUTED, minWidth: '3.5rem' }}
                 >
-                  {h.count} req
+                  {intl.formatMessage(
+                    { defaultMessage: '{count, plural, one {# request} other {# requests}}' },
+                    { count: h.count },
+                  )}
                 </div>
               </div>
             );

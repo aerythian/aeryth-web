@@ -18,12 +18,13 @@ import { workspaceService, type MintedIngestKey, type Workspace } from '@/app/ap
 import { AeryLogo } from '@/ui-elements/common/aery-logo';
 import { Button, Card, Input } from '@/ui-elements';
 import { grid, field, accentBtn, DANGER, OK } from '@/ui-elements/brutalist';
+import { useIntl } from 'react-intl';
+import { LocaleToggle } from '@/app/i18n/locale-toggle';
 
 type Step = 0 | 1 | 2 | 3;
 
-const STEPS = ['WORKSPACE', 'REGISTER DEVICE', 'CONNECT', 'DONE'] as const;
-
 export function OnboardingPage() {
+  const intl = useIntl();
   const navigate = useNavigate();
   const [step, setStep] = useState<Step>(0);
 
@@ -66,7 +67,9 @@ export function OnboardingPage() {
       setWorkspace(ws);
       setStep(1);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not create workspace');
+      setError(
+        err instanceof Error ? err.message : intl.formatMessage({ defaultMessage: 'Could not create workspace' }),
+      );
     } finally {
       setBusy(false);
     }
@@ -91,11 +94,18 @@ export function OnboardingPage() {
       } catch {
         /* members optional — fall back to machine key */
       }
-      const k = await workspaceService.createKey(workspace.id, 'This machine', memberId, openRouterKey.trim() || null);
+      const k = await workspaceService.createKey(
+        workspace.id,
+        intl.formatMessage({ defaultMessage: 'This machine' }),
+        memberId,
+        openRouterKey.trim() || null,
+      );
       setMinted(k);
       setStep(2);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not register this device');
+      setError(
+        err instanceof Error ? err.message : intl.formatMessage({ defaultMessage: 'Could not register this device' }),
+      );
     } finally {
       setBusy(false);
     }
@@ -144,9 +154,12 @@ export function OnboardingPage() {
               AERY
             </span>
           </div>
-          <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-            [ ONBOARDING ]
-          </span>
+          <div className="flex items-center gap-3">
+            <LocaleToggle />
+            <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+              {intl.formatMessage({ defaultMessage: '[ ONBOARDING ]' })}
+            </span>
+          </div>
         </div>
 
         {/* STEP RAIL */}
@@ -157,12 +170,14 @@ export function OnboardingPage() {
           {step === 0 && (
             <StepShell
               icon={<FolderKanban className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />}
-              title="CREATE YOUR FIRST WORKSPACE"
-              subtitle="A workspace isolates one project / team. You can add more later."
+              title={intl.formatMessage({ defaultMessage: 'CREATE YOUR FIRST WORKSPACE' })}
+              subtitle={intl.formatMessage({
+                defaultMessage: 'A workspace isolates one project / team. You can add more later.',
+              })}
             >
               <form onSubmit={createWorkspace} className="space-y-4">
                 <Input
-                  label="Workspace name"
+                  label={intl.formatMessage({ defaultMessage: 'Workspace name' })}
                   value={wsName}
                   onChange={(e) => setWsName(e.target.value)}
                   required
@@ -171,7 +186,9 @@ export function OnboardingPage() {
                 {error && <ErrorBox msg={error} />}
                 <Button type="submit" size="lg" disabled={busy}>
                   {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
-                  {busy ? 'CREATING...' : 'CREATE & CONTINUE ▸'}
+                  {busy
+                    ? intl.formatMessage({ defaultMessage: 'CREATING...' })
+                    : intl.formatMessage({ defaultMessage: 'CREATE & CONTINUE ▸' })}
                 </Button>
               </form>
             </StepShell>
@@ -180,8 +197,11 @@ export function OnboardingPage() {
           {step === 1 && (
             <StepShell
               icon={<Key className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />}
-              title="REGISTER THIS DEVICE"
-              subtitle="Generate an ingestion key. The local proxy uses it to route & attribute your LLM traffic."
+              title={intl.formatMessage({ defaultMessage: 'REGISTER THIS DEVICE' })}
+              subtitle={intl.formatMessage({
+                defaultMessage:
+                  'Generate an ingestion key. The local proxy uses it to route & attribute your LLM traffic.',
+              })}
             >
               <form onSubmit={registerDevice} className="space-y-4">
                 <div className="space-y-2">
@@ -189,7 +209,7 @@ export function OnboardingPage() {
                     className="block text-xs font-bold tracking-widest"
                     style={{ color: 'var(--brutalist-muted)' }}
                   >
-                    OpenRouter key (optional)
+                    {intl.formatMessage({ defaultMessage: 'OpenRouter key (optional)' })}
                   </label>
                   <input
                     value={openRouterKey}
@@ -200,14 +220,18 @@ export function OnboardingPage() {
                     style={field}
                   />
                   <p className="text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-                    Paste your OpenRouter key so real calls reach OpenRouter. Leave blank to auto-provision (needs
-                    OPENROUTER_PROVISIONING_KEY).
+                    {intl.formatMessage({
+                      defaultMessage:
+                        'Paste your OpenRouter key so real calls reach OpenRouter. Leave blank to auto-provision (needs OPENROUTER_PROVISIONING_KEY).',
+                    })}
                   </p>
                 </div>
                 {error && <ErrorBox msg={error} />}
                 <Button type="submit" size="lg" disabled={busy}>
                   {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Key className="h-4 w-4" />}
-                  {busy ? 'REGISTERING...' : 'REGISTER DEVICE ▸'}
+                  {busy
+                    ? intl.formatMessage({ defaultMessage: 'REGISTERING...' })
+                    : intl.formatMessage({ defaultMessage: 'REGISTER DEVICE ▸' })}
                 </Button>
               </form>
             </StepShell>
@@ -216,8 +240,11 @@ export function OnboardingPage() {
           {step === 2 && minted && (
             <StepShell
               icon={<ShieldCheck className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />}
-              title="CONNECT THIS MACHINE"
-              subtitle="Run this in your terminal. It routes & identifies ALL your LLM traffic (Claude desktop, CLI…)."
+              title={intl.formatMessage({ defaultMessage: 'CONNECT THIS MACHINE' })}
+              subtitle={intl.formatMessage({
+                defaultMessage:
+                  'Run this in your terminal. It routes & identifies ALL your LLM traffic (Claude desktop, CLI…).',
+              })}
             >
               <ConnectBlock minted={minted} />
               <div
@@ -225,14 +252,14 @@ export function OnboardingPage() {
                 style={{ color: 'var(--brutalist-muted)' }}
               >
                 <Loader2 className="h-3.5 w-3.5 animate-spin" style={{ color: 'var(--brutalist-accent)' }} />
-                WAITING FOR YOUR FIRST LLM CALL…
+                {intl.formatMessage({ defaultMessage: 'WAITING FOR YOUR FIRST LLM CALL…' })}
               </div>
               <button
                 onClick={() => navigate('/')}
                 className="mt-4 text-9px font-bold tracking-widest"
                 style={{ color: 'var(--brutalist-muted)' }}
               >
-                ▸ SKIP — GO TO DASHBOARD
+                {intl.formatMessage({ defaultMessage: '▸ SKIP — GO TO DASHBOARD' })}
               </button>
             </StepShell>
           )}
@@ -240,19 +267,21 @@ export function OnboardingPage() {
           {step === 3 && (
             <StepShell
               icon={<CheckCircle2 className="h-5 w-5" style={{ color: OK }} />}
-              title="YOU'RE CONNECTED"
-              subtitle="Your first LLM call landed. Aery is now tracking your usage."
+              title={intl.formatMessage({ defaultMessage: "YOU'RE CONNECTED" })}
+              subtitle={intl.formatMessage({
+                defaultMessage: 'Your first LLM call landed. Aery is now tracking your usage.',
+              })}
             >
               <div
                 className="flex items-center gap-2 px-3 py-3 border-2 text-xs font-bold tracking-widest mb-4"
                 style={{ borderColor: OK, color: OK, backgroundColor: 'var(--brutalist-bg)' }}
               >
                 <CheckCircle2 className="h-4 w-4" />
-                DEVICE CONNECTED — EVENTS FLOWING
+                {intl.formatMessage({ defaultMessage: 'DEVICE CONNECTED — EVENTS FLOWING' })}
               </div>
               <Button size="lg" onClick={() => navigate('/')}>
                 <ArrowRight className="h-4 w-4" />
-                GO TO DASHBOARD ▸
+                {intl.formatMessage({ defaultMessage: 'GO TO DASHBOARD ▸' })}
               </Button>
             </StepShell>
           )}
@@ -263,9 +292,16 @@ export function OnboardingPage() {
 }
 
 function Stepper({ current }: { current: Step }) {
+  const intl = useIntl();
+  const steps = [
+    intl.formatMessage({ defaultMessage: 'WORKSPACE' }),
+    intl.formatMessage({ defaultMessage: 'REGISTER DEVICE' }),
+    intl.formatMessage({ defaultMessage: 'CONNECT' }),
+    intl.formatMessage({ defaultMessage: 'DONE' }),
+  ];
   return (
     <div className="flex items-center gap-2">
-      {STEPS.map((label, i) => {
+      {steps.map((label, i) => {
         const done = i < current;
         const active = i === current;
         return (
@@ -341,6 +377,7 @@ function ErrorBox({ msg }: { msg: string }) {
 
 /** The clean "CONNECT THIS MACHINE" command block — source scripts/proxy-env.sh <secret>. */
 function ConnectBlock({ minted }: { minted: MintedIngestKey }) {
+  const intl = useIntl();
   const [copied, setCopied] = useState(false);
   const cmd = `source scripts/proxy-env.sh ${minted.secret}`;
   const copy = async () => {
@@ -353,7 +390,9 @@ function ConnectBlock({ minted }: { minted: MintedIngestKey }) {
       <div className="flex items-center gap-2 mb-2">
         <Terminal className="h-4 w-4" style={{ color: 'var(--brutalist-muted)' }} />
         <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-          CONNECT THIS MACHINE — ROUTES &amp; IDENTIFIES ALL YOUR LLM TRAFFIC (CLAUDE DESKTOP, CLI…)
+          {intl.formatMessage({
+            defaultMessage: 'CONNECT THIS MACHINE — ROUTES & IDENTIFIES ALL YOUR LLM TRAFFIC (CLAUDE DESKTOP, CLI…)',
+          })}
         </span>
       </div>
       <div className="flex items-stretch gap-2">
@@ -370,11 +409,11 @@ function ConnectBlock({ minted }: { minted: MintedIngestKey }) {
           style={accentBtn}
         >
           {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-          {copied ? 'COPIED' : 'COPY'}
+          {copied ? intl.formatMessage({ defaultMessage: 'COPIED' }) : intl.formatMessage({ defaultMessage: 'COPY' })}
         </button>
       </div>
       <p className="text-9px tracking-widest mt-2" style={{ color: DANGER }}>
-        ⚠ THE SECRET IS SHOWN ONCE — COPY IT NOW.
+        {intl.formatMessage({ defaultMessage: '⚠ THE SECRET IS SHOWN ONCE — COPY IT NOW.' })}
       </p>
     </div>
   );

@@ -4,6 +4,7 @@ import { MessageContent } from '@/components/insights/message-content';
 import { Card } from '@/ui-elements';
 import { useDataChat } from '@/app/hooks/use-insights';
 import type { ToolCall } from '@/app/api/insights';
+import { useIntl } from 'react-intl';
 
 const FG = 'var(--brutalist-fg)';
 const MUTED = 'var(--brutalist-muted)';
@@ -11,8 +12,6 @@ const ACCENT = 'var(--brutalist-accent)';
 const BG = 'var(--brutalist-bg)';
 const GRID = 'var(--brutalist-grid)';
 const BORDER = 'var(--brutalist-border)';
-
-const SUGGESTIONS = ['Top 5 users by total cost', 'Personal vs professional prompt split'];
 
 interface ChatMsg {
   role: 'user' | 'assistant';
@@ -22,6 +21,7 @@ interface ChatMsg {
 }
 
 export function FloatingChat() {
+  const intl = useIntl();
   const chat = useDataChat();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
@@ -46,11 +46,19 @@ export function FloatingChat() {
         onError: () =>
           setMessages((prev) => [
             ...prev,
-            { role: 'assistant', content: '⚠ The data agent could not be reached.', error: true },
+            {
+              role: 'assistant',
+              content: intl.formatMessage({ defaultMessage: '⚠ The data agent could not be reached.' }),
+              error: true,
+            },
           ]),
       },
     );
   };
+  const suggestions = [
+    intl.formatMessage({ defaultMessage: 'Top 5 users by total cost' }),
+    intl.formatMessage({ defaultMessage: 'Personal vs. professional prompt split' }),
+  ];
 
   return (
     <>
@@ -75,7 +83,7 @@ export function FloatingChat() {
             <div className="flex items-center gap-2">
               <Bot className="h-4 w-4" style={{ color: ACCENT }} />
               <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-                CHAT TO YOUR DATA
+                {intl.formatMessage({ defaultMessage: 'CHAT TO YOUR DATA' })}
               </h2>
             </div>
           </div>
@@ -87,11 +95,11 @@ export function FloatingChat() {
                 <div className="flex items-center gap-2 mb-3">
                   <Sparkles className="h-3.5 w-3.5" style={{ color: ACCENT }} />
                   <p className="text-xs tracking-widest" style={{ color: MUTED }}>
-                    TRY ASKING
+                    {intl.formatMessage({ defaultMessage: 'TRY ASKING' })}
                   </p>
                 </div>
                 <div className="flex flex-col gap-2">
-                  {SUGGESTIONS.map((s) => (
+                  {suggestions.map((s) => (
                     <button
                       key={s}
                       onClick={() => send(s)}
@@ -191,14 +199,14 @@ export function FloatingChat() {
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about your AI usage…"
+                placeholder={intl.formatMessage({ defaultMessage: 'Ask about your AI usage…' })}
                 className="flex-1 px-3 py-2 text-sm font-mono outline-none border-2 min-w-0"
                 style={{ backgroundColor: BG, borderColor: BORDER, color: FG }}
               />
               <button
                 type="submit"
                 disabled={chat.isPending || !input.trim()}
-                aria-label="Send"
+                aria-label={intl.formatMessage({ defaultMessage: 'Send' })}
                 className="flex items-center justify-center px-4 py-2 border-2 disabled:opacity-40"
                 style={{ backgroundColor: ACCENT, borderColor: ACCENT, color: BG }}
               >
@@ -212,7 +220,11 @@ export function FloatingChat() {
       {/* FLOATING BUTTON */}
       <button
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? 'Close AI chat' : 'Open AI chat'}
+        aria-label={
+          open
+            ? intl.formatMessage({ defaultMessage: 'Close AI chat' })
+            : intl.formatMessage({ defaultMessage: 'Open AI chat' })
+        }
         className="fixed z-50 flex items-center justify-center h-14 w-14 border-2 shadow-xl transition-transform active:scale-95"
         style={{
           bottom: '1.5rem',

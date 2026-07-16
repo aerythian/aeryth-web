@@ -1,4 +1,5 @@
 import { Search } from 'lucide-react';
+import { useIntl } from 'react-intl';
 
 interface SearchInputProps {
   placeholder?: string;
@@ -7,7 +8,8 @@ interface SearchInputProps {
   className?: string;
 }
 
-export function SearchInput({ placeholder = 'SEARCH...', value, onChange, className }: SearchInputProps) {
+export function SearchInput({ placeholder, value, onChange, className }: SearchInputProps) {
+  const intl = useIntl();
   return (
     <div className={`relative ${className || ''}`}>
       <Search
@@ -16,7 +18,7 @@ export function SearchInput({ placeholder = 'SEARCH...', value, onChange, classN
       />
       <input
         type="search"
-        placeholder={placeholder}
+        placeholder={placeholder ?? intl.formatMessage({ defaultMessage: 'SEARCH...' })}
         value={value}
         onChange={(e) => onChange?.(e.target.value)}
         style={{

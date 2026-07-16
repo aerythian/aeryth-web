@@ -9,8 +9,11 @@ import { useCurrentUser } from '@/app/auth/use-current-user';
 import { useNavigate } from 'react-router-dom';
 import { useLogout } from '@/app/hooks/use-auth';
 import { Button } from '@/ui-elements';
+import { LocaleToggle } from '@/app/i18n/locale-toggle';
+import { useIntl } from 'react-intl';
 
 export function Header() {
+  const intl = useIntl();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [user, setUser] = useState<{ firstName: string; lastName: string; email: string; role?: string } | null>(null);
   const { isPrivileged } = useCurrentUser();
@@ -29,7 +32,9 @@ export function Header() {
     logout.mutate();
   };
 
-  const displayName = user ? `${user.firstName.toUpperCase()} ${user.lastName.toUpperCase()}` : 'GUEST USER';
+  const displayName = user
+    ? `${user.firstName.toUpperCase()} ${user.lastName.toUpperCase()}`
+    : intl.formatMessage({ defaultMessage: 'GUEST USER' });
   const displayEmail = user ? user.email.toUpperCase() : '';
   const role = user?.role?.toLowerCase();
   const roleLabel = role === 'admin' ? 'ADMIN' : role === 'dpo' ? 'DPO' : null;
@@ -48,6 +53,7 @@ export function Header() {
       </div>
 
       <div className="flex items-center gap-3">
+        <LocaleToggle />
         <ThemeToggle />
 
         <div className="text-right hidden md:block text-xs" style={{ color: 'var(--brutalist-muted)' }}>
@@ -81,7 +87,7 @@ export function Header() {
                 }}
               >
                 <User className="inline mr-2 h-3 w-3" />
-                PROFILE
+                {intl.formatMessage({ defaultMessage: 'PROFILE' })}
               </button>
               <button
                 onClick={handleLogout}
@@ -91,7 +97,7 @@ export function Header() {
                 }}
               >
                 <LogOut className="inline mr-2 h-3 w-3" />
-                LOGOUT
+                {intl.formatMessage({ defaultMessage: 'LOGOUT' })}
               </button>
             </div>
           )}

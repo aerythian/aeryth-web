@@ -11,7 +11,13 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm format:check && pnpm lint && pnpm build"
+    "i18n:extract": "formatjs extract 'src/**/*.{ts,tsx}' --out-file lang/en.json --id-interpolation-pattern '[sha512:contenthash:base64:8]'",
+    "i18n:sync": "node scripts/sync-locales.mjs",
+    "i18n:compile": "formatjs compile lang/en.json --ast --out-file src/app/i18n/generated/en.json && formatjs compile lang/fr.json --ast --out-file src/app/i18n/generated/fr.json",
+    "i18n:check": "node scripts/check-locales.mjs",
+    "i18n": "pnpm i18n:extract && pnpm i18n:sync && pnpm i18n:check && pnpm i18n:compile",
+    "i18n:verify": "pnpm i18n:extract && pnpm i18n:check && pnpm i18n:compile && git diff --exit-code -- lang/en.json src/app/i18n/generated",
+    "check": "pnpm format:check && pnpm lint && pnpm i18n:verify && pnpm build"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -24,6 +30,7 @@
     "motion": "^12.40.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "react-intl": "^10.1.16",
     "react-router-dom": "^7.9.0",
     "recharts": "^3.8.1",
     "tailwind-merge": "^3.6.0",
@@ -31,11 +38,13 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.18.0",
+    "@formatjs/cli": "^6.16.13",
     "@tailwindcss/vite": "^4.1.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^5.1.0",
+    "babel-plugin-formatjs": "^11.3.16",
     "eslint": "^9.18.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",

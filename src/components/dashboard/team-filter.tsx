@@ -3,6 +3,7 @@ import { Filter } from 'lucide-react';
 import { useWorkspaces, useMembers } from '@/app/hooks/use-workspace';
 import { useCurrentUser } from '@/app/auth/use-current-user';
 import { field } from '@/ui-elements/brutalist';
+import { useIntl } from 'react-intl';
 
 /**
  * Dashboard team filter. Holds the selected team (workspace) and exposes the
@@ -49,6 +50,7 @@ export function TeamFilterProvider({ children }: PropsWithChildren) {
 
 /** Pill bar to pick the team scope. Renders nothing useful until workspaces load. */
 export function TeamFilterBar() {
+  const intl = useIntl();
   const { teamId, setTeamId, locked } = useTeamFilter();
   const { data: workspaces } = useWorkspaces();
 
@@ -59,7 +61,10 @@ export function TeamFilterBar() {
   const teams = (workspaces ?? []).map((w) => ({ id: w.id as string | null, name: w.name.toUpperCase() }));
   // "ALL TEAMS" is always available; the search only narrows the actual teams.
   const filteredTeams = q ? teams.filter((t) => t.name.includes(q)) : teams;
-  const options = [{ id: null as string | null, name: 'ALL TEAMS' }, ...filteredTeams];
+  const options = [
+    { id: null as string | null, name: intl.formatMessage({ defaultMessage: 'ALL TEAMS' }) },
+    ...filteredTeams,
+  ];
 
   const toggleSearch = () => {
     setSearchOpen((v) => {
@@ -75,8 +80,16 @@ export function TeamFilterBar() {
     <div className="flex items-center gap-2 flex-wrap">
       <button
         onClick={toggleSearch}
-        title={searchOpen ? 'Close team search' : 'Search teams'}
-        aria-label={searchOpen ? 'Close team search' : 'Search teams'}
+        title={
+          searchOpen
+            ? intl.formatMessage({ defaultMessage: 'Close team search' })
+            : intl.formatMessage({ defaultMessage: 'Search teams' })
+        }
+        aria-label={
+          searchOpen
+            ? intl.formatMessage({ defaultMessage: 'Close team search' })
+            : intl.formatMessage({ defaultMessage: 'Search teams' })
+        }
         className="flex items-center justify-center p-1 transition-colors"
         style={{
           background: 'transparent',
@@ -91,13 +104,13 @@ export function TeamFilterBar() {
           autoFocus
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="SEARCH TEAMS…"
+          placeholder={intl.formatMessage({ defaultMessage: 'SEARCH TEAMS…' })}
           className="px-2 py-1.5 border-2 text-9px font-bold tracking-widest focus:outline-none w-40"
           style={field}
         />
       ) : (
         <span className="text-9px font-bold tracking-widest mr-1" style={{ color: 'var(--brutalist-muted)' }}>
-          TEAM
+          {intl.formatMessage({ defaultMessage: 'TEAM' })}
         </span>
       )}
       {options.map((o) => {

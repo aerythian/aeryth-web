@@ -3,8 +3,10 @@ import { UserAvatar } from '@/ui-elements/common/user-avatar';
 import { useAnalyticsSummary } from '@/app/hooks/use-analytics';
 import { useTeamFilter } from '@/components/dashboard/team-filter';
 import { useMemberEmail } from '@/app/hooks/use-workspace';
+import { useIntl } from 'react-intl';
 
 export function TopUsersTable() {
+  const intl = useIntl();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const { userIds } = useTeamFilter();
   const emailFor = useMemberEmail();
@@ -49,7 +51,7 @@ export function TopUsersTable() {
                   textTransform: 'uppercase',
                 }}
               >
-                Rank
+                {intl.formatMessage({ defaultMessage: 'Rank' })}
               </th>
               <th
                 style={{
@@ -63,7 +65,7 @@ export function TopUsersTable() {
                   textTransform: 'uppercase',
                 }}
               >
-                User
+                {intl.formatMessage({ defaultMessage: 'User' })}
               </th>
               <th
                 style={{
@@ -77,7 +79,7 @@ export function TopUsersTable() {
                   textTransform: 'uppercase',
                 }}
               >
-                Total Cost
+                {intl.formatMessage({ defaultMessage: 'Total Cost' })}
               </th>
             </tr>
           </thead>
@@ -127,7 +129,7 @@ export function TopUsersTable() {
                     fontWeight: '700',
                   }}
                 >
-                  ${user.costUsd.toFixed(2)}
+                  {intl.formatNumber(user.costUsd, { style: 'currency', currency: 'USD' })}
                 </td>
               </tr>
             ))}

@@ -1,4 +1,5 @@
 import { RiskLevel } from '@/types';
+import { useIntl } from 'react-intl';
 
 interface RiskBadgeProps {
   level: RiskLevel;
@@ -6,6 +7,7 @@ interface RiskBadgeProps {
 }
 
 export function RiskBadge({ level, className }: RiskBadgeProps) {
+  const intl = useIntl();
   // Light mode colors
   let bg = 'rgba(61, 125, 77, 0.1)';
   let color = '#3d7d4d';
@@ -38,7 +40,12 @@ export function RiskBadge({ level, className }: RiskBadgeProps) {
       }}
       className={className}
     >
-      ■ {level.toUpperCase()}
+      ■{' '}
+      {level === 'low'
+        ? intl.formatMessage({ defaultMessage: 'LOW' })
+        : level === 'medium'
+          ? intl.formatMessage({ defaultMessage: 'MEDIUM' })
+          : intl.formatMessage({ defaultMessage: 'HIGH' })}
     </span>
   );
 }

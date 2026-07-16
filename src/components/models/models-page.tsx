@@ -20,6 +20,7 @@ import { Database, Layers, Hash, DollarSign, Crown, ArrowUpDown } from 'lucide-r
 import { useModelsUsage, useModelsTimeseries } from '@/app/hooks/use-analytics';
 import type { ModelUsageRow } from '@/app/api/analytics';
 import { Card } from '@/ui-elements';
+import { useIntl } from 'react-intl';
 
 const FG = 'var(--brutalist-fg)';
 const MUTED = 'var(--brutalist-muted)';
@@ -41,18 +42,8 @@ type SortKey = keyof Pick<
   ModelUsageRow,
   'model' | 'requests' | 'userCount' | 'costUsd' | 'tokens' | 'co2g' | 'avgLatencyMs'
 >;
-const COLUMNS: { key: SortKey | 'per1k'; label: string; align: 'left' | 'right' }[] = [
-  { key: 'model', label: 'Model', align: 'left' },
-  { key: 'requests', label: 'Requests', align: 'right' },
-  { key: 'userCount', label: 'Users', align: 'right' },
-  { key: 'costUsd', label: 'Cost', align: 'right' },
-  { key: 'tokens', label: 'Tokens', align: 'right' },
-  { key: 'co2g', label: 'CO2', align: 'right' },
-  { key: 'avgLatencyMs', label: 'Latency', align: 'right' },
-  { key: 'per1k', label: '$/1k tok', align: 'right' },
-];
-
 export function ModelsPage() {
+  const intl = useIntl();
   const { data: models, isLoading } = useModelsUsage();
   const { data: trend } = useModelsTimeseries(30);
 
@@ -106,7 +97,7 @@ export function ModelsPage() {
     dates.forEach((d) => {
       const row: Record<string, number | string> = {
         date: d,
-        label: new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+        label: intl.formatDate(d, { month: 'short', day: 'numeric' }),
       };
       topModels.forEach((m) => (row[m] = 0));
       byDate.set(d, row);
@@ -115,7 +106,18 @@ export function ModelsPage() {
       if (topModels.includes(p.model)) (byDate.get(p.date)![p.model] as number) = p.eventCount;
     });
     return [...byDate.values()];
-  }, [trend, topModels]);
+  }, [intl, trend, topModels]);
+
+  const columns: { key: SortKey | 'per1k'; label: string; align: 'left' | 'right' }[] = [
+    { key: 'model', label: intl.formatMessage({ defaultMessage: 'Model' }), align: 'left' },
+    { key: 'requests', label: intl.formatMessage({ defaultMessage: 'Requests' }), align: 'right' },
+    { key: 'userCount', label: intl.formatMessage({ defaultMessage: 'Users' }), align: 'right' },
+    { key: 'costUsd', label: intl.formatMessage({ defaultMessage: 'Cost' }), align: 'right' },
+    { key: 'tokens', label: intl.formatMessage({ defaultMessage: 'Tokens' }), align: 'right' },
+    { key: 'co2g', label: intl.formatMessage({ defaultMessage: 'CO₂' }), align: 'right' },
+    { key: 'avgLatencyMs', label: intl.formatMessage({ defaultMessage: 'Latency' }), align: 'right' },
+    { key: 'per1k', label: intl.formatMessage({ defaultMessage: 'Cost/1k tokens' }), align: 'right' },
+  ];
 
   const scatterData = useMemo(
     () =>
@@ -149,11 +151,11 @@ export function ModelsPage() {
         <div className="flex items-center gap-3">
           <Database className="h-7 w-7" style={{ color: ACCENT }} />
           <h1 className="text-3xl font-bold tracking-tight" style={{ color: FG }}>
-            Models
+            {intl.formatMessage({ defaultMessage: 'Models' })}
           </h1>
         </div>
         <p className="text-xs tracking-widest mt-2" style={{ color: MUTED }}>
-          AI model usage, cost, and efficiency across your organization
+          {intl.formatMessage({ defaultMessage: 'AI model usage, cost, and efficiency across your organization' })}
         </p>
       </div>
 
@@ -162,11 +164,42 @@ export function ModelsPage() {
         className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-px"
         style={{ backgroundColor: 'var(--brutalist-border)' }}
       >
-        <Kpi icon={Layers} label="Models In Use" value={kpis.modelCount} loading={isLoading} />
-        <Kpi icon={Hash} label="Total Requests" value={kpis.totalRequests.toLocaleString()} loading={isLoading} />
-        <Kpi icon={DollarSign} label="Total Cost" value={`$${kpis.totalCost.toFixed(2)}`} loading={isLoading} />
-        <Kpi icon={Crown} label="Most Used" value={kpis.topModel} loading={isLoading} small />
-        <Kpi icon={DollarSign} label="Avg $/1k tok" value={`$${kpis.avgPer1k.toFixed(3)}`} loading={isLoading} />
+        <Kpi
+          icon={Layers}
+          label={intl.formatMessage({ defaultMessage: 'Models in use' })}
+          value={intl.formatNumber(kpis.modelCount)}
+          loading={isLoading}
+        />
+        <Kpi
+          icon={Hash}
+          label={intl.formatMessage({ defaultMessage: 'Total requests' })}
+          value={intl.formatNumber(kpis.totalRequests)}
+          loading={isLoading}
+        />
+        <Kpi
+          icon={DollarSign}
+          label={intl.formatMessage({ defaultMessage: 'Total cost' })}
+          value={intl.formatNumber(kpis.totalCost, { style: 'currency', currency: 'USD' })}
+          loading={isLoading}
+        />
+        <Kpi
+          icon={Crown}
+          label={intl.formatMessage({ defaultMessage: 'Most used' })}
+          value={kpis.topModel}
+          loading={isLoading}
+          small
+        />
+        <Kpi
+          icon={DollarSign}
+          label={intl.formatMessage({ defaultMessage: 'Average cost/1k tokens' })}
+          value={intl.formatNumber(kpis.avgPer1k, {
+            style: 'currency',
+            currency: 'USD',
+            minimumFractionDigits: 3,
+            maximumFractionDigits: 3,
+          })}
+          loading={isLoading}
+        />
       </div>
 
       {/* BAR + PROVIDER DONUT */}
@@ -175,10 +208,12 @@ export function ModelsPage() {
           <div className="p-5 border-b-2 flex items-center justify-between gap-3" style={barStyle}>
             <div>
               <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-                MODELS BY {barMetric === 'costUsd' ? 'COST' : 'REQUESTS'}
+                {barMetric === 'costUsd'
+                  ? intl.formatMessage({ defaultMessage: 'MODELS BY COST' })
+                  : intl.formatMessage({ defaultMessage: 'MODELS BY REQUESTS' })}
               </h2>
               <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-                Top 10
+                {intl.formatMessage({ defaultMessage: 'Top 10' })}
               </p>
             </div>
             <div className="flex">
@@ -194,7 +229,9 @@ export function ModelsPage() {
                     padding: '0.4rem 0.8rem',
                   }}
                 >
-                  {m === 'costUsd' ? 'COST' : 'REQ'}
+                  {m === 'costUsd'
+                    ? intl.formatMessage({ defaultMessage: 'COST' })
+                    : intl.formatMessage({ defaultMessage: 'REQUESTS' })}
                 </button>
               ))}
             </div>
@@ -211,7 +248,11 @@ export function ModelsPage() {
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
-                    tickFormatter={(v) => (barMetric === 'costUsd' ? `$${v}` : `${v}`)}
+                    tickFormatter={(v) =>
+                      barMetric === 'costUsd'
+                        ? intl.formatNumber(v, { style: 'currency', currency: 'USD' })
+                        : intl.formatNumber(v)
+                    }
                   />
                   <YAxis
                     type="category"
@@ -232,8 +273,11 @@ export function ModelsPage() {
                           </div>
                           <div style={{ color: ACCENT }} className="font-mono mt-1">
                             {barMetric === 'costUsd'
-                              ? `$${Number(payload[0].value).toFixed(2)}`
-                              : `${payload[0].value} requests`}
+                              ? intl.formatNumber(Number(payload[0].value), { style: 'currency', currency: 'USD' })
+                              : intl.formatMessage(
+                                  { defaultMessage: '{count, plural, one {# request} other {# requests}}' },
+                                  { count: Number(payload[0].value) },
+                                )}
                           </div>
                         </div>
                       ) : null
@@ -253,10 +297,10 @@ export function ModelsPage() {
         <Card>
           <div className="p-5 border-b-2" style={barStyle}>
             <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-              BY PROVIDER
+              {intl.formatMessage({ defaultMessage: 'BY PROVIDER' })}
             </h2>
             <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-              Requests share
+              {intl.formatMessage({ defaultMessage: 'Share of requests' })}
             </p>
           </div>
           <div className="p-5">
@@ -290,7 +334,7 @@ export function ModelsPage() {
                         active && payload?.length ? (
                           <div className="border-2 p-2 text-xs" style={{ ...barStyle, borderColor: ACCENT }}>
                             <span style={{ color: FG }} className="font-bold">
-                              {String(payload[0].name).toUpperCase()}: {payload[0].value}
+                              {String(payload[0].name).toUpperCase()}: {intl.formatNumber(Number(payload[0].value))}
                             </span>
                           </div>
                         ) : null
@@ -306,7 +350,7 @@ export function ModelsPage() {
                         {p.provider.toUpperCase()}
                       </span>
                       <span className="font-mono font-bold" style={{ color: FG }}>
-                        {p.requests}
+                        {intl.formatNumber(p.requests)}
                       </span>
                     </div>
                   ))}
@@ -321,10 +365,10 @@ export function ModelsPage() {
       <Card>
         <div className="p-5 border-b-2" style={barStyle}>
           <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-            USAGE TREND
+            {intl.formatMessage({ defaultMessage: 'USAGE TREND' })}
           </h2>
           <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-            Requests per day, top 5 models — last 30 days
+            {intl.formatMessage({ defaultMessage: 'Requests per day, top 5 models — last 30 days' })}
           </p>
         </div>
         <div className="p-5">
@@ -345,7 +389,7 @@ export function ModelsPage() {
                         </div>
                         {payload.map((s) => (
                           <div key={String(s.dataKey)} className="font-mono" style={{ color: s.color }}>
-                            {String(s.dataKey)}: {s.value}
+                            {String(s.dataKey)}: {intl.formatNumber(Number(s.value))}
                           </div>
                         ))}
                       </div>
@@ -380,10 +424,12 @@ export function ModelsPage() {
       <Card>
         <div className="p-5 border-b-2" style={barStyle}>
           <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-            EFFICIENCY
+            {intl.formatMessage({ defaultMessage: 'EFFICIENCY' })}
           </h2>
           <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-            Cost per 1k tokens vs request volume — bubble size = total cost
+            {intl.formatMessage({
+              defaultMessage: 'Cost per 1k tokens vs. request volume — bubble size represents total cost',
+            })}
           </p>
         </div>
         <div className="p-5">
@@ -396,22 +442,28 @@ export function ModelsPage() {
                 <XAxis
                   type="number"
                   dataKey="requests"
-                  name="Requests"
+                  name={intl.formatMessage({ defaultMessage: 'Requests' })}
                   stroke={MUTED}
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
-                  label={{ value: 'REQUESTS', position: 'insideBottom', offset: -8, fill: MUTED, fontSize: 10 }}
+                  label={{
+                    value: intl.formatMessage({ defaultMessage: 'REQUESTS' }),
+                    position: 'insideBottom',
+                    offset: -8,
+                    fill: MUTED,
+                    fontSize: 10,
+                  }}
                 />
                 <YAxis
                   type="number"
                   dataKey="per1k"
-                  name="$/1k tok"
+                  name={intl.formatMessage({ defaultMessage: 'Cost/1k tokens' })}
                   stroke={MUTED}
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
-                  tickFormatter={(v) => `$${v.toFixed(2)}`}
+                  tickFormatter={(v) => intl.formatNumber(v, { style: 'currency', currency: 'USD' })}
                 />
                 <ZAxis type="number" dataKey="cost" range={[80, 600]} />
                 <Tooltip
@@ -423,8 +475,19 @@ export function ModelsPage() {
                           {payload[0].payload.model}
                         </div>
                         <div className="font-mono mt-1" style={{ color: MUTED }}>
-                          {payload[0].payload.requests} req · ${payload[0].payload.per1k.toFixed(3)}/1k · $
-                          {payload[0].payload.cost.toFixed(2)} total
+                          {intl.formatMessage(
+                            { defaultMessage: '{requests, number} requests · {per1k}/1k · {total} total' },
+                            {
+                              requests: payload[0].payload.requests,
+                              per1k: intl.formatNumber(payload[0].payload.per1k, {
+                                style: 'currency',
+                                currency: 'USD',
+                                minimumFractionDigits: 3,
+                                maximumFractionDigits: 3,
+                              }),
+                              total: intl.formatNumber(payload[0].payload.cost, { style: 'currency', currency: 'USD' }),
+                            },
+                          )}
                         </div>
                       </div>
                     ) : null
@@ -450,10 +513,12 @@ export function ModelsPage() {
       <Card>
         <div className="p-5 border-b-2" style={barStyle}>
           <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-            MODEL LEADERBOARD {models ? `[ ${rows.length} ]` : ''}
+            {models
+              ? intl.formatMessage({ defaultMessage: 'MODEL LEADERBOARD [ {count, number} ]' }, { count: rows.length })
+              : intl.formatMessage({ defaultMessage: 'MODEL LEADERBOARD' })}
           </h2>
           <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-            Click a column to sort
+            {intl.formatMessage({ defaultMessage: 'Click a column to sort' })}
           </p>
         </div>
         {isLoading ? (
@@ -467,7 +532,7 @@ export function ModelsPage() {
             <table>
               <thead>
                 <tr>
-                  {COLUMNS.map((c) => (
+                  {columns.map((c) => (
                     <th
                       key={c.key}
                       style={{ textAlign: c.align, cursor: 'pointer', userSelect: 'none' }}
@@ -498,15 +563,26 @@ export function ModelsPage() {
                         </span>
                       </div>
                     </td>
-                    <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{m.requests}</td>
-                    <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{m.userCount}</td>
+                    <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{intl.formatNumber(m.requests)}</td>
+                    <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{intl.formatNumber(m.userCount)}</td>
                     <td style={{ textAlign: 'right', fontFamily: 'monospace', color: ACCENT, fontWeight: 700 }}>
-                      ${m.costUsd.toFixed(2)}
+                      {intl.formatNumber(m.costUsd, { style: 'currency', currency: 'USD' })}
                     </td>
-                    <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{m.tokens.toLocaleString()}</td>
-                    <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{m.co2g.toFixed(1)}g</td>
-                    <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{m.avgLatencyMs}ms</td>
-                    <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>${costPer1k(m).toFixed(3)}</td>
+                    <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{intl.formatNumber(m.tokens)}</td>
+                    <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>
+                      {intl.formatNumber(m.co2g, { maximumFractionDigits: 1 })} g
+                    </td>
+                    <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>
+                      {intl.formatNumber(m.avgLatencyMs)} ms
+                    </td>
+                    <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>
+                      {intl.formatNumber(costPer1k(m), {
+                        style: 'currency',
+                        currency: 'USD',
+                        minimumFractionDigits: 3,
+                        maximumFractionDigits: 3,
+                      })}
+                    </td>
                   </tr>
                 ))}
               </tbody>

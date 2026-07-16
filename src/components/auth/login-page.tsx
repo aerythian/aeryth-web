@@ -5,8 +5,11 @@ import { authStore } from '@/app/auth/auth-store';
 import { ApiError } from '@/app/api/client';
 import { useLogin } from '@/app/hooks/use-auth';
 import { AuthBackdrop, AuthEye } from './auth-backdrop';
+import { useIntl } from 'react-intl';
+import { LocaleToggle } from '@/app/i18n/locale-toggle';
 
 export function LoginPage() {
+  const intl = useIntl();
   const [searchParams] = useSearchParams();
   const login = useLogin();
   const [email, setEmail] = useState('');
@@ -16,9 +19,13 @@ export function LoginPage() {
   // Surface mutation errors as a friendly message.
   useEffect(() => {
     if (login.error) {
-      setError(login.error instanceof ApiError ? login.error.message : 'An error occurred during login');
+      setError(
+        login.error instanceof ApiError
+          ? login.error.message
+          : intl.formatMessage({ defaultMessage: 'An error occurred during login' }),
+      );
     }
-  }, [login.error]);
+  }, [login.error, intl]);
 
   // Already signed in → skip the form.
   if (authStore.isAuthenticated()) {
@@ -38,6 +45,9 @@ export function LoginPage() {
       style={{ backgroundColor: colors.grid }}
     >
       <AuthBackdrop />
+      <div className="absolute right-4 top-4 z-20">
+        <LocaleToggle />
+      </div>
       <Card className="relative z-10 w-full max-w-md">
         <AuthEye />
         {/* HEADER BAR */}
@@ -52,17 +62,17 @@ export function LoginPage() {
             </span>
           </div>
           <span className="text-xs font-bold tracking-widest" style={{ color: colors.muted }}>
-            [ SIGN IN ]
+            {intl.formatMessage({ defaultMessage: '[ SIGN IN ]' })}
           </span>
         </div>
 
         <div className="p-6 space-y-6">
           <div>
             <h1 className="text-2xl font-bold tracking-tight" style={{ color: colors.fg }}>
-              Access Terminal
+              {intl.formatMessage({ defaultMessage: 'Access Terminal' })}
             </h1>
             <p className="text-xs tracking-widest mt-2" style={{ color: colors.muted }}>
-              Authenticate to monitor AI usage
+              {intl.formatMessage({ defaultMessage: 'Authenticate to monitor AI usage' })}
             </p>
           </div>
 
@@ -78,7 +88,7 @@ export function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <Input
               id="email"
-              label="Email"
+              label={intl.formatMessage({ defaultMessage: 'Email' })}
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -88,7 +98,7 @@ export function LoginPage() {
             />
             <Input
               id="password"
-              label="Password"
+              label={intl.formatMessage({ defaultMessage: 'Password' })}
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -97,15 +107,17 @@ export function LoginPage() {
               placeholder="••••••••"
             />
             <Button type="submit" size="lg" disabled={login.isPending}>
-              {login.isPending ? 'AUTHENTICATING...' : 'SIGN IN ▸'}
+              {login.isPending
+                ? intl.formatMessage({ defaultMessage: 'AUTHENTICATING...' })
+                : intl.formatMessage({ defaultMessage: 'SIGN IN ▸' })}
             </Button>
           </form>
 
           <div className="pt-4 border-t" style={{ borderColor: colors.border }}>
             <p className="text-center text-xs tracking-widest" style={{ color: colors.muted }}>
-              No account?{' '}
+              {intl.formatMessage({ defaultMessage: 'No account?' })}{' '}
               <Link to="/register" style={{ color: colors.accent }}>
-                Register
+                {intl.formatMessage({ defaultMessage: 'Register' })}
               </Link>
             </p>
           </div>

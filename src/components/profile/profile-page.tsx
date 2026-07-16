@@ -18,12 +18,11 @@ import { useProfile, useUpdateProfile } from '@/app/hooks/use-profile';
 import type { Profile, UpdateProfileInput } from '@/app/api/profile';
 import { grid, field, accentBtn, ghostBtn, DANGER, OK } from '@/ui-elements/brutalist';
 import { Card } from '@/ui-elements';
+import { useIntl } from 'react-intl';
 
 const FG = 'var(--brutalist-fg)';
 const MUTED = 'var(--brutalist-muted)';
 const ACCENT = 'var(--brutalist-accent)';
-
-const ROLE_LABEL: Record<Profile['role'], string> = { user: 'USER', admin: 'ADMIN', dpo: 'DPO' };
 
 type FormState = {
   firstName: string;
@@ -41,12 +40,8 @@ const toForm = (p: Profile): FormState => ({
   position: p.position ?? '',
 });
 
-function fmtDate(iso: string): string {
-  // Stable, locale-independent formatting (avoids SSR/CSR hydration drift).
-  return iso ? iso.slice(0, 10) : '—';
-}
-
 export function ProfilePage() {
+  const intl = useIntl();
   const { data: profile, isLoading, isError, error } = useProfile();
   const update = useUpdateProfile();
 
@@ -107,7 +102,13 @@ export function ProfilePage() {
   const fullName =
     profile && (profile.firstName || profile.lastName)
       ? `${profile.firstName ?? ''} ${profile.lastName ?? ''}`.trim()
-      : 'Unnamed user';
+      : intl.formatMessage({ defaultMessage: 'Unnamed user' });
+  const roleLabel =
+    profile?.role === 'user'
+      ? intl.formatMessage({ defaultMessage: 'USER' })
+      : profile?.role === 'admin'
+        ? intl.formatMessage({ defaultMessage: 'ADMIN' })
+        : 'DPO';
 
   return (
     <div className="max-w-3xl mx-auto space-y-8">
@@ -116,10 +117,10 @@ export function ProfilePage() {
         <User className="h-7 w-7" style={{ color: ACCENT }} />
         <div>
           <h1 className="text-3xl font-bold tracking-tight" style={{ color: FG }}>
-            Profile
+            {intl.formatMessage({ defaultMessage: 'Profile' })}
           </h1>
           <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-            Your account details &amp; identity used to attribute AI usage
+            {intl.formatMessage({ defaultMessage: 'Your account details & identity used to attribute AI usage' })}
           </p>
         </div>
       </div>
@@ -132,7 +133,13 @@ export function ProfilePage() {
         </Card>
       ) : isError || !profile ? (
         <Card className="p-10 text-center text-xs font-bold tracking-widest" style={{ color: DANGER }}>
-          COULD NOT LOAD PROFILE — {(error as Error)?.message?.toUpperCase() ?? 'UNKNOWN ERROR'}
+          {intl.formatMessage(
+            { defaultMessage: 'COULD NOT LOAD PROFILE — {error}' },
+            {
+              error:
+                (error as Error)?.message?.toUpperCase() ?? intl.formatMessage({ defaultMessage: 'UNKNOWN ERROR' }),
+            },
+          )}
         </Card>
       ) : (
         <>
@@ -159,16 +166,30 @@ export function ProfilePage() {
                 className="text-9px font-bold tracking-widest px-2 py-1 border shrink-0 flex items-center gap-1"
                 style={{ color: ACCENT, borderColor: ACCENT }}
               >
-                <ShieldCheck className="h-3 w-3" /> {ROLE_LABEL[profile.role]}
+                <ShieldCheck className="h-3 w-3" /> {roleLabel}
               </span>
             </div>
 
             {/* READ-ONLY META */}
             <div className="grid grid-cols-1 sm:grid-cols-2">
-              <ReadField icon={Mail} label="EMAIL" value={profile.email} />
-              <ReadField icon={IdCard} label="USER ID" value={profile.id} mono />
-              <ReadField icon={Building2} label="ORGANIZATION" value={profile.orgId ?? '—'} mono />
-              <ReadField icon={Calendar} label="MEMBER SINCE" value={fmtDate(profile.createdAt)} />
+              <ReadField icon={Mail} label={intl.formatMessage({ defaultMessage: 'EMAIL' })} value={profile.email} />
+              <ReadField
+                icon={IdCard}
+                label={intl.formatMessage({ defaultMessage: 'USER ID' })}
+                value={profile.id}
+                mono
+              />
+              <ReadField
+                icon={Building2}
+                label={intl.formatMessage({ defaultMessage: 'ORGANIZATION' })}
+                value={profile.orgId ?? '—'}
+                mono
+              />
+              <ReadField
+                icon={Calendar}
+                label={intl.formatMessage({ defaultMessage: 'MEMBER SINCE' })}
+                value={intl.formatDate(profile.createdAt, { year: 'numeric', month: 'short', day: 'numeric' })}
+              />
             </div>
           </Card>
 
@@ -176,7 +197,7 @@ export function ProfilePage() {
           <Card>
             <div className="p-5 border-b-2 flex items-center justify-between" style={grid}>
               <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-                DETAILS
+                {intl.formatMessage({ defaultMessage: 'DETAILS' })}
               </h2>
               {!editing ? (
                 <button
@@ -184,7 +205,7 @@ export function ProfilePage() {
                   className="flex items-center gap-2 px-3 py-2 text-9px font-bold tracking-widest border-2"
                   style={ghostBtn}
                 >
-                  <Pencil className="h-3.5 w-3.5" /> EDIT
+                  <Pencil className="h-3.5 w-3.5" /> {intl.formatMessage({ defaultMessage: 'EDIT' })}
                 </button>
               ) : (
                 <button
@@ -192,7 +213,7 @@ export function ProfilePage() {
                   className="flex items-center gap-2 px-3 py-2 text-9px font-bold tracking-widest border-2"
                   style={ghostBtn}
                 >
-                  <X className="h-3.5 w-3.5" /> CANCEL
+                  <X className="h-3.5 w-3.5" /> {intl.formatMessage({ defaultMessage: 'CANCEL' })}
                 </button>
               )}
             </div>
@@ -200,7 +221,7 @@ export function ProfilePage() {
             <form onSubmit={handleSubmit} className="p-5 space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <EditField
-                  label="First name"
+                  label={intl.formatMessage({ defaultMessage: 'First name' })}
                   icon={User}
                   value={form.firstName}
                   onChange={set('firstName')}
@@ -209,7 +230,7 @@ export function ProfilePage() {
                   maxLength={50}
                 />
                 <EditField
-                  label="Last name"
+                  label={intl.formatMessage({ defaultMessage: 'Last name' })}
                   icon={User}
                   value={form.lastName}
                   onChange={set('lastName')}
@@ -218,7 +239,7 @@ export function ProfilePage() {
                   maxLength={50}
                 />
                 <EditField
-                  label="Employee ID"
+                  label={intl.formatMessage({ defaultMessage: 'Employee ID' })}
                   icon={IdCard}
                   value={form.employeeId}
                   onChange={set('employeeId')}
@@ -227,21 +248,21 @@ export function ProfilePage() {
                   maxLength={100}
                 />
                 <EditField
-                  label="Department"
+                  label={intl.formatMessage({ defaultMessage: 'Department' })}
                   icon={Building2}
                   value={form.department}
                   onChange={set('department')}
                   editing={editing}
-                  placeholder="Engineering"
+                  placeholder={intl.formatMessage({ defaultMessage: 'Engineering' })}
                   maxLength={100}
                 />
                 <EditField
-                  label="Position"
+                  label={intl.formatMessage({ defaultMessage: 'Position' })}
                   icon={Briefcase}
                   value={form.position}
                   onChange={set('position')}
                   editing={editing}
-                  placeholder="Senior Engineer"
+                  placeholder={intl.formatMessage({ defaultMessage: 'Senior Engineer' })}
                   maxLength={100}
                 />
               </div>
@@ -259,7 +280,7 @@ export function ProfilePage() {
                   className="px-4 py-3 text-9px font-bold tracking-widest border-2 flex items-center gap-2"
                   style={{ borderColor: OK, color: OK, backgroundColor: 'rgba(61,125,77,0.08)' }}
                 >
-                  <Check className="h-3.5 w-3.5" /> PROFILE UPDATED
+                  <Check className="h-3.5 w-3.5" /> {intl.formatMessage({ defaultMessage: 'PROFILE UPDATED' })}
                 </div>
               )}
 
@@ -272,7 +293,9 @@ export function ProfilePage() {
                     style={accentBtn}
                   >
                     {update.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-                    {update.isPending ? 'SAVING…' : 'SAVE CHANGES'}
+                    {update.isPending
+                      ? intl.formatMessage({ defaultMessage: 'SAVING…' })
+                      : intl.formatMessage({ defaultMessage: 'SAVE CHANGES' })}
                   </button>
                   <button
                     type="button"
@@ -280,7 +303,7 @@ export function ProfilePage() {
                     className="flex items-center gap-2 px-4 py-3 text-9px font-bold tracking-widest border-2"
                     style={ghostBtn}
                   >
-                    <RotateCcw className="h-3.5 w-3.5" /> RESET
+                    <RotateCcw className="h-3.5 w-3.5" /> {intl.formatMessage({ defaultMessage: 'RESET' })}
                   </button>
                 </div>
               )}

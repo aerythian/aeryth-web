@@ -1,6 +1,7 @@
 import { ShieldAlert, CheckCircle2 } from 'lucide-react';
 import { useUserShadowHosts } from '@/app/hooks/use-analytics';
 import { useTeamFilter } from './team-filter';
+import { useIntl } from 'react-intl';
 
 const FG = 'var(--brutalist-fg)';
 const MUTED = 'var(--brutalist-muted)';
@@ -9,11 +10,9 @@ const GREEN = '#3d7d4d';
 const card = { backgroundColor: 'var(--brutalist-bg)', borderColor: 'var(--brutalist-border)' };
 const bar = { backgroundColor: 'var(--brutalist-grid)', borderColor: 'var(--brutalist-border)' };
 
-const fmtTok = (n: number) =>
-  n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)}M` : n >= 1_000 ? `${(n / 1_000).toFixed(0)}k` : `${n}`;
-
 /** Personal shadow-AI exposure (dashboard, user view) — reuses the per-user shadow-hosts endpoint. */
 export function MyRisk() {
+  const intl = useIntl();
   const { userIds } = useTeamFilter();
   const selfId = userIds?.[0] ?? null;
   const { data: hosts, isLoading } = useUserShadowHosts(selfId);
@@ -25,11 +24,11 @@ export function MyRisk() {
         <div className="flex items-center gap-2">
           <ShieldAlert className="h-4 w-4" style={{ color: RED }} />
           <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-            MY SHADOW &amp; UNAPPROVED TOOLS
+            {intl.formatMessage({ defaultMessage: 'MY SHADOW & UNAPPROVED TOOLS' })}
           </h2>
         </div>
         <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-          Unsanctioned AI you&apos;ve sent data to
+          {intl.formatMessage({ defaultMessage: "Unsanctioned AI you've sent data to" })}
         </p>
       </div>
       {isLoading ? (
@@ -42,10 +41,10 @@ export function MyRisk() {
         <div className="p-10 flex flex-col items-center justify-center text-center gap-2">
           <CheckCircle2 className="h-6 w-6" style={{ color: GREEN }} />
           <span className="text-xs font-bold tracking-widest" style={{ color: GREEN }}>
-            NO SHADOW AI DETECTED
+            {intl.formatMessage({ defaultMessage: 'NO SHADOW AI DETECTED' })}
           </span>
           <span className="text-9px tracking-widest" style={{ color: MUTED }}>
-            All your AI traffic went through sanctioned tools
+            {intl.formatMessage({ defaultMessage: 'All your AI traffic went through sanctioned tools' })}
           </span>
         </div>
       ) : (
@@ -53,7 +52,12 @@ export function MyRisk() {
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ backgroundColor: 'var(--brutalist-grid)' }}>
-                {['Tool / Host', 'Calls', 'Data Exposed', 'Cost'].map((h, i) => (
+                {[
+                  intl.formatMessage({ defaultMessage: 'Tool / Host' }),
+                  intl.formatMessage({ defaultMessage: 'Calls' }),
+                  intl.formatMessage({ defaultMessage: 'Data Exposed' }),
+                  intl.formatMessage({ defaultMessage: 'Cost' }),
+                ].map((h, i) => (
                   <th
                     key={h}
                     style={{
@@ -104,7 +108,10 @@ export function MyRisk() {
                     {r.count}
                   </td>
                   <td style={{ padding: '0.6rem 1rem', textAlign: 'right', fontFamily: 'monospace', color: MUTED }}>
-                    {fmtTok(r.tokensIn)} tok
+                    {intl.formatMessage(
+                      { defaultMessage: '{tokens} tokens' },
+                      { tokens: intl.formatNumber(r.tokensIn, { notation: 'compact', maximumFractionDigits: 1 }) },
+                    )}
                   </td>
                   <td
                     style={{
@@ -114,7 +121,7 @@ export function MyRisk() {
                       color: 'var(--brutalist-accent)',
                     }}
                   >
-                    ${r.costUsd.toFixed(2)}
+                    {intl.formatNumber(r.costUsd, { style: 'currency', currency: 'USD' })}
                   </td>
                 </tr>
               ))}

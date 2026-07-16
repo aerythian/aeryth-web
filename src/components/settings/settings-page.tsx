@@ -6,24 +6,27 @@ import { Label } from '@/ui-elements/ui/label';
 import { Separator } from '@/ui-elements/ui/separator';
 import { Badge } from '@/ui-elements/ui/badge';
 import { Building2, Link as LinkIcon, Database, Bell } from 'lucide-react';
+import { useIntl } from 'react-intl';
 
-const TABS = [
-  { id: 'organization', label: 'Organization' },
-  { id: 'integrations', label: 'Integrations' },
-  { id: 'retention', label: 'Data Retention' },
-  { id: 'notifications', label: 'Notifications' },
-] as const;
-
-type TabId = (typeof TABS)[number]['id'];
+type TabId = 'organization' | 'integrations' | 'retention' | 'notifications';
 
 export function SettingsPage() {
+  const intl = useIntl();
   const [tab, setTab] = useState<TabId>('organization');
+  const tabs: { id: TabId; label: string }[] = [
+    { id: 'organization', label: intl.formatMessage({ defaultMessage: 'Organization' }) },
+    { id: 'integrations', label: intl.formatMessage({ defaultMessage: 'Integrations' }) },
+    { id: 'retention', label: intl.formatMessage({ defaultMessage: 'Data Retention' }) },
+    { id: 'notifications', label: intl.formatMessage({ defaultMessage: 'Notifications' }) },
+  ];
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
-        <p className="text-muted-foreground">Manage your organization settings and preferences</p>
+        <h1 className="text-3xl font-bold tracking-tight">{intl.formatMessage({ defaultMessage: 'Settings' })}</h1>
+        <p className="text-muted-foreground">
+          {intl.formatMessage({ defaultMessage: 'Manage your organization settings and preferences' })}
+        </p>
       </div>
 
       {/* TAB BAR */}
@@ -32,7 +35,7 @@ export function SettingsPage() {
         style={{ borderColor: 'var(--brutalist-border)' }}
         role="tablist"
       >
-        {TABS.map((t) => {
+        {tabs.map((t) => {
           const active = tab === t.id;
           return (
             <button
@@ -63,64 +66,85 @@ export function SettingsPage() {
             <CardHeader>
               <div className="flex items-center gap-2">
                 <Building2 className="h-5 w-5" />
-                <CardTitle>Organization Details</CardTitle>
+                <CardTitle>{intl.formatMessage({ defaultMessage: 'Organization Details' })}</CardTitle>
               </div>
-              <CardDescription>Manage your organization information</CardDescription>
+              <CardDescription>
+                {intl.formatMessage({ defaultMessage: 'Manage your organization information' })}
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="org-name">Organization Name</Label>
+                <Label htmlFor="org-name">{intl.formatMessage({ defaultMessage: 'Organization Name' })}</Label>
                 <Input id="org-name" placeholder="Acme Corp" defaultValue="Acme Corp" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="org-email">Contact Email</Label>
+                <Label htmlFor="org-email">{intl.formatMessage({ defaultMessage: 'Contact Email' })}</Label>
                 <Input id="org-email" type="email" placeholder="contact@acme.com" defaultValue="contact@acme.com" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="org-domain">Domain</Label>
+                <Label htmlFor="org-domain">{intl.formatMessage({ defaultMessage: 'Domain' })}</Label>
                 <Input id="org-domain" placeholder="acme.com" defaultValue="acme.com" />
               </div>
               <Separator />
               <div className="flex justify-end">
-                <Button>Save Changes</Button>
+                <Button>{intl.formatMessage({ defaultMessage: 'Save Changes' })}</Button>
               </div>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle>Team Members</CardTitle>
-              <CardDescription>20 active users across 6 teams</CardDescription>
+              <CardTitle>{intl.formatMessage({ defaultMessage: 'Team Members' })}</CardTitle>
+              <CardDescription>
+                {intl.formatMessage(
+                  { defaultMessage: '{users} active users across {teams} teams' },
+                  { users: 20, teams: 6 },
+                )}
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
                 <div className="flex items-center justify-between p-3 rounded-lg border">
-                  <span className="font-medium">Engineering</span>
-                  <Badge variant="outline">6 members</Badge>
+                  <span className="font-medium">{intl.formatMessage({ defaultMessage: 'Engineering' })}</span>
+                  <Badge variant="outline">
+                    {intl.formatMessage({ defaultMessage: '{count} members' }, { count: 6 })}
+                  </Badge>
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-lg border">
-                  <span className="font-medium">Product</span>
-                  <Badge variant="outline">3 members</Badge>
+                  <span className="font-medium">{intl.formatMessage({ defaultMessage: 'Product' })}</span>
+                  <Badge variant="outline">
+                    {intl.formatMessage({ defaultMessage: '{count} members' }, { count: 3 })}
+                  </Badge>
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-lg border">
-                  <span className="font-medium">Design</span>
-                  <Badge variant="outline">3 members</Badge>
+                  <span className="font-medium">{intl.formatMessage({ defaultMessage: 'Design' })}</span>
+                  <Badge variant="outline">
+                    {intl.formatMessage({ defaultMessage: '{count} members' }, { count: 3 })}
+                  </Badge>
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-lg border">
-                  <span className="font-medium">Sales</span>
-                  <Badge variant="outline">2 members</Badge>
+                  <span className="font-medium">{intl.formatMessage({ defaultMessage: 'Sales' })}</span>
+                  <Badge variant="outline">
+                    {intl.formatMessage({ defaultMessage: '{count} members' }, { count: 2 })}
+                  </Badge>
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-lg border">
-                  <span className="font-medium">Marketing</span>
-                  <Badge variant="outline">2 members</Badge>
+                  <span className="font-medium">{intl.formatMessage({ defaultMessage: 'Marketing' })}</span>
+                  <Badge variant="outline">
+                    {intl.formatMessage({ defaultMessage: '{count} members' }, { count: 2 })}
+                  </Badge>
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-lg border">
-                  <span className="font-medium">HR</span>
-                  <Badge variant="outline">2 members</Badge>
+                  <span className="font-medium">{intl.formatMessage({ defaultMessage: 'HR' })}</span>
+                  <Badge variant="outline">
+                    {intl.formatMessage({ defaultMessage: '{count} members' }, { count: 2 })}
+                  </Badge>
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-lg border">
-                  <span className="font-medium">Finance</span>
-                  <Badge variant="outline">2 members</Badge>
+                  <span className="font-medium">{intl.formatMessage({ defaultMessage: 'Finance' })}</span>
+                  <Badge variant="outline">
+                    {intl.formatMessage({ defaultMessage: '{count} members' }, { count: 2 })}
+                  </Badge>
                 </div>
               </div>
             </CardContent>
@@ -134,9 +158,11 @@ export function SettingsPage() {
             <CardHeader>
               <div className="flex items-center gap-2">
                 <LinkIcon className="h-5 w-5" />
-                <CardTitle>AI Provider Integrations</CardTitle>
+                <CardTitle>{intl.formatMessage({ defaultMessage: 'AI Provider Integrations' })}</CardTitle>
               </div>
-              <CardDescription>Connect and manage your AI service providers</CardDescription>
+              <CardDescription>
+                {intl.formatMessage({ defaultMessage: 'Connect and manage your AI service providers' })}
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between p-4 rounded-lg border">
@@ -146,14 +172,16 @@ export function SettingsPage() {
                   </div>
                   <div>
                     <p className="font-medium">OpenAI</p>
-                    <p className="text-sm text-muted-foreground">Connected</p>
+                    <p className="text-sm text-muted-foreground">
+                      {intl.formatMessage({ defaultMessage: 'Connected' })}
+                    </p>
                   </div>
                 </div>
                 <Badge
                   variant="outline"
                   className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
                 >
-                  Active
+                  {intl.formatMessage({ defaultMessage: 'Active' })}
                 </Badge>
               </div>
 
@@ -164,14 +192,16 @@ export function SettingsPage() {
                   </div>
                   <div>
                     <p className="font-medium">Anthropic</p>
-                    <p className="text-sm text-muted-foreground">Connected</p>
+                    <p className="text-sm text-muted-foreground">
+                      {intl.formatMessage({ defaultMessage: 'Connected' })}
+                    </p>
                   </div>
                 </div>
                 <Badge
                   variant="outline"
                   className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
                 >
-                  Active
+                  {intl.formatMessage({ defaultMessage: 'Active' })}
                 </Badge>
               </div>
 
@@ -182,14 +212,16 @@ export function SettingsPage() {
                   </div>
                   <div>
                     <p className="font-medium">Google AI</p>
-                    <p className="text-sm text-muted-foreground">Connected</p>
+                    <p className="text-sm text-muted-foreground">
+                      {intl.formatMessage({ defaultMessage: 'Connected' })}
+                    </p>
                   </div>
                 </div>
                 <Badge
                   variant="outline"
                   className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
                 >
-                  Active
+                  {intl.formatMessage({ defaultMessage: 'Active' })}
                 </Badge>
               </div>
 
@@ -199,11 +231,13 @@ export function SettingsPage() {
                     <LinkIcon className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="font-medium">Add New Integration</p>
-                    <p className="text-sm text-muted-foreground">Connect additional AI providers</p>
+                    <p className="font-medium">{intl.formatMessage({ defaultMessage: 'Add New Integration' })}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {intl.formatMessage({ defaultMessage: 'Connect additional AI providers' })}
+                    </p>
                   </div>
                 </div>
-                <Button variant="outline">Connect</Button>
+                <Button variant="outline">{intl.formatMessage({ defaultMessage: 'Connect' })}</Button>
               </div>
             </CardContent>
           </Card>
@@ -216,32 +250,58 @@ export function SettingsPage() {
             <CardHeader>
               <div className="flex items-center gap-2">
                 <Database className="h-5 w-5" />
-                <CardTitle>Data Retention Policies</CardTitle>
+                <CardTitle>{intl.formatMessage({ defaultMessage: 'Data Retention Policies' })}</CardTitle>
               </div>
-              <CardDescription>Configure how long data is stored in the system</CardDescription>
+              <CardDescription>
+                {intl.formatMessage({ defaultMessage: 'Configure how long data is stored in the system' })}
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="prompts-retention">Prompts Retention Period</Label>
-                <Input id="prompts-retention" placeholder="90 days" defaultValue="90 days" />
-                <p className="text-sm text-muted-foreground">Prompts will be automatically deleted after this period</p>
+                <Label htmlFor="prompts-retention">
+                  {intl.formatMessage({ defaultMessage: 'Prompts Retention Period' })}
+                </Label>
+                <Input
+                  id="prompts-retention"
+                  placeholder={intl.formatMessage({ defaultMessage: '90 days' })}
+                  defaultValue={intl.formatMessage({ defaultMessage: '90 days' })}
+                />
+                <p className="text-sm text-muted-foreground">
+                  {intl.formatMessage({ defaultMessage: 'Prompts will be automatically deleted after this period' })}
+                </p>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="logs-retention">Activity Logs Retention</Label>
-                <Input id="logs-retention" placeholder="180 days" defaultValue="180 days" />
-                <p className="text-sm text-muted-foreground">Activity logs will be retained for compliance purposes</p>
+                <Label htmlFor="logs-retention">
+                  {intl.formatMessage({ defaultMessage: 'Activity Logs Retention' })}
+                </Label>
+                <Input
+                  id="logs-retention"
+                  placeholder={intl.formatMessage({ defaultMessage: '180 days' })}
+                  defaultValue={intl.formatMessage({ defaultMessage: '180 days' })}
+                />
+                <p className="text-sm text-muted-foreground">
+                  {intl.formatMessage({ defaultMessage: 'Activity logs will be retained for compliance purposes' })}
+                </p>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="analytics-retention">Analytics Data Retention</Label>
-                <Input id="analytics-retention" placeholder="365 days" defaultValue="365 days" />
-                <p className="text-sm text-muted-foreground">Aggregated analytics data for reporting</p>
+                <Label htmlFor="analytics-retention">
+                  {intl.formatMessage({ defaultMessage: 'Analytics Data Retention' })}
+                </Label>
+                <Input
+                  id="analytics-retention"
+                  placeholder={intl.formatMessage({ defaultMessage: '365 days' })}
+                  defaultValue={intl.formatMessage({ defaultMessage: '365 days' })}
+                />
+                <p className="text-sm text-muted-foreground">
+                  {intl.formatMessage({ defaultMessage: 'Aggregated analytics data for reporting' })}
+                </p>
               </div>
 
               <Separator />
               <div className="flex justify-end">
-                <Button>Save Policies</Button>
+                <Button>{intl.formatMessage({ defaultMessage: 'Save Policies' })}</Button>
               </div>
             </CardContent>
           </Card>
@@ -254,61 +314,71 @@ export function SettingsPage() {
             <CardHeader>
               <div className="flex items-center gap-2">
                 <Bell className="h-5 w-5" />
-                <CardTitle>Notification Preferences</CardTitle>
+                <CardTitle>{intl.formatMessage({ defaultMessage: 'Notification Preferences' })}</CardTitle>
               </div>
-              <CardDescription>Choose which notifications you want to receive</CardDescription>
+              <CardDescription>
+                {intl.formatMessage({ defaultMessage: 'Choose which notifications you want to receive' })}
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between p-3 rounded-lg border">
                 <div>
-                  <p className="font-medium">High Risk Alerts</p>
-                  <p className="text-sm text-muted-foreground">Get notified when high-risk prompts are detected</p>
+                  <p className="font-medium">{intl.formatMessage({ defaultMessage: 'High Risk Alerts' })}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {intl.formatMessage({ defaultMessage: 'Get notified when high-risk prompts are detected' })}
+                  </p>
                 </div>
                 <Badge
                   variant="outline"
                   className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
                 >
-                  Enabled
+                  {intl.formatMessage({ defaultMessage: 'Enabled' })}
                 </Badge>
               </div>
 
               <div className="flex items-center justify-between p-3 rounded-lg border">
                 <div>
-                  <p className="font-medium">Weekly Reports</p>
-                  <p className="text-sm text-muted-foreground">Receive weekly usage and risk summary</p>
+                  <p className="font-medium">{intl.formatMessage({ defaultMessage: 'Weekly Reports' })}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {intl.formatMessage({ defaultMessage: 'Receive weekly usage and risk summary' })}
+                  </p>
                 </div>
                 <Badge
                   variant="outline"
                   className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
                 >
-                  Enabled
+                  {intl.formatMessage({ defaultMessage: 'Enabled' })}
                 </Badge>
               </div>
 
               <div className="flex items-center justify-between p-3 rounded-lg border">
                 <div>
-                  <p className="font-medium">New User Onboarding</p>
-                  <p className="text-sm text-muted-foreground">Notifications when new users join</p>
+                  <p className="font-medium">{intl.formatMessage({ defaultMessage: 'New User Onboarding' })}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {intl.formatMessage({ defaultMessage: 'Notifications when new users join' })}
+                  </p>
                 </div>
-                <Badge variant="outline">Disabled</Badge>
+                <Badge variant="outline">{intl.formatMessage({ defaultMessage: 'Disabled' })}</Badge>
               </div>
 
               <div className="flex items-center justify-between p-3 rounded-lg border">
                 <div>
-                  <p className="font-medium">Compliance Alerts</p>
-                  <p className="text-sm text-muted-foreground">Policy violations and compliance issues</p>
+                  <p className="font-medium">{intl.formatMessage({ defaultMessage: 'Compliance Alerts' })}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {intl.formatMessage({ defaultMessage: 'Policy violations and compliance issues' })}
+                  </p>
                 </div>
                 <Badge
                   variant="outline"
                   className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
                 >
-                  Enabled
+                  {intl.formatMessage({ defaultMessage: 'Enabled' })}
                 </Badge>
               </div>
 
               <Separator />
               <div className="flex justify-end">
-                <Button>Update Preferences</Button>
+                <Button>{intl.formatMessage({ defaultMessage: 'Update Preferences' })}</Button>
               </div>
             </CardContent>
           </Card>

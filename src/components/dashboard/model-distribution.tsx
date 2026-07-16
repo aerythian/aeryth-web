@@ -1,10 +1,12 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import { useAnalyticsSummary } from '@/app/hooks/use-analytics';
 import { useTeamFilter } from '@/components/dashboard/team-filter';
+import { useIntl } from 'react-intl';
 
 const COLORS = ['#9b7fc9', '#b8a5d1', '#d4c5e0', '#a890d0', '#7f6ab5'];
 
 export function ModelDistribution() {
+  const intl = useIntl();
   const { userIds } = useTeamFilter();
   const { data: summary, isLoading } = useAnalyticsSummary(userIds);
 
@@ -36,7 +38,7 @@ export function ModelDistribution() {
     name: model.model,
     value: model.count,
     color: COLORS[index % COLORS.length],
-    percentage: (totalCount > 0 ? (model.count / totalCount) * 100 : 0).toFixed(1),
+    percentage: totalCount > 0 ? model.count / totalCount : 0,
     costUsd: model.costUsd,
   }));
 
@@ -56,10 +58,10 @@ export function ModelDistribution() {
         }}
       >
         <h3 className="text-lg font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
-          Model Distribution
+          {intl.formatMessage({ defaultMessage: 'Model Distribution' })}
         </h3>
         <p className="text-xs tracking-widest mt-1" style={{ color: 'var(--brutalist-muted)' }}>
-          Requests by AI model
+          {intl.formatMessage({ defaultMessage: 'Requests by AI model' })}
         </p>
       </div>
 
@@ -96,13 +98,32 @@ export function ModelDistribution() {
                         {payload[0].name}
                       </div>
                       <div style={{ color: 'var(--brutalist-accent)' }} className="font-mono mt-1">
-                        {payload[0].value?.toLocaleString()} requests
+                        {intl.formatMessage(
+                          { defaultMessage: '{count, plural, one {# request} other {# requests}}' },
+                          { count: Number(payload[0].value ?? 0) },
+                        )}
                       </div>
                       <div style={{ color: 'var(--brutalist-muted)' }} className="text-9px mt-1">
-                        {payload[0].payload.percentage}% of total
+                        {intl.formatMessage(
+                          { defaultMessage: '{percentage} of total' },
+                          {
+                            percentage: intl.formatNumber(payload[0].payload.percentage, {
+                              style: 'percent',
+                              maximumFractionDigits: 1,
+                            }),
+                          },
+                        )}
                       </div>
                       <div style={{ color: 'var(--brutalist-muted)' }} className="text-9px mt-1">
-                        ${payload[0].payload.costUsd?.toFixed(2)} cost
+                        {intl.formatMessage(
+                          { defaultMessage: '{cost} cost' },
+                          {
+                            cost: intl.formatNumber(payload[0].payload.costUsd ?? 0, {
+                              style: 'currency',
+                              currency: 'USD',
+                            }),
+                          },
+                        )}
                       </div>
                     </div>
                   );

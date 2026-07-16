@@ -5,8 +5,10 @@ import { ChevronDown, FolderKanban, Plus, Check } from 'lucide-react';
 import { useWorkspaces } from '@/app/hooks/use-workspace';
 import { workspaceService } from '@/app/api/workspace';
 import { Button } from '@/ui-elements';
+import { useIntl } from 'react-intl';
 
 export function WorkspaceSwitcher() {
+  const intl = useIntl();
   const { data: workspaces } = useWorkspaces();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
@@ -39,7 +41,7 @@ export function WorkspaceSwitcher() {
       <Button variant="ghost" size="sm" onClick={() => setOpen((v) => !v)} className="max-w-[200px]">
         <FolderKanban className="h-4 w-4 shrink-0" style={{ color: 'var(--brutalist-accent)' }} />
         <span className="text-xs font-bold tracking-widest truncate">
-          {current ? current.name.toUpperCase() : 'NO WORKSPACE'}
+          {current ? current.name.toUpperCase() : intl.formatMessage({ defaultMessage: 'NO WORKSPACE' })}
         </span>
         <ChevronDown className="h-3 w-3 shrink-0" style={{ color: 'var(--brutalist-muted)' }} />
       </Button>
@@ -53,11 +55,11 @@ export function WorkspaceSwitcher() {
             className="px-3 py-2 border-b text-9px font-bold tracking-widest"
             style={{ borderColor: 'var(--brutalist-border)', color: 'var(--brutalist-muted)' }}
           >
-            WORKSPACES
+            {intl.formatMessage({ defaultMessage: 'WORKSPACES' })}
           </div>
           {(workspaces ?? []).length === 0 && (
             <div className="px-3 py-3 text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-              NONE YET
+              {intl.formatMessage({ defaultMessage: 'NONE YET' })}
             </div>
           )}
           {(workspaces ?? []).map((w) => (
@@ -78,7 +80,7 @@ export function WorkspaceSwitcher() {
             style={{ color: 'var(--brutalist-accent)' }}
           >
             <Plus className="h-3.5 w-3.5" />
-            NEW WORKSPACE
+            {intl.formatMessage({ defaultMessage: 'NEW WORKSPACE' })}
           </Link>
         </div>
       )}

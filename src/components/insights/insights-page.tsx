@@ -15,21 +15,20 @@ import { MessageContent } from '@/components/insights/message-content';
 import { Card } from '@/ui-elements';
 import { useRecommendations, useDataChat } from '@/app/hooks/use-insights';
 import type { Severity, ToolCall } from '@/app/api/insights';
+import { useIntl } from 'react-intl';
 
 const FG = 'var(--brutalist-fg)';
 const MUTED = 'var(--brutalist-muted)';
 const ACCENT = 'var(--brutalist-accent)';
 const barStyle = { backgroundColor: 'var(--brutalist-grid)', borderColor: 'var(--brutalist-border)' };
 
-const SEV_META: Record<Severity, { color: string; label: string }> = {
-  critical: { color: '#8b5b5b', label: 'CRITICAL' },
-  high: { color: '#a87d3d', label: 'HIGH' },
-  medium: { color: '#5b7a8b', label: 'MEDIUM' },
-  low: { color: '#3d7d4d', label: 'LOW' },
+const SEV_COLORS: Record<Severity, string> = {
+  critical: '#8b5b5b',
+  high: '#a87d3d',
+  medium: '#5b7a8b',
+  low: '#3d7d4d',
 };
 const SEV_ORDER: Severity[] = ['critical', 'high', 'medium', 'low'];
-
-const SUGGESTIONS = ['Top 5 users by total cost', 'Personal vs professional vs ambiguous prompt split'];
 
 interface ChatMsg {
   role: 'user' | 'assistant';
@@ -39,6 +38,7 @@ interface ChatMsg {
 }
 
 export function InsightsPage() {
+  const intl = useIntl();
   const { data: recs, isLoading: recsLoading, isError: recsError, refetch, isFetching } = useRecommendations();
   const chat = useDataChat();
 
@@ -67,7 +67,11 @@ export function InsightsPage() {
         onError: () =>
           setMessages((prev) => [
             ...prev,
-            { role: 'assistant', content: '⚠ The data agent could not be reached.', error: true },
+            {
+              role: 'assistant',
+              content: intl.formatMessage({ defaultMessage: '⚠ The data agent could not be reached.' }),
+              error: true,
+            },
           ]),
       },
     );
@@ -76,6 +80,10 @@ export function InsightsPage() {
   const sortedRecs = [...(recs?.recommendations ?? [])].sort(
     (a, b) => SEV_ORDER.indexOf(a.severity) - SEV_ORDER.indexOf(b.severity),
   );
+  const suggestions = [
+    intl.formatMessage({ defaultMessage: 'Top 5 users by total cost' }),
+    intl.formatMessage({ defaultMessage: 'Personal vs. professional vs. ambiguous prompt split' }),
+  ];
 
   return (
     <div className="max-w-[1260px] mx-auto space-y-8">
@@ -85,11 +93,13 @@ export function InsightsPage() {
           <div className="flex items-center gap-3">
             <Sparkles className="h-7 w-7" style={{ color: ACCENT }} />
             <h1 className="text-3xl font-bold tracking-tight" style={{ color: FG }}>
-              AI Insights
+              {intl.formatMessage({ defaultMessage: 'AI Insights' })}
             </h1>
           </div>
           <p className="text-xs tracking-widest mt-2" style={{ color: MUTED }}>
-            Model-driven recommendations &amp; a natural-language agent over your data
+            {intl.formatMessage({
+              defaultMessage: 'Model-driven recommendations and a natural-language agent over your data',
+            })}
           </p>
         </div>
       </div>
@@ -102,13 +112,17 @@ export function InsightsPage() {
               <div className="flex items-center gap-2">
                 <Lightbulb className="h-4 w-4" style={{ color: ACCENT }} />
                 <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-                  RECOMMENDATIONS
+                  {intl.formatMessage({ defaultMessage: 'RECOMMENDATIONS' })}
                 </h2>
               </div>
               <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
                 {recs?.source === 'rules'
-                  ? 'Rule-based (AI rate-limited) · derived from aggregated metrics'
-                  : 'AI-generated from aggregated usage, risk & classification metrics'}
+                  ? intl.formatMessage({
+                      defaultMessage: 'Rule-based (AI rate-limited) · derived from aggregated metrics',
+                    })
+                  : intl.formatMessage({
+                      defaultMessage: 'AI-generated from aggregated usage, risk, and classification metrics',
+                    })}
               </p>
             </div>
             <button
@@ -117,7 +131,8 @@ export function InsightsPage() {
               className="flex items-center gap-2 px-3 py-2 text-xs font-bold tracking-widest border-2 disabled:opacity-40"
               style={{ borderColor: 'var(--brutalist-border)', color: FG }}
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin' : ''}`} /> REGENERATE
+              <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin' : ''}`} />{' '}
+              {intl.formatMessage({ defaultMessage: 'REGENERATE' })}
             </button>
           </div>
 
@@ -130,20 +145,28 @@ export function InsightsPage() {
               </div>
             ) : recsError ? (
               <div className="py-10 text-center text-xs tracking-widest" style={{ color: '#8b5b5b' }}>
-                COULD NOT GENERATE RECOMMENDATIONS · CHECK THE AI SERVICE
+                {intl.formatMessage({ defaultMessage: 'COULD NOT GENERATE RECOMMENDATIONS · CHECK THE AI SERVICE' })}
               </div>
             ) : sortedRecs.length === 0 ? (
               <div className="py-10 text-center text-xs tracking-widest" style={{ color: MUTED }}>
-                NO RECOMMENDATIONS
+                {intl.formatMessage({ defaultMessage: 'NO RECOMMENDATIONS' })}
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-4">
                 {sortedRecs.map((r, i) => {
-                  const sev = SEV_META[r.severity];
+                  const color = SEV_COLORS[r.severity];
+                  const severityLabel =
+                    r.severity === 'critical'
+                      ? intl.formatMessage({ defaultMessage: 'CRITICAL' })
+                      : r.severity === 'high'
+                        ? intl.formatMessage({ defaultMessage: 'HIGH' })
+                        : r.severity === 'medium'
+                          ? intl.formatMessage({ defaultMessage: 'MEDIUM' })
+                          : intl.formatMessage({ defaultMessage: 'LOW' });
                   const isOpen = openRec === i;
                   const hasSteps = (r.steps?.length ?? 0) > 0;
                   return (
-                    <Card key={i} className="flex flex-col" style={{ borderLeft: `4px solid ${sev.color}` }}>
+                    <Card key={i} className="flex flex-col" style={{ borderLeft: `4px solid ${color}` }}>
                       <div
                         role="button"
                         tabIndex={0}
@@ -154,9 +177,9 @@ export function InsightsPage() {
                         <div className="flex items-center justify-between gap-2">
                           <span
                             className="text-xs font-bold tracking-widest px-2 py-0.5 border"
-                            style={{ color: sev.color, borderColor: sev.color }}
+                            style={{ color, borderColor: color }}
                           >
-                            {sev.label}
+                            {severityLabel}
                           </span>
                           <span className="text-xs tracking-widest font-mono" style={{ color: MUTED }}>
                             {r.category.toUpperCase()}
@@ -181,7 +204,7 @@ export function InsightsPage() {
                         </div>
                         <div className="mt-1 flex items-center justify-between pl-6">
                           {r.metric ? (
-                            <span className="text-xs font-mono tracking-widest" style={{ color: sev.color }}>
+                            <span className="text-xs font-mono tracking-widest" style={{ color }}>
                               ▣ {r.metric}
                             </span>
                           ) : (
@@ -189,25 +212,26 @@ export function InsightsPage() {
                           )}
                           {hasSteps && !isOpen && (
                             <span className="text-xs tracking-widest" style={{ color: ACCENT }}>
-                              HOW TO FIX →
+                              {intl.formatMessage({ defaultMessage: 'HOW TO FIX →' })}
                             </span>
                           )}
                         </div>
                       </div>
 
                       {isOpen && (
-                        <div className="px-4 pb-4 pl-10" style={{ borderTop: `1px solid ${sev.color}` }}>
+                        <div className="px-4 pb-4 pl-10" style={{ borderTop: `1px solid ${color}` }}>
                           <div
                             className="flex items-center gap-2 text-xs font-bold tracking-widest mt-3 mb-2"
                             style={{ color: ACCENT }}
                           >
-                            <ListChecks className="h-3.5 w-3.5" /> ACTION PLAN
+                            <ListChecks className="h-3.5 w-3.5" />{' '}
+                            {intl.formatMessage({ defaultMessage: 'ACTION PLAN' })}
                           </div>
                           {hasSteps ? (
                             <ol className="space-y-2">
                               {r.steps!.map((step, k) => (
                                 <li key={k} className="flex gap-3 text-xs leading-relaxed" style={{ color: FG }}>
-                                  <span className="font-mono font-bold shrink-0" style={{ color: sev.color }}>
+                                  <span className="font-mono font-bold shrink-0" style={{ color }}>
                                     {String(k + 1).padStart(2, '0')}
                                   </span>
                                   <span>{step}</span>
@@ -216,7 +240,7 @@ export function InsightsPage() {
                             </ol>
                           ) : (
                             <p className="text-xs tracking-widest" style={{ color: MUTED }}>
-                              NO DETAILED STEPS AVAILABLE
+                              {intl.formatMessage({ defaultMessage: 'NO DETAILED STEPS AVAILABLE' })}
                             </p>
                           )}
                         </div>
@@ -235,11 +259,13 @@ export function InsightsPage() {
             <div className="flex items-center gap-2">
               <Bot className="h-4 w-4" style={{ color: ACCENT }} />
               <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-                CHAT TO YOUR DATA
+                {intl.formatMessage({ defaultMessage: 'CHAT TO YOUR DATA' })}
               </h2>
             </div>
             <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-              Ask in natural language — the agent runs SQL and falls back to semantic search
+              {intl.formatMessage({
+                defaultMessage: 'Ask in natural language — the agent runs SQL and falls back to semantic search',
+              })}
             </p>
           </div>
 
@@ -248,10 +274,10 @@ export function InsightsPage() {
             {messages.length === 0 && (
               <div className="py-6">
                 <p className="text-xs tracking-widest mb-3" style={{ color: MUTED }}>
-                  TRY ASKING
+                  {intl.formatMessage({ defaultMessage: 'TRY ASKING' })}
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {SUGGESTIONS.map((s) => (
+                  {suggestions.map((s) => (
                     <button
                       key={s}
                       onClick={() => send(s)}
@@ -358,7 +384,8 @@ export function InsightsPage() {
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask anything about your AI usage…"
+                placeholder={intl.formatMessage({ defaultMessage: 'Ask anything about your AI usage…' })}
+                aria-label={intl.formatMessage({ defaultMessage: 'Ask about your AI usage' })}
                 className="flex-1 px-4 py-3 text-sm font-mono outline-none border-2"
                 style={{ backgroundColor: 'var(--brutalist-bg)', borderColor: 'var(--brutalist-border)', color: FG }}
               />
@@ -368,7 +395,7 @@ export function InsightsPage() {
                 className="flex items-center gap-2 px-6 py-3 text-xs font-bold tracking-widest border-2 disabled:opacity-40"
                 style={{ backgroundColor: ACCENT, borderColor: ACCENT, color: 'var(--brutalist-bg)' }}
               >
-                <Send className="h-4 w-4" /> SEND
+                <Send className="h-4 w-4" /> {intl.formatMessage({ defaultMessage: 'SEND' })}
               </button>
             </form>
           </div>

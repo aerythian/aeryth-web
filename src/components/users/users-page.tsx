@@ -14,6 +14,7 @@ import { UserAvatar } from '@/ui-elements/common/user-avatar';
 import { useUsersUsage, useUserModels } from '@/app/hooks/use-analytics';
 import { useMemberEmail } from '@/app/hooks/use-workspace';
 import type { UserUsageRow } from '@/app/api/analytics';
+import { useIntl } from 'react-intl';
 
 const FG = 'var(--brutalist-fg)';
 const MUTED = 'var(--brutalist-muted)';
@@ -26,22 +27,22 @@ type SortKey = keyof Pick<
   'userId' | 'eventCount' | 'costUsd' | 'tokens' | 'co2g' | 'modelCount' | 'shadowCount'
 >;
 
-const COLUMNS: { key: SortKey; label: string; align: 'left' | 'right' }[] = [
-  { key: 'userId', label: 'User', align: 'left' },
-  { key: 'eventCount', label: 'Events', align: 'right' },
-  { key: 'costUsd', label: 'Cost', align: 'right' },
-  { key: 'tokens', label: 'Tokens', align: 'right' },
-  { key: 'co2g', label: 'CO2', align: 'right' },
-  { key: 'modelCount', label: 'Models', align: 'right' },
-  { key: 'shadowCount', label: 'Shadow', align: 'right' },
-];
-
 export function UsersPage() {
+  const intl = useIntl();
   const { data: users, isLoading } = useUsersUsage();
 
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<{ key: SortKey; dir: 'asc' | 'desc' }>({ key: 'costUsd', dir: 'desc' });
   const [expanded, setExpanded] = useState<string | null>(null);
+  const columns: { key: SortKey; label: string; align: 'left' | 'right' }[] = [
+    { key: 'userId', label: intl.formatMessage({ defaultMessage: 'User' }), align: 'left' },
+    { key: 'eventCount', label: intl.formatMessage({ defaultMessage: 'Events' }), align: 'right' },
+    { key: 'costUsd', label: intl.formatMessage({ defaultMessage: 'Cost' }), align: 'right' },
+    { key: 'tokens', label: intl.formatMessage({ defaultMessage: 'Tokens' }), align: 'right' },
+    { key: 'co2g', label: 'CO2', align: 'right' },
+    { key: 'modelCount', label: intl.formatMessage({ defaultMessage: 'Models' }), align: 'right' },
+    { key: 'shadowCount', label: intl.formatMessage({ defaultMessage: 'Shadow' }), align: 'right' },
+  ];
 
   const emailFor = useMemberEmail();
   // Key everything by id under the hood, but carry the email for display.
@@ -90,11 +91,11 @@ export function UsersPage() {
         <div className="flex items-center gap-3">
           <UsersIcon className="h-7 w-7" style={{ color: ACCENT }} />
           <h1 className="text-3xl font-bold tracking-tight" style={{ color: FG }}>
-            Users
+            {intl.formatMessage({ defaultMessage: 'Users' })}
           </h1>
         </div>
         <p className="text-xs tracking-widest mt-2" style={{ color: MUTED }}>
-          AI usage and shadow-tool exposure by user
+          {intl.formatMessage({ defaultMessage: 'AI usage and shadow-tool exposure by user' })}
         </p>
       </div>
 
@@ -103,21 +104,47 @@ export function UsersPage() {
         className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-px"
         style={{ backgroundColor: 'var(--brutalist-border)' }}
       >
-        <Kpi icon={UsersIcon} label="Active Users" value={kpis.activeUsers} loading={isLoading} />
-        <Kpi icon={DollarSign} label="Total Cost" value={`$${kpis.totalCost.toFixed(2)}`} loading={isLoading} />
-        <Kpi icon={DollarSign} label="Avg / User" value={`$${kpis.avgCost.toFixed(2)}`} loading={isLoading} />
-        <Kpi icon={Coins} label="Total Tokens" value={kpis.totalTokens.toLocaleString()} loading={isLoading} />
-        <Kpi icon={AlertTriangle} label="Shadow Users" value={kpis.shadowUsers} loading={isLoading} accent />
+        <Kpi
+          icon={UsersIcon}
+          label={intl.formatMessage({ defaultMessage: 'Active Users' })}
+          value={kpis.activeUsers}
+          loading={isLoading}
+        />
+        <Kpi
+          icon={DollarSign}
+          label={intl.formatMessage({ defaultMessage: 'Total Cost' })}
+          value={intl.formatNumber(kpis.totalCost, { style: 'currency', currency: 'USD' })}
+          loading={isLoading}
+        />
+        <Kpi
+          icon={DollarSign}
+          label={intl.formatMessage({ defaultMessage: 'Avg / User' })}
+          value={intl.formatNumber(kpis.avgCost, { style: 'currency', currency: 'USD' })}
+          loading={isLoading}
+        />
+        <Kpi
+          icon={Coins}
+          label={intl.formatMessage({ defaultMessage: 'Total Tokens' })}
+          value={intl.formatNumber(kpis.totalTokens)}
+          loading={isLoading}
+        />
+        <Kpi
+          icon={AlertTriangle}
+          label={intl.formatMessage({ defaultMessage: 'Shadow Users' })}
+          value={kpis.shadowUsers}
+          loading={isLoading}
+          accent
+        />
       </div>
 
       {/* TOP USERS BY COST (full width) */}
       <div className="border-2" style={cardStyle}>
         <div className="p-5 border-b-2" style={barStyle}>
           <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-            TOP USERS BY COST
+            {intl.formatMessage({ defaultMessage: 'TOP USERS BY COST' })}
           </h2>
           <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-            Highest AI spend
+            {intl.formatMessage({ defaultMessage: 'Highest AI spend' })}
           </p>
         </div>
         <div className="p-5">
@@ -132,7 +159,7 @@ export function UsersPage() {
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
-                  tickFormatter={(v) => `$${v}`}
+                  tickFormatter={(value) => intl.formatNumber(value, { style: 'currency', currency: 'USD' })}
                 />
                 <YAxis
                   type="category"
@@ -152,7 +179,13 @@ export function UsersPage() {
                           {payload[0].payload.email}
                         </div>
                         <div style={{ color: ACCENT }} className="font-mono mt-1">
-                          ${Number(payload[0].value).toFixed(2)} · {payload[0].payload.eventCount} events
+                          {intl.formatMessage(
+                            { defaultMessage: '{cost} · {events, plural, one {# event} other {# events}}' },
+                            {
+                              cost: intl.formatNumber(Number(payload[0].value), { style: 'currency', currency: 'USD' }),
+                              events: payload[0].payload.eventCount,
+                            },
+                          )}
                         </div>
                       </div>
                     ) : null
@@ -173,13 +206,20 @@ export function UsersPage() {
         >
           <div>
             <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-              LEADERBOARD {users ? `[ ${rows.length} ]` : ''}
+              {users
+                ? intl.formatMessage({ defaultMessage: 'LEADERBOARD [ {count} ]' }, { count: rows.length })
+                : intl.formatMessage({ defaultMessage: 'LEADERBOARD' })}
             </h2>
             <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-              Per-user AI usage
+              {intl.formatMessage({ defaultMessage: 'Per-user AI usage' })}
             </p>
           </div>
-          <SearchInput placeholder="FILTER BY USER..." value={search} onChange={setSearch} className="md:w-72" />
+          <SearchInput
+            placeholder={intl.formatMessage({ defaultMessage: 'FILTER BY USER...' })}
+            value={search}
+            onChange={setSearch}
+            className="md:w-72"
+          />
         </div>
         {isLoading ? (
           <div className="p-5 space-y-3">
@@ -192,7 +232,7 @@ export function UsersPage() {
             <table>
               <thead>
                 <tr>
-                  {COLUMNS.map((c) => (
+                  {columns.map((c) => (
                     <th
                       key={c.key}
                       style={{ textAlign: c.align, cursor: 'pointer', userSelect: 'none' }}
@@ -227,10 +267,15 @@ export function UsersPage() {
                         </td>
                         <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{u.eventCount}</td>
                         <td style={{ textAlign: 'right', fontFamily: 'monospace', color: ACCENT, fontWeight: 700 }}>
-                          ${u.costUsd.toFixed(2)}
+                          {intl.formatNumber(u.costUsd, { style: 'currency', currency: 'USD' })}
                         </td>
-                        <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{u.tokens.toLocaleString()}</td>
-                        <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{u.co2g.toFixed(1)}g</td>
+                        <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{intl.formatNumber(u.tokens)}</td>
+                        <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>
+                          {intl.formatMessage(
+                            { defaultMessage: '{value} g' },
+                            { value: intl.formatNumber(u.co2g, { maximumFractionDigits: 1 }) },
+                          )}
+                        </td>
                         <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{u.modelCount}</td>
                         <td style={{ textAlign: 'right' }}>
                           {u.shadowCount > 0 ? (
@@ -246,7 +291,7 @@ export function UsersPage() {
                       </tr>
                       {isOpen && (
                         <tr>
-                          <td colSpan={COLUMNS.length} style={{ padding: 0 }}>
+                          <td colSpan={columns.length} style={{ padding: 0 }}>
                             <UserModelsPanel userId={u.userId} email={u.email} totalCost={u.costUsd} />
                           </td>
                         </tr>
@@ -256,8 +301,8 @@ export function UsersPage() {
                 })}
                 {visibleRows.length === 0 && (
                   <tr>
-                    <td colSpan={COLUMNS.length} style={{ textAlign: 'center', color: MUTED, padding: '2rem' }}>
-                      NO USERS MATCH
+                    <td colSpan={columns.length} style={{ textAlign: 'center', color: MUTED, padding: '2rem' }}>
+                      {intl.formatMessage({ defaultMessage: 'NO USERS MATCH' })}
                     </td>
                   </tr>
                 )}
@@ -271,6 +316,7 @@ export function UsersPage() {
 }
 
 function UserModelsPanel({ userId, email, totalCost }: { userId: string; email: string; totalCost: number }) {
+  const intl = useIntl();
   const { data: models, isLoading } = useUserModels(userId);
 
   return (
@@ -279,7 +325,7 @@ function UserModelsPanel({ userId, email, totalCost }: { userId: string; email: 
       style={{ backgroundColor: 'var(--brutalist-grid)', borderTop: `1px solid var(--brutalist-accent)` }}
     >
       <div className="text-xs font-bold tracking-widest mb-3" style={{ color: MUTED }}>
-        MODELS USED BY {email.toUpperCase()}
+        {intl.formatMessage({ defaultMessage: 'MODELS USED BY {email}' }, { email: email.toUpperCase() })}
       </div>
       {isLoading ? (
         <div className="space-y-2">
@@ -289,7 +335,7 @@ function UserModelsPanel({ userId, email, totalCost }: { userId: string; email: 
         </div>
       ) : !models || models.length === 0 ? (
         <div className="text-xs tracking-widest" style={{ color: MUTED }}>
-          NO MODEL DATA
+          {intl.formatMessage({ defaultMessage: 'NO MODEL DATA' })}
         </div>
       ) : (
         <div className="space-y-2">
@@ -319,19 +365,22 @@ function UserModelsPanel({ userId, email, totalCost }: { userId: string; email: 
                 </div>
                 <div className="text-right shrink-0" style={{ minWidth: '4rem' }}>
                   <div className="font-mono font-bold text-sm" style={{ color: ACCENT }}>
-                    ${m.costUsd.toFixed(2)}
+                    {intl.formatNumber(m.costUsd, { style: 'currency', currency: 'USD' })}
                   </div>
                   <div className="font-mono" style={{ fontSize: '10px', color: MUTED }}>
-                    {pct.toFixed(0)}%
+                    {intl.formatNumber(pct / 100, { style: 'percent', maximumFractionDigits: 0 })}
                   </div>
                 </div>
                 <div
                   className="text-right shrink-0 font-mono"
                   style={{ fontSize: '11px', color: MUTED, minWidth: '5rem' }}
                 >
-                  {m.count} calls
+                  {intl.formatMessage(
+                    { defaultMessage: '{count, plural, one {# call} other {# calls}}' },
+                    { count: m.count },
+                  )}
                   <br />
-                  {m.tokens.toLocaleString()} tok
+                  {intl.formatMessage({ defaultMessage: '{tokens} tokens' }, { tokens: intl.formatNumber(m.tokens) })}
                 </div>
               </div>
             );

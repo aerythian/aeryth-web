@@ -5,8 +5,11 @@ import { authStore } from '@/app/auth/auth-store';
 import { useAcceptInvitation } from '@/app/hooks/use-auth';
 import { Button, Card, Input, Logo, colors, status } from '@/ui-elements';
 import { AuthBackdrop, AuthEye } from './auth-backdrop';
+import { useIntl } from 'react-intl';
+import { LocaleToggle } from '@/app/i18n/locale-toggle';
 
 export function AcceptInvitationPage() {
+  const intl = useIntl();
   const [searchParams] = useSearchParams();
   const acceptInvitation = useAcceptInvitation();
   const token = searchParams.get('token') ?? '';
@@ -16,10 +19,12 @@ export function AcceptInvitationPage() {
   useEffect(() => {
     if (acceptInvitation.error) {
       setError(
-        acceptInvitation.error instanceof ApiError ? acceptInvitation.error.message : 'Unable to accept invitation',
+        acceptInvitation.error instanceof ApiError
+          ? acceptInvitation.error.message
+          : intl.formatMessage({ defaultMessage: 'Unable to accept invitation' }),
       );
     }
-  }, [acceptInvitation.error]);
+  }, [acceptInvitation.error, intl]);
 
   if (authStore.isAuthenticated()) return <Navigate to="/" replace />;
 
@@ -30,7 +35,7 @@ export function AcceptInvitationPage() {
     event.preventDefault();
     setError('');
     if (!token) {
-      setError('This invitation link is incomplete');
+      setError(intl.formatMessage({ defaultMessage: 'This invitation link is incomplete' }));
       return;
     }
     acceptInvitation.mutate({ ...form, token });
@@ -42,6 +47,9 @@ export function AcceptInvitationPage() {
       style={{ backgroundColor: colors.grid }}
     >
       <AuthBackdrop />
+      <div className="absolute right-4 top-4 z-20">
+        <LocaleToggle />
+      </div>
       <Card className="relative z-10 w-full max-w-md">
         <AuthEye />
         <div
@@ -55,16 +63,16 @@ export function AcceptInvitationPage() {
             </span>
           </div>
           <span className="text-xs font-bold tracking-widest" style={{ color: colors.muted }}>
-            [ INVITATION ]
+            {intl.formatMessage({ defaultMessage: '[ INVITATION ]' })}
           </span>
         </div>
         <div className="p-6 space-y-6">
           <div>
             <h1 className="text-2xl font-bold tracking-tight" style={{ color: colors.fg }}>
-              Join Organization
+              {intl.formatMessage({ defaultMessage: 'Join Organization' })}
             </h1>
             <p className="text-xs tracking-widest mt-2" style={{ color: colors.muted }}>
-              Set up your member account
+              {intl.formatMessage({ defaultMessage: 'Set up your member account' })}
             </p>
           </div>
           {error && (
@@ -78,7 +86,7 @@ export function AcceptInvitationPage() {
           <form onSubmit={submit} className="space-y-4">
             <Input
               id="email"
-              label="Email"
+              label={intl.formatMessage({ defaultMessage: 'Email' })}
               type="email"
               value={form.email}
               onChange={set('email')}
@@ -89,7 +97,7 @@ export function AcceptInvitationPage() {
             <div className="grid grid-cols-2 gap-4">
               <Input
                 id="firstName"
-                label="First name"
+                label={intl.formatMessage({ defaultMessage: 'First name' })}
                 value={form.firstName}
                 onChange={set('firstName')}
                 required
@@ -97,7 +105,7 @@ export function AcceptInvitationPage() {
               />
               <Input
                 id="lastName"
-                label="Last name"
+                label={intl.formatMessage({ defaultMessage: 'Last name' })}
                 value={form.lastName}
                 onChange={set('lastName')}
                 required
@@ -106,7 +114,7 @@ export function AcceptInvitationPage() {
             </div>
             <Input
               id="password"
-              label="Password"
+              label={intl.formatMessage({ defaultMessage: 'Password' })}
               type="password"
               value={form.password}
               onChange={set('password')}
@@ -116,14 +124,16 @@ export function AcceptInvitationPage() {
               placeholder="••••••••"
             />
             <Button type="submit" size="lg" disabled={acceptInvitation.isPending || !token}>
-              {acceptInvitation.isPending ? 'CREATING...' : 'ACCEPT INVITATION ▸'}
+              {acceptInvitation.isPending
+                ? intl.formatMessage({ defaultMessage: 'CREATING...' })
+                : intl.formatMessage({ defaultMessage: 'ACCEPT INVITATION ▸' })}
             </Button>
           </form>
           <div className="pt-4 border-t" style={{ borderColor: colors.border }}>
             <p className="text-center text-xs tracking-widest" style={{ color: colors.muted }}>
-              Already have an account?{' '}
+              {intl.formatMessage({ defaultMessage: 'Already have an account?' })}{' '}
               <Link to="/login" style={{ color: colors.accent }}>
-                Sign in
+                {intl.formatMessage({ defaultMessage: 'Sign in' })}
               </Link>
             </p>
           </div>

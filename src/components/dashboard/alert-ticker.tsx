@@ -16,6 +16,7 @@ import {
 import { useRiskSummary, useAnalyticsSummary } from '@/app/hooks/use-analytics';
 import { useAccount } from '@/app/hooks/use-workspace';
 import { PLAN_QUOTAS } from '@/core/plans';
+import { useIntl } from 'react-intl';
 
 type Severity = 'critical' | 'high' | 'medium' | 'info';
 
@@ -37,13 +38,9 @@ const SEV_COLOR: Record<Severity, string> = {
   info: 'var(--brutalist-accent)',
 };
 
-const fmtUsd = (n: number) => `$${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
-const fmtNum = (n: number) =>
-  n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)}M` : n >= 1_000 ? `${(n / 1_000).toFixed(1)}K` : `${n}`;
-const pct = (x: number) => `${Math.round(x * 100)}%`;
-
 /** Sliding alert banner — derives real governance alerts from already-loaded dashboard data. */
 export function AlertTicker() {
+  const intl = useIntl();
   const { data: risk } = useRiskSummary();
   const { data: summary } = useAnalyticsSummary();
   const { data: account } = useAccount();
@@ -57,7 +54,19 @@ export function AlertTicker() {
         id: 'shadow',
         severity: risk.shadowShare >= 0.2 ? 'critical' : 'high',
         icon: ShieldAlert,
-        message: `Shadow AI — ${fmtNum(risk.shadowEvents)} unauthorized call${risk.shadowEvents > 1 ? 's' : ''} from ${risk.shadowHosts} host${risk.shadowHosts > 1 ? 's' : ''} (${pct(risk.shadowShare)} of traffic · ${fmtUsd(risk.shadowCostUsd)})`,
+        message: intl.formatMessage(
+          {
+            defaultMessage:
+              'Shadow AI — {events, plural, one {# unauthorized call} other {# unauthorized calls}} from {hosts, plural, one {# host} other {# hosts}} ({share} of traffic · {cost})',
+            description: 'Governance alert summarizing unauthorized AI traffic',
+          },
+          {
+            events: risk.shadowEvents,
+            hosts: risk.shadowHosts,
+            share: intl.formatNumber(risk.shadowShare, { style: 'percent', maximumFractionDigits: 0 }),
+            cost: intl.formatNumber(risk.shadowCostUsd, { style: 'currency', currency: 'USD' }),
+          },
+        ),
         href: '/risk',
       });
     }
@@ -74,8 +83,26 @@ export function AlertTicker() {
             icon: Gauge,
             message:
               used >= 1
-                ? `Token quota exceeded — ${pct(used)} of the ${account.plan.toUpperCase()} plan limit used this month`
-                : `Token usage at ${pct(used)} of the ${account.plan.toUpperCase()} plan quota`,
+                ? intl.formatMessage(
+                    {
+                      defaultMessage: 'Token quota exceeded — {used} of the {plan} plan limit used this month',
+                      description: 'Alert shown after the monthly token quota is exceeded',
+                    },
+                    {
+                      used: intl.formatNumber(used, { style: 'percent', maximumFractionDigits: 0 }),
+                      plan: account.plan.toUpperCase(),
+                    },
+                  )
+                : intl.formatMessage(
+                    {
+                      defaultMessage: 'Token usage at {used} of the {plan} plan quota',
+                      description: 'Alert shown when monthly token usage is nearing the plan quota',
+                    },
+                    {
+                      used: intl.formatNumber(used, { style: 'percent', maximumFractionDigits: 0 }),
+                      plan: account.plan.toUpperCase(),
+                    },
+                  ),
             href: '/pricing',
           });
         }
@@ -88,7 +115,13 @@ export function AlertTicker() {
         id: 'personal',
         severity: 'medium',
         icon: UserX,
-        message: `${pct(risk.personalUseShare)} of prompts classified as personal use — review attribution`,
+        message: intl.formatMessage(
+          {
+            defaultMessage: '{share} of prompts classified as personal use — review attribution',
+            description: 'Compliance alert for prompts classified as personal use',
+          },
+          { share: intl.formatNumber(risk.personalUseShare, { style: 'percent', maximumFractionDigits: 0 }) },
+        ),
         href: '/prompts',
       });
     }
@@ -99,13 +132,25 @@ export function AlertTicker() {
         id: 'pulse',
         severity: 'info',
         icon: Activity,
-        message: `${fmtNum(summary.eventCount)} calls tracked · ${fmtUsd(summary.totalCostUsd)} · ${summary.activeUsers} active user${summary.activeUsers > 1 ? 's' : ''} · ${(summary.totalCo2g / 1000).toFixed(1)} kg CO₂`,
+        message: intl.formatMessage(
+          {
+            defaultMessage:
+              '{events, plural, one {# call tracked} other {# calls tracked}} · {cost} · {users, plural, one {# active user} other {# active users}} · {co2} kg CO₂',
+            description: 'Neutral dashboard activity summary shown in the alert ticker',
+          },
+          {
+            events: summary.eventCount,
+            cost: intl.formatNumber(summary.totalCostUsd, { style: 'currency', currency: 'USD' }),
+            users: summary.activeUsers,
+            co2: intl.formatNumber(summary.totalCo2g / 1000, { maximumFractionDigits: 1 }),
+          },
+        ),
         href: '/insights',
       });
     }
 
     return out;
-  }, [risk, summary, account]);
+  }, [risk, summary, account, intl]);
 
   const [index, setIndex] = useState(0);
   const [hovered, setHovered] = useState(false); // transient pause while pointer is over
@@ -174,7 +219,9 @@ export function AlertTicker() {
           className="text-9px font-bold tracking-widest hidden lg:inline"
           style={{ color: 'var(--brutalist-muted)' }}
         >
-          {allClear ? 'ALL CLEAR' : 'ALERTS'}
+          {allClear
+            ? intl.formatMessage({ defaultMessage: 'ALL CLEAR', description: 'Dashboard alert ticker status' })
+            : intl.formatMessage({ defaultMessage: 'ALERTS', description: 'Dashboard alert ticker label' })}
         </span>
       </div>
 
@@ -211,8 +258,16 @@ export function AlertTicker() {
           <>
             <button
               onClick={togglePause}
-              aria-label={manualPaused ? 'Play alerts' : 'Pause alerts'}
-              title={manualPaused ? 'Play' : 'Pause'}
+              aria-label={
+                manualPaused
+                  ? intl.formatMessage({ defaultMessage: 'Play alerts' })
+                  : intl.formatMessage({ defaultMessage: 'Pause alerts' })
+              }
+              title={
+                manualPaused
+                  ? intl.formatMessage({ defaultMessage: 'Play' })
+                  : intl.formatMessage({ defaultMessage: 'Pause' })
+              }
               className="flex items-center justify-center h-6 w-6"
               style={{
                 background: 'transparent',
@@ -224,7 +279,7 @@ export function AlertTicker() {
             </button>
             <button
               onClick={() => go(-1)}
-              aria-label="Previous alert"
+              aria-label={intl.formatMessage({ defaultMessage: 'Previous alert' })}
               className="flex items-center justify-center h-6 w-6"
               style={{ background: 'transparent', border: 'none', color: 'var(--brutalist-muted)' }}
             >
@@ -235,7 +290,7 @@ export function AlertTicker() {
                 <button
                   key={a.id}
                   onClick={() => setIndex(i)}
-                  aria-label={`Alert ${i + 1}`}
+                  aria-label={intl.formatMessage({ defaultMessage: 'Alert {number}' }, { number: i + 1 })}
                   className="h-1.5 w-1.5"
                   style={{
                     backgroundColor: i === index ? 'var(--brutalist-accent)' : 'var(--brutalist-border)',
@@ -247,7 +302,7 @@ export function AlertTicker() {
             </div>
             <button
               onClick={() => go(1)}
-              aria-label="Next alert"
+              aria-label={intl.formatMessage({ defaultMessage: 'Next alert' })}
               className="flex items-center justify-center h-6 w-6"
               style={{ background: 'transparent', border: 'none', color: 'var(--brutalist-muted)' }}
             >
@@ -257,8 +312,8 @@ export function AlertTicker() {
         )}
         <button
           onClick={() => setDismissed(true)}
-          aria-label="Dismiss alerts"
-          title="Dismiss"
+          aria-label={intl.formatMessage({ defaultMessage: 'Dismiss alerts' })}
+          title={intl.formatMessage({ defaultMessage: 'Dismiss' })}
           className="flex items-center justify-center h-6 w-6"
           style={{ background: 'transparent', border: 'none', color: 'var(--brutalist-muted)' }}
         >

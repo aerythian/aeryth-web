@@ -5,8 +5,11 @@ import { authStore } from '@/app/auth/auth-store';
 import { ApiError } from '@/app/api/client';
 import { useRegister } from '@/app/hooks/use-auth';
 import { AuthBackdrop, AuthEye } from './auth-backdrop';
+import { useIntl } from 'react-intl';
+import { LocaleToggle } from '@/app/i18n/locale-toggle';
 
 export function RegisterPage() {
+  const intl = useIntl();
   const register = useRegister();
   const [form, setForm] = useState({
     organizationName: '',
@@ -20,9 +23,13 @@ export function RegisterPage() {
 
   useEffect(() => {
     if (register.error) {
-      setError(register.error instanceof ApiError ? register.error.message : 'An error occurred during registration');
+      setError(
+        register.error instanceof ApiError
+          ? register.error.message
+          : intl.formatMessage({ defaultMessage: 'An error occurred during registration' }),
+      );
     }
-  }, [register.error]);
+  }, [register.error, intl]);
 
   if (authStore.isAuthenticated()) {
     return <Navigate to="/" replace />;
@@ -43,6 +50,9 @@ export function RegisterPage() {
       style={{ backgroundColor: colors.grid }}
     >
       <AuthBackdrop />
+      <div className="absolute right-4 top-4 z-20">
+        <LocaleToggle />
+      </div>
       <Card className="relative z-10 w-full max-w-md">
         <AuthEye />
         <div
@@ -56,17 +66,17 @@ export function RegisterPage() {
             </span>
           </div>
           <span className="text-xs font-bold tracking-widest" style={{ color: colors.muted }}>
-            [ REGISTER ]
+            {intl.formatMessage({ defaultMessage: '[ REGISTER ]' })}
           </span>
         </div>
 
         <div className="p-6 space-y-6">
           <div>
             <h1 className="text-2xl font-bold tracking-tight" style={{ color: colors.fg }}>
-              New Operator
+              {intl.formatMessage({ defaultMessage: 'New Operator' })}
             </h1>
             <p className="text-xs tracking-widest mt-2" style={{ color: colors.muted }}>
-              Create your account to get started
+              {intl.formatMessage({ defaultMessage: 'Create your account to get started' })}
             </p>
           </div>
 
@@ -82,7 +92,7 @@ export function RegisterPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <Input
               id="organizationName"
-              label="Organization name"
+              label={intl.formatMessage({ defaultMessage: 'Organization name' })}
               value={form.organizationName}
               onChange={set('organizationName')}
               required
@@ -91,7 +101,7 @@ export function RegisterPage() {
             />
             <Input
               id="organizationIdentifier"
-              label="Organization identifier"
+              label={intl.formatMessage({ defaultMessage: 'Organization identifier' })}
               value={form.organizationIdentifier}
               onChange={set('organizationIdentifier')}
               required
@@ -103,7 +113,7 @@ export function RegisterPage() {
             <div className="grid grid-cols-2 gap-4">
               <Input
                 id="firstName"
-                label="First name"
+                label={intl.formatMessage({ defaultMessage: 'First name' })}
                 value={form.firstName}
                 onChange={set('firstName')}
                 required
@@ -111,7 +121,7 @@ export function RegisterPage() {
               />
               <Input
                 id="lastName"
-                label="Last name"
+                label={intl.formatMessage({ defaultMessage: 'Last name' })}
                 value={form.lastName}
                 onChange={set('lastName')}
                 required
@@ -120,7 +130,7 @@ export function RegisterPage() {
             </div>
             <Input
               id="email"
-              label="Email"
+              label={intl.formatMessage({ defaultMessage: 'Email' })}
               type="email"
               value={form.email}
               onChange={set('email')}
@@ -130,7 +140,7 @@ export function RegisterPage() {
             />
             <Input
               id="password"
-              label="Password"
+              label={intl.formatMessage({ defaultMessage: 'Password' })}
               type="password"
               value={form.password}
               onChange={set('password')}
@@ -140,15 +150,17 @@ export function RegisterPage() {
               placeholder="••••••••"
             />
             <Button type="submit" size="lg" disabled={register.isPending}>
-              {register.isPending ? 'CREATING...' : 'CREATE ACCOUNT ▸'}
+              {register.isPending
+                ? intl.formatMessage({ defaultMessage: 'CREATING...' })
+                : intl.formatMessage({ defaultMessage: 'CREATE ACCOUNT ▸' })}
             </Button>
           </form>
 
           <div className="pt-4 border-t" style={{ borderColor: colors.border }}>
             <p className="text-center text-xs tracking-widest" style={{ color: colors.muted }}>
-              Have an account?{' '}
+              {intl.formatMessage({ defaultMessage: 'Have an account?' })}{' '}
               <Link to="/login" style={{ color: colors.accent }}>
-                Sign in
+                {intl.formatMessage({ defaultMessage: 'Sign in' })}
               </Link>
             </p>
           </div>

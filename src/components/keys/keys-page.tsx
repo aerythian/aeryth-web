@@ -3,6 +3,7 @@ import { Key, Plus, Copy, Check, Trash2, Sparkles, ShieldCheck, AlertTriangle, E
 import { useApiKeys, useProvisionKey, useAddKey, useRevokeKey } from '@/app/hooks/use-keys';
 import type { ApiKeyView, ProvisionedKey } from '@/app/api/keys';
 import { Card, Button, Input } from '@/ui-elements';
+import { useIntl } from 'react-intl';
 
 const grid = {
   backgroundColor: 'var(--brutalist-grid)',
@@ -32,6 +33,7 @@ function ErrorLine({ message }: { message: string }) {
 }
 
 export function KeysPage() {
+  const intl = useIntl();
   const { data: keys, isLoading } = useApiKeys();
   const provision = useProvisionKey();
   const addKey = useAddKey();
@@ -92,11 +94,13 @@ export function KeysPage() {
         <div className="flex items-center gap-3">
           <Key className="h-7 w-7" style={{ color: 'var(--brutalist-accent)' }} />
           <h1 className="text-3xl font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
-            API Keys
+            {intl.formatMessage({ defaultMessage: 'API Keys' })}
           </h1>
         </div>
         <p className="text-xs tracking-widest mt-2" style={{ color: 'var(--brutalist-muted)' }}>
-          Provision managed keys or register your own — bound to your account
+          {intl.formatMessage({
+            defaultMessage: 'Provision managed keys or register your own — bound to your account',
+          })}
         </p>
       </div>
 
@@ -106,11 +110,11 @@ export function KeysPage() {
           <div className="flex items-center gap-2 mb-3">
             <ShieldCheck className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
             <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-              KEY CREATED — COPY IT NOW
+              {intl.formatMessage({ defaultMessage: 'KEY CREATED — COPY IT NOW' })}
             </h2>
           </div>
           <p className="text-9px tracking-widest mb-4" style={{ color: 'var(--brutalist-muted)' }}>
-            This secret is shown once and cannot be retrieved again.
+            {intl.formatMessage({ defaultMessage: 'This secret is shown once and cannot be retrieved again.' })}
           </p>
           <div className="flex items-stretch gap-2">
             <code
@@ -122,13 +126,23 @@ export function KeysPage() {
             <button
               type="button"
               onClick={() => setShowSecret((v) => !v)}
-              aria-label={showSecret ? 'Hide key' : 'Show key'}
-              title={showSecret ? 'Hide key' : 'Show key'}
+              aria-label={
+                showSecret
+                  ? intl.formatMessage({ defaultMessage: 'Hide key' })
+                  : intl.formatMessage({ defaultMessage: 'Show key' })
+              }
+              title={
+                showSecret
+                  ? intl.formatMessage({ defaultMessage: 'Hide key' })
+                  : intl.formatMessage({ defaultMessage: 'Show key' })
+              }
               className="px-4 border-2 text-xs font-bold tracking-widest flex items-center gap-2"
               style={fieldStyle}
             >
               {showSecret ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              {showSecret ? 'HIDE' : 'SHOW'}
+              {showSecret
+                ? intl.formatMessage({ defaultMessage: 'HIDE' })
+                : intl.formatMessage({ defaultMessage: 'SHOW' })}
             </button>
             <button
               type="button"
@@ -137,7 +151,9 @@ export function KeysPage() {
               style={accentBtn}
             >
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-              {copied ? 'COPIED' : 'COPY'}
+              {copied
+                ? intl.formatMessage({ defaultMessage: 'COPIED' })
+                : intl.formatMessage({ defaultMessage: 'COPY' })}
             </button>
           </div>
           <button
@@ -145,7 +161,7 @@ export function KeysPage() {
             className="mt-4 text-9px font-bold tracking-widest"
             style={{ color: 'var(--brutalist-muted)' }}
           >
-            ▸ DISMISS (I'VE SAVED IT)
+            {intl.formatMessage({ defaultMessage: "▸ DISMISS (I'VE SAVED IT)" })}
           </button>
         </Card>
       )}
@@ -157,21 +173,21 @@ export function KeysPage() {
           <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
             <Sparkles className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
             <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-              GENERATE OPENROUTER KEY
+              {intl.formatMessage({ defaultMessage: 'GENERATE OPENROUTER KEY' })}
             </h2>
           </div>
           <form onSubmit={handleProvision} className="p-5 space-y-4">
             <p className="text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-              Mints a managed OpenRouter key, tracked against your usage.
+              {intl.formatMessage({ defaultMessage: 'Mints a managed OpenRouter key, tracked against your usage.' })}
             </p>
             <Input
-              label="Label (optional)"
-              placeholder="OpenRouter — laptop"
+              label={intl.formatMessage({ defaultMessage: 'Label (optional)' })}
+              placeholder={intl.formatMessage({ defaultMessage: 'OpenRouter — laptop' })}
               value={provName}
               onChange={(e) => setProvName(e.target.value)}
             />
             <Input
-              label="Monthly limit USD (optional)"
+              label={intl.formatMessage({ defaultMessage: 'Monthly limit USD (optional)' })}
               type="number"
               min={0}
               step="0.01"
@@ -182,7 +198,9 @@ export function KeysPage() {
             {provision.isError && <ErrorLine message={(provision.error as Error).message} />}
             <Button type="submit" variant="accent" size="lg" disabled={provision.isPending}>
               <Sparkles className="h-4 w-4" />
-              {provision.isPending ? 'GENERATING...' : 'GENERATE KEY ▸'}
+              {provision.isPending
+                ? intl.formatMessage({ defaultMessage: 'GENERATING...' })
+                : intl.formatMessage({ defaultMessage: 'GENERATE KEY ▸' })}
             </Button>
           </form>
         </Card>
@@ -192,31 +210,33 @@ export function KeysPage() {
           <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
             <Plus className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
             <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-              BRING YOUR OWN KEY
+              {intl.formatMessage({ defaultMessage: 'BRING YOUR OWN KEY' })}
             </h2>
           </div>
           <form onSubmit={handleAddKey} className="p-5 space-y-4">
             <p className="text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-              Register an existing provider key. Stored encrypted, never shown again.
+              {intl.formatMessage({
+                defaultMessage: 'Register an existing provider key. Stored encrypted, never shown again.',
+              })}
             </p>
             <div className="grid grid-cols-2 gap-4">
               <Input
-                label="Provider"
+                label={intl.formatMessage({ defaultMessage: 'Provider' })}
                 required
                 placeholder="anthropic"
                 value={byokProvider}
                 onChange={(e) => setByokProvider(e.target.value)}
               />
               <Input
-                label="Label"
+                label={intl.formatMessage({ defaultMessage: 'Label' })}
                 required
-                placeholder="Anthropic — personal"
+                placeholder={intl.formatMessage({ defaultMessage: 'Anthropic — personal' })}
                 value={byokName}
                 onChange={(e) => setByokName(e.target.value)}
               />
             </div>
             <Input
-              label="API Key Secret"
+              label={intl.formatMessage({ defaultMessage: 'API Key Secret' })}
               required
               type="password"
               minLength={8}
@@ -225,7 +245,7 @@ export function KeysPage() {
               onChange={(e) => setByokSecret(e.target.value)}
             />
             <Input
-              label="Monthly limit USD (optional)"
+              label={intl.formatMessage({ defaultMessage: 'Monthly limit USD (optional)' })}
               type="number"
               min={0}
               step="0.01"
@@ -236,7 +256,9 @@ export function KeysPage() {
             {addKey.isError && <ErrorLine message={(addKey.error as Error).message} />}
             <Button type="submit" variant="accent" size="lg" disabled={addKey.isPending}>
               <Plus className="h-4 w-4" />
-              {addKey.isPending ? 'ADDING...' : 'ADD KEY ▸'}
+              {addKey.isPending
+                ? intl.formatMessage({ defaultMessage: 'ADDING...' })
+                : intl.formatMessage({ defaultMessage: 'ADD KEY ▸' })}
             </Button>
           </form>
         </Card>
@@ -246,7 +268,9 @@ export function KeysPage() {
       <Card>
         <div className="p-5 border-b-2" style={grid}>
           <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-            YOUR KEYS {keys ? `[ ${keys.length} ]` : ''}
+            {keys
+              ? intl.formatMessage({ defaultMessage: 'YOUR KEYS [ {count} ]' }, { count: keys.length })
+              : intl.formatMessage({ defaultMessage: 'YOUR KEYS' })}
           </h2>
         </div>
         {isLoading ? (
@@ -258,7 +282,7 @@ export function KeysPage() {
         ) : !keys || keys.length === 0 ? (
           <div className="p-10 text-center">
             <p className="text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-              NO KEYS YET — GENERATE OR ADD ONE ABOVE
+              {intl.formatMessage({ defaultMessage: 'NO KEYS YET — GENERATE OR ADD ONE ABOVE' })}
             </p>
           </div>
         ) : (
@@ -266,7 +290,15 @@ export function KeysPage() {
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr style={{ backgroundColor: 'var(--brutalist-grid)' }}>
-                  {['Name', 'Provider', 'Source', 'Limit', 'Status', 'Created', ''].map((h) => (
+                  {[
+                    intl.formatMessage({ defaultMessage: 'Name' }),
+                    intl.formatMessage({ defaultMessage: 'Provider' }),
+                    intl.formatMessage({ defaultMessage: 'Source' }),
+                    intl.formatMessage({ defaultMessage: 'Limit' }),
+                    intl.formatMessage({ defaultMessage: 'Status' }),
+                    intl.formatMessage({ defaultMessage: 'Created' }),
+                    '',
+                  ].map((h) => (
                     <th
                       key={h}
                       style={{
@@ -315,6 +347,7 @@ function KeyRow({
   onRevoke: () => void;
   revoking: boolean;
 }) {
+  const intl = useIntl();
   const isProvisioned = apiKey.source === 'provisioned';
   const cellStyle: React.CSSProperties = {
     padding: '0.75rem 1rem',
@@ -343,31 +376,34 @@ function KeyRow({
                 }
           }
         >
-          {isProvisioned ? 'MANAGED' : 'BYOK'}
+          {isProvisioned ? intl.formatMessage({ defaultMessage: 'MANAGED' }) : 'BYOK'}
         </span>
       </td>
       <td style={{ ...cellStyle, fontFamily: 'monospace' }}>
-        {apiKey.limitUsd ? `$${Number(apiKey.limitUsd).toFixed(2)}` : '—'}
+        {apiKey.limitUsd ? intl.formatNumber(Number(apiKey.limitUsd), { style: 'currency', currency: 'USD' }) : '—'}
       </td>
       <td style={cellStyle}>
         <span className="text-9px font-bold tracking-widest" style={{ color: apiKey.disabled ? '#8b5b5b' : '#3d7d4d' }}>
-          ■ {apiKey.disabled ? 'REVOKED' : 'ACTIVE'}
+          ■{' '}
+          {apiKey.disabled
+            ? intl.formatMessage({ defaultMessage: 'REVOKED' })
+            : intl.formatMessage({ defaultMessage: 'ACTIVE' })}
         </span>
       </td>
       <td style={{ ...cellStyle, color: 'var(--brutalist-muted)', fontSize: '11px' }}>
-        {new Date(apiKey.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+        {intl.formatDate(apiKey.createdAt, { month: 'short', day: 'numeric', year: 'numeric' })}
       </td>
       <td style={{ ...cellStyle, textAlign: 'right' }}>
         {!apiKey.disabled && (
           <button
             onClick={onRevoke}
             disabled={revoking}
-            title="Revoke key"
+            title={intl.formatMessage({ defaultMessage: 'Revoke key' })}
             className="inline-flex items-center gap-1 px-2 py-1 border text-9px font-bold tracking-widest disabled:opacity-50"
             style={{ borderColor: '#8b5b5b', color: '#8b5b5b', backgroundColor: 'transparent' }}
           >
             <Trash2 className="h-3 w-3" />
-            REVOKE
+            {intl.formatMessage({ defaultMessage: 'REVOKE' })}
           </button>
         )}
       </td>

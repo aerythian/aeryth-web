@@ -7,8 +7,10 @@ import { workspaceService, type Workspace } from '@/app/api/workspace';
 import { HierarchyBanner } from '@/components/organization/hierarchy-banner';
 import { Card, Input } from '@/ui-elements';
 import { grid, accentBtn, OK } from '@/ui-elements/brutalist';
+import { useIntl } from 'react-intl';
 
 export function WorkspacesPage() {
+  const intl = useIntl();
   const navigate = useNavigate();
   const { data: workspaces, isLoading } = useWorkspaces();
   const create = useCreateWorkspace();
@@ -31,11 +33,11 @@ export function WorkspacesPage() {
         <div className="flex items-center gap-3">
           <FolderKanban className="h-7 w-7" style={{ color: 'var(--brutalist-accent)' }} />
           <h1 className="text-3xl font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
-            Workspaces
+            {intl.formatMessage({ defaultMessage: 'Workspaces' })}
           </h1>
         </div>
         <p className="text-xs tracking-widest mt-2" style={{ color: 'var(--brutalist-muted)' }}>
-          A workspace is an isolated team inside your organization
+          {intl.formatMessage({ defaultMessage: 'A workspace is an isolated team inside your organization' })}
         </p>
       </div>
 
@@ -47,13 +49,13 @@ export function WorkspacesPage() {
         <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
           <Plus className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
           <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-            NEW WORKSPACE
+            {intl.formatMessage({ defaultMessage: 'NEW WORKSPACE' })}
           </h2>
         </div>
         <form onSubmit={handleCreate} className="p-5 flex flex-col sm:flex-row gap-3 sm:items-end">
           <div className="flex-1">
             <Input
-              label="Name"
+              label={intl.formatMessage({ defaultMessage: 'Name' })}
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
@@ -67,7 +69,9 @@ export function WorkspacesPage() {
             style={accentBtn}
           >
             <Plus className="h-4 w-4" />
-            {create.isPending ? 'CREATING...' : 'CREATE WORKSPACE ▸'}
+            {create.isPending
+              ? intl.formatMessage({ defaultMessage: 'CREATING...' })
+              : intl.formatMessage({ defaultMessage: 'CREATE WORKSPACE ▸' })}
           </button>
         </form>
         {create.isError && (
@@ -87,7 +91,9 @@ export function WorkspacesPage() {
       <Card>
         <div className="p-5 border-b-2" style={grid}>
           <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-            YOUR WORKSPACES {workspaces ? `[ ${workspaces.length} ]` : ''}
+            {workspaces
+              ? intl.formatMessage({ defaultMessage: 'YOUR WORKSPACES [ {count} ]' }, { count: workspaces.length })
+              : intl.formatMessage({ defaultMessage: 'YOUR WORKSPACES' })}
           </h2>
         </div>
 
@@ -101,7 +107,7 @@ export function WorkspacesPage() {
           <div className="p-12 text-center">
             <FolderKanban className="h-10 w-10 mx-auto mb-4" style={{ color: 'var(--brutalist-border)' }} />
             <p className="text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-              NO PROJECTS YET — CREATE ONE ABOVE TO START MONITORING
+              {intl.formatMessage({ defaultMessage: 'NO PROJECTS YET — CREATE ONE ABOVE TO START MONITORING' })}
             </p>
           </div>
         ) : (
@@ -117,6 +123,7 @@ export function WorkspacesPage() {
 }
 
 function WorkspaceRow({ ws, striped }: { ws: Workspace; striped: boolean }) {
+  const intl = useIntl();
   const connected = ws.status === 'connected';
   return (
     <Link
@@ -139,7 +146,13 @@ function WorkspaceRow({ ws, striped }: { ws: Workspace; striped: boolean }) {
           {ws.name}
         </div>
         <div className="text-9px tracking-widest mt-1 font-mono" style={{ color: 'var(--brutalist-muted)' }}>
-          {ws.id} · {ws.keyCount} KEY{ws.keyCount === 1 ? '' : 'S'} · {ws.eventCount.toLocaleString()} EVENTS
+          {intl.formatMessage(
+            {
+              defaultMessage:
+                '{id} · {keys, plural, one {# KEY} other {# KEYS}} · {events, plural, one {# EVENT} other {# EVENTS}}',
+            },
+            { id: ws.id, keys: ws.keyCount, events: ws.eventCount },
+          )}
         </div>
       </div>
       <div

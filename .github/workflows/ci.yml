@@ -39,5 +39,8 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Check translations
+        run: pnpm i18n:verify
+
       - name: Build
         run: pnpm build

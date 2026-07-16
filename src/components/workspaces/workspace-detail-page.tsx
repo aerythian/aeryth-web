@@ -25,8 +25,10 @@ import type { IngestKeyView, MintedIngestKey } from '@/app/api/workspace';
 import { HierarchyBanner } from '@/components/organization/hierarchy-banner';
 import { Button, Card, Input } from '@/ui-elements';
 import { grid, field, accentBtn, DANGER, OK } from '@/ui-elements/brutalist';
+import { useIntl } from 'react-intl';
 
 export function WorkspaceDetailPage() {
+  const intl = useIntl();
   const { id } = useParams() as { id: string };
   const { data: ws, isLoading: wsLoading } = useWorkspace(id);
   const { data: keys, isLoading: keysLoading } = useIngestKeys(id);
@@ -58,14 +60,14 @@ export function WorkspaceDetailPage() {
     return (
       <div className="max-w-3xl mx-auto text-center py-16">
         <h1 className="text-2xl font-bold" style={{ color: 'var(--brutalist-fg)' }}>
-          WORKSPACE NOT FOUND
+          {intl.formatMessage({ defaultMessage: 'WORKSPACE NOT FOUND' })}
         </h1>
         <Link
           to="/workspaces"
           className="inline-block mt-4 text-xs font-bold tracking-widest"
           style={{ color: 'var(--brutalist-accent)' }}
         >
-          ▸ BACK TO WORKSPACES
+          {intl.formatMessage({ defaultMessage: '▸ BACK TO WORKSPACES' })}
         </Link>
       </div>
     );
@@ -84,7 +86,7 @@ export function WorkspaceDetailPage() {
           style={{ color: 'var(--brutalist-muted)' }}
         >
           <ArrowLeft className="h-3 w-3" />
-          WORKSPACES
+          {intl.formatMessage({ defaultMessage: 'WORKSPACES' })}
         </Link>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -132,24 +134,26 @@ export function WorkspaceDetailPage() {
         <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
           <Plus className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
           <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-            CONNECT A MACHINE — GENERATE INGESTION KEY
+            {intl.formatMessage({ defaultMessage: 'CONNECT A MACHINE — GENERATE INGESTION KEY' })}
           </h2>
         </div>
         <form onSubmit={handleGenerate} className="p-5 space-y-4">
           <p className="text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-            The local proxy forwards real LLM traffic. Paste your OpenRouter key (sk-or-…) so calls reach OpenRouter and
-            usage gets attributed. Leave blank to auto-provision one (needs OPENROUTER_PROVISIONING_KEY).
+            {intl.formatMessage({
+              defaultMessage:
+                'The local proxy forwards real LLM traffic. Paste your OpenRouter key (sk-or-…) so calls reach OpenRouter and usage gets attributed. Leave blank to auto-provision one (needs OPENROUTER_PROVISIONING_KEY).',
+            })}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
-              label="Label"
+              label={intl.formatMessage({ defaultMessage: 'Label' })}
               value={label}
               onChange={(e) => setLabel(e.target.value)}
-              placeholder="Laptop — Alice"
+              placeholder={intl.formatMessage({ defaultMessage: 'Laptop — Alice' })}
             />
             <div className="space-y-2">
               <label className="block text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-                Attribute to member (optional)
+                {intl.formatMessage({ defaultMessage: 'Attribute to member (optional)' })}
               </label>
               <select
                 value={memberId}
@@ -157,7 +161,7 @@ export function WorkspaceDetailPage() {
                 className="w-full px-3 py-2 border-2 focus:outline-none"
                 style={field}
               >
-                <option value="">— Unattributed (machine) —</option>
+                <option value="">{intl.formatMessage({ defaultMessage: '— Unattributed (machine) —' })}</option>
                 {(members ?? []).map((m) => (
                   <option key={m.id} value={m.id}>
                     {m.email}
@@ -167,7 +171,7 @@ export function WorkspaceDetailPage() {
             </div>
           </div>
           <Input
-            label="OpenRouter key (optional)"
+            label={intl.formatMessage({ defaultMessage: 'OpenRouter key (optional)' })}
             value={openRouterKey}
             onChange={(e) => setOpenRouterKey(e.target.value)}
             placeholder="sk-or-v1-…"
@@ -185,7 +189,9 @@ export function WorkspaceDetailPage() {
           )}
           <Button type="submit" disabled={createKey.isPending} variant="accent" size="lg" className="flex">
             <Key className="h-4 w-4" />
-            {createKey.isPending ? 'GENERATING...' : 'GENERATE KEY ▸'}
+            {createKey.isPending
+              ? intl.formatMessage({ defaultMessage: 'GENERATING...' })
+              : intl.formatMessage({ defaultMessage: 'GENERATE KEY ▸' })}
           </Button>
         </form>
       </Card>
@@ -194,7 +200,12 @@ export function WorkspaceDetailPage() {
       <Card>
         <div className="p-5 border-b-2" style={grid}>
           <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-            INGESTION KEYS {keys ? `[ ${activeKeys.length} ACTIVE / ${keys.length} TOTAL ]` : ''}
+            {keys
+              ? intl.formatMessage(
+                  { defaultMessage: 'INGESTION KEYS [ {active} ACTIVE / {total} TOTAL ]' },
+                  { active: activeKeys.length, total: keys.length },
+                )
+              : intl.formatMessage({ defaultMessage: 'INGESTION KEYS' })}
           </h2>
         </div>
         {keysLoading ? (
@@ -206,7 +217,7 @@ export function WorkspaceDetailPage() {
         ) : !keys || keys.length === 0 ? (
           <div className="p-10 text-center">
             <p className="text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-              NO KEYS YET — GENERATE ONE TO CONNECT A MACHINE
+              {intl.formatMessage({ defaultMessage: 'NO KEYS YET — GENERATE ONE TO CONNECT A MACHINE' })}
             </p>
           </div>
         ) : (
@@ -214,7 +225,14 @@ export function WorkspaceDetailPage() {
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr style={{ backgroundColor: 'var(--brutalist-grid)' }}>
-                  {['Label', 'Key ID', 'Member', 'Status', 'Created', ''].map((h) => (
+                  {[
+                    intl.formatMessage({ defaultMessage: 'Label' }),
+                    intl.formatMessage({ defaultMessage: 'Key ID' }),
+                    intl.formatMessage({ defaultMessage: 'Member' }),
+                    intl.formatMessage({ defaultMessage: 'Status' }),
+                    intl.formatMessage({ defaultMessage: 'Created' }),
+                    '',
+                  ].map((h) => (
                     <th
                       key={h}
                       style={{
@@ -264,6 +282,7 @@ function MintedKeyPanel({
   onToggle: () => void;
   onDismiss: () => void;
 }) {
+  const intl = useIntl();
   const [copiedCmd, setCopiedCmd] = useState(false);
   const [copiedSecret, setCopiedSecret] = useState(false);
   const [copiedEnv, setCopiedEnv] = useState(false);
@@ -290,11 +309,11 @@ function MintedKeyPanel({
         <div className="flex items-center gap-2 mb-1">
           <ShieldCheck className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
           <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-            KEY CREATED — COPY IT NOW
+            {intl.formatMessage({ defaultMessage: 'KEY CREATED — COPY IT NOW' })}
           </h2>
         </div>
         <p className="text-9px tracking-widest" style={{ color: DANGER }}>
-          ⚠ THE SECRET IS SHOWN ONCE AND CANNOT BE RETRIEVED AGAIN.
+          {intl.formatMessage({ defaultMessage: '⚠ THE SECRET IS SHOWN ONCE AND CANNOT BE RETRIEVED AGAIN.' })}
         </p>
       </div>
 
@@ -303,7 +322,9 @@ function MintedKeyPanel({
         <div className="flex items-center gap-2 mb-2">
           <Terminal className="h-4 w-4" style={{ color: 'var(--brutalist-muted)' }} />
           <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-            CONNECT THIS MACHINE — ROUTES &amp; IDENTIFIES ALL YOUR LLM TRAFFIC (CLAUDE DESKTOP, CLI…)
+            {intl.formatMessage({
+              defaultMessage: 'CONNECT THIS MACHINE — ROUTES & IDENTIFIES ALL YOUR LLM TRAFFIC (CLAUDE DESKTOP, CLI…)',
+            })}
           </span>
         </div>
         <div className="flex items-stretch gap-2">
@@ -320,7 +341,9 @@ function MintedKeyPanel({
             style={accentBtn}
           >
             {copiedEnv ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {copiedEnv ? 'COPIED' : 'COPY'}
+            {copiedEnv
+              ? intl.formatMessage({ defaultMessage: 'COPIED' })
+              : intl.formatMessage({ defaultMessage: 'COPY' })}
           </button>
         </div>
       </div>
@@ -330,7 +353,7 @@ function MintedKeyPanel({
         <div className="flex items-center gap-2 mb-2">
           <Terminal className="h-4 w-4" style={{ color: 'var(--brutalist-muted)' }} />
           <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-            OR — ONE-OFF TEST CALL THROUGH THE PROXY
+            {intl.formatMessage({ defaultMessage: 'OR — ONE-OFF TEST CALL THROUGH THE PROXY' })}
           </span>
         </div>
         <div className="flex items-stretch gap-2">
@@ -347,7 +370,9 @@ function MintedKeyPanel({
             style={field}
           >
             {copiedCmd ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {copiedCmd ? 'COPIED' : 'COPY'}
+            {copiedCmd
+              ? intl.formatMessage({ defaultMessage: 'COPIED' })
+              : intl.formatMessage({ defaultMessage: 'COPY' })}
           </button>
         </div>
       </div>
@@ -355,7 +380,7 @@ function MintedKeyPanel({
       {/* RAW SECRET (fallback) */}
       <div>
         <span className="text-9px font-bold tracking-widest block mb-2" style={{ color: 'var(--brutalist-muted)' }}>
-          OPENROUTER KEY (USED IN THE CALL ABOVE)
+          {intl.formatMessage({ defaultMessage: 'OPENROUTER KEY (USED IN THE CALL ABOVE)' })}
         </span>
         <div className="flex items-stretch gap-2">
           <code
@@ -371,7 +396,9 @@ function MintedKeyPanel({
             style={field}
           >
             {showSecret ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            {showSecret ? 'HIDE' : 'SHOW'}
+            {showSecret
+              ? intl.formatMessage({ defaultMessage: 'HIDE' })
+              : intl.formatMessage({ defaultMessage: 'SHOW' })}
           </button>
           <button
             type="button"
@@ -380,7 +407,9 @@ function MintedKeyPanel({
             style={field}
           >
             {copiedSecret ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {copiedSecret ? 'COPIED' : 'COPY'}
+            {copiedSecret
+              ? intl.formatMessage({ defaultMessage: 'COPIED' })
+              : intl.formatMessage({ defaultMessage: 'COPY' })}
           </button>
         </div>
         <p className="text-9px tracking-widest mt-2 font-mono" style={{ color: 'var(--brutalist-muted)' }}>
@@ -393,7 +422,7 @@ function MintedKeyPanel({
         className="text-9px font-bold tracking-widest"
         style={{ color: 'var(--brutalist-muted)' }}
       >
-        ▸ DISMISS (I&apos;VE SAVED IT)
+        {intl.formatMessage({ defaultMessage: "▸ DISMISS (I'VE SAVED IT)" })}
       </button>
     </Card>
   );
@@ -412,6 +441,7 @@ function KeyRow({
   onRevoke: () => void;
   revoking: boolean;
 }) {
+  const intl = useIntl();
   const revoked = !!k.revokedAt;
   const member = members.find((m) => m.id === k.memberId);
   const cell: React.CSSProperties = {
@@ -427,11 +457,14 @@ function KeyRow({
       <td style={{ ...cell, fontSize: '12px' }}>{member ? member.email : '—'}</td>
       <td style={cell}>
         <span className="text-9px font-bold tracking-widest" style={{ color: revoked ? DANGER : OK }}>
-          ■ {revoked ? 'REVOKED' : 'ACTIVE'}
+          ■{' '}
+          {revoked
+            ? intl.formatMessage({ defaultMessage: 'REVOKED' })
+            : intl.formatMessage({ defaultMessage: 'ACTIVE' })}
         </span>
       </td>
       <td style={{ ...cell, color: 'var(--brutalist-muted)', fontSize: '11px' }}>
-        {new Date(k.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+        {intl.formatDate(k.createdAt, { month: 'short', day: 'numeric', year: 'numeric' })}
       </td>
       <td style={{ ...cell, textAlign: 'right' }}>
         {!revoked && (
@@ -442,7 +475,7 @@ function KeyRow({
             style={{ borderColor: DANGER, color: DANGER, backgroundColor: 'transparent' }}
           >
             <Trash2 className="h-3 w-3" />
-            REVOKE
+            {intl.formatMessage({ defaultMessage: 'REVOKE' })}
           </button>
         )}
       </td>

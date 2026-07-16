@@ -12,6 +12,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { AlertTriangle, CheckCircle2, Info, X, XCircle, type LucideIcon } from 'lucide-react';
 import { cn } from '@/shared/utils/cn';
 import { colors, status } from '../tokens';
+import { useIntl } from 'react-intl';
 
 export type ToastVariant = 'success' | 'error' | 'info' | 'warning';
 
@@ -38,11 +39,11 @@ interface ToastApi {
   dismiss: (id: number) => void;
 }
 
-const VARIANTS: Record<ToastVariant, { color: string; Icon: LucideIcon; label: string }> = {
-  success: { color: status.ok, Icon: CheckCircle2, label: 'SUCCESS' },
-  error: { color: status.danger, Icon: XCircle, label: 'ERROR' },
-  warning: { color: status.warn, Icon: AlertTriangle, label: 'WARNING' },
-  info: { color: colors.accent, Icon: Info, label: 'INFO' },
+const VARIANTS: Record<ToastVariant, { color: string; Icon: LucideIcon }> = {
+  success: { color: status.ok, Icon: CheckCircle2 },
+  error: { color: status.danger, Icon: XCircle },
+  warning: { color: status.warn, Icon: AlertTriangle },
+  info: { color: colors.accent, Icon: Info },
 };
 
 /** Errors linger longer; the rest auto-clear quickly. */
@@ -120,10 +121,11 @@ export function useToast(): ToastApi {
 }
 
 function ToastViewport({ toasts, onDismiss }: { toasts: ToastRecord[]; onDismiss: (id: number) => void }) {
+  const intl = useIntl();
   return (
     <div
       role="region"
-      aria-label="Notifications"
+      aria-label={intl.formatMessage({ defaultMessage: 'Notifications' })}
       className="fixed top-4 right-4 z-[100] flex w-[min(92vw,380px)] flex-col gap-3"
     >
       <AnimatePresence initial={false}>
@@ -136,7 +138,16 @@ function ToastViewport({ toasts, onDismiss }: { toasts: ToastRecord[]; onDismiss
 }
 
 function ToastCard({ toast, onDismiss }: { toast: ToastRecord; onDismiss: (id: number) => void }) {
-  const { color, Icon, label } = VARIANTS[toast.variant];
+  const intl = useIntl();
+  const { color, Icon } = VARIANTS[toast.variant];
+  const label =
+    toast.variant === 'success'
+      ? intl.formatMessage({ defaultMessage: 'SUCCESS' })
+      : toast.variant === 'error'
+        ? intl.formatMessage({ defaultMessage: 'ERROR' })
+        : toast.variant === 'warning'
+          ? intl.formatMessage({ defaultMessage: 'WARNING' })
+          : intl.formatMessage({ defaultMessage: 'INFO' });
   return (
     <motion.div
       layout
@@ -166,7 +177,7 @@ function ToastCard({ toast, onDismiss }: { toast: ToastRecord; onDismiss: (id: n
       <button
         type="button"
         onClick={() => onDismiss(toast.id)}
-        aria-label="Dismiss notification"
+        aria-label={intl.formatMessage({ defaultMessage: 'Dismiss notification' })}
         className={cn('shrink-0 transition-opacity hover:opacity-60')}
         style={{ color: colors.muted }}
       >

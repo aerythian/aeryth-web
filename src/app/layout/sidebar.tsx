@@ -19,24 +19,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
-
-const navigation = [
-  { name: 'Dashboard', href: '/', icon: LayoutDashboard },
-  { name: 'Workspaces', href: '/workspaces', icon: FolderKanban },
-  { name: 'Users', href: '/users', icon: Users },
-  { name: 'Models', href: '/models', icon: Database },
-  { name: 'Prompts', href: '/prompts', icon: MessageSquare },
-  { name: 'Risk', href: '/risk', icon: ShieldAlert },
-  { name: 'Insights', href: '/insights', icon: Sparkles },
-  { name: 'API Keys', href: '/keys', icon: Key },
-  { name: 'Devices', href: '/devices', icon: MonitorCog },
-];
-
-const orgNavigation = [
-  { name: 'Profile', href: '/profile', icon: UserCircle },
-  { name: 'Organization', href: '/organization', icon: Building2 },
-  { name: 'Pricing', href: '/pricing', icon: Zap },
-];
+import { useIntl } from 'react-intl';
 
 /** Regular users only get the dashboard, their API keys and their profile. */
 export const USER_ALLOWED_PATHS = new Set(['/', '/keys', '/profile']);
@@ -65,9 +48,27 @@ function NavLink({ item, pathname, collapsed }: { item: NavItem; pathname: strin
 }
 
 export function Sidebar() {
+  const intl = useIntl();
   const { pathname } = useLocation();
   const { isUser } = useCurrentUser();
   const [collapsed, setCollapsed] = useState(false);
+
+  const navigation = [
+    { name: intl.formatMessage({ defaultMessage: 'Dashboard' }), href: '/', icon: LayoutDashboard },
+    { name: intl.formatMessage({ defaultMessage: 'Workspaces' }), href: '/workspaces', icon: FolderKanban },
+    { name: intl.formatMessage({ defaultMessage: 'Users' }), href: '/users', icon: Users },
+    { name: intl.formatMessage({ defaultMessage: 'Models' }), href: '/models', icon: Database },
+    { name: intl.formatMessage({ defaultMessage: 'Prompts' }), href: '/prompts', icon: MessageSquare },
+    { name: intl.formatMessage({ defaultMessage: 'Risk' }), href: '/risk', icon: ShieldAlert },
+    { name: intl.formatMessage({ defaultMessage: 'Insights' }), href: '/insights', icon: Sparkles },
+    { name: intl.formatMessage({ defaultMessage: 'API Keys' }), href: '/keys', icon: Key },
+    { name: intl.formatMessage({ defaultMessage: 'Devices' }), href: '/devices', icon: MonitorCog },
+  ];
+  const orgNavigation = [
+    { name: intl.formatMessage({ defaultMessage: 'Profile' }), href: '/profile', icon: UserCircle },
+    { name: intl.formatMessage({ defaultMessage: 'Organization' }), href: '/organization', icon: Building2 },
+    { name: intl.formatMessage({ defaultMessage: 'Pricing' }), href: '/pricing', icon: Zap },
+  ];
 
   // Regular users only see Dashboard / API Keys / Profile.
   const navItems = isUser ? navigation.filter((i) => USER_ALLOWED_PATHS.has(i.href)) : navigation;
@@ -132,7 +133,7 @@ export function Sidebar() {
             color: 'var(--brutalist-muted)',
           }}
         >
-          {collapsed ? '•••' : 'ACCOUNT'}
+          {collapsed ? '•••' : intl.formatMessage({ defaultMessage: 'ACCOUNT' })}
         </div>
         {orgItems.map((item) => (
           <NavLink key={item.name} item={item} pathname={pathname} collapsed={collapsed} />
@@ -142,8 +143,16 @@ export function Sidebar() {
       {/* COLLAPSE TOGGLE */}
       <button
         onClick={toggle}
-        title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-        aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        title={
+          collapsed
+            ? intl.formatMessage({ defaultMessage: 'Expand sidebar' })
+            : intl.formatMessage({ defaultMessage: 'Collapse sidebar' })
+        }
+        aria-label={
+          collapsed
+            ? intl.formatMessage({ defaultMessage: 'Expand sidebar' })
+            : intl.formatMessage({ defaultMessage: 'Collapse sidebar' })
+        }
         className="flex items-center justify-center gap-2 p-4 border-t text-9px font-bold tracking-widest transition-colors hover:text-[var(--brutalist-fg)]"
         style={{
           backgroundColor: 'var(--brutalist-grid)',
@@ -156,7 +165,7 @@ export function Sidebar() {
         ) : (
           <>
             <ChevronLeft className="h-4 w-4 shrink-0" />
-            <span className="whitespace-nowrap">COLLAPSE</span>
+            <span className="whitespace-nowrap">{intl.formatMessage({ defaultMessage: 'COLLAPSE' })}</span>
           </>
         )}
       </button>

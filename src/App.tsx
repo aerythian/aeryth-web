@@ -11,6 +11,7 @@ import { ThemeProvider } from './app/theme/theme-provider';
 import { ToastProvider } from './ui-elements';
 import { createQueryClient } from './app/query-client';
 import { router } from './app/routes';
+import { LocaleProvider } from './app/i18n/locale-provider';
 
 /** Root: provider stack (server-state + theme) wrapping the router. */
 // eslint-disable-next-line react-refresh/only-export-components -- entry module: mounts the app, exports nothing
@@ -20,11 +21,13 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <ToastProvider>
-          <RouterProvider router={router} />
-        </ToastProvider>
-      </ThemeProvider>
+      <LocaleProvider>
+        <ThemeProvider>
+          <ToastProvider>
+            <RouterProvider router={router} />
+          </ToastProvider>
+        </ThemeProvider>
+      </LocaleProvider>
     </QueryClientProvider>
   );
 }

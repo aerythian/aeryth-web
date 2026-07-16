@@ -2,6 +2,7 @@ import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recha
 import { Database } from 'lucide-react';
 import { useUserModels } from '@/app/hooks/use-analytics';
 import { useTeamFilter } from './team-filter';
+import { useIntl } from 'react-intl';
 
 const FG = 'var(--brutalist-fg)';
 const MUTED = 'var(--brutalist-muted)';
@@ -11,6 +12,7 @@ const bar = { backgroundColor: 'var(--brutalist-grid)', borderColor: 'var(--brut
 
 /** Personal model breakdown (dashboard, user view) — reuses the per-user models endpoint. */
 export function MyModels() {
+  const intl = useIntl();
   const { userIds } = useTeamFilter();
   const selfId = userIds?.[0] ?? null;
   const { data: models, isLoading } = useUserModels(selfId);
@@ -27,11 +29,11 @@ export function MyModels() {
         <div className="flex items-center gap-2">
           <Database className="h-4 w-4" style={{ color: ACCENT }} />
           <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-            MY MODELS
+            {intl.formatMessage({ defaultMessage: 'MY MODELS' })}
           </h2>
         </div>
         <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-          The models you use, by spend
+          {intl.formatMessage({ defaultMessage: 'The models you use, by spend' })}
         </p>
       </div>
       <div className="p-5">
@@ -39,7 +41,7 @@ export function MyModels() {
           <div className="h-[280px] animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
         ) : data.length === 0 ? (
           <div className="h-[280px] flex items-center justify-center text-xs tracking-widest" style={{ color: MUTED }}>
-            NO MODEL USAGE YET
+            {intl.formatMessage({ defaultMessage: 'NO MODEL USAGE YET' })}
           </div>
         ) : (
           <ResponsiveContainer width="100%" height={Math.max(180, data.length * 36)}>
@@ -50,7 +52,7 @@ export function MyModels() {
                 fontSize={11}
                 tickLine={false}
                 axisLine={false}
-                tickFormatter={(v) => `$${v}`}
+                tickFormatter={(value) => intl.formatNumber(value, { style: 'currency', currency: 'USD' })}
               />
               <YAxis
                 type="category"
@@ -70,8 +72,17 @@ export function MyModels() {
                         {payload[0].payload.label}
                       </div>
                       <div className="font-mono mt-1" style={{ color: ACCENT }}>
-                        ${payload[0].payload.costUsd.toFixed(2)} · {payload[0].payload.count} calls ·{' '}
-                        {payload[0].payload.tokens.toLocaleString()} tok
+                        {intl.formatMessage(
+                          {
+                            defaultMessage:
+                              '{cost} · {calls, plural, one {# call} other {# calls}} · {tokens, plural, one {# token} other {# tokens}}',
+                          },
+                          {
+                            cost: intl.formatNumber(payload[0].payload.costUsd, { style: 'currency', currency: 'USD' }),
+                            calls: payload[0].payload.count,
+                            tokens: payload[0].payload.tokens,
+                          },
+                        )}
                       </div>
                     </div>
                   ) : null

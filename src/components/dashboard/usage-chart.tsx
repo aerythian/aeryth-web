@@ -1,14 +1,16 @@
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useAnalyticsTimeseries } from '@/app/hooks/use-analytics';
 import { useTeamFilter } from '@/components/dashboard/team-filter';
+import { useIntl } from 'react-intl';
 
 export function UsageChart() {
+  const intl = useIntl();
   const { userIds } = useTeamFilter();
   const { data: timeseries, isLoading } = useAnalyticsTimeseries(30, userIds);
 
   const data = (timeseries ?? []).map((point) => ({
     ...point,
-    label: new Date(point.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+    label: intl.formatDate(point.date, { month: 'short', day: 'numeric' }),
   }));
 
   return (
@@ -27,10 +29,10 @@ export function UsageChart() {
         }}
       >
         <h3 className="text-lg font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
-          Usage Trend
+          {intl.formatMessage({ defaultMessage: 'Usage Trend' })}
         </h3>
         <p className="text-xs tracking-widest mt-1" style={{ color: 'var(--brutalist-muted)' }}>
-          Events per day — last 30 days
+          {intl.formatMessage({ defaultMessage: 'Events per day — last 30 days' })}
         </p>
       </div>
 
@@ -41,7 +43,7 @@ export function UsageChart() {
       ) : data.length === 0 ? (
         <div className="p-6 flex items-center justify-center" style={{ minHeight: '300px' }}>
           <p className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-            NO USAGE DATA YET
+            {intl.formatMessage({ defaultMessage: 'NO USAGE DATA YET' })}
           </p>
         </div>
       ) : (
@@ -93,10 +95,19 @@ export function UsageChart() {
                           {point.label}
                         </div>
                         <div style={{ color: 'var(--brutalist-accent)' }} className="font-mono mt-1">
-                          {point.eventCount.toLocaleString()} events
+                          {intl.formatMessage(
+                            { defaultMessage: '{count, plural, one {# event} other {# events}}' },
+                            { count: point.eventCount },
+                          )}
                         </div>
                         <div style={{ color: 'var(--brutalist-muted)' }} className="font-mono mt-1">
-                          ${point.costUsd.toFixed(2)} · {point.tokens.toLocaleString()} tokens
+                          {intl.formatMessage(
+                            { defaultMessage: '{cost} · {tokens, plural, one {# token} other {# tokens}}' },
+                            {
+                              cost: intl.formatNumber(point.costUsd, { style: 'currency', currency: 'USD' }),
+                              tokens: point.tokens,
+                            },
+                          )}
                         </div>
                       </div>
                     );

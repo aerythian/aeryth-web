@@ -29,18 +29,20 @@ import { type Member, type MemberInvitation, type MemberRole, type Workspace } f
 import { PLAN_QUOTAS } from '@/core/plans';
 import { Card, Input } from '@/ui-elements';
 import { grid, field, accentBtn, DANGER, OK } from '@/ui-elements/brutalist';
+import { useIntl, type IntlShape } from 'react-intl';
 
 const ASSIGNABLE_ROLES: MemberRole[] = ['admin', 'member', 'dpo'];
 type Tab = 'members' | 'teams';
 
-function fmtTokens(n: number | null): string {
-  if (n === null) return 'Unlimited';
-  if (n >= 1_000_000_000) return `${n / 1_000_000_000}B`;
-  if (n >= 1_000_000) return `${n / 1_000_000}M`;
-  return n.toLocaleString();
+function roleLabel(intl: IntlShape, role: MemberRole): string {
+  if (role === 'admin') return intl.formatMessage({ defaultMessage: 'ADMIN' });
+  if (role === 'member') return intl.formatMessage({ defaultMessage: 'MEMBER' });
+  if (role === 'owner') return intl.formatMessage({ defaultMessage: 'OWNER' });
+  return 'DPO';
 }
 
 export function OrganizationPage() {
+  const intl = useIntl();
   const { data: account, isLoading: accLoading } = useAccount();
   const { data: members } = useMembers();
   const { data: workspaces } = useWorkspaces();
@@ -54,6 +56,18 @@ export function OrganizationPage() {
   const tokensUsed = summary?.totalTokens ?? 0;
   const tokenPct = quota.quotaTokensMonth ? Math.min(100, (tokensUsed / quota.quotaTokensMonth) * 100) : 0;
   const usersOverLimit = quota.quotaUsers !== null && memberCount > quota.quotaUsers;
+  const planFeatures =
+    plan === 'free'
+      ? intl.formatMessage({ defaultMessage: 'Visibility only' })
+      : plan === 'starter'
+        ? intl.formatMessage({ defaultMessage: '+ Optimization, alerts, export' })
+        : plan === 'business'
+          ? intl.formatMessage({ defaultMessage: '+ Shadow AI, team attribution, chargeback' })
+          : intl.formatMessage({ defaultMessage: '+ DPO console, personal/professional RAG, kill switch' });
+  const formatTokens = (value: number | null) =>
+    value === null
+      ? intl.formatMessage({ defaultMessage: 'Unlimited' })
+      : intl.formatNumber(value, { notation: 'compact', maximumFractionDigits: 1 });
 
   return (
     <div className="max-w-7xl mx-auto space-y-8">
@@ -62,11 +76,13 @@ export function OrganizationPage() {
         <div className="flex items-center gap-3">
           <Building2 className="h-7 w-7" style={{ color: 'var(--brutalist-accent)' }} />
           <h1 className="text-3xl font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
-            Organization
+            {intl.formatMessage({ defaultMessage: 'Organization' })}
           </h1>
         </div>
         <p className="text-xs tracking-widest mt-2" style={{ color: 'var(--brutalist-muted)' }}>
-          Your billing account — manage members &amp; teams. Plan &amp; quota are shared across all teams.
+          {intl.formatMessage({
+            defaultMessage: 'Your billing account — manage members & teams. Plan & quota are shared across all teams.',
+          })}
         </p>
       </div>
 
@@ -78,7 +94,7 @@ export function OrganizationPage() {
           <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
             <Crown className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
             <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-              CURRENT PLAN
+              {intl.formatMessage({ defaultMessage: 'CURRENT PLAN' })}
             </h2>
           </div>
           <div className="p-5 space-y-3">
@@ -93,7 +109,7 @@ export function OrganizationPage() {
                   {plan}
                 </div>
                 <p className="text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-                  {quota.features.toUpperCase()}
+                  {planFeatures.toUpperCase()}
                 </p>
                 <Link
                   to="/pricing"
@@ -101,7 +117,9 @@ export function OrganizationPage() {
                   style={accentBtn}
                 >
                   <ArrowUpRight className="h-4 w-4" />
-                  {plan === 'enterprise' ? 'MANAGE PLAN' : 'UPGRADE PLAN'}
+                  {plan === 'enterprise'
+                    ? intl.formatMessage({ defaultMessage: 'MANAGE PLAN' })
+                    : intl.formatMessage({ defaultMessage: 'UPGRADE PLAN' })}
                 </Link>
               </>
             )}
@@ -109,17 +127,24 @@ export function OrganizationPage() {
         </Card>
 
         <QuotaCard
-          title="USERS"
+          title={intl.formatMessage({ defaultMessage: 'USERS' })}
           value={`${memberCount}${quota.quotaUsers !== null ? ` / ${quota.quotaUsers}` : ''}`}
-          sub={quota.quotaUsers === null ? 'SEAT-BASED' : 'ACROSS ALL TEAMS'}
+          sub={
+            quota.quotaUsers === null
+              ? intl.formatMessage({ defaultMessage: 'SEAT-BASED' })
+              : intl.formatMessage({ defaultMessage: 'ACROSS ALL TEAMS' })
+          }
           pct={quota.quotaUsers ? Math.min(100, (memberCount / quota.quotaUsers) * 100) : 0}
           over={usersOverLimit}
         />
 
         <QuotaCard
-          title="TOKENS / MONTH"
-          value={`${fmtTokens(tokensUsed)}${quota.quotaTokensMonth !== null ? ` / ${fmtTokens(quota.quotaTokensMonth)}` : ''}`}
-          sub={`RETENTION ${quota.retentionDays ?? '—'} DAYS`}
+          title={intl.formatMessage({ defaultMessage: 'TOKENS / MONTH' })}
+          value={`${formatTokens(tokensUsed)}${quota.quotaTokensMonth !== null ? ` / ${formatTokens(quota.quotaTokensMonth)}` : ''}`}
+          sub={intl.formatMessage(
+            { defaultMessage: 'RETENTION {days, plural, one {# DAY} other {# DAYS}}' },
+            { days: quota.retentionDays ?? 0 },
+          )}
           pct={tokenPct}
           over={false}
         />
@@ -132,10 +157,10 @@ export function OrganizationPage() {
         >
           <div className="flex items-center gap-2 text-xs font-bold tracking-widest" style={{ color: DANGER }}>
             <AlertTriangle className="h-4 w-4" />
-            USER LIMIT REACHED — UPGRADE TO ADD SEATS.
+            {intl.formatMessage({ defaultMessage: 'USER LIMIT REACHED — UPGRADE TO ADD SEATS.' })}
           </div>
           <Link to="/pricing" className="px-4 py-2 text-9px font-bold tracking-widest border-2" style={accentBtn}>
-            UPGRADE ▸
+            {intl.formatMessage({ defaultMessage: 'UPGRADE ▸' })}
           </Link>
         </div>
       )}
@@ -144,8 +169,18 @@ export function OrganizationPage() {
       <div className="flex gap-0 border-b-2" style={{ borderColor: 'var(--brutalist-border)' }}>
         {(
           [
-            { id: 'members', label: 'MEMBERS', icon: Users, count: memberCount },
-            { id: 'teams', label: 'TEAMS', icon: FolderKanban, count: workspaces?.length ?? 0 },
+            {
+              id: 'members',
+              label: intl.formatMessage({ defaultMessage: 'MEMBERS' }),
+              icon: Users,
+              count: memberCount,
+            },
+            {
+              id: 'teams',
+              label: intl.formatMessage({ defaultMessage: 'TEAMS' }),
+              icon: FolderKanban,
+              count: workspaces?.length ?? 0,
+            },
           ] as const
         ).map((t) => {
           const active = tab === t.id;
@@ -192,6 +227,7 @@ function MembersTab({
   workspaces: Workspace[];
   quotaReached: boolean;
 }) {
+  const intl = useIntl();
   const invite = useInviteMember();
   const removeMember = useRemoveMember();
   const setRole = useSetMemberRole();
@@ -217,13 +253,13 @@ function MembersTab({
         <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
           <UserPlus className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
           <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-            ADD MEMBER TO ORGANIZATION
+            {intl.formatMessage({ defaultMessage: 'ADD MEMBER TO ORGANIZATION' })}
           </h2>
         </div>
         <form onSubmit={handleAdd} className="p-5 flex flex-col sm:flex-row gap-3 sm:items-end">
           <div className="flex-1">
             <Input
-              label="Email"
+              label={intl.formatMessage({ defaultMessage: 'Email' })}
               type="email"
               required
               value={email}
@@ -233,7 +269,7 @@ function MembersTab({
           </div>
           <div className="space-y-2 sm:w-44">
             <label className="block text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-              Role
+              {intl.formatMessage({ defaultMessage: 'Role' })}
             </label>
             <select
               value={role}
@@ -243,7 +279,7 @@ function MembersTab({
             >
               {ASSIGNABLE_ROLES.map((r) => (
                 <option key={r} value={r}>
-                  {r.toUpperCase()}
+                  {roleLabel(intl, r)}
                 </option>
               ))}
             </select>
@@ -251,17 +287,27 @@ function MembersTab({
           <button
             type="submit"
             disabled={invite.isPending || quotaReached}
-            title={quotaReached ? 'User limit reached — upgrade to add seats' : undefined}
+            title={
+              quotaReached
+                ? intl.formatMessage({ defaultMessage: 'User limit reached — upgrade to add seats' })
+                : undefined
+            }
             className="px-6 py-2 text-xs font-bold tracking-widest border-2 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             style={accentBtn}
           >
             <Plus className="h-4 w-4" />
-            {invite.isPending ? 'ADDING...' : 'ADD MEMBER ▸'}
+            {invite.isPending
+              ? intl.formatMessage({ defaultMessage: 'ADDING...' })
+              : intl.formatMessage({ defaultMessage: 'ADD MEMBER ▸' })}
           </button>
         </form>
         {quotaReached && (
           <div className="px-5 pb-5">
-            <ErrorLine message="User limit reached for this plan — upgrade to add more seats" />
+            <ErrorLine
+              message={intl.formatMessage({
+                defaultMessage: 'User limit reached for this plan — upgrade to add more seats',
+              })}
+            />
           </div>
         )}
         {invite.isError && (
@@ -271,7 +317,9 @@ function MembersTab({
         )}
         {invitation && <InvitationLink invitation={invitation} />}
         <p className="px-5 pb-5 text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-          Invitations are pending until accepted. Accepted members start with no team.
+          {intl.formatMessage({
+            defaultMessage: 'Invitations are pending until accepted. Accepted members start with no team.',
+          })}
         </p>
       </Card>
 
@@ -280,7 +328,7 @@ function MembersTab({
         <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
           <Users className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
           <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-            DIRECTORY [ {members.length} ]
+            {intl.formatMessage({ defaultMessage: 'DIRECTORY [ {count} ]' }, { count: members.length })}
           </h2>
         </div>
         {members.length === 0 ? (
@@ -288,7 +336,7 @@ function MembersTab({
             className="p-10 text-center text-xs font-bold tracking-widest"
             style={{ color: 'var(--brutalist-muted)' }}
           >
-            NO MEMBERS YET
+            {intl.formatMessage({ defaultMessage: 'NO MEMBERS YET' })}
           </div>
         ) : (
           <MemberTable
@@ -305,6 +353,7 @@ function MembersTab({
 }
 
 function InvitationLink({ invitation }: { invitation: MemberInvitation }) {
+  const intl = useIntl();
   const [copied, setCopied] = useState(false);
   const invitationUrl = `${window.location.origin}/accept-invitation?token=${encodeURIComponent(invitation.acceptanceToken)}`;
 
@@ -319,16 +368,22 @@ function InvitationLink({ invitation }: { invitation: MemberInvitation }) {
       style={{ borderColor: 'var(--brutalist-accent)', backgroundColor: 'var(--brutalist-grid)' }}
     >
       <p className="text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-        INVITATION READY FOR {invitation.email.toUpperCase()}
+        {intl.formatMessage(
+          { defaultMessage: 'INVITATION READY FOR {email}' },
+          { email: invitation.email.toUpperCase() },
+        )}
       </p>
       <p className="text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-        Share this one-time link through an approved channel. EXPIRES {new Date(invitation.expiresAt).toLocaleString()}.
+        {intl.formatMessage(
+          { defaultMessage: 'Share this one-time link through an approved channel. EXPIRES {expires}.' },
+          { expires: intl.formatDate(invitation.expiresAt, { dateStyle: 'medium', timeStyle: 'short' }) },
+        )}
       </p>
       <div className="flex gap-2">
         <input
           value={invitationUrl}
           readOnly
-          aria-label="Invitation link"
+          aria-label={intl.formatMessage({ defaultMessage: 'Invitation link' })}
           className="min-w-0 flex-1 px-3 py-2 border-2 text-xs font-mono focus:outline-none"
           style={field}
         />
@@ -337,15 +392,15 @@ function InvitationLink({ invitation }: { invitation: MemberInvitation }) {
           onClick={() => void copy()}
           className="shrink-0 px-3 py-2 border-2"
           style={accentBtn}
-          title="Copy invitation link"
-          aria-label="Copy invitation link"
+          title={intl.formatMessage({ defaultMessage: 'Copy invitation link' })}
+          aria-label={intl.formatMessage({ defaultMessage: 'Copy invitation link' })}
         >
           <Copy className="h-4 w-4" />
         </button>
       </div>
       {copied && (
         <p className="text-9px font-bold tracking-widest" style={{ color: OK }}>
-          INVITATION LINK COPIED
+          {intl.formatMessage({ defaultMessage: 'INVITATION LINK COPIED' })}
         </p>
       )}
     </div>
@@ -355,6 +410,7 @@ function InvitationLink({ invitation }: { invitation: MemberInvitation }) {
 /* ============================= TEAMS TAB ============================= */
 
 function TeamsTab({ members, workspaces }: { members: Member[]; workspaces: Workspace[] }) {
+  const intl = useIntl();
   const createWorkspace = useCreateWorkspace();
   const deleteWorkspace = useDeleteWorkspace();
   const moveMember = useMoveMember();
@@ -383,17 +439,17 @@ function TeamsTab({ members, workspaces }: { members: Member[]; workspaces: Work
         <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
           <Plus className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
           <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-            NEW TEAM
+            {intl.formatMessage({ defaultMessage: 'NEW TEAM' })}
           </h2>
         </div>
         <form onSubmit={handleCreateTeam} className="p-5 flex flex-col sm:flex-row gap-3 sm:items-end">
           <div className="flex-1">
             <Input
-              label="Team name"
+              label={intl.formatMessage({ defaultMessage: 'Team name' })}
               value={teamName}
               onChange={(e) => setTeamName(e.target.value)}
               required
-              placeholder="Data / Engineering / Finance…"
+              placeholder={intl.formatMessage({ defaultMessage: 'Data / Engineering / Finance…' })}
             />
           </div>
           <button
@@ -403,7 +459,9 @@ function TeamsTab({ members, workspaces }: { members: Member[]; workspaces: Work
             style={accentBtn}
           >
             <Plus className="h-4 w-4" />
-            {createWorkspace.isPending ? 'CREATING...' : 'CREATE TEAM ▸'}
+            {createWorkspace.isPending
+              ? intl.formatMessage({ defaultMessage: 'CREATING...' })
+              : intl.formatMessage({ defaultMessage: 'CREATE TEAM ▸' })}
           </button>
         </form>
       </Card>
@@ -412,7 +470,7 @@ function TeamsTab({ members, workspaces }: { members: Member[]; workspaces: Work
         <Card className="p-10 text-center">
           <FolderKanban className="h-8 w-8 mx-auto mb-3" style={{ color: 'var(--brutalist-border)' }} />
           <p className="text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-            NO TEAMS YET — CREATE ONE ABOVE
+            {intl.formatMessage({ defaultMessage: 'NO TEAMS YET — CREATE ONE ABOVE' })}
           </p>
         </Card>
       ) : (
@@ -430,8 +488,20 @@ function TeamsTab({ members, workspaces }: { members: Member[]; workspaces: Work
             onDeleteTeam={() => {
               const n = (byTeam.get(ws.id) ?? []).length;
               const warn =
-                n > 0 ? `\n\n${n} member${n > 1 ? 's' : ''} and all ingestion keys of this team will be deleted.` : '';
-              if (window.confirm(`Delete team "${ws.name}"?${warn}\n\nThis cannot be undone.`))
+                n > 0
+                  ? `\n\n${intl.formatMessage(
+                      {
+                        defaultMessage:
+                          '{count, plural, one {# member} other {# members}} and all ingestion keys of this team will be deleted.',
+                      },
+                      { count: n },
+                    )}`
+                  : '';
+              if (
+                window.confirm(
+                  `${intl.formatMessage({ defaultMessage: 'Delete team "{name}"?' }, { name: ws.name })}${warn}\n\n${intl.formatMessage({ defaultMessage: 'This cannot be undone.' })}`,
+                )
+              )
                 deleteWorkspace.mutate(ws.id);
             }}
             deleteError={
@@ -470,6 +540,7 @@ function TeamCard({
   deleteError: string | null;
   deleting: boolean;
 }) {
+  const intl = useIntl();
   const [pick, setPick] = useState('');
 
   const assign = (e: FormEvent) => {
@@ -499,17 +570,17 @@ function TeamCard({
             className="text-9px font-bold tracking-widest"
             style={{ color: 'var(--brutalist-accent)', borderBottom: 'none', backgroundColor: 'transparent' }}
           >
-            CONNECT DEVICES ▸
+            {intl.formatMessage({ defaultMessage: 'CONNECT DEVICES ▸' })}
           </Link>
           <button
             onClick={onDeleteTeam}
             disabled={deleting}
-            title="Delete team"
+            title={intl.formatMessage({ defaultMessage: 'Delete team' })}
             className="inline-flex items-center gap-1 px-2 py-1 border text-9px font-bold tracking-widest disabled:opacity-50"
             style={{ borderColor: DANGER, color: DANGER, backgroundColor: 'transparent' }}
           >
             <Trash2 className="h-3 w-3" />
-            {deleting ? '...' : 'DELETE TEAM'}
+            {deleting ? '...' : intl.formatMessage({ defaultMessage: 'DELETE TEAM' })}
           </button>
         </div>
       </div>
@@ -531,7 +602,7 @@ function TeamCard({
         style={{ borderColor: 'var(--brutalist-border)' }}
       >
         <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-          ADD EXISTING MEMBER
+          {intl.formatMessage({ defaultMessage: 'ADD EXISTING MEMBER' })}
         </span>
         <select
           value={pick}
@@ -539,11 +610,13 @@ function TeamCard({
           className="flex-1 px-3 py-2 border-2 focus:outline-none text-sm"
           style={field}
         >
-          <option value="">— select a member —</option>
+          <option value="">{intl.formatMessage({ defaultMessage: '— select a member —' })}</option>
           {candidates.map((m) => (
             <option key={m.id} value={m.id}>
               {m.email}
-              {m.workspaceId ? ' (reassign)' : ' (no team)'}
+              {m.workspaceId
+                ? intl.formatMessage({ defaultMessage: ' (reassign)' })
+                : intl.formatMessage({ defaultMessage: ' (no team)' })}
             </option>
           ))}
         </select>
@@ -554,20 +627,24 @@ function TeamCard({
           style={accentBtn}
         >
           <Plus className="h-3 w-3" />
-          ASSIGN
+          {intl.formatMessage({ defaultMessage: 'ASSIGN' })}
         </button>
       </form>
 
       {members.length === 0 ? (
         <div className="p-6 text-center text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-          NO MEMBERS IN THIS TEAM YET
+          {intl.formatMessage({ defaultMessage: 'NO MEMBERS IN THIS TEAM YET' })}
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ backgroundColor: 'var(--brutalist-grid)' }}>
-                {['Email', 'Role', ''].map((h) => (
+                {[
+                  intl.formatMessage({ defaultMessage: 'Email' }),
+                  intl.formatMessage({ defaultMessage: 'Role' }),
+                  '',
+                ].map((h) => (
                   <th
                     key={h}
                     style={{
@@ -609,7 +686,7 @@ function TeamCard({
                       >
                         {ASSIGNABLE_ROLES.map((r) => (
                           <option key={r} value={r}>
-                            {r.toUpperCase()}
+                            {roleLabel(intl, r)}
                           </option>
                         ))}
                       </select>
@@ -618,7 +695,7 @@ function TeamCard({
                       <div className="inline-flex gap-2">
                         <button
                           onClick={() => onUnassign(m.id)}
-                          title="Remove from this team (keep in org)"
+                          title={intl.formatMessage({ defaultMessage: 'Remove from this team (keep in org)' })}
                           className="inline-flex items-center gap-1 px-2 py-1 border text-9px font-bold tracking-widest"
                           style={{
                             borderColor: 'var(--brutalist-border)',
@@ -626,16 +703,16 @@ function TeamCard({
                             backgroundColor: 'transparent',
                           }}
                         >
-                          UNASSIGN
+                          {intl.formatMessage({ defaultMessage: 'UNASSIGN' })}
                         </button>
                         <button
                           onClick={() => onRemove(m.id)}
-                          title="Delete member from org"
+                          title={intl.formatMessage({ defaultMessage: 'Delete member from org' })}
                           className="inline-flex items-center gap-1 px-2 py-1 border text-9px font-bold tracking-widest"
                           style={{ borderColor: DANGER, color: DANGER, backgroundColor: 'transparent' }}
                         >
                           <Trash2 className="h-3 w-3" />
-                          REMOVE
+                          {intl.formatMessage({ defaultMessage: 'REMOVE' })}
                         </button>
                       </div>
                     </td>
@@ -716,12 +793,18 @@ function MemberTable({
   onMove: (id: string, workspaceId: string | null) => void;
   onRemove: (id: string) => void;
 }) {
+  const intl = useIntl();
   return (
     <div className="overflow-x-auto">
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
           <tr style={{ backgroundColor: 'var(--brutalist-grid)' }}>
-            {['Email', 'Role', 'Team', ''].map((h) => (
+            {[
+              intl.formatMessage({ defaultMessage: 'Email' }),
+              intl.formatMessage({ defaultMessage: 'Role' }),
+              intl.formatMessage({ defaultMessage: 'Team' }),
+              '',
+            ].map((h) => (
               <th
                 key={h}
                 style={{
@@ -758,7 +841,7 @@ function MemberTable({
                 <td style={cell}>
                   {isOwner ? (
                     <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-accent)' }}>
-                      ★ OWNER
+                      ★ {intl.formatMessage({ defaultMessage: 'OWNER' })}
                     </span>
                   ) : (
                     <select
@@ -769,7 +852,7 @@ function MemberTable({
                     >
                       {ASSIGNABLE_ROLES.map((r) => (
                         <option key={r} value={r}>
-                          {r.toUpperCase()}
+                          {roleLabel(intl, r)}
                         </option>
                       ))}
                     </select>
@@ -787,7 +870,7 @@ function MemberTable({
                       className="px-2 py-1 border text-9px font-bold tracking-widest focus:outline-none"
                       style={field}
                     >
-                      <option value="">— no team —</option>
+                      <option value="">{intl.formatMessage({ defaultMessage: '— no team —' })}</option>
                       {allTeams.map((t) => (
                         <option key={t.id} value={t.id}>
                           {t.name.toUpperCase()}
@@ -804,7 +887,7 @@ function MemberTable({
                       style={{ borderColor: DANGER, color: DANGER, backgroundColor: 'transparent' }}
                     >
                       <Trash2 className="h-3 w-3" />
-                      REMOVE
+                      {intl.formatMessage({ defaultMessage: 'REMOVE' })}
                     </button>
                   )}
                 </td>

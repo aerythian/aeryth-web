@@ -9,6 +9,7 @@ import { TeamFilterProvider, TeamFilterBar } from '@/components/dashboard/team-f
 import { AeryLogo } from '@/ui-elements/common/aery-logo';
 import { Button, useToast } from '@/ui-elements';
 import { useCurrentUser } from '@/app/auth/use-current-user';
+import { useIntl } from 'react-intl';
 
 export function DashboardPage() {
   return (
@@ -19,16 +20,29 @@ export function DashboardPage() {
 }
 
 function DashboardInner() {
+  const intl = useIntl();
   const { isUser, user } = useCurrentUser();
   const firstName = user?.firstName?.trim();
   const toast = useToast();
 
   // DEMO: fire all four variants on mount so they're all visible (remove when done).
   useEffect(() => {
-    toast.success('Workspace created', { description: 'aeryth-demo is ready to ingest events.', duration: Infinity });
-    toast.error('Save failed', { description: '401 Unauthorized — session expired.', duration: Infinity });
-    toast.warning('Approaching quota', { description: '92% of your monthly token limit used.', duration: Infinity });
-    toast.info('New model available', { description: 'gemma-4-31b is now in the catalog.', duration: Infinity });
+    toast.success(intl.formatMessage({ defaultMessage: 'Workspace created' }), {
+      description: intl.formatMessage({ defaultMessage: 'aeryth-demo is ready to ingest events.' }),
+      duration: Infinity,
+    });
+    toast.error(intl.formatMessage({ defaultMessage: 'Save failed' }), {
+      description: intl.formatMessage({ defaultMessage: '401 Unauthorized — session expired.' }),
+      duration: Infinity,
+    });
+    toast.warning(intl.formatMessage({ defaultMessage: 'Approaching quota' }), {
+      description: intl.formatMessage({ defaultMessage: '92% of your monthly token limit used.' }),
+      duration: Infinity,
+    });
+    toast.info(intl.formatMessage({ defaultMessage: 'New model available' }), {
+      description: intl.formatMessage({ defaultMessage: 'gemma-4-31b is now in the catalog.' }),
+      duration: Infinity,
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -46,8 +60,14 @@ function DashboardInner() {
           </h1>
           <p className="text-lg md:text-xl font-light tracking-wide mb-8" style={{ color: 'var(--brutalist-muted)' }}>
             {isUser
-              ? `Your personal AI usage, spend and exposure${firstName ? ` — ${firstName}` : ''}`
-              : 'Monitor and analyze AI usage across your organization'}
+              ? intl.formatMessage(
+                  {
+                    defaultMessage:
+                      'Your personal AI usage, spend and exposure{firstName, select, none {} other { — {firstName}}}',
+                  },
+                  { firstName: firstName ?? 'none' },
+                )
+              : intl.formatMessage({ defaultMessage: 'Monitor and analyze AI usage across your organization' })}
           </p>
           {/* Team filter bar hides itself for regular users. */}
           <TeamFilterBar />
@@ -55,39 +75,51 @@ function DashboardInner() {
           {/* TOAST DEMO — fires a notification in the top-right corner (remove when done). */}
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <span className="text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-              TOAST DEMO
+              {intl.formatMessage({ defaultMessage: 'TOAST DEMO' })}
             </span>
             <Button
               variant="ghost"
               size="sm"
               onClick={() =>
-                toast.success('Workspace created', { description: 'aeryth-demo is ready to ingest events.' })
+                toast.success(intl.formatMessage({ defaultMessage: 'Workspace created' }), {
+                  description: intl.formatMessage({ defaultMessage: 'aeryth-demo is ready to ingest events.' }),
+                })
               }
             >
-              Success
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => toast.error('Save failed', { description: '401 Unauthorized — session expired.' })}
-            >
-              Error
+              {intl.formatMessage({ defaultMessage: 'Success' })}
             </Button>
             <Button
               variant="ghost"
               size="sm"
               onClick={() =>
-                toast.warning('Approaching quota', { description: '92% of your monthly token limit used.' })
+                toast.error(intl.formatMessage({ defaultMessage: 'Save failed' }), {
+                  description: intl.formatMessage({ defaultMessage: '401 Unauthorized — session expired.' }),
+                })
               }
             >
-              Warning
+              {intl.formatMessage({ defaultMessage: 'Error' })}
             </Button>
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => toast.info('New model available', { description: 'gemma-4-31b is now in the catalog.' })}
+              onClick={() =>
+                toast.warning(intl.formatMessage({ defaultMessage: 'Approaching quota' }), {
+                  description: intl.formatMessage({ defaultMessage: '92% of your monthly token limit used.' }),
+                })
+              }
             >
-              Info
+              {intl.formatMessage({ defaultMessage: 'Warning' })}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() =>
+                toast.info(intl.formatMessage({ defaultMessage: 'New model available' }), {
+                  description: intl.formatMessage({ defaultMessage: 'gemma-4-31b is now in the catalog.' }),
+                })
+              }
+            >
+              {intl.formatMessage({ defaultMessage: 'Info' })}
             </Button>
           </div>
         </div>
@@ -103,7 +135,9 @@ function DashboardInner() {
                 style={{ backgroundColor: 'var(--brutalist-bg)', borderColor: 'var(--brutalist-border)' }}
               >
                 <h2 className="text-sm font-bold tracking-widest mb-6" style={{ color: 'var(--brutalist-muted)' }}>
-                  {isUser ? 'MY METRICS' : 'KEY METRICS'}
+                  {isUser
+                    ? intl.formatMessage({ defaultMessage: 'MY METRICS' })
+                    : intl.formatMessage({ defaultMessage: 'KEY METRICS' })}
                 </h2>
                 <KpiCards />
               </div>
@@ -122,7 +156,7 @@ function DashboardInner() {
           {isUser ? (
             <>
               <h2 className="text-3xl font-bold tracking-tight mb-12" style={{ color: 'var(--brutalist-fg)' }}>
-                My Activity
+                {intl.formatMessage({ defaultMessage: 'My Activity' })}
               </h2>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                 <MyModels />
@@ -132,7 +166,7 @@ function DashboardInner() {
           ) : (
             <>
               <h2 className="text-3xl font-bold tracking-tight mb-12" style={{ color: 'var(--brutalist-fg)' }}>
-                Active Users
+                {intl.formatMessage({ defaultMessage: 'Active Users' })}
               </h2>
               <TopUsersTable />
             </>

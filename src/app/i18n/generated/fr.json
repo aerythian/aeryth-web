@@ -1,0 +1,4501 @@
+{
+  "+20FW7Ry": [
+    {
+      "type": 0,
+      "value": "Appareils"
+    }
+  ],
+  "+4q1EZie": [
+    {
+      "type": 0,
+      "value": "AJOUTER UN MEMBRE ▸"
+    }
+  ],
+  "+GOzobnr": [
+    {
+      "type": 0,
+      "value": "CLASSEMENT"
+    }
+  ],
+  "+IkKaOeI": [
+    {
+      "type": 1,
+      "value": "value"
+    },
+    {
+      "type": 0,
+      "value": " g"
+    }
+  ],
+  "+KsOeBt8": [
+    {
+      "type": 0,
+      "value": "SENSIBILITÉ "
+    },
+    {
+      "type": 2,
+      "value": "score",
+      "style": null
+    }
+  ],
+  "+MYniAI/": [
+    {
+      "type": 0,
+      "value": "CATÉGORIES SENSIBLES"
+    }
+  ],
+  "+Qb7ZEXi": [
+    {
+      "type": 0,
+      "value": "PROFIL"
+    }
+  ],
+  "+WV+Cmp3": [
+    {
+      "type": 0,
+      "value": "Copier le lien d'invitation"
+    }
+  ],
+  "+g1bt+6n": [
+    {
+      "type": 0,
+      "value": "Nom de l'espace de travail"
+    }
+  ],
+  "+jN5jVxE": [
+    {
+      "type": 0,
+      "value": "PAS ENCORE DE MEMBRES DE CETTE ÉQUIPE"
+    }
+  ],
+  "+vVZ/G11": [
+    {
+      "type": 0,
+      "value": "Connecter"
+    }
+  ],
+  "/DVi5zUk": [
+    {
+      "type": 0,
+      "value": "Utilisateur inconnu"
+    }
+  ],
+  "/q0o1mpx": [
+    {
+      "type": 0,
+      "value": "Révoquer la clé"
+    }
+  ],
+  "/ywwIDTu": [
+    {
+      "type": 0,
+      "value": "FAIT"
+    }
+  ],
+  "0CNmLd5X": [
+    {
+      "type": 1,
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " fantôme · "
+    },
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " événement"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " événements"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "0gdKTxZh": [
+    {
+      "type": 0,
+      "value": "Note de qualité :"
+    }
+  ],
+  "0kzmy4mf": [
+    {
+      "type": 0,
+      "value": "Données / Ingénierie / Finance..."
+    }
+  ],
+  "0u84DbLn": [
+    {
+      "type": 0,
+      "value": "Conservation des journaux d'activités"
+    }
+  ],
+  "0z7L8aIl": [
+    {
+      "type": 0,
+      "value": "Événements par jour — 30 derniers jours"
+    }
+  ],
+  "0zs5fnTn": [
+    {
+      "type": 0,
+      "value": "UTILISATEUR INVITÉ"
+    }
+  ],
+  "1IydDB5Q": [
+    {
+      "type": 0,
+      "value": "CLASSEMENT DES MODÈLES [ "
+    },
+    {
+      "type": 2,
+      "value": "count",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " ]"
+    }
+  ],
+  "1JgBlsXt": [
+    {
+      "type": 0,
+      "value": "Élargir la barre latérale"
+    }
+  ],
+  "1KyqS22P": [
+    {
+      "type": 0,
+      "value": "ATTRIBUER"
+    }
+  ],
+  "1ZgrhWrH": [
+    {
+      "type": 0,
+      "value": "Rôle"
+    }
+  ],
+  "1alLQm1N": [
+    {
+      "type": 0,
+      "value": "Ambigu"
+    }
+  ],
+  "1et89yxg": [
+    {
+      "type": 0,
+      "value": "CONNECTER LES APPAREILS"
+    }
+  ],
+  "1uCfKA2Q": [
+    {
+      "type": 0,
+      "value": "SUPPRIMER L'ÉQUIPE"
+    }
+  ],
+  "1zNYTmt2": [
+    {
+      "type": 0,
+      "value": "AUCUN UTILISATEUR NE CORRESPOND"
+    }
+  ],
+  "28ZQxZb2": [
+    {
+      "type": 0,
+      "value": "CLÉS D’INGESTION [ "
+    },
+    {
+      "type": 1,
+      "value": "active"
+    },
+    {
+      "type": 0,
+      "value": " ACTIVES / "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " AU TOTAL ]"
+    }
+  ],
+  "291MrwNT": [
+    {
+      "type": 0,
+      "value": "AJOUTER UN MEMBRE EXISTANT"
+    }
+  ],
+  "2QmzhRIB": [
+    {
+      "type": 0,
+      "value": "CONNECTER UNE MACHINE — GÉNÉRER LA CLÉ D'INGESTION"
+    }
+  ],
+  "2iL2XFzH": [
+    {
+      "type": 0,
+      "value": "Sensible"
+    }
+  ],
+  "2lrAJ6Kh": [
+    {
+      "type": 0,
+      "value": "ERREUR INCONNUE"
+    }
+  ],
+  "2n88amxB": [
+    {
+      "type": 0,
+      "value": "+ console DPO, RAG personnel/professionnel, bouton d’arrêt d’urgence"
+    }
+  ],
+  "2n9biMh5": [
+    {
+      "type": 0,
+      "value": "Latence"
+    }
+  ],
+  "2nQ+upOr": [
+    {
+      "type": 0,
+      "value": "Gérer les paramètres et les préférences de votre organisation"
+    }
+  ],
+  "2y8vOD+J": [
+    {
+      "type": 0,
+      "value": "Ce secret ne s’affiche qu’une fois et ne peut pas être récupéré ensuite."
+    }
+  ],
+  "371DelXU": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " jetons"
+    }
+  ],
+  "3Mb+Qi2s": [
+    {
+      "type": 0,
+      "value": "ENREGISTRER L’APPAREIL"
+    }
+  ],
+  "3PCIocPK": [
+    {
+      "type": 0,
+      "value": "RÉDUIRE"
+    }
+  ],
+  "3SVI5pV9": [
+    {
+      "type": 0,
+      "value": "Avertissement"
+    }
+  ],
+  "3U3/HyU8": [
+    {
+      "type": 0,
+      "value": "EMPREINTES DE CLÉS [ "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " ]"
+    }
+  ],
+  "3VI9mt1z": [
+    {
+      "type": 0,
+      "value": "Enregistrer les modifications"
+    }
+  ],
+  "3XvvJ6B9": [
+    {
+      "type": 0,
+      "value": "Lire les alertes"
+    }
+  ],
+  "3a5wL8wo": [
+    {
+      "type": 0,
+      "value": "Actif"
+    }
+  ],
+  "3hkJs6UT": [
+    {
+      "type": 0,
+      "value": "— sélectionner un membre —"
+    }
+  ],
+  "3s/StOxQ": [
+    {
+      "type": 0,
+      "value": "COPIER"
+    }
+  ],
+  "4A2W4rA0": [
+    {
+      "type": 0,
+      "value": "MES OUTILS FANTÔMES ET NON APPROUVÉS"
+    }
+  ],
+  "4C35/5ME": [
+    {
+      "type": 0,
+      "value": "Top 5 des utilisateurs par coût total"
+    }
+  ],
+  "4GJ1QDIZ": [
+    {
+      "type": 0,
+      "value": "PAS DE DONNÉES DE MODÈLE"
+    }
+  ],
+  "4YVZjaI4": [
+    {
+      "type": 0,
+      "value": "Analyse qualité"
+    }
+  ],
+  "4tJqOLtt": [
+    {
+      "type": 0,
+      "value": "Préférences de notification"
+    }
+  ],
+  "52qGy6zb": [
+    {
+      "type": 0,
+      "value": "ACTUEL"
+    }
+  ],
+  "55IJ5DIK": [
+    {
+      "type": 0,
+      "value": "Adresse IP source"
+    }
+  ],
+  "56y4u7/D": [
+    {
+      "type": 0,
+      "value": "Seule l'empreinte SHA-256 est stockée. Ne collez jamais la clé d'API brute."
+    }
+  ],
+  "5FfpzAIw": [
+    {
+      "type": 0,
+      "value": "92% de votre limite mensuelle de jeton utilisée."
+    }
+  ],
+  "5SOtTNkC": [
+    {
+      "type": 2,
+      "value": "requests",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " requêtes · "
+    },
+    {
+      "type": 1,
+      "value": "per1k"
+    },
+    {
+      "type": 0,
+      "value": "/1 000 · "
+    },
+    {
+      "type": 1,
+      "value": "total"
+    },
+    {
+      "type": 0,
+      "value": " au total"
+    }
+  ],
+  "5WwopwNI": [
+    {
+      "type": 0,
+      "value": "Tarifs"
+    }
+  ],
+  "5foj+r8F": [
+    {
+      "type": 0,
+      "value": "CRITIQUE"
+    }
+  ],
+  "5hHDBv+a": [
+    {
+      "type": 0,
+      "value": "MODÈLES PAR REQUÊTES"
+    }
+  ],
+  "5mq01R7Q": [
+    {
+      "type": 0,
+      "value": "25 utilisateurs"
+    }
+  ],
+  "5sg7KCrr": [
+    {
+      "type": 0,
+      "value": "Mot de passe"
+    }
+  ],
+  "62WJenlr": [
+    {
+      "type": 0,
+      "value": "RECOMMANDATIONS"
+    }
+  ],
+  "63ss+5k/": [
+    {
+      "type": 0,
+      "value": "(réaffectation)"
+    }
+  ],
+  "65fu5mCn": [
+    {
+      "type": 0,
+      "value": "Conservation des données analytiques"
+    }
+  ],
+  "67TT6F3V": [
+    {
+      "type": 0,
+      "value": "Taux d’IA fantôme"
+    }
+  ],
+  "6GOzjCWE": [
+    {
+      "type": 0,
+      "value": "TOUT VA BIEN"
+    }
+  ],
+  "6Q1FkaiW": [
+    {
+      "type": 0,
+      "value": "395 jours de rétention"
+    }
+  ],
+  "6QpxVvBf": [
+    {
+      "type": 0,
+      "value": "Répartition des modèles"
+    }
+  ],
+  "6TvhsnTx": [
+    {
+      "type": 0,
+      "value": "APPAREIL CONNECTÉ — ÉVÉNEMENTS REÇUS"
+    }
+  ],
+  "6XFO/Cw7": [
+    {
+      "type": 0,
+      "value": "Approuvé"
+    }
+  ],
+  "6YsMP0Va": [
+    {
+      "type": 0,
+      "value": "IDENTIFIANT UTILISATEUR"
+    }
+  ],
+  "6c0bpIG1": [
+    {
+      "type": 0,
+      "value": "DÉMO DE NOTIFICATION"
+    }
+  ],
+  "6cBDheQq": [
+    {
+      "type": 0,
+      "value": "Intégrations"
+    }
+  ],
+  "6o7Qcc+Z": [
+    {
+      "type": 0,
+      "value": "Total des événements"
+    }
+  ],
+  "753yX5ne": [
+    {
+      "type": 0,
+      "value": "Étiquette"
+    }
+  ],
+  "79QvyZq2": [
+    {
+      "type": 0,
+      "value": "Votre utilisation personnelle de l’IA, vos dépenses et votre exposition"
+    },
+    {
+      "type": 5,
+      "value": "firstName",
+      "options": {
+        "none": {
+          "value": []
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": " — "
+            },
+            {
+              "type": 1,
+              "value": "firstName"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "7L86Z5wE": [
+    {
+      "type": 0,
+      "value": "Membre"
+    }
+  ],
+  "7TITnrKc": [
+    {
+      "type": 0,
+      "value": "Détails de l'organisation"
+    }
+  ],
+  "7bEN//Wl": [
+    {
+      "type": 0,
+      "value": "Sélectionner un membre"
+    }
+  ],
+  "7w840T08": [
+    {
+      "type": 0,
+      "value": "ORGANISATION"
+    }
+  ],
+  "8/umj6xo": [
+    {
+      "type": 0,
+      "value": "REQUÊTE VECTORISÉE · RECHERCHE DANS LES VECTEURS"
+    }
+  ],
+  "8HEZv+dy": [
+    {
+      "type": 0,
+      "value": "CONSERVATION "
+    },
+    {
+      "type": 6,
+      "value": "days",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " JOUR"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " JOURS"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "8OTZLyBQ": [
+    {
+      "type": 0,
+      "value": "TOUT RECHERCHER ✕"
+    }
+  ],
+  "8TOrLWAN": [
+    {
+      "type": 0,
+      "value": "DÉTAILS"
+    }
+  ],
+  "8o4B7lqz": [
+    {
+      "type": 0,
+      "value": "OUTILS NON APPROUVÉS UTILISÉS PAR "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    }
+  ],
+  "8tdbkrVu": [
+    {
+      "type": 0,
+      "value": "Le proxy local transmet le trafic LLM réel. Collez votre clé OpenRouter (sk-or-…) pour que les appels atteignent OpenRouter et que l’utilisation soit attribuée. Laissez le champ vide pour en créer une automatiquement (nécessite OPENROUTER_PROVISIONING_KEY)."
+    }
+  ],
+  "91lFOn06": [
+    {
+      "type": 0,
+      "value": "Fermer le chat IA"
+    }
+  ],
+  "9EVTQOAd": [
+    {
+      "type": 0,
+      "value": "90 jours"
+    }
+  ],
+  "9H7GJla8": [
+    {
+      "type": 1,
+      "value": "percentage"
+    },
+    {
+      "type": 0,
+      "value": " du total"
+    }
+  ],
+  "9I42PVsn": [
+    {
+      "type": 0,
+      "value": "Requêtes par jour, 5 principaux modèles — 30 derniers jours"
+    }
+  ],
+  "9WRlF4R2": [
+    {
+      "type": 0,
+      "value": "Envoyer"
+    }
+  ],
+  "9fm5rXit": [
+    {
+      "type": 0,
+      "value": "NOUVELLE ÉQUIPE"
+    }
+  ],
+  "9rbxLqQb": [
+    {
+      "type": 0,
+      "value": "Requêtes approuvées et fantômes par fournisseur"
+    }
+  ],
+  "A4oClvZP": [
+    {
+      "type": 0,
+      "value": "PAS ENCORE DE DONNÉES D'UTILISATION"
+    }
+  ],
+  "A7Q7fmBt": [
+    {
+      "type": 0,
+      "value": "GÉNÉRATION..."
+    }
+  ],
+  "ABTSrjCd": [
+    {
+      "type": 0,
+      "value": "PLAN D'ACTION"
+    }
+  ],
+  "ADJvFhrU": [
+    {
+      "type": 0,
+      "value": "Limite d’utilisateurs atteinte pour ce forfait — changez de forfait pour ajouter des places"
+    }
+  ],
+  "AUzxnetv": [
+    {
+      "type": 0,
+      "value": "Attribuez le trafic IA observé à un membre de l’organisation ou à une machine gérée."
+    }
+  ],
+  "AcNP95ZX": [
+    {
+      "type": 0,
+      "value": "Outils fantômes"
+    }
+  ],
+  "AeGJEUQN": [
+    {
+      "type": 0,
+      "value": "RÉVOQUÉ"
+    }
+  ],
+  "Ag7zZSvN": [
+    {
+      "type": 0,
+      "value": "180 jours"
+    }
+  ],
+  "Aizcb4ve": [
+    {
+      "type": 1,
+      "value": "id"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 6,
+      "value": "keys",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " CLÉ"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " CLÉS"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 6,
+      "value": "events",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ÉVÉNEMENT"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ÉVÉNEMENTS"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "AtLII9Mu": [
+    {
+      "type": 0,
+      "value": "Thème : "
+    },
+    {
+      "type": 1,
+      "value": "theme"
+    },
+    {
+      "type": 0,
+      "value": " — cliquez pour changer"
+    }
+  ],
+  "BE7wFz+U": [
+    {
+      "type": 0,
+      "value": "IMPOSSIBLE DE GÉNÉRER LES RECOMMANDATIONS · VÉRIFIEZ LE SERVICE D’IA"
+    }
+  ],
+  "BI0+EnGi": [
+    {
+      "type": 0,
+      "value": "COPIÉ"
+    }
+  ],
+  "BMFsBm/t": [
+    {
+      "type": 0,
+      "value": "DANS TOUTES LES ÉQUIPES"
+    }
+  ],
+  "BP+63jjB": [
+    {
+      "type": 0,
+      "value": "Coût total"
+    }
+  ],
+  "BTaBfoKH": [
+    {
+      "type": 0,
+      "value": "Ingénieur principal"
+    }
+  ],
+  "BaJz0Jjv": [
+    {
+      "type": 0,
+      "value": "AUCUN ESPACE DE TRAVAIL"
+    }
+  ],
+  "C4KHSQio": [
+    {
+      "type": 0,
+      "value": "ACCÈS HORS CANAL"
+    }
+  ],
+  "C4WfoP/J": [
+    {
+      "type": 0,
+      "value": "ANNUAIRE [ "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " ]"
+    }
+  ],
+  "CErdpbrY": [
+    {
+      "type": 0,
+      "value": "TAUX D’IA FANTÔME DANS LE TEMPS"
+    }
+  ],
+  "CHZYTHUO": [
+    {
+      "type": 0,
+      "value": "MÉTRIQUES CLÉS"
+    }
+  ],
+  "CLK82PjU": [
+    {
+      "type": 0,
+      "value": "ALLER AU TABLEAU DE BORD"
+    }
+  ],
+  "CU40mLiC": [
+    {
+      "type": 0,
+      "value": "CONNECTER CETTE MACHINE"
+    }
+  ],
+  "Cf2josdK": [
+    {
+      "type": 0,
+      "value": "Clé OpenRouter (facultatif)"
+    }
+  ],
+  "CgfrkpnA": [
+    {
+      "type": 0,
+      "value": "Score du risque"
+    }
+  ],
+  "Civz1dHq": [
+    {
+      "type": 0,
+      "value": "AJOUT..."
+    }
+  ],
+  "CvJrT3gQ": [
+    {
+      "type": 0,
+      "value": "Basé sur des règles (limite de débit de l’IA atteinte) · dérivé des indicateurs agrégés"
+    }
+  ],
+  "D3idYvSL": [
+    {
+      "type": 0,
+      "value": "Paramètres"
+    }
+  ],
+  "D5Yhy0lq": [
+    {
+      "type": 0,
+      "value": "AUCUNE RECOMMANDATION"
+    }
+  ],
+  "D8JU8ik6": [
+    {
+      "type": 0,
+      "value": "Votre compte de facturation. Le forfait, le quota et les membres y sont gérés."
+    }
+  ],
+  "DFLx3/LF": [
+    {
+      "type": 0,
+      "value": "CONTENU BRUT"
+    }
+  ],
+  "DVb13UpL": [
+    {
+      "type": 0,
+      "value": "Espaces de travail"
+    }
+  ],
+  "DlQSDXPy": [
+    {
+      "type": 0,
+      "value": "Mettre à jour les préférences"
+    }
+  ],
+  "DopbQEgn": [
+    {
+      "type": 0,
+      "value": "PAS D'ÉTAPES DÉTAILLÉES DISPONIBLES"
+    }
+  ],
+  "E6oHk94g": [
+    {
+      "type": 0,
+      "value": "Données exposées"
+    }
+  ],
+  "EFq1DAde": [
+    {
+      "type": 0,
+      "value": "COÛT"
+    }
+  ],
+  "EL00Mi89": [
+    {
+      "type": 0,
+      "value": "Ajouter une nouvelle intégration"
+    }
+  ],
+  "Egdt59w6": [
+    {
+      "type": 0,
+      "value": "Connecter des fournisseurs d'IA supplémentaires"
+    }
+  ],
+  "Ei2o3EFj": [
+    {
+      "type": 0,
+      "value": "AUCUNE POUR L'INSTANT"
+    }
+  ],
+  "EwRIOmju": [
+    {
+      "type": 0,
+      "value": "Utilisateur"
+    }
+  ],
+  "EyFL/EA4": [
+    {
+      "type": 0,
+      "value": "Alertes à risque élevé"
+    }
+  ],
+  "F0by+Siy": [
+    {
+      "type": 0,
+      "value": "Politiques de conservation des données"
+    }
+  ],
+  "F34ixX9D": [
+    {
+      "type": 0,
+      "value": "Conservation des données"
+    }
+  ],
+  "F7zSUDtz": [
+    {
+      "type": 0,
+      "value": "Catégories de risque"
+    }
+  ],
+  "FJRqPo7F": [
+    {
+      "type": 1,
+      "value": "share"
+    },
+    {
+      "type": 0,
+      "value": " des prompts classés comme usage personnel — vérifiez l’attribution"
+    }
+  ],
+  "FNJpNJfO": [
+    {
+      "type": 0,
+      "value": "Les modèles que vous utilisez, par dépense"
+    }
+  ],
+  "FQPOSKgt": [
+    {
+      "type": 0,
+      "value": "Gérer les informations de votre organisation"
+    }
+  ],
+  "FdlEj0Fb": [
+    {
+      "type": 0,
+      "value": "Données analytiques agrégées pour les rapports"
+    }
+  ],
+  "Fj+VtBf2": [
+    {
+      "type": 0,
+      "value": "Coût/1 000 jetons"
+    }
+  ],
+  "Fm3M+yFI": [
+    {
+      "type": 0,
+      "value": "Finance"
+    }
+  ],
+  "FmjPQ2rD": [
+    {
+      "type": 0,
+      "value": "MES MODÈLES"
+    }
+  ],
+  "Fwy9namO": [
+    {
+      "type": 0,
+      "value": "ENREGISTREMENT…"
+    }
+  ],
+  "FznojEJv": [
+    {
+      "type": 0,
+      "value": "AUCUN APPAREIL ENREGISTRÉ"
+    }
+  ],
+  "G7RSmI76": [
+    {
+      "type": 1,
+      "value": "id"
+    },
+    {
+      "type": 0,
+      "value": " (identité historique)"
+    }
+  ],
+  "G8P44K04": [
+    {
+      "type": 0,
+      "value": "Lien d'invitation"
+    }
+  ],
+  "GDy3R6fN": [
+    {
+      "type": 0,
+      "value": "Être averti lorsque des prompts à haut risque sont détectés"
+    }
+  ],
+  "GH06woXf": [
+    {
+      "type": 0,
+      "value": "Pas de compte ?"
+    }
+  ],
+  "GI0dXE0J": [
+    {
+      "type": 0,
+      "value": "ESPACE DE TRAVAIL"
+    }
+  ],
+  "GxNDW/au": [
+    {
+      "type": 0,
+      "value": "DISSOCIER"
+    }
+  ],
+  "H9weEDTH": [
+    {
+      "type": 0,
+      "value": "SOMBRE"
+    }
+  ],
+  "HAlOn1Zs": [
+    {
+      "type": 0,
+      "value": "Nom"
+    }
+  ],
+  "HCYBYT1G": [
+    {
+      "type": 0,
+      "value": "Membres de l'équipe"
+    }
+  ],
+  "HFCrYMLO": [
+    {
+      "type": 0,
+      "value": "UTILISATEUR"
+    }
+  ],
+  "HGrkZmjl": [
+    {
+      "type": 0,
+      "value": "Recevoir un résumé hebdomadaire de l’utilisation et des risques"
+    }
+  ],
+  "HIEzgNJT": [
+    {
+      "type": 0,
+      "value": "Impossible de créer un espace de travail"
+    }
+  ],
+  "HPagFVTX": [
+    {
+      "type": 0,
+      "value": "Une équipe — Finance, RH, Ingénierie… Regroupe des membres."
+    }
+  ],
+  "HSBSPT5U": [
+    {
+      "type": 0,
+      "value": "Tendance d'utilisation"
+    }
+  ],
+  "HhJ8RP7q": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " événement"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " événements"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "HvrhbAfJ": [
+    {
+      "type": 0,
+      "value": "Alerte suivante"
+    }
+  ],
+  "Hzi2N9Uu": [
+    {
+      "type": 0,
+      "value": "ID de l'employé"
+    }
+  ],
+  "I0/nQWA4": [
+    {
+      "type": 0,
+      "value": "RECHERCHE"
+    }
+  ],
+  "I4uQ5uI4": [
+    {
+      "type": 0,
+      "value": "ADMINISTRATEUR"
+    }
+  ],
+  "ICVAbHrA": [
+    {
+      "type": 0,
+      "value": "RECHERCHE SÉMANTIQUE"
+    }
+  ],
+  "IIwcRtyi": [
+    {
+      "type": 0,
+      "value": "Associez les machines aux membres pour acheminer et attribuer le trafic."
+    }
+  ],
+  "IJ3nq+6W": [
+    {
+      "type": 0,
+      "value": "CRÉER ET CONTINUER ▸"
+    }
+  ],
+  "IPavbkb+": [
+    {
+      "type": 0,
+      "value": "ÉQUIPES"
+    }
+  ],
+  "ITHnU2Lb": [
+    {
+      "type": 0,
+      "value": "Limite d’utilisateurs atteinte — changez de forfait pour ajouter des places"
+    }
+  ],
+  "IaonliCe": [
+    {
+      "type": 0,
+      "value": "ENREGISTREMENT..."
+    }
+  ],
+  "IqpbaVNJ": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " RÉSULTAT"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " RÉSULTATS"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " POUR "
+    },
+    {
+      "type": 1,
+      "value": "user"
+    }
+  ],
+  "IrUU6gOd": [
+    {
+      "type": 0,
+      "value": "SUPPRIMER"
+    }
+  ],
+  "IvjoDSPG": [
+    {
+      "type": 0,
+      "value": "Connecté"
+    }
+  ],
+  "J3ca41Hq": [
+    {
+      "type": 0,
+      "value": "Lire"
+    }
+  ],
+  "J8ilCCG1": [
+    {
+      "type": 0,
+      "value": "Types de données signalés par l’analyse IA · cliquez sur une barre pour rechercher"
+    }
+  ],
+  "J9PyBiNO": [
+    {
+      "type": 0,
+      "value": "Un espace de travail est une équipe isolée au sein de votre organisation"
+    }
+  ],
+  "JC5OjXTt": [
+    {
+      "type": 0,
+      "value": "UTILISER VOTRE PROPRE CLÉ"
+    }
+  ],
+  "JUXvWQau": [
+    {
+      "type": 0,
+      "value": "Configurer la durée de conservation des données dans le système"
+    }
+  ],
+  "JXpMByTW": [
+    {
+      "type": 0,
+      "value": "PAS ENCORE D'ÉQUIPE — CRÉEZ-EN UNE CI-DESSUS"
+    }
+  ],
+  "JYWmqRpw": [
+    {
+      "type": 0,
+      "value": "INVITATION PRÊTE POUR "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    }
+  ],
+  "K56Dims7": [
+    {
+      "type": 0,
+      "value": "Organisation"
+    }
+  ],
+  "KCu1rk//": [
+    {
+      "type": 0,
+      "value": "Centre des risques"
+    }
+  ],
+  "KN7zKn8z": [
+    {
+      "type": 0,
+      "value": "Erreur"
+    }
+  ],
+  "KZ31ik7C": [
+    {
+      "type": 0,
+      "value": "Utilisateurs par volume de prompts personnels et sensibles · cliquez sur un utilisateur pour afficher ses prompts"
+    }
+  ],
+  "KgDoGs0S": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requête approuvée"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requêtes approuvées"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "L9uMnRIu": [
+    {
+      "type": 0,
+      "value": "Intégrations des fournisseurs d’IA"
+    }
+  ],
+  "LNMwVXLu": [
+    {
+      "type": 0,
+      "value": "Terminal d'accès"
+    }
+  ],
+  "LQPOVshV": [
+    {
+      "type": 0,
+      "value": "ACTIF"
+    }
+  ],
+  "LY61lF/v": [
+    {
+      "type": 0,
+      "value": "COMMENT CORRIGER →"
+    }
+  ],
+  "LnrDSdtG": [
+    {
+      "type": 0,
+      "value": "OU — APPEL DE TEST UNIQUE VIA LE PROXY"
+    }
+  ],
+  "LyRmP3Oa": [
+    {
+      "type": 0,
+      "value": "RÉINITIALISER"
+    }
+  ],
+  "LylWn9v2": [
+    {
+      "type": 0,
+      "value": "LIEN D'INVITATION COPIÉ"
+    }
+  ],
+  "MBZwoI+w": [
+    {
+      "type": 0,
+      "value": "Attribution par équipe + refacturation"
+    }
+  ],
+  "MDqzpzBM": [
+    {
+      "type": 0,
+      "value": "SUCCÈS"
+    }
+  ],
+  "MJ2jZQxQ": [
+    {
+      "type": 0,
+      "value": "Total"
+    }
+  ],
+  "MNFqIW+y": [
+    {
+      "type": 0,
+      "value": "Requêtes"
+    }
+  ],
+  "MOr3iEIK": [
+    {
+      "type": 0,
+      "value": "Intégration d’un nouvel utilisateur"
+    }
+  ],
+  "MQovS+04": [
+    {
+      "type": 0,
+      "value": "RÉVOQUER"
+    }
+  ],
+  "MS/YqUgC": [
+    {
+      "type": 0,
+      "value": "AUCUNE CATÉGORIE SENSIBLE ENCORE DÉTECTÉE"
+    }
+  ],
+  "MUUmAWU9": [
+    {
+      "type": 0,
+      "value": "Exposition à l’IA fantôme et risques liés à la gouvernance des données"
+    }
+  ],
+  "MeZtIPtm": [
+    {
+      "type": 0,
+      "value": "Ordinateur portable — Alice"
+    }
+  ],
+  "MenQNTfJ": [
+    {
+      "type": 0,
+      "value": "Outil / hôte"
+    }
+  ],
+  "MetGNSod": [
+    {
+      "type": 0,
+      "value": "Utilisateurs fantômes"
+    }
+  ],
+  "N+0EUazO": [
+    {
+      "type": 0,
+      "value": "— Non attribué (machine) —"
+    }
+  ],
+  "N2MCYybV": [
+    {
+      "type": 0,
+      "value": "Par exemple, détails de paiement du client, plans de vacances, code source..."
+    }
+  ],
+  "N9vKTOaB": [
+    {
+      "type": 0,
+      "value": "Total des requêtes"
+    }
+  ],
+  "NAidKbB0": [
+    {
+      "type": 0,
+      "value": "Notifications"
+    }
+  ],
+  "NDx+B0BT": [
+    {
+      "type": 0,
+      "value": "Personnel"
+    }
+  ],
+  "NG32CVZ+": [
+    {
+      "type": 0,
+      "value": "DPO / console de conformité"
+    }
+  ],
+  "NHv0J2Za": [
+    {
+      "type": 0,
+      "value": "Afficher la clé"
+    }
+  ],
+  "NIwpI5rX": [
+    {
+      "type": 0,
+      "value": "Créez votre compte pour commencer"
+    }
+  ],
+  "NdO+zhQF": [
+    {
+      "type": 0,
+      "value": "Nom de l'organisation"
+    }
+  ],
+  "NuNEImP5": [
+    {
+      "type": 0,
+      "value": "Risque composite : volume fantôme + données exposées + usage personnel"
+    }
+  ],
+  "O9mDkAC7": [
+    {
+      "type": 0,
+      "value": "Marketing"
+    }
+  ],
+  "OALb1zRp": [
+    {
+      "type": 0,
+      "value": "OpenRouter — ordinateur portable"
+    }
+  ],
+  "OAo9CAv5": [
+    {
+      "type": 0,
+      "value": "PAR FOURNISSEUR"
+    }
+  ],
+  "OCfXOxjp": [
+    {
+      "type": 0,
+      "value": "EN ATTENTE DE VOTRE PREMIER APPEL LLM…"
+    }
+  ],
+  "OE+CAUqP": [
+    {
+      "type": 0,
+      "value": "Répartition des prompts personnels et professionnels"
+    }
+  ],
+  "OEeIi4p+": [
+    {
+      "type": 0,
+      "value": "Analyses IA"
+    }
+  ],
+  "OGBE7y6m": [
+    {
+      "type": 0,
+      "value": "Posez une question sur votre utilisation de l’IA…"
+    }
+  ],
+  "OI6CU86d": [
+    {
+      "type": 0,
+      "value": "Posez vos questions en langage naturel — l’agent exécute du SQL et utilise la recherche sémantique en solution de repli"
+    }
+  ],
+  "OQDUOBmb": [
+    {
+      "type": 0,
+      "value": "E-mail de contact"
+    }
+  ],
+  "ORGv1Q6r": [
+    {
+      "type": 0,
+      "value": "Créé"
+    }
+  ],
+  "Omd++FBF": [
+    {
+      "type": 0,
+      "value": "Supprimer l'équipe"
+    }
+  ],
+  "P6EE/aQ7": [
+    {
+      "type": 0,
+      "value": "Jetons"
+    }
+  ],
+  "P6HEbDf4": [
+    {
+      "type": 0,
+      "value": "CLASSEMENT DE L’USAGE PERSONNEL"
+    }
+  ],
+  "PFzhk7ea": [
+    {
+      "type": 0,
+      "value": "APPAREILS CONNUS [ "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " ]"
+    }
+  ],
+  "PSqUiyTd": [
+    {
+      "type": 0,
+      "value": "Rejoindre l’organisation"
+    }
+  ],
+  "PTLR5F6M": [
+    {
+      "type": 0,
+      "value": "Impossible d’enregistrer cet appareil"
+    }
+  ],
+  "PeK7H091": [
+    {
+      "type": 0,
+      "value": "Impossible d'accepter l'invitation"
+    }
+  ],
+  "PnEnpBeI": [
+    {
+      "type": 0,
+      "value": "Utilisation de l’IA et exposition aux outils fantômes par utilisateur"
+    }
+  ],
+  "PrDaYFQo": [
+    {
+      "type": 0,
+      "value": "Surveiller et analyser l'utilisation de l'IA dans votre organisation"
+    }
+  ],
+  "PxwXcieC": [
+    {
+      "type": 0,
+      "value": "ALERTES"
+    }
+  ],
+  "Q8UxU/DD": [
+    {
+      "type": 0,
+      "value": "Fantôme (hors canal)"
+    }
+  ],
+  "Q9TkCs4w": [
+    {
+      "type": 0,
+      "value": "Quota négocié"
+    }
+  ],
+  "QCwODzY3": [
+    {
+      "type": 0,
+      "value": "Secret de la clé API"
+    }
+  ],
+  "QOiYAAQy": [
+    {
+      "type": 0,
+      "value": "[INVITATION]"
+    }
+  ],
+  "QPMbwJMw": [
+    {
+      "type": 0,
+      "value": "Moy. / utilisateur"
+    }
+  ],
+  "QVodoyfi": [
+    {
+      "type": 0,
+      "value": "COMPTE"
+    }
+  ],
+  "Qp4G0usa": [
+    {
+      "type": 0,
+      "value": "AUCUN OUTIL FANTÔME"
+    }
+  ],
+  "Qqz5r6mO": [
+    {
+      "type": 0,
+      "value": "Violations des politiques et problèmes de conformité"
+    }
+  ],
+  "R9CnnEI/": [
+    {
+      "type": 0,
+      "value": "Total des événements"
+    }
+  ],
+  "RG/T9GnS": [
+    {
+      "type": 0,
+      "value": "+ Optimisation, alertes, exportation"
+    }
+  ],
+  "RIrR6dJy": [
+    {
+      "type": 0,
+      "value": "AVERTISSEMENT"
+    }
+  ],
+  "RMn3vuq0": [
+    {
+      "type": 0,
+      "value": "Tout votre trafic IA est passé par des outils approuvés"
+    }
+  ],
+  "RQqjh2dY": [
+    {
+      "type": 0,
+      "value": "CLÉS D'INGESTION"
+    }
+  ],
+  "RdrTBVgc": [
+    {
+      "type": 0,
+      "value": "SAISISSEZ UNE REQUÊTE, OU CLIQUEZ SUR UNE CATÉGORIE / UTILISATEUR CI-DESSUS"
+    }
+  ],
+  "RgKRJDEw": [
+    {
+      "type": 0,
+      "value": "AUCUN PROMPT CORRESPONDANT · "
+    },
+    {
+      "type": 1,
+      "value": "query"
+    }
+  ],
+  "S5PbYebD": [
+    {
+      "type": 0,
+      "value": "Votre premier appel LLM a été reçu. Aery suit désormais votre utilisation."
+    }
+  ],
+  "S6JiGV9i": [
+    {
+      "type": 0,
+      "value": "NOUVEL ESPACE DE TRAVAIL"
+    }
+  ],
+  "SFcDIZqn": [
+    {
+      "type": 0,
+      "value": "FILTRER PAR UTILISATEUR..."
+    }
+  ],
+  "SJw5IGGC": [
+    {
+      "type": 0,
+      "value": "Coût moyen/1 000 jetons"
+    }
+  ],
+  "SQJto27U": [
+    {
+      "type": 0,
+      "value": "Se connecter"
+    }
+  ],
+  "SaRenD/0": [
+    {
+      "type": 0,
+      "value": "TABLEAU DE CLASSEMENT DES RISQUES D'EXPOSITION"
+    }
+  ],
+  "SaYYW73w": [
+    {
+      "type": 0,
+      "value": "FORFAIT ACTUEL"
+    }
+  ],
+  "Se4WSawD": [
+    {
+      "type": 1,
+      "value": "cost"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 6,
+      "value": "calls",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " appel"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " appels"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 6,
+      "value": "tokens",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " jeton"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " jetons"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "Sgy0bqux": [
+    {
+      "type": 1,
+      "value": "cost"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 6,
+      "value": "tokens",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " jeton"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " jetons"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "Sjo1P44F": [
+    {
+      "type": 0,
+      "value": "Personnalisé"
+    }
+  ],
+  "StUSczTL": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " membres"
+    }
+  ],
+  "SvYJZtmu": [
+    {
+      "type": 0,
+      "value": "Masquer la clé"
+    }
+  ],
+  "Sx3QFPx7": [
+    {
+      "type": 0,
+      "value": "Part du trafic quotidien vers des outils non approuvés — 30 derniers jours"
+    }
+  ],
+  "T2jLnW7S": [
+    {
+      "type": 0,
+      "value": "Faiblesses :"
+    }
+  ],
+  "T3KZWyRx": [
+    {
+      "type": 0,
+      "value": "CACHER"
+    }
+  ],
+  "TDaF6JVg": [
+    {
+      "type": 0,
+      "value": "Fermer"
+    }
+  ],
+  "TDiWtetV": [
+    {
+      "type": 0,
+      "value": "ID de la clé"
+    }
+  ],
+  "TMkrUBg8": [
+    {
+      "type": 0,
+      "value": "Couvre une équipe"
+    }
+  ],
+  "TN+Wl7XD": [
+    {
+      "type": 0,
+      "value": "Créez des clés gérées ou enregistrez les vôtres — associées à votre compte"
+    }
+  ],
+  "TNW3b/Mq": [
+    {
+      "type": 0,
+      "value": "PAS ENCORE DE MEMBRES"
+    }
+  ],
+  "TPRHeO9Q": [
+    {
+      "type": 0,
+      "value": "ENREGISTRER CET APPAREIL"
+    }
+  ],
+  "TR4tcr7W": [
+    {
+      "type": 0,
+      "value": "Rechercher dans les prompts capturés"
+    }
+  ],
+  "TgSBbq9a": [
+    {
+      "type": 0,
+      "value": "CHARGEMENT..."
+    }
+  ],
+  "TmezQ1ka": [
+    {
+      "type": 0,
+      "value": "AUCUN PROJET — CRÉEZ-EN UN CI-DESSUS POUR COMMENCER LE SUIVI"
+    }
+  ],
+  "Tn2p0tad": [
+    {
+      "type": 0,
+      "value": "CLASSEMENT [ "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " ]"
+    }
+  ],
+  "Tvsi2sm1": [
+    {
+      "type": 0,
+      "value": "ENVOYER"
+    }
+  ],
+  "U1mN3WOD": [
+    {
+      "type": 0,
+      "value": "UTILISATEURS"
+    }
+  ],
+  "U3aGl1iA": [
+    {
+      "type": 0,
+      "value": "Poser une question sur votre utilisation de l’IA"
+    }
+  ],
+  "U6qGuOVs": [
+    {
+      "type": 0,
+      "value": "Fonction"
+    }
+  ],
+  "UAEDvEse": [
+    {
+      "type": 0,
+      "value": "Détails du prompt"
+    }
+  ],
+  "UAnxTqRP": [
+    {
+      "type": 0,
+      "value": "L’offre gratuite affiche la consommation. Les offres payantes débloquent l’optimisation et la gouvernance. Le quota est rattaché au compte."
+    }
+  ],
+  "UNcKK7TH": [
+    {
+      "type": 0,
+      "value": "aeryth-demo est prêt à ingérer les événements."
+    }
+  ],
+  "UWQNCNKj": [
+    {
+      "type": 0,
+      "value": "Données exposées"
+    }
+  ],
+  "UbKqsK5R": [
+    {
+      "type": 0,
+      "value": "Évaluation de l'IA : professionnel et personnel"
+    }
+  ],
+  "UoOAgMZf": [
+    {
+      "type": 0,
+      "value": "CONNECTER"
+    }
+  ],
+  "Uy5OyFPL": [
+    {
+      "type": 0,
+      "value": "Utilisation de l'IA par utilisateur"
+    }
+  ],
+  "V+g0iJSB": [
+    {
+      "type": 0,
+      "value": "Visibilité seulement"
+    }
+  ],
+  "V+xjJQfA": [
+    {
+      "type": 0,
+      "value": "FAIBLE"
+    }
+  ],
+  "V52jNnY+": [
+    {
+      "type": 0,
+      "value": "Activé"
+    }
+  ],
+  "V8ILb9cv": [
+    {
+      "type": 0,
+      "value": "Utilisateurs facturés par place"
+    }
+  ],
+  "VMCN1XZb": [
+    {
+      "type": 0,
+      "value": "VOS CLÉS [ "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " ]"
+    }
+  ],
+  "VP5+CR4w": [
+    {
+      "type": 0,
+      "value": "Classement"
+    }
+  ],
+  "VRtqJWH9": [
+    {
+      "type": 0,
+      "value": "MODÈLES PAR COÛT"
+    }
+  ],
+  "VX5cM89C": [
+    {
+      "type": 0,
+      "value": "GÉRÉ"
+    }
+  ],
+  "W9sN0XW4": [
+    {
+      "type": 0,
+      "value": "Gouverner l’ensemble du parc"
+    }
+  ],
+  "WBYd1Mib": [
+    {
+      "type": 0,
+      "value": "ENREGISTRER L’APPAREIL ▸"
+    }
+  ],
+  "WQyg8j/9": [
+    {
+      "type": 0,
+      "value": "Le plus utilisé"
+    }
+  ],
+  "WeTGqIXd": [
+    {
+      "type": 0,
+      "value": "Outils non approuvés"
+    }
+  ],
+  "Wn+J7XGQ": [
+    {
+      "type": 0,
+      "value": "Collez votre clé OpenRouter pour que les appels réels atteignent OpenRouter. Laissez le champ vide pour en créer une automatiquement (nécessite OPENROUTER_PROVISIONING_KEY)."
+    }
+  ],
+  "X5ckIcLb": [
+    {
+      "type": 0,
+      "value": "Quota de jetons dépassé — "
+    },
+    {
+      "type": 1,
+      "value": "used"
+    },
+    {
+      "type": 0,
+      "value": " de la limite du forfait "
+    },
+    {
+      "type": 1,
+      "value": "plan"
+    },
+    {
+      "type": 0,
+      "value": " utilisée ce mois-ci"
+    }
+  ],
+  "X5wtUo9J": [
+    {
+      "type": 0,
+      "value": "ANNULER"
+    }
+  ],
+  "X7TSBHo/": [
+    {
+      "type": 0,
+      "value": "VOS CLÉS"
+    }
+  ],
+  "X9/eJQ5C": [
+    {
+      "type": 0,
+      "value": "Top 10"
+    }
+  ],
+  "XCEUoPGP": [
+    {
+      "type": 0,
+      "value": "CRÉER VOTRE PREMIER ESPACE DE TRAVAIL"
+    }
+  ],
+  "XCoyWLEF": [
+    {
+      "type": 0,
+      "value": "Détails du compte et identité utilisés pour attribuer l’utilisation de l’IA"
+    }
+  ],
+  "XLMjkPXg": [
+    {
+      "type": 0,
+      "value": "Une erreur s'est produite pendant la connexion"
+    }
+  ],
+  "XROddcrT": [
+    {
+      "type": 0,
+      "value": "Choisissez les notifications que vous souhaitez recevoir"
+    }
+  ],
+  "XS2F25vS": [
+    {
+      "type": 0,
+      "value": "RECHERCHE…"
+    }
+  ],
+  "XVGhEdIM": [
+    {
+      "type": 0,
+      "value": "Analyse sémantique des prompts IA capturés · accès DPO / audit"
+    }
+  ],
+  "XXQ9Saia": [
+    {
+      "type": 0,
+      "value": "Nouveau modèle disponible"
+    }
+  ],
+  "XclNwtZV": [
+    {
+      "type": 0,
+      "value": "— aucune équipe"
+    }
+  ],
+  "XixrVy9f": [
+    {
+      "type": 0,
+      "value": "Forfait : "
+    },
+    {
+      "type": 1,
+      "value": "plan"
+    }
+  ],
+  "Xn687TzL": [
+    {
+      "type": 0,
+      "value": "⚠ LE SECRET NE S’AFFICHE QU’UNE FOIS ET NE PEUT PAS ÊTRE RÉCUPÉRÉ ENSUITE."
+    }
+  ],
+  "XqHKCcRf": [
+    {
+      "type": 0,
+      "value": "Mon activité"
+    }
+  ],
+  "XyN2qD28": [
+    {
+      "type": 1,
+      "value": "tokens"
+    },
+    {
+      "type": 0,
+      "value": " jetons"
+    }
+  ],
+  "Y16TzA08": [
+    {
+      "type": 0,
+      "value": "Dépenses d'IA les plus élevées"
+    }
+  ],
+  "YBaGnhLA": [
+    {
+      "type": 0,
+      "value": "Réponse de l'IA"
+    }
+  ],
+  "YDMrKKad": [
+    {
+      "type": 0,
+      "value": "Utilisateurs"
+    }
+  ],
+  "YH6meO2l": [
+    {
+      "type": 0,
+      "value": "Limite"
+    }
+  ],
+  "YdL4YotR": [
+    {
+      "type": 0,
+      "value": "REQUÊTES"
+    }
+  ],
+  "Z+LHoqVq": [
+    {
+      "type": 0,
+      "value": "Empreinte SHA-256"
+    }
+  ],
+  "Z6KAKkiM": [
+    {
+      "type": 6,
+      "value": "events",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " appel suivi"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " appels suivis"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "cost"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 6,
+      "value": "users",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " utilisateur actif"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " utilisateurs actifs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "co2"
+    },
+    {
+      "type": 0,
+      "value": " kg CO₂"
+    }
+  ],
+  "ZBUdize9": [
+    {
+      "type": 0,
+      "value": "Coût total"
+    }
+  ],
+  "ZEooXqBG": [
+    {
+      "type": 0,
+      "value": "EXEMPLES DE QUESTIONS"
+    }
+  ],
+  "ZFSvCM2Q": [
+    {
+      "type": 0,
+      "value": "Passer en "
+    },
+    {
+      "type": 1,
+      "value": "language"
+    }
+  ],
+  "ZPp8yNsi": [
+    {
+      "type": 0,
+      "value": "CRÉER UN ESPACE DE TRAVAIL"
+    }
+  ],
+  "ZTZBr/f1": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requête"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requêtes"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "ZkJQGa6e": [
+    {
+      "type": 0,
+      "value": "LIMITE D’UTILISATEURS ATTEINTE — CHANGEZ DE FORFAIT POUR AJOUTER DES PLACES."
+    }
+  ],
+  "ZmAPbnL8": [
+    {
+      "type": 0,
+      "value": "Un proxy derrière le VPN"
+    }
+  ],
+  "Zsov++cM": [
+    {
+      "type": 0,
+      "value": "[SE CONNECTER]"
+    }
+  ],
+  "ZvKSfJ21": [
+    {
+      "type": 0,
+      "value": "Événements"
+    }
+  ],
+  "a2qiS9V7": [
+    {
+      "type": 0,
+      "value": "ENREGISTRER L’EMPREINTE"
+    }
+  ],
+  "a385rqJ2": [
+    {
+      "type": 0,
+      "value": "CRÉER UNE ÉQUIPE"
+    }
+  ],
+  "aDlFxtOT": [
+    {
+      "type": 0,
+      "value": "▸ IGNORER — ACCÉDER AU TABLEAU DE BORD"
+    }
+  ],
+  "aH4De2Y2": [
+    {
+      "type": 0,
+      "value": "Source"
+    }
+  ],
+  "aMARGUCn": [
+    {
+      "type": 0,
+      "value": "CRÉER UN COMPTE"
+    }
+  ],
+  "aV7LjDZm": [
+    {
+      "type": 0,
+      "value": "Généré par l’IA à partir d’indicateurs agrégés d’utilisation, de risque et de classification"
+    }
+  ],
+  "aVjI0cug": [
+    {
+      "type": 0,
+      "value": "Notifications lorsque les nouveaux utilisateurs rejoignent"
+    }
+  ],
+  "acBg//qG": [
+    {
+      "type": 0,
+      "value": "CLASSIFICATION DES DONNÉES"
+    }
+  ],
+  "aenLjYfu": [
+    {
+      "type": 0,
+      "value": "Coût pour 1 000 jetons selon le volume de requêtes — la taille de la bulle représente le coût total"
+    }
+  ],
+  "afnsMuXO": [
+    {
+      "type": 0,
+      "value": "Retirer de cette équipe (conserver dans l’organisation)"
+    }
+  ],
+  "afsdv6Wk": [
+    {
+      "type": 0,
+      "value": "FONCTIONNEMENT"
+    }
+  ],
+  "ai4PgQEW": [
+    {
+      "type": 0,
+      "value": "MES INDICATEURS"
+    }
+  ],
+  "b0mc1yWP": [
+    {
+      "type": 0,
+      "value": "Voir votre consommation"
+    }
+  ],
+  "b2za+h/e": [
+    {
+      "type": 0,
+      "value": "PROPRIÉTAIRE"
+    }
+  ],
+  "b4gG5uu5": [
+    {
+      "type": 0,
+      "value": "Ouvrir le chat IA"
+    }
+  ],
+  "bRZCWjrb": [
+    {
+      "type": 0,
+      "value": "Utilisateur sans nom"
+    }
+  ],
+  "bSkNhB6y": [
+    {
+      "type": 0,
+      "value": "Les prompts seront automatiquement supprimés après cette période"
+    }
+  ],
+  "bYhdc3p0": [
+    {
+      "type": 0,
+      "value": "GÉRER LE FORFAIT"
+    }
+  ],
+  "blWvagsL": [
+    {
+      "type": 0,
+      "value": "Modèles"
+    }
+  ],
+  "c/5PuuQc": [
+    {
+      "type": 0,
+      "value": "Données exposées (jetons de prompt) par hôte fantôme"
+    }
+  ],
+  "c8nvms5K": [
+    {
+      "type": 0,
+      "value": "Ventes"
+    }
+  ],
+  "cJl1uQrN": [
+    {
+      "type": 0,
+      "value": "[chiffré — prompt brut purgé ou indisponible]"
+    }
+  ],
+  "cNUtsQUj": [
+    {
+      "type": 0,
+      "value": "[ INSCRIPTION ]"
+    }
+  ],
+  "cZskeyZ3": [
+    {
+      "type": 0,
+      "value": "/ MOIS"
+    }
+  ],
+  "cbkoQwoj": [
+    {
+      "type": 0,
+      "value": "JETONS / MOIS"
+    }
+  ],
+  "chvuirKN": [
+    {
+      "type": 0,
+      "value": "IA non approuvées auxquelles vous avez envoyé des données"
+    }
+  ],
+  "cykLbiFV": [
+    {
+      "type": 0,
+      "value": "Enregistrer les politiques"
+    }
+  ],
+  "d+qSRkcN": [
+    {
+      "type": 0,
+      "value": "+ IA fantôme, attribution par équipe, refacturation"
+    }
+  ],
+  "d4s4X9Ky": [
+    {
+      "type": 0,
+      "value": "CRÉATION..."
+    }
+  ],
+  "dYPZKZu+": [
+    {
+      "type": 0,
+      "value": "Non classé"
+    }
+  ],
+  "dbbeEewP": [
+    {
+      "type": 0,
+      "value": "LIMITÉ À L’UTILISATEUR"
+    }
+  ],
+  "deEeEIe6": [
+    {
+      "type": 0,
+      "value": "S’inscrire"
+    }
+  ],
+  "dkCNhwTN": [
+    {
+      "type": 0,
+      "value": "Impact du CO2"
+    }
+  ],
+  "dzVbwmWr": [
+    {
+      "type": 0,
+      "value": "AUTHENTIFICATION..."
+    }
+  ],
+  "e/IFmw7g": [
+    {
+      "type": 0,
+      "value": "PRINCIPAUX UTILISATEURS PAR COÛT"
+    }
+  ],
+  "eOJ4QUCT": [
+    {
+      "type": 0,
+      "value": "Réduire la barre latérale"
+    }
+  ],
+  "eQpJgr4D": [
+    {
+      "type": 0,
+      "value": "AUCUN UTILISATEUR À RISQUE"
+    }
+  ],
+  "eTNqnIl7": [
+    {
+      "type": 0,
+      "value": "Répartition des prompts personnels, professionnels et ambigus"
+    }
+  ],
+  "eXcD4SNv": [
+    {
+      "type": 0,
+      "value": "Département"
+    }
+  ],
+  "ef3MBS21": [
+    {
+      "type": 0,
+      "value": "Utilisateurs actifs"
+    }
+  ],
+  "ekXoodDs": [
+    {
+      "type": 0,
+      "value": "Illimité"
+    }
+  ],
+  "f3PaYeg0": [
+    {
+      "type": 0,
+      "value": "RECHERCHER DES ÉQUIPES…"
+    }
+  ],
+  "f6Jim/1h": [
+    {
+      "type": 0,
+      "value": "Configurez votre compte membre"
+    }
+  ],
+  "fBG/GeW9": [
+    {
+      "type": 0,
+      "value": "Coût"
+    }
+  ],
+  "fLv9exef": [
+    {
+      "type": 0,
+      "value": "CHANGER DE FORFAIT"
+    }
+  ],
+  "fQFNOL8T": [
+    {
+      "type": 0,
+      "value": "Appels"
+    }
+  ],
+  "fTWodj8m": [
+    {
+      "type": 0,
+      "value": "Nom de l'organisation"
+    }
+  ],
+  "fkmMUIhG": [
+    {
+      "type": 0,
+      "value": "RAG personnel/professionnel + bouton d’arrêt d’urgence"
+    }
+  ],
+  "fmdyGJ57": [
+    {
+      "type": 0,
+      "value": "CONNECTEZ CETTE MACHINE — ACHEMINE ET IDENTIFIE TOUT VOTRE TRAFIC LLM (CLAUDE DESKTOP, CLI…)"
+    }
+  ],
+  "fqc8L6Gn": [
+    {
+      "type": 0,
+      "value": "IMPOSSIBLE DE CHARGER LE PROFIL — "
+    },
+    {
+      "type": 1,
+      "value": "error"
+    }
+  ],
+  "fyZGRgxP": [
+    {
+      "type": 0,
+      "value": "Alertes de conformité"
+    }
+  ],
+  "gDIBpp9t": [
+    {
+      "type": 0,
+      "value": "Événements fantômes"
+    }
+  ],
+  "gFQfCnKX": [
+    {
+      "type": 0,
+      "value": "Enregistrez une clé de fournisseur existante. Elle est chiffrée et ne sera plus jamais affichée."
+    }
+  ],
+  "gHprB3+S": [
+    {
+      "type": 0,
+      "value": "VOS ESPACES DE TRAVAIL [ "
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " ]"
+    }
+  ],
+  "h0GONAWa": [
+    {
+      "type": 0,
+      "value": "Partagez ce lien à usage unique via un canal approuvé. EXPIRE "
+    },
+    {
+      "type": 1,
+      "value": "expires"
+    },
+    {
+      "type": 0,
+      "value": "."
+    }
+  ],
+  "h7BBGfgr": [
+    {
+      "type": 0,
+      "value": "RETOUR AUX ESPACES DE TRAVAIL"
+    }
+  ],
+  "h7Hm2R9J": [
+    {
+      "type": 0,
+      "value": "Utilisation des jetons à "
+    },
+    {
+      "type": 1,
+      "value": "used"
+    },
+    {
+      "type": 0,
+      "value": " du quota du forfait "
+    },
+    {
+      "type": 1,
+      "value": "plan"
+    }
+  ],
+  "hED7/AnW": [
+    {
+      "type": 0,
+      "value": "MEMBRE DEPUIS"
+    }
+  ],
+  "hGJWilzZ": [
+    {
+      "type": 0,
+      "value": "SE DÉCONNECTER"
+    }
+  ],
+  "hUBmE6OT": [
+    {
+      "type": 0,
+      "value": "DESTINATIONS NON AGRÉÉES"
+    }
+  ],
+  "hW8gUhPh": [
+    {
+      "type": 0,
+      "value": "Cliquez sur une colonne pour trier"
+    }
+  ],
+  "hjqhy3gw": [
+    {
+      "type": 0,
+      "value": "365 jours"
+    }
+  ],
+  "hvH0rZBh": [
+    {
+      "type": 0,
+      "value": "Rechercher des équipes"
+    }
+  ],
+  "hwL7a0I9": [
+    {
+      "type": 0,
+      "value": "Génie"
+    }
+  ],
+  "hyyYJROV": [
+    {
+      "type": 0,
+      "value": "ÉQUIPE"
+    }
+  ],
+  "hzSNj4+s": [
+    {
+      "type": 0,
+      "value": "Tableau de bord"
+    }
+  ],
+  "i34zYDeA": [
+    {
+      "type": 0,
+      "value": "ESPACE DE TRAVAIL NON TROUVÉ"
+    }
+  ],
+  "iJ6CEhkO": [
+    {
+      "type": 0,
+      "value": "INFORMATIONS"
+    }
+  ],
+  "iOkBDUO/": [
+    {
+      "type": 0,
+      "value": "MOYEN"
+    }
+  ],
+  "iijTXyCH": [
+    {
+      "type": 0,
+      "value": "RÉF. "
+    },
+    {
+      "type": 1,
+      "value": "reference"
+    }
+  ],
+  "ij8ym2zn": [
+    {
+      "type": 0,
+      "value": "Jetons 100M / mois"
+    }
+  ],
+  "itPgxdbB": [
+    {
+      "type": 0,
+      "value": "Profil"
+    }
+  ],
+  "j08stLqI": [
+    {
+      "type": 0,
+      "value": "GÉNÉRER LA CLÉ"
+    }
+  ],
+  "jDwCzrIo": [
+    {
+      "type": 0,
+      "value": "CLÉ CRÉÉE — COPIEZ-LA MAINTENANT"
+    }
+  ],
+  "jGK2fN96": [
+    {
+      "type": 0,
+      "value": "AUCUNE CLÉ — GÉNÉREZ-EN OU AJOUTEZ-EN UNE CI-DESSUS"
+    }
+  ],
+  "jSp63jum": [
+    {
+      "type": 0,
+      "value": "Clés API"
+    }
+  ],
+  "jeQ7TqKG": [
+    {
+      "type": 0,
+      "value": "Usage personnel"
+    }
+  ],
+  "joj/m0j+": [
+    {
+      "type": 0,
+      "value": "PAS ENCORE D'UTILISATION DU MODÈLE"
+    }
+  ],
+  "jrkQ3BzU": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requête fantôme"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requêtes fantômes"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "jyDZD21Q": [
+    {
+      "type": 0,
+      "value": "Supprimer le membre de l’organisation"
+    }
+  ],
+  "k3XupLbK": [
+    {
+      "type": 0,
+      "value": "SE CONNECTER ▸"
+    }
+  ],
+  "k78sHDrQ": [
+    {
+      "type": 0,
+      "value": "Points forts:"
+    }
+  ],
+  "k9i1CT6v": [
+    {
+      "type": 0,
+      "value": "PAR UTILISATEUR"
+    }
+  ],
+  "kMuaTQiY": [
+    {
+      "type": 0,
+      "value": "COURRIEL"
+    }
+  ],
+  "kNXM9VAX": [
+    {
+      "type": 0,
+      "value": "MODIFIER"
+    }
+  ],
+  "ki/5wngi": [
+    {
+      "type": 0,
+      "value": "Accéder à "
+    },
+    {
+      "type": 1,
+      "value": "destination"
+    }
+  ],
+  "klssc0Vu": [
+    {
+      "type": 0,
+      "value": "Nouvel opérateur"
+    }
+  ],
+  "kp0hTgEZ": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " RÉSULTAT"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " RÉSULTATS"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " POUR « "
+    },
+    {
+      "type": 1,
+      "value": "query"
+    },
+    {
+      "type": 0,
+      "value": " »"
+    }
+  ],
+  "kwyXVbZr": [
+    {
+      "type": 0,
+      "value": "1 utilisateur"
+    }
+  ],
+  "l44VAPq4": [
+    {
+      "type": 0,
+      "value": "CLASSEMENT DES MODÈLES"
+    }
+  ],
+  "lBIXRET+": [
+    {
+      "type": 0,
+      "value": "RÉGÉNÉRER"
+    }
+  ],
+  "lRidqUI+": [
+    {
+      "type": 0,
+      "value": "Utilisation, coût et efficacité des modèles d’IA dans votre organisation"
+    }
+  ],
+  "lvEcSJVY": [
+    {
+      "type": 0,
+      "value": "MEMBRE"
+    }
+  ],
+  "m7DIffv8": [
+    {
+      "type": 0,
+      "value": "Utilisateurs fantômes"
+    }
+  ],
+  "m8vTDdgM": [
+    {
+      "type": 0,
+      "value": "Échec de l’enregistrement"
+    }
+  ],
+  "mDMXdVzW": [
+    {
+      "type": 0,
+      "value": "Authentifiez-vous pour surveiller l’utilisation de l’IA"
+    }
+  ],
+  "mEnteJOy": [
+    {
+      "type": 0,
+      "value": "CONTACTER L’ÉQUIPE COMMERCIALE ▸"
+    }
+  ],
+  "mG4kPTPp": [
+    {
+      "type": 0,
+      "value": "Recommandations pilotées par les modèles et agent en langage naturel appliqué à vos données"
+    }
+  ],
+  "mGcojSoR": [
+    {
+      "type": 0,
+      "value": "Installation autonome du proxy"
+    }
+  ],
+  "mIC8KZ4A": [
+    {
+      "type": 0,
+      "value": "Optimiser les dépenses"
+    }
+  ],
+  "mNTb5jV9": [
+    {
+      "type": 0,
+      "value": "Identité de l’appareil"
+    }
+  ],
+  "mQ/ySNYO": [
+    {
+      "type": 0,
+      "value": "LA RECHERCHE A ÉCHOUÉ"
+    }
+  ],
+  "mUIb86VJ": [
+    {
+      "type": 0,
+      "value": "Fermer les alertes"
+    }
+  ],
+  "mvTXDhZC": [
+    {
+      "type": 0,
+      "value": "AJOUTER UNE CLÉ ▸"
+    }
+  ],
+  "mxaqp75r": [
+    {
+      "type": 0,
+      "value": "Rapports hebdomadaires"
+    }
+  ],
+  "n5g8ps6z": [
+    {
+      "type": 0,
+      "value": "CLAIR"
+    }
+  ],
+  "nCDsyyN2": [
+    {
+      "type": 0,
+      "value": "GÉNÉRER LA CLÉ OPENROUTER"
+    }
+  ],
+  "nEN/iPc2": [
+    {
+      "type": 0,
+      "value": "Coût, jetons, modèles, CO2"
+    }
+  ],
+  "nFZ2qeNP": [
+    {
+      "type": 0,
+      "value": "Crée une clé OpenRouter gérée, suivie dans votre consommation."
+    }
+  ],
+  "nP4tBLvG": [
+    {
+      "type": 0,
+      "value": "MEMBRES"
+    }
+  ],
+  "nUT0LvZV": [
+    {
+      "type": 0,
+      "value": "Outils"
+    }
+  ],
+  "nZ3opHK3": [
+    {
+      "type": 0,
+      "value": "AUCUN TRAFIC FANTÔME"
+    }
+  ],
+  "nbU7fKNN": [
+    {
+      "type": 0,
+      "value": "(aucune équipe)"
+    }
+  ],
+  "ngfHStxn": [
+    {
+      "type": 0,
+      "value": "Vous avez un compte ?"
+    }
+  ],
+  "nw2JPkkA": [
+    {
+      "type": 0,
+      "value": "ESPACES DE TRAVAIL"
+    }
+  ],
+  "nzaeQJyN": [
+    {
+      "type": 0,
+      "value": "Identifiant de l'organisation"
+    }
+  ],
+  "o3fVVccL": [
+    {
+      "type": 0,
+      "value": "VOS ESPACES DE TRAVAIL"
+    }
+  ],
+  "o8pHw3oo": [
+    {
+      "type": 0,
+      "value": "AUTO"
+    }
+  ],
+  "oAFgOqCG": [
+    {
+      "type": 0,
+      "value": "Domaine"
+    }
+  ],
+  "oEbXFXt0": [
+    {
+      "type": 0,
+      "value": "Espace de travail créé"
+    }
+  ],
+  "oFhfttHB": [
+    {
+      "type": 0,
+      "value": "ENREGISTRER UNE EMPREINTE DE CLÉ"
+    }
+  ],
+  "oVylsI9R": [
+    {
+      "type": 0,
+      "value": "▸ FERMER (JE L’AI ENREGISTRÉE)"
+    }
+  ],
+  "oai+IAvg": [
+    {
+      "type": 0,
+      "value": "Exécutez cette commande dans votre terminal. Elle achemine et identifie TOUT votre trafic LLM (Claude Desktop, CLI…)."
+    }
+  ],
+  "oawhIZjg": [
+    {
+      "type": 0,
+      "value": "Votre compte de facturation — gérez les membres et les équipes. Le forfait et le quota sont partagés entre toutes les équipes."
+    }
+  ],
+  "okFRL1l/": [
+    {
+      "type": 0,
+      "value": "CO2"
+    }
+  ],
+  "oyErHaSv": [
+    {
+      "type": 0,
+      "value": "AUCUNE UTILISATION PERSONNELLE DÉTECTÉE"
+    }
+  ],
+  "ozfb+F1l": [
+    {
+      "type": 0,
+      "value": "Une erreur s'est produite pendant l'enregistrement"
+    }
+  ],
+  "p/ZDMnWj": [
+    {
+      "type": 0,
+      "value": "1B jetons / mois"
+    }
+  ],
+  "p7AagK1a": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " membre"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " membres"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " et toutes les clés d’ingestion de cette équipe seront supprimés."
+    }
+  ],
+  "p7buKPIF": [
+    {
+      "type": 0,
+      "value": "Prompts"
+    }
+  ],
+  "p9STIk8K": [
+    {
+      "type": 0,
+      "value": "Optimisation et réacheminement"
+    }
+  ],
+  "pONqz8J2": [
+    {
+      "type": 0,
+      "value": "Prénom"
+    }
+  ],
+  "pT+ilBnX": [
+    {
+      "type": 1,
+      "value": "users"
+    },
+    {
+      "type": 0,
+      "value": " utilisateurs actifs dans "
+    },
+    {
+      "type": 1,
+      "value": "teams"
+    },
+    {
+      "type": 0,
+      "value": " équipes"
+    }
+  ],
+  "pVI3V5eE": [
+    {
+      "type": 0,
+      "value": "RH"
+    }
+  ],
+  "pX6dc6kY": [
+    {
+      "type": 0,
+      "value": "Inventaire de l’IA fantôme"
+    }
+  ],
+  "pe7UAejh": [
+    {
+      "type": 0,
+      "value": "Fermer la notification"
+    }
+  ],
+  "pfLxvlN+": [
+    {
+      "type": 0,
+      "value": "Contenu du prompt"
+    }
+  ],
+  "pojFGziP": [
+    {
+      "type": 0,
+      "value": "VOUS ÊTES CONNECTÉ"
+    }
+  ],
+  "q8FtDLKv": [
+    {
+      "type": 0,
+      "value": "Alerte précédente"
+    }
+  ],
+  "qIAiHGqB": [
+    {
+      "type": 0,
+      "value": "gemma-4-31b est maintenant dans le catalogue."
+    }
+  ],
+  "qUrlgzcV": [
+    {
+      "type": 0,
+      "value": "Nom de l'équipe"
+    }
+  ],
+  "qWuX9NdK": [
+    {
+      "type": 0,
+      "value": "EFFICACITÉ"
+    }
+  ],
+  "quUJ+ClU": [
+    {
+      "type": 0,
+      "value": "Durée de conservation des prompts"
+    }
+  ],
+  "qvc9uMBB": [
+    {
+      "type": 0,
+      "value": "Cela ne peut pas être annulé."
+    }
+  ],
+  "r8/S+8h4": [
+    {
+      "type": 0,
+      "value": "Professionnel"
+    }
+  ],
+  "r8f5OOju": [
+    {
+      "type": 0,
+      "value": "Ce lien d'invitation est incomplet"
+    }
+  ],
+  "rHDLr/id": [
+    {
+      "type": 0,
+      "value": "ACCEPTER L'INVITATION"
+    }
+  ],
+  "rOH+aeHQ": [
+    {
+      "type": 0,
+      "value": "Coût : "
+    },
+    {
+      "type": 1,
+      "value": "cost"
+    }
+  ],
+  "rUUHRRom": [
+    {
+      "type": 0,
+      "value": "Fermer la recherche d’équipes"
+    }
+  ],
+  "rZ2b8b7G": [
+    {
+      "type": 0,
+      "value": "AUCUNE IA FANTÔME DÉTECTÉE"
+    }
+  ],
+  "rbrahOGM": [
+    {
+      "type": 0,
+      "value": "Fermer"
+    }
+  ],
+  "rhSI1/3g": [
+    {
+      "type": 0,
+      "value": "Modèle"
+    }
+  ],
+  "s0QbcPFG": [
+    {
+      "type": 0,
+      "value": "390 jours de rétention"
+    }
+  ],
+  "s6uedH0/": [
+    {
+      "type": 0,
+      "value": "PAS ENCORE DE CLÉS — GÉNÉRER UNE POUR CONNECTER UNE MACHINE"
+    }
+  ],
+  "sLcWVRW1": [
+    {
+      "type": 0,
+      "value": "Alerte "
+    },
+    {
+      "type": 1,
+      "value": "number"
+    }
+  ],
+  "sM0Mx5UN": [
+    {
+      "type": 1,
+      "value": "percentage"
+    },
+    {
+      "type": 0,
+      "value": " de l’exposition"
+    }
+  ],
+  "sO/bObmC": [
+    {
+      "type": 1,
+      "value": "cost"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 6,
+      "value": "events",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " événement"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " événements"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "sQ26iSkR": [
+    {
+      "type": 0,
+      "value": "… (tronqué)"
+    }
+  ],
+  "sUjV9BAH": [
+    {
+      "type": 0,
+      "value": "IA fantôme — "
+    },
+    {
+      "type": 6,
+      "value": "events",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " appel non autorisé"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " appels non autorisés"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " depuis "
+    },
+    {
+      "type": 6,
+      "value": "hosts",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " hôte"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " hôtes"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " ("
+    },
+    {
+      "type": 1,
+      "value": "share"
+    },
+    {
+      "type": 0,
+      "value": " du trafic · "
+    },
+    {
+      "type": 1,
+      "value": "cost"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "sUtDZvAL": [
+    {
+      "type": 0,
+      "value": "Anthropic — personnel"
+    }
+  ],
+  "sVtkEKF/": [
+    {
+      "type": 0,
+      "value": "TOUTES LES ÉQUIPES"
+    }
+  ],
+  "sZcXT+6h": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " prompt"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " prompts"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · cliquez pour rechercher"
+    }
+  ],
+  "sgOdxMmH": [
+    {
+      "type": 0,
+      "value": "PASSER AU FORFAIT INFÉRIEUR ▸"
+    }
+  ],
+  "snh6R6Mq": [
+    {
+      "type": 0,
+      "value": "Étiquette (facultative)"
+    }
+  ],
+  "sqRv/wRe": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " jeton"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " jetons"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "sua5Tn0Q": [
+    {
+      "type": 0,
+      "value": "RECHERCHER..."
+    }
+  ],
+  "sy+pv5U9": [
+    {
+      "type": 0,
+      "value": "Courriel"
+    }
+  ],
+  "tFFMkFDB": [
+    {
+      "type": 0,
+      "value": "Pause"
+    }
+  ],
+  "tSB3WOgm": [
+    {
+      "type": 0,
+      "value": "Requêtes par modèle d’IA"
+    }
+  ],
+  "tZpuedIi": [
+    {
+      "type": 0,
+      "value": "Quota bientôt atteint"
+    }
+  ],
+  "taMPSDkC": [
+    {
+      "type": 0,
+      "value": "CLÉ OPENROUTER (UTILISÉE DANS L'APPEL CI-DESSUS)"
+    }
+  ],
+  "taOIIi9x": [
+    {
+      "type": 0,
+      "value": "Enregistrer l’association d’empreinte"
+    }
+  ],
+  "tfYraNsH": [
+    {
+      "type": 0,
+      "value": "Modèles utilisés"
+    }
+  ],
+  "tk4j0AtP": [
+    {
+      "type": 0,
+      "value": "AFFICHER"
+    }
+  ],
+  "tl5nKoer": [
+    {
+      "type": 0,
+      "value": "ERREUR"
+    }
+  ],
+  "toLeZ2fI": [
+    {
+      "type": 0,
+      "value": "(renseigné par l’analyse LLM en mode complet)"
+    }
+  ],
+  "toTqaLuF": [
+    {
+      "type": 0,
+      "value": "AJOUTER MEMBRE À L'ORGANISATION"
+    }
+  ],
+  "ttVISds1": [
+    {
+      "type": 0,
+      "value": "L'agent de données n'a pas pu être atteint."
+    }
+  ],
+  "tthToSLF": [
+    {
+      "type": 0,
+      "value": "Désactivé"
+    }
+  ],
+  "txUL0FML": [
+    {
+      "type": 0,
+      "value": "Nom de famille"
+    }
+  ],
+  "tzMNF3jW": [
+    {
+      "type": 0,
+      "value": "État"
+    }
+  ],
+  "u4jNiOKs": [
+    {
+      "type": 0,
+      "value": "Fantôme"
+    }
+  ],
+  "uCk8r+nd": [
+    {
+      "type": 0,
+      "value": "Vous avez déjà un compte ?"
+    }
+  ],
+  "uIhqB7rM": [
+    {
+      "type": 0,
+      "value": "Un espace de travail isole un projet/équipe. Vous pouvez ajouter plus tard."
+    }
+  ],
+  "uPDgthpq": [
+    {
+      "type": 0,
+      "value": "Nom de l'hôte"
+    }
+  ],
+  "uXobmZ/u": [
+    {
+      "type": 0,
+      "value": "MEMBRES - CLÉS D'INGESTION"
+    }
+  ],
+  "ubdghrH1": [
+    {
+      "type": 0,
+      "value": "Rechercher les prompts capturés par leur sens — plus proches voisins pgvector sur les embeddings"
+    }
+  ],
+  "unaAvzGV": [
+    {
+      "type": 0,
+      "value": "Total des jetons"
+    }
+  ],
+  "v6rYjQTi": [
+    {
+      "type": 0,
+      "value": "Risque"
+    }
+  ],
+  "vCLt96RM": [
+    {
+      "type": 0,
+      "value": "ÉVOLUTION DE L'UTILISATION"
+    }
+  ],
+  "vLGXIzW4": [
+    {
+      "type": 0,
+      "value": "Informations détaillées et analyse de ce prompt"
+    }
+  ],
+  "vRnQ1Xky": [
+    {
+      "type": 0,
+      "value": "Posez toutes vos questions sur votre utilisation de l’IA…"
+    }
+  ],
+  "vTFIZkFb": [
+    {
+      "type": 0,
+      "value": "Les journaux d’activité seront conservés à des fins de conformité"
+    }
+  ],
+  "vaO9MNS3": [
+    {
+      "type": 0,
+      "value": "AUCUNE EMPREINTE DE CLÉ ENREGISTRÉE"
+    }
+  ],
+  "vkdUx6qW": [
+    {
+      "type": 0,
+      "value": "Connectez et gérez vos fournisseurs de services d'IA"
+    }
+  ],
+  "vzdvbMr3": [
+    {
+      "type": 0,
+      "value": "Contenu de télémétrie"
+    }
+  ],
+  "w0wcZpfv": [
+    {
+      "type": 0,
+      "value": "64 caractères hexadécimaux"
+    }
+  ],
+  "wQ2ppWtv": [
+    {
+      "type": 0,
+      "value": "Alertes + exportation CSV"
+    }
+  ],
+  "we4LbyR2": [
+    {
+      "type": 0,
+      "value": "Informations"
+    }
+  ],
+  "wsUmh9XW": [
+    {
+      "type": 0,
+      "value": "Équipe"
+    }
+  ],
+  "wxniRdtO": [
+    {
+      "type": 0,
+      "value": "Mettre les alertes en pause"
+    }
+  ],
+  "x/ZVlUTP": [
+    {
+      "type": 0,
+      "value": "Produit"
+    }
+  ],
+  "x36YcxpO": [
+    {
+      "type": 0,
+      "value": "Cette machine"
+    }
+  ],
+  "x97DxfCO": [
+    {
+      "type": 0,
+      "value": "Enregistrer l’association de l’appareil"
+    }
+  ],
+  "xK7rmdSj": [
+    {
+      "type": 0,
+      "value": "Perspectives"
+    }
+  ],
+  "xNpP2ZEu": [
+    {
+      "type": 0,
+      "value": "PROFIL ACTUALISÉ"
+    }
+  ],
+  "xQyWNFam": [
+    {
+      "type": 0,
+      "value": "401 Non autorisé — session expirée."
+    }
+  ],
+  "xVbdiAIZ": [
+    {
+      "type": 0,
+      "value": "Limite mensuelle USD (facultatif)"
+    }
+  ],
+  "xYDCevse": [
+    {
+      "type": 0,
+      "value": "MODÈLES UTILISÉS PAR "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    }
+  ],
+  "xaj9Ba6Q": [
+    {
+      "type": 0,
+      "value": "Fournisseur"
+    }
+  ],
+  "xcRZAZbp": [
+    {
+      "type": 1,
+      "value": "tokens"
+    },
+    {
+      "type": 0,
+      "value": " jetons · "
+    },
+    {
+      "type": 6,
+      "value": "requests",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requête"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requêtes"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 6,
+      "value": "users",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " utilisateur"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " utilisateurs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "xd7a+z3R": [
+    {
+      "type": 0,
+      "value": "Supprimer l’équipe « "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": " » ?"
+    }
+  ],
+  "xdDXh5zt": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " événement de télémétrie client"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " événements de télémétrie client"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 1,
+      "value": "names"
+    },
+    {
+      "type": 5,
+      "value": "more",
+      "options": {
+        "yes": {
+          "value": [
+            {
+              "type": 0,
+              "value": "…"
+            }
+          ]
+        },
+        "other": {
+          "value": []
+        }
+      }
+    }
+  ],
+  "xebXaiaM": [
+    {
+      "type": 0,
+      "value": "Générer une clé d'ingestion. Le proxy local l'utilise pour acheminer et attribuer votre trafic LLM."
+    }
+  ],
+  "xifXkpaD": [
+    {
+      "type": 0,
+      "value": "[ CONFIGURATION INITIALE ]"
+    }
+  ],
+  "xrKHS6mn": [
+    {
+      "type": 0,
+      "value": "Succès"
+    }
+  ],
+  "xsfBZ42F": [
+    {
+      "type": 0,
+      "value": "ÉLEVÉ"
+    }
+  ],
+  "y1Qr811P": [
+    {
+      "type": 0,
+      "value": "Niveau"
+    }
+  ],
+  "yES3fuf+": [
+    {
+      "type": 0,
+      "value": "Rétention de 7 jours"
+    }
+  ],
+  "yJplfLAV": [
+    {
+      "type": 0,
+      "value": "ENREGISTREMENT..."
+    }
+  ],
+  "ySVd7XKI": [
+    {
+      "type": 0,
+      "value": "Jetons 10M / mois"
+    }
+  ],
+  "yTG/Ucr+": [
+    {
+      "type": 0,
+      "value": "Contenu structuré"
+    }
+  ],
+  "ye/UL5Ml": [
+    {
+      "type": 0,
+      "value": "Attribuer à un membre (facultatif)"
+    }
+  ],
+  "ykGJzBzw": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " JETONS"
+    }
+  ],
+  "ylXp/CAg": [
+    {
+      "type": 0,
+      "value": "ENREGISTRER LES MODIFICATIONS"
+    }
+  ],
+  "ynCJUAGQ": [
+    {
+      "type": 0,
+      "value": "Empreinte"
+    }
+  ],
+  "yoE2j83C": [
+    {
+      "type": 0,
+      "value": "INTERROGEZ VOS DONNÉES"
+    }
+  ],
+  "ypRMPgvU": [
+    {
+      "type": 0,
+      "value": "⚠ LE SECRET NE S’AFFICHE QU’UNE FOIS — COPIEZ-LE MAINTENANT."
+    }
+  ],
+  "ywGsrcJl": [
+    {
+      "type": 0,
+      "value": "Modèles utilisés"
+    }
+  ],
+  "z+7iizLe": [
+    {
+      "type": 0,
+      "value": "CHANGER DE FORFAIT ▸"
+    }
+  ],
+  "zINlaoBl": [
+    {
+      "type": 0,
+      "value": "Propriétaire"
+    }
+  ],
+  "zMoQXVOX": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " appel"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " appels"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "zizCsai+": [
+    {
+      "type": 0,
+      "value": "Part des requêtes"
+    }
+  ],
+  "zmjMfMgJ": [
+    {
+      "type": 0,
+      "value": "Conception"
+    }
+  ],
+  "zpJ4h/Xl": [
+    {
+      "type": 0,
+      "value": "Conservation pendant 30 jours"
+    }
+  ],
+  "zzEFpeHc": [
+    {
+      "type": 0,
+      "value": "Les invitations sont en attente d'acceptation. Les membres acceptés commencent sans équipe."
+    }
+  ]
+}
