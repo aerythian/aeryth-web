@@ -15,6 +15,7 @@ import {
   Building2,
   Zap,
   UserCircle,
+  MonitorCog,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -28,6 +29,7 @@ const navigation = [
   { name: 'Risk', href: '/risk', icon: ShieldAlert },
   { name: 'Insights', href: '/insights', icon: Sparkles },
   { name: 'API Keys', href: '/keys', icon: Key },
+  { name: 'Devices', href: '/devices', icon: MonitorCog },
 ];
 
 const orgNavigation = [

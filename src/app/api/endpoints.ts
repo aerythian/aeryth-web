@@ -35,6 +35,10 @@ export const endpoints = {
   users: {
     profile: '/api/user/profile',
   },
+  devices: {
+    list: '/api/devices',
+    keys: '/api/devices/keys',
+  },
   ai: {
     keys: '/api/ai/keys',
     provisionKey: '/api/ai/keys/provision',

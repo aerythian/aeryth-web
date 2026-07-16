@@ -19,6 +19,7 @@ import { InsightsPage } from '@/components/insights/insights-page';
 import { OrganizationPage } from '@/components/organization/organization-page';
 import { PricingPage } from '@/components/pricing/pricing-page';
 import { SettingsPage } from '@/components/settings/settings-page';
+import { DevicesPage } from '@/components/devices/devices-page';
 
 /**
  * Route tree:
@@ -60,6 +61,7 @@ export const router = createBrowserRouter([
               { path: 'organization', element: <OrganizationPage /> },
               { path: 'pricing', element: <PricingPage /> },
               { path: 'settings', element: <SettingsPage /> },
+              { path: 'devices', element: <DevicesPage /> },
             ],
           },
         ],
