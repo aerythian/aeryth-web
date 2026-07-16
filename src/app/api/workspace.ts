@@ -47,6 +47,16 @@ export interface Member {
   createdAt: string;
 }
 
+/** A pending invitation. It becomes a Member only after the recipient accepts it. */
+export interface MemberInvitation {
+  id: string;
+  email: string;
+  role: MemberRole;
+  workspaceId: string | null;
+  expiresAt: string;
+  acceptanceToken: string;
+}
+
 /** Metadata view of an ingestion key — secret is never returned after creation. */
 export interface IngestKeyView {
   id: string;
@@ -138,9 +148,9 @@ export const workspaceService = {
 
   listMembers: () => apiClient.get<Member[]>(org.members),
 
-  /** Add a member to the org. Optional workspaceId assigns them to a team immediately. */
+  /** Create a pending invitation. Optional workspaceId assigns the accepted member to a team. */
   inviteMember: (email: string, role: MemberRole, workspaceId: string | null = null) =>
-    apiClient.post<Member>(org.members, { email, role, workspaceId }),
+    apiClient.post<MemberInvitation>(org.members, { email, role, workspaceId }),
 
   removeMember: (id: string) => apiClient.delete<void>(`${org.members}/${id}`),
 

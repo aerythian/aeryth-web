@@ -1,6 +1,6 @@
 import { FormEvent, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Building2, Users, Plus, Trash2, AlertTriangle, ArrowUpRight, Crown, FolderKanban, UserPlus } from "lucide-react";
+import { Building2, Users, Plus, Trash2, AlertTriangle, ArrowUpRight, Crown, FolderKanban, UserPlus, Copy } from "lucide-react";
 import {
   useAccount,
   useMembers,
@@ -16,6 +16,7 @@ import { useAnalyticsSummary } from "@/app/hooks/use-analytics";
 import { HierarchyBanner } from "@/components/organization/hierarchy-banner";
 import {
   type Member,
+  type MemberInvitation,
   type MemberRole,
   type Workspace,
 } from "@/app/api/workspace";
@@ -175,11 +176,13 @@ function MembersTab({ members, workspaces, quotaReached }: { members: Member[]; 
 
   const [email, setEmail] = useState("");
   const [role, setRole_] = useState<MemberRole>("member");
+  const [invitation, setInvitation] = useState<MemberInvitation | null>(null);
 
   const handleAdd = async (e: FormEvent) => {
     e.preventDefault();
     if (!email.trim() || quotaReached) return;
-    await invite.mutateAsync({ email: email.trim(), role }); // no team -> org directory
+    const createdInvitation = await invite.mutateAsync({ email: email.trim(), role });
+    setInvitation(createdInvitation);
     setEmail("");
     setRole_("member");
   };
@@ -243,8 +246,11 @@ function MembersTab({ members, workspaces, quotaReached }: { members: Member[]; 
             <ErrorLine message={(invite.error as Error).message} />
           </div>
         )}
+        {invitation && (
+          <InvitationLink invitation={invitation} />
+        )}
         <p className="px-5 pb-5 text-9px tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
-          New members start with no team. Assign them in the TEAMS tab.
+          Invitations are pending until accepted. Accepted members start with no team.
         </p>
       </Card>
 
@@ -270,6 +276,47 @@ function MembersTab({ members, workspaces, quotaReached }: { members: Member[]; 
           />
         )}
       </Card>
+    </div>
+  );
+}
+
+function InvitationLink({ invitation }: { invitation: MemberInvitation }) {
+  const [copied, setCopied] = useState(false);
+  const invitationUrl = `${window.location.origin}/accept-invitation?token=${encodeURIComponent(invitation.acceptanceToken)}`;
+
+  const copy = async () => {
+    await navigator.clipboard.writeText(invitationUrl);
+    setCopied(true);
+  };
+
+  return (
+    <div className="mx-5 mb-5 border-2 p-4 space-y-3" style={{ borderColor: "var(--brutalist-accent)", backgroundColor: "var(--brutalist-grid)" }}>
+      <p className="text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
+        INVITATION READY FOR {invitation.email.toUpperCase()}
+      </p>
+      <p className="text-9px tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+        Share this one-time link through an approved channel. EXPIRES {new Date(invitation.expiresAt).toLocaleString()}.
+      </p>
+      <div className="flex gap-2">
+        <input
+          value={invitationUrl}
+          readOnly
+          aria-label="Invitation link"
+          className="min-w-0 flex-1 px-3 py-2 border-2 text-xs font-mono focus:outline-none"
+          style={field}
+        />
+        <button
+          type="button"
+          onClick={() => void copy()}
+          className="shrink-0 px-3 py-2 border-2"
+          style={accentBtn}
+          title="Copy invitation link"
+          aria-label="Copy invitation link"
+        >
+          <Copy className="h-4 w-4" />
+        </button>
+      </div>
+      {copied && <p className="text-9px font-bold tracking-widest" style={{ color: OK }}>INVITATION LINK COPIED</p>}
     </div>
   );
 }

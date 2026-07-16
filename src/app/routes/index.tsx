@@ -4,6 +4,7 @@ import { ProtectedRoute } from '@/app/auth/protected-route';
 import { RoleRoute } from '@/app/auth/role-route';
 import { LoginPage } from '@/components/auth/login-page';
 import { RegisterPage } from '@/components/auth/register-page';
+import { AcceptInvitationPage } from '@/components/auth/accept-invitation-page';
 import { DashboardPage } from '@/components/dashboard/dashboard-page';
 import { OnboardingPage } from '@/components/onboarding/onboarding-page';
 import { KeysPage } from '@/components/keys/keys-page';
@@ -31,6 +32,7 @@ import { SettingsPage } from '@/components/settings/settings-page';
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
   { path: '/register', element: <RegisterPage /> },
+  { path: '/accept-invitation', element: <AcceptInvitationPage /> },
   {
     element: <ProtectedRoute />,
     children: [

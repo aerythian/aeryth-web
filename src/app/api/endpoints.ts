@@ -7,6 +7,7 @@ export const INGEST_HOST = import.meta.env.VITE_INGEST_HOST ?? 'ingest.aeryth.de
 export const endpoints = {
   auth: {
     register: '/api/auth/register',
+    acceptInvitation: '/api/auth/accept-invitation',
     login: '/api/auth/login',
     logout: '/api/auth/logout',
     me: '/api/auth/me',
