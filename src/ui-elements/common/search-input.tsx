@@ -1,4 +1,4 @@
-import { Search } from "lucide-react";
+import { Search } from 'lucide-react';
 
 interface SearchInputProps {
   placeholder?: string;
@@ -7,14 +7,9 @@ interface SearchInputProps {
   className?: string;
 }
 
-export function SearchInput({
-  placeholder = "SEARCH...",
-  value,
-  onChange,
-  className
-}: SearchInputProps) {
+export function SearchInput({ placeholder = 'SEARCH...', value, onChange, className }: SearchInputProps) {
   return (
-    <div className={`relative ${className || ""}`}>
+    <div className={`relative ${className || ''}`}>
       <Search
         className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4"
         style={{ color: 'var(--brutalist-muted)' }}
@@ -31,7 +26,7 @@ export function SearchInput({
           fontSize: '12px',
           fontFamily: 'monospace',
           letterSpacing: '0.05em',
-          textTransform: 'uppercase'
+          textTransform: 'uppercase',
         }}
         className="w-full pl-9 pr-4 py-2 border-2 focus:outline-none"
       />

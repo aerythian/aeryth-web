@@ -1,6 +1,6 @@
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { useAnalyticsTimeseries } from "@/app/hooks/use-analytics";
-import { useTeamFilter } from "@/components/dashboard/team-filter";
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { useAnalyticsTimeseries } from '@/app/hooks/use-analytics';
+import { useTeamFilter } from '@/components/dashboard/team-filter';
 
 export function UsageChart() {
   const { userIds } = useTeamFilter();
@@ -8,45 +8,39 @@ export function UsageChart() {
 
   const data = (timeseries ?? []).map((point) => ({
     ...point,
-    label: new Date(point.date).toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+    label: new Date(point.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
   }));
 
   return (
     <div
       className="border overflow-hidden transition-all duration-500 hover:shadow-lg"
       style={{
-        backgroundColor: "var(--brutalist-bg)",
-        borderColor: "var(--brutalist-border)",
+        backgroundColor: 'var(--brutalist-bg)',
+        borderColor: 'var(--brutalist-border)',
       }}
     >
       <div
         className="p-6 border-b"
         style={{
-          backgroundColor: "var(--brutalist-grid)",
-          borderColor: "var(--brutalist-border)",
+          backgroundColor: 'var(--brutalist-grid)',
+          borderColor: 'var(--brutalist-border)',
         }}
       >
-        <h3
-          className="text-lg font-bold tracking-tight"
-          style={{ color: "var(--brutalist-fg)" }}
-        >
+        <h3 className="text-lg font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
           Usage Trend
         </h3>
-        <p
-          className="text-xs tracking-widest mt-1"
-          style={{ color: "var(--brutalist-muted)" }}
-        >
+        <p className="text-xs tracking-widest mt-1" style={{ color: 'var(--brutalist-muted)' }}>
           Events per day — last 30 days
         </p>
       </div>
 
       {isLoading ? (
-        <div className="p-6 animate-pulse" style={{ minHeight: "300px" }}>
-          <div className="h-full w-full" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+        <div className="p-6 animate-pulse" style={{ minHeight: '300px' }}>
+          <div className="h-full w-full" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
         </div>
       ) : data.length === 0 ? (
-        <div className="p-6 flex items-center justify-center" style={{ minHeight: "300px" }}>
-          <p className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+        <div className="p-6 flex items-center justify-center" style={{ minHeight: '300px' }}>
+          <p className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
             NO USAGE DATA YET
           </p>
         </div>
@@ -91,17 +85,17 @@ export function UsageChart() {
                       <div
                         className="border p-3 text-xs"
                         style={{
-                          backgroundColor: "var(--brutalist-grid)",
-                          borderColor: "var(--brutalist-accent)",
+                          backgroundColor: 'var(--brutalist-grid)',
+                          borderColor: 'var(--brutalist-accent)',
                         }}
                       >
-                        <div style={{ color: "var(--brutalist-fg)" }} className="font-semibold">
+                        <div style={{ color: 'var(--brutalist-fg)' }} className="font-semibold">
                           {point.label}
                         </div>
-                        <div style={{ color: "var(--brutalist-accent)" }} className="font-mono mt-1">
+                        <div style={{ color: 'var(--brutalist-accent)' }} className="font-mono mt-1">
                           {point.eventCount.toLocaleString()} events
                         </div>
-                        <div style={{ color: "var(--brutalist-muted)" }} className="font-mono mt-1">
+                        <div style={{ color: 'var(--brutalist-muted)' }} className="font-mono mt-1">
                           ${point.costUsd.toFixed(2)} · {point.tokens.toLocaleString()} tokens
                         </div>
                       </div>
@@ -119,8 +113,8 @@ export function UsageChart() {
                 dot={false}
                 activeDot={{
                   r: 4,
-                  fill: "#9b7fc9",
-                  stroke: "var(--brutalist-bg)",
+                  fill: '#9b7fc9',
+                  stroke: 'var(--brutalist-bg)',
                   strokeWidth: 2,
                 }}
               />

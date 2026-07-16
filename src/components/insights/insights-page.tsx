@@ -1,30 +1,38 @@
-import { useEffect, useRef, useState } from "react";
-import { Lightbulb, Send, Sparkles, RefreshCw, Wrench, Bot, User as UserIcon, ChevronDown, ChevronRight, ListChecks } from "lucide-react";
-import { MessageContent } from "@/components/insights/message-content";
-import { Card } from "@/ui-elements";
-import { useRecommendations, useDataChat } from "@/app/hooks/use-insights";
-import type { Severity, ToolCall } from "@/app/api/insights";
+import { useEffect, useRef, useState } from 'react';
+import {
+  Lightbulb,
+  Send,
+  Sparkles,
+  RefreshCw,
+  Wrench,
+  Bot,
+  User as UserIcon,
+  ChevronDown,
+  ChevronRight,
+  ListChecks,
+} from 'lucide-react';
+import { MessageContent } from '@/components/insights/message-content';
+import { Card } from '@/ui-elements';
+import { useRecommendations, useDataChat } from '@/app/hooks/use-insights';
+import type { Severity, ToolCall } from '@/app/api/insights';
 
-const FG = "var(--brutalist-fg)";
-const MUTED = "var(--brutalist-muted)";
-const ACCENT = "var(--brutalist-accent)";
-const barStyle = { backgroundColor: "var(--brutalist-grid)", borderColor: "var(--brutalist-border)" };
+const FG = 'var(--brutalist-fg)';
+const MUTED = 'var(--brutalist-muted)';
+const ACCENT = 'var(--brutalist-accent)';
+const barStyle = { backgroundColor: 'var(--brutalist-grid)', borderColor: 'var(--brutalist-border)' };
 
 const SEV_META: Record<Severity, { color: string; label: string }> = {
-  critical: { color: "#8b5b5b", label: "CRITICAL" },
-  high: { color: "#a87d3d", label: "HIGH" },
-  medium: { color: "#5b7a8b", label: "MEDIUM" },
-  low: { color: "#3d7d4d", label: "LOW" },
+  critical: { color: '#8b5b5b', label: 'CRITICAL' },
+  high: { color: '#a87d3d', label: 'HIGH' },
+  medium: { color: '#5b7a8b', label: 'MEDIUM' },
+  low: { color: '#3d7d4d', label: 'LOW' },
 };
-const SEV_ORDER: Severity[] = ["critical", "high", "medium", "low"];
+const SEV_ORDER: Severity[] = ['critical', 'high', 'medium', 'low'];
 
-const SUGGESTIONS = [
-  "Top 5 users by total cost",
-  "Personal vs professional vs ambiguous prompt split",
-];
+const SUGGESTIONS = ['Top 5 users by total cost', 'Personal vs professional vs ambiguous prompt split'];
 
 interface ChatMsg {
-  role: "user" | "assistant";
+  role: 'user' | 'assistant';
   content: string;
   tools?: ToolCall[];
   error?: boolean;
@@ -36,7 +44,7 @@ export function InsightsPage() {
 
   const [openRec, setOpenRec] = useState<number | null>(null);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState('');
   const threadRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -49,15 +57,18 @@ export function InsightsPage() {
     const question = q.trim();
     if (!question || chat.isPending) return;
     const history = messages.map((m) => ({ role: m.role, content: m.content }));
-    setMessages((prev) => [...prev, { role: "user", content: question }]);
-    setInput("");
+    setMessages((prev) => [...prev, { role: 'user', content: question }]);
+    setInput('');
     chat.mutate(
       { question, history },
       {
         onSuccess: (res) =>
-          setMessages((prev) => [...prev, { role: "assistant", content: res.answer, tools: res.toolCalls }]),
+          setMessages((prev) => [...prev, { role: 'assistant', content: res.answer, tools: res.toolCalls }]),
         onError: () =>
-          setMessages((prev) => [...prev, { role: "assistant", content: "⚠ The data agent could not be reached.", error: true }]),
+          setMessages((prev) => [
+            ...prev,
+            { role: 'assistant', content: '⚠ The data agent could not be reached.', error: true },
+          ]),
       },
     );
   };
@@ -67,42 +78,46 @@ export function InsightsPage() {
   );
 
   return (
-      <div className="max-w-[1260px] mx-auto space-y-8">
-        {/* HEADER */}
-        <div className="flex items-end justify-between flex-wrap gap-3">
-          <div>
-            <div className="flex items-center gap-3">
-              <Sparkles className="h-7 w-7" style={{ color: ACCENT }} />
-              <h1 className="text-3xl font-bold tracking-tight" style={{ color: FG }}>AI Insights</h1>
-            </div>
-            <p className="text-xs tracking-widest mt-2" style={{ color: MUTED }}>
-              Model-driven recommendations &amp; a natural-language agent over your data
-            </p>
+    <div className="max-w-[1260px] mx-auto space-y-8">
+      {/* HEADER */}
+      <div className="flex items-end justify-between flex-wrap gap-3">
+        <div>
+          <div className="flex items-center gap-3">
+            <Sparkles className="h-7 w-7" style={{ color: ACCENT }} />
+            <h1 className="text-3xl font-bold tracking-tight" style={{ color: FG }}>
+              AI Insights
+            </h1>
           </div>
+          <p className="text-xs tracking-widest mt-2" style={{ color: MUTED }}>
+            Model-driven recommendations &amp; a natural-language agent over your data
+          </p>
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         {/* RECOMMENDATIONS */}
         <Card>
           <div className="p-5 border-b-2 flex items-center justify-between" style={barStyle}>
             <div>
               <div className="flex items-center gap-2">
                 <Lightbulb className="h-4 w-4" style={{ color: ACCENT }} />
-                <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>RECOMMENDATIONS</h2>
+                <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
+                  RECOMMENDATIONS
+                </h2>
               </div>
               <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-                {recs?.source === "rules"
-                  ? "Rule-based (AI rate-limited) · derived from aggregated metrics"
-                  : "AI-generated from aggregated usage, risk & classification metrics"}
+                {recs?.source === 'rules'
+                  ? 'Rule-based (AI rate-limited) · derived from aggregated metrics'
+                  : 'AI-generated from aggregated usage, risk & classification metrics'}
               </p>
             </div>
             <button
               onClick={() => refetch()}
               disabled={isFetching}
               className="flex items-center gap-2 px-3 py-2 text-xs font-bold tracking-widest border-2 disabled:opacity-40"
-              style={{ borderColor: "var(--brutalist-border)", color: FG }}
+              style={{ borderColor: 'var(--brutalist-border)', color: FG }}
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? "animate-spin" : ""}`} /> REGENERATE
+              <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin' : ''}`} /> REGENERATE
             </button>
           </div>
 
@@ -110,15 +125,17 @@ export function InsightsPage() {
             {recsLoading || isFetching ? (
               <div className="grid grid-cols-1 gap-4">
                 {[...Array(4)].map((_, i) => (
-                  <div key={i} className="h-32 animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+                  <div key={i} className="h-32 animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
                 ))}
               </div>
             ) : recsError ? (
-              <div className="py-10 text-center text-xs tracking-widest" style={{ color: "#8b5b5b" }}>
+              <div className="py-10 text-center text-xs tracking-widest" style={{ color: '#8b5b5b' }}>
                 COULD NOT GENERATE RECOMMENDATIONS · CHECK THE AI SERVICE
               </div>
             ) : sortedRecs.length === 0 ? (
-              <div className="py-10 text-center text-xs tracking-widest" style={{ color: MUTED }}>NO RECOMMENDATIONS</div>
+              <div className="py-10 text-center text-xs tracking-widest" style={{ color: MUTED }}>
+                NO RECOMMENDATIONS
+              </div>
             ) : (
               <div className="grid grid-cols-1 gap-4">
                 {sortedRecs.map((r, i) => {
@@ -132,11 +149,18 @@ export function InsightsPage() {
                         tabIndex={0}
                         onClick={() => setOpenRec(isOpen ? null : i)}
                         className="p-4 flex flex-col gap-2"
-                        style={{ cursor: "pointer" }}
+                        style={{ cursor: 'pointer' }}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold tracking-widest px-2 py-0.5 border" style={{ color: sev.color, borderColor: sev.color }}>{sev.label}</span>
-                          <span className="text-xs tracking-widest font-mono" style={{ color: MUTED }}>{r.category.toUpperCase()}</span>
+                          <span
+                            className="text-xs font-bold tracking-widest px-2 py-0.5 border"
+                            style={{ color: sev.color, borderColor: sev.color }}
+                          >
+                            {sev.label}
+                          </span>
+                          <span className="text-xs tracking-widest font-mono" style={{ color: MUTED }}>
+                            {r.category.toUpperCase()}
+                          </span>
                         </div>
                         <div className="flex items-start gap-2">
                           {isOpen ? (
@@ -144,39 +168,56 @@ export function InsightsPage() {
                           ) : (
                             <ChevronRight className="h-4 w-4 mt-0.5 shrink-0" style={{ color: MUTED }} />
                           )}
-                          <h3 className="text-sm font-bold" style={{ color: FG }}>{r.title}</h3>
+                          <h3 className="text-sm font-bold" style={{ color: FG }}>
+                            {r.title}
+                          </h3>
                         </div>
-                        <p className="text-xs leading-relaxed pl-6" style={{ color: MUTED }}>{r.finding}</p>
+                        <p className="text-xs leading-relaxed pl-6" style={{ color: MUTED }}>
+                          {r.finding}
+                        </p>
                         <div className="mt-1 flex items-start gap-2 text-xs leading-relaxed pl-6" style={{ color: FG }}>
                           <span style={{ color: ACCENT }}>→</span>
                           <span>{r.recommendation}</span>
                         </div>
                         <div className="mt-1 flex items-center justify-between pl-6">
                           {r.metric ? (
-                            <span className="text-xs font-mono tracking-widest" style={{ color: sev.color }}>▣ {r.metric}</span>
-                          ) : <span />}
+                            <span className="text-xs font-mono tracking-widest" style={{ color: sev.color }}>
+                              ▣ {r.metric}
+                            </span>
+                          ) : (
+                            <span />
+                          )}
                           {hasSteps && !isOpen && (
-                            <span className="text-xs tracking-widest" style={{ color: ACCENT }}>HOW TO FIX →</span>
+                            <span className="text-xs tracking-widest" style={{ color: ACCENT }}>
+                              HOW TO FIX →
+                            </span>
                           )}
                         </div>
                       </div>
 
                       {isOpen && (
                         <div className="px-4 pb-4 pl-10" style={{ borderTop: `1px solid ${sev.color}` }}>
-                          <div className="flex items-center gap-2 text-xs font-bold tracking-widest mt-3 mb-2" style={{ color: ACCENT }}>
+                          <div
+                            className="flex items-center gap-2 text-xs font-bold tracking-widest mt-3 mb-2"
+                            style={{ color: ACCENT }}
+                          >
                             <ListChecks className="h-3.5 w-3.5" /> ACTION PLAN
                           </div>
                           {hasSteps ? (
                             <ol className="space-y-2">
                               {r.steps!.map((step, k) => (
                                 <li key={k} className="flex gap-3 text-xs leading-relaxed" style={{ color: FG }}>
-                                  <span className="font-mono font-bold shrink-0" style={{ color: sev.color }}>{String(k + 1).padStart(2, "0")}</span>
+                                  <span className="font-mono font-bold shrink-0" style={{ color: sev.color }}>
+                                    {String(k + 1).padStart(2, '0')}
+                                  </span>
                                   <span>{step}</span>
                                 </li>
                               ))}
                             </ol>
                           ) : (
-                            <p className="text-xs tracking-widest" style={{ color: MUTED }}>NO DETAILED STEPS AVAILABLE</p>
+                            <p className="text-xs tracking-widest" style={{ color: MUTED }}>
+                              NO DETAILED STEPS AVAILABLE
+                            </p>
                           )}
                         </div>
                       )}
@@ -193,7 +234,9 @@ export function InsightsPage() {
           <div className="p-5 border-b-2" style={barStyle}>
             <div className="flex items-center gap-2">
               <Bot className="h-4 w-4" style={{ color: ACCENT }} />
-              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>CHAT TO YOUR DATA</h2>
+              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
+                CHAT TO YOUR DATA
+              </h2>
             </div>
             <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
               Ask in natural language — the agent runs SQL and falls back to semantic search
@@ -204,14 +247,20 @@ export function InsightsPage() {
           <div ref={threadRef} className="p-5 space-y-4 min-h-[200px] max-h-[600px] overflow-y-auto">
             {messages.length === 0 && (
               <div className="py-6">
-                <p className="text-xs tracking-widest mb-3" style={{ color: MUTED }}>TRY ASKING</p>
+                <p className="text-xs tracking-widest mb-3" style={{ color: MUTED }}>
+                  TRY ASKING
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {SUGGESTIONS.map((s) => (
                     <button
                       key={s}
                       onClick={() => send(s)}
                       className="px-3 py-2 text-xs border text-left"
-                      style={{ borderColor: "var(--brutalist-border)", color: FG, backgroundColor: "var(--brutalist-grid)" }}
+                      style={{
+                        borderColor: 'var(--brutalist-border)',
+                        color: FG,
+                        backgroundColor: 'var(--brutalist-grid)',
+                      }}
                     >
                       {s}
                     </button>
@@ -223,29 +272,48 @@ export function InsightsPage() {
             {messages.map((m, i) => (
               <div key={i} className="flex gap-3">
                 <div className="shrink-0 mt-0.5">
-                  {m.role === "user" ? (
-                    <div className="h-7 w-7 flex items-center justify-center border" style={{ borderColor: "var(--brutalist-border)", color: MUTED }}>
+                  {m.role === 'user' ? (
+                    <div
+                      className="h-7 w-7 flex items-center justify-center border"
+                      style={{ borderColor: 'var(--brutalist-border)', color: MUTED }}
+                    >
                       <UserIcon className="h-4 w-4" />
                     </div>
                   ) : (
-                    <div className="h-7 w-7 flex items-center justify-center border" style={{ borderColor: ACCENT, color: ACCENT }}>
+                    <div
+                      className="h-7 w-7 flex items-center justify-center border"
+                      style={{ borderColor: ACCENT, color: ACCENT }}
+                    >
                       <Bot className="h-4 w-4" />
                     </div>
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  {m.role === "user" ? (
-                    <p className="text-sm font-mono" style={{ color: FG }}>{m.content}</p>
+                  {m.role === 'user' ? (
+                    <p className="text-sm font-mono" style={{ color: FG }}>
+                      {m.content}
+                    </p>
                   ) : m.error ? (
-                    <p className="text-sm" style={{ color: "#8b5b5b" }}>{m.content}</p>
+                    <p className="text-sm" style={{ color: '#8b5b5b' }}>
+                      {m.content}
+                    </p>
                   ) : (
                     <>
                       <MessageContent answer={m.content} />
                       {m.tools && m.tools.length > 0 && (
-                        <div className="mt-2 flex items-center flex-wrap gap-2 text-xs tracking-widest" style={{ color: MUTED }}>
+                        <div
+                          className="mt-2 flex items-center flex-wrap gap-2 text-xs tracking-widest"
+                          style={{ color: MUTED }}
+                        >
                           <Wrench className="h-3 w-3" />
                           {m.tools.map((t, j) => (
-                            <span key={j} className="font-mono px-1.5 py-0.5 border" style={{ borderColor: "var(--brutalist-border)" }}>{t.name}</span>
+                            <span
+                              key={j}
+                              className="font-mono px-1.5 py-0.5 border"
+                              style={{ borderColor: 'var(--brutalist-border)' }}
+                            >
+                              {t.name}
+                            </span>
                           ))}
                         </div>
                       )}
@@ -257,12 +325,21 @@ export function InsightsPage() {
 
             {chat.isPending && (
               <div className="flex gap-3">
-                <div className="h-7 w-7 flex items-center justify-center border shrink-0" style={{ borderColor: ACCENT, color: ACCENT }}>
+                <div
+                  className="h-7 w-7 flex items-center justify-center border shrink-0"
+                  style={{ borderColor: ACCENT, color: ACCENT }}
+                >
                   <Bot className="h-4 w-4" />
                 </div>
                 <div className="flex items-center gap-1 mt-2.5">
-                  <span className="h-1.5 w-1.5 rounded-full animate-bounce [animation-delay:-0.3s]" style={{ backgroundColor: ACCENT }} />
-                  <span className="h-1.5 w-1.5 rounded-full animate-bounce [animation-delay:-0.15s]" style={{ backgroundColor: ACCENT }} />
+                  <span
+                    className="h-1.5 w-1.5 rounded-full animate-bounce [animation-delay:-0.3s]"
+                    style={{ backgroundColor: ACCENT }}
+                  />
+                  <span
+                    className="h-1.5 w-1.5 rounded-full animate-bounce [animation-delay:-0.15s]"
+                    style={{ backgroundColor: ACCENT }}
+                  />
                   <span className="h-1.5 w-1.5 rounded-full animate-bounce" style={{ backgroundColor: ACCENT }} />
                 </div>
               </div>
@@ -272,7 +349,10 @@ export function InsightsPage() {
           {/* INPUT */}
           <div className="p-5 border-t-2" style={barStyle}>
             <form
-              onSubmit={(e) => { e.preventDefault(); send(input); }}
+              onSubmit={(e) => {
+                e.preventDefault();
+                send(input);
+              }}
               className="flex gap-2"
             >
               <input
@@ -280,20 +360,20 @@ export function InsightsPage() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask anything about your AI usage…"
                 className="flex-1 px-4 py-3 text-sm font-mono outline-none border-2"
-                style={{ backgroundColor: "var(--brutalist-bg)", borderColor: "var(--brutalist-border)", color: FG }}
+                style={{ backgroundColor: 'var(--brutalist-bg)', borderColor: 'var(--brutalist-border)', color: FG }}
               />
               <button
                 type="submit"
                 disabled={chat.isPending || !input.trim()}
                 className="flex items-center gap-2 px-6 py-3 text-xs font-bold tracking-widest border-2 disabled:opacity-40"
-                style={{ backgroundColor: ACCENT, borderColor: ACCENT, color: "var(--brutalist-bg)" }}
+                style={{ backgroundColor: ACCENT, borderColor: ACCENT, color: 'var(--brutalist-bg)' }}
               >
                 <Send className="h-4 w-4" /> SEND
               </button>
             </form>
           </div>
         </Card>
-        </div>
       </div>
+    </div>
   );
 }

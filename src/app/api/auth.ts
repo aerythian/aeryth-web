@@ -33,8 +33,7 @@ export const authApi = {
   login: (credentials: LoginCredentials) =>
     apiClient.post<AuthResponse>(endpoints.auth.login, credentials, { anonymous: true }),
 
-  register: (data: RegisterData) =>
-    apiClient.post<AuthResponse>(endpoints.auth.register, data, { anonymous: true }),
+  register: (data: RegisterData) => apiClient.post<AuthResponse>(endpoints.auth.register, data, { anonymous: true }),
 
   acceptInvitation: (data: AcceptInvitationData) =>
     apiClient.post<AuthResponse>(endpoints.auth.acceptInvitation, data, { anonymous: true }),

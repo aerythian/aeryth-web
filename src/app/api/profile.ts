@@ -29,6 +29,5 @@ export interface UpdateProfileInput {
 export const profileService = {
   getProfile: () => apiClient.get<Profile>(endpoints.users.profile),
 
-  updateProfile: (input: UpdateProfileInput) =>
-    apiClient.patch<Profile>(endpoints.users.profile, input),
+  updateProfile: (input: UpdateProfileInput) => apiClient.patch<Profile>(endpoints.users.profile, input),
 };

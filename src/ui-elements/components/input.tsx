@@ -14,11 +14,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   return (
     <div className="space-y-2">
       {label && (
-        <label
-          htmlFor={id}
-          className="block text-xs font-bold tracking-widest"
-          style={{ color: colors.muted }}
-        >
+        <label htmlFor={id} className="block text-xs font-bold tracking-widest" style={{ color: colors.muted }}>
           {label}
         </label>
       )}

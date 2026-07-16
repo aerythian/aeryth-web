@@ -1,22 +1,22 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { Link, Navigate, useSearchParams } from "react-router-dom";
-import { ApiError } from "@/app/api/client";
-import { authStore } from "@/app/auth/auth-store";
-import { useAcceptInvitation } from "@/app/hooks/use-auth";
-import { Button, Card, Input, Logo, colors, status } from "@/ui-elements";
-import { AuthBackdrop, AuthEye } from "./auth-backdrop";
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { ApiError } from '@/app/api/client';
+import { authStore } from '@/app/auth/auth-store';
+import { useAcceptInvitation } from '@/app/hooks/use-auth';
+import { Button, Card, Input, Logo, colors, status } from '@/ui-elements';
+import { AuthBackdrop, AuthEye } from './auth-backdrop';
 
 export function AcceptInvitationPage() {
   const [searchParams] = useSearchParams();
   const acceptInvitation = useAcceptInvitation();
-  const token = searchParams.get("token") ?? "";
-  const [form, setForm] = useState({ email: "", firstName: "", lastName: "", password: "" });
-  const [error, setError] = useState("");
+  const token = searchParams.get('token') ?? '';
+  const [form, setForm] = useState({ email: '', firstName: '', lastName: '', password: '' });
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (acceptInvitation.error) {
       setError(
-        acceptInvitation.error instanceof ApiError ? acceptInvitation.error.message : "Unable to accept invitation",
+        acceptInvitation.error instanceof ApiError ? acceptInvitation.error.message : 'Unable to accept invitation',
       );
     }
   }, [acceptInvitation.error]);
@@ -28,9 +28,9 @@ export function AcceptInvitationPage() {
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setError("");
+    setError('');
     if (!token) {
-      setError("This invitation link is incomplete");
+      setError('This invitation link is incomplete');
       return;
     }
     acceptInvitation.mutate({ ...form, token });
@@ -70,7 +70,7 @@ export function AcceptInvitationPage() {
           {error && (
             <div
               className="px-4 py-3 text-xs font-bold tracking-widest border-2"
-              style={{ backgroundColor: "rgba(139,91,91,0.1)", borderColor: status.danger, color: status.danger }}
+              style={{ backgroundColor: 'rgba(139,91,91,0.1)', borderColor: status.danger, color: status.danger }}
             >
               ▸ {error.toUpperCase()}
             </div>
@@ -81,7 +81,7 @@ export function AcceptInvitationPage() {
               label="Email"
               type="email"
               value={form.email}
-              onChange={set("email")}
+              onChange={set('email')}
               required
               autoComplete="email"
               placeholder="you@example.com"
@@ -91,7 +91,7 @@ export function AcceptInvitationPage() {
                 id="firstName"
                 label="First name"
                 value={form.firstName}
-                onChange={set("firstName")}
+                onChange={set('firstName')}
                 required
                 autoComplete="given-name"
               />
@@ -99,7 +99,7 @@ export function AcceptInvitationPage() {
                 id="lastName"
                 label="Last name"
                 value={form.lastName}
-                onChange={set("lastName")}
+                onChange={set('lastName')}
                 required
                 autoComplete="family-name"
               />
@@ -109,19 +109,19 @@ export function AcceptInvitationPage() {
               label="Password"
               type="password"
               value={form.password}
-              onChange={set("password")}
+              onChange={set('password')}
               required
               minLength={8}
               autoComplete="new-password"
               placeholder="••••••••"
             />
             <Button type="submit" size="lg" disabled={acceptInvitation.isPending || !token}>
-              {acceptInvitation.isPending ? "CREATING..." : "ACCEPT INVITATION ▸"}
+              {acceptInvitation.isPending ? 'CREATING...' : 'ACCEPT INVITATION ▸'}
             </Button>
           </form>
           <div className="pt-4 border-t" style={{ borderColor: colors.border }}>
             <p className="text-center text-xs tracking-widest" style={{ color: colors.muted }}>
-              Already have an account?{" "}
+              Already have an account?{' '}
               <Link to="/login" style={{ color: colors.accent }}>
                 Sign in
               </Link>

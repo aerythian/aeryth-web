@@ -1,29 +1,29 @@
-import { FormEvent, useState } from "react";
-import { Key, Plus, Copy, Check, Trash2, Sparkles, ShieldCheck, AlertTriangle, Eye, EyeOff } from "lucide-react";
-import { useApiKeys, useProvisionKey, useAddKey, useRevokeKey } from "@/app/hooks/use-keys";
-import type { ApiKeyView, ProvisionedKey } from "@/app/api/keys";
-import { Card, Button, Input } from "@/ui-elements";
+import { FormEvent, useState } from 'react';
+import { Key, Plus, Copy, Check, Trash2, Sparkles, ShieldCheck, AlertTriangle, Eye, EyeOff } from 'lucide-react';
+import { useApiKeys, useProvisionKey, useAddKey, useRevokeKey } from '@/app/hooks/use-keys';
+import type { ApiKeyView, ProvisionedKey } from '@/app/api/keys';
+import { Card, Button, Input } from '@/ui-elements';
 
 const grid = {
-  backgroundColor: "var(--brutalist-grid)",
-  borderColor: "var(--brutalist-border)",
+  backgroundColor: 'var(--brutalist-grid)',
+  borderColor: 'var(--brutalist-border)',
 };
 const fieldStyle = {
-  backgroundColor: "var(--brutalist-bg)",
-  color: "var(--brutalist-fg)",
-  borderColor: "var(--brutalist-border)",
+  backgroundColor: 'var(--brutalist-bg)',
+  color: 'var(--brutalist-fg)',
+  borderColor: 'var(--brutalist-border)',
 };
 const accentBtn = {
-  backgroundColor: "var(--brutalist-accent)",
-  borderColor: "var(--brutalist-accent)",
-  color: "var(--brutalist-bg)",
+  backgroundColor: 'var(--brutalist-accent)',
+  borderColor: 'var(--brutalist-accent)',
+  color: 'var(--brutalist-bg)',
 };
 
 function ErrorLine({ message }: { message: string }) {
   return (
     <div
       className="px-3 py-2 text-xs font-bold tracking-widest border-2 flex items-start gap-2"
-      style={{ backgroundColor: "rgba(139,91,91,0.1)", borderColor: "#8b5b5b", color: "#8b5b5b" }}
+      style={{ backgroundColor: 'rgba(139,91,91,0.1)', borderColor: '#8b5b5b', color: '#8b5b5b' }}
     >
       <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
       <span>{message.toUpperCase()}</span>
@@ -38,14 +38,14 @@ export function KeysPage() {
   const revoke = useRevokeKey();
 
   // Provision form
-  const [provName, setProvName] = useState("");
-  const [provLimit, setProvLimit] = useState("");
+  const [provName, setProvName] = useState('');
+  const [provLimit, setProvLimit] = useState('');
 
   // BYOK form
-  const [byokProvider, setByokProvider] = useState("");
-  const [byokName, setByokName] = useState("");
-  const [byokSecret, setByokSecret] = useState("");
-  const [byokLimit, setByokLimit] = useState("");
+  const [byokProvider, setByokProvider] = useState('');
+  const [byokName, setByokName] = useState('');
+  const [byokSecret, setByokSecret] = useState('');
+  const [byokLimit, setByokLimit] = useState('');
 
   // One-time secret reveal + copy state
   const [revealed, setRevealed] = useState<ProvisionedKey | null>(null);
@@ -60,8 +60,8 @@ export function KeysPage() {
     });
     setRevealed(minted);
     setShowSecret(false);
-    setProvName("");
-    setProvLimit("");
+    setProvName('');
+    setProvLimit('');
   };
 
   const handleAddKey = async (e: FormEvent) => {
@@ -72,10 +72,10 @@ export function KeysPage() {
       key: byokSecret,
       limitUsd: byokLimit ? Number(byokLimit) : undefined,
     });
-    setByokProvider("");
-    setByokName("");
-    setByokSecret("");
-    setByokLimit("");
+    setByokProvider('');
+    setByokName('');
+    setByokSecret('');
+    setByokLimit('');
   };
 
   const copySecret = async () => {
@@ -90,45 +90,45 @@ export function KeysPage() {
       {/* HEADER */}
       <div>
         <div className="flex items-center gap-3">
-          <Key className="h-7 w-7" style={{ color: "var(--brutalist-accent)" }} />
-          <h1 className="text-3xl font-bold tracking-tight" style={{ color: "var(--brutalist-fg)" }}>
+          <Key className="h-7 w-7" style={{ color: 'var(--brutalist-accent)' }} />
+          <h1 className="text-3xl font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
             API Keys
           </h1>
         </div>
-        <p className="text-xs tracking-widest mt-2" style={{ color: "var(--brutalist-muted)" }}>
+        <p className="text-xs tracking-widest mt-2" style={{ color: 'var(--brutalist-muted)' }}>
           Provision managed keys or register your own — bound to your account
         </p>
       </div>
 
       {/* ONE-TIME SECRET REVEAL */}
       {revealed && (
-        <Card className="p-6" style={{ borderColor: "var(--brutalist-accent)" }}>
+        <Card className="p-6" style={{ borderColor: 'var(--brutalist-accent)' }}>
           <div className="flex items-center gap-2 mb-3">
-            <ShieldCheck className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
-            <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
+            <ShieldCheck className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
+            <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
               KEY CREATED — COPY IT NOW
             </h2>
           </div>
-          <p className="text-9px tracking-widest mb-4" style={{ color: "var(--brutalist-muted)" }}>
+          <p className="text-9px tracking-widest mb-4" style={{ color: 'var(--brutalist-muted)' }}>
             This secret is shown once and cannot be retrieved again.
           </p>
           <div className="flex items-stretch gap-2">
             <code
               className="flex-1 px-3 py-2 border-2 text-xs font-mono break-all"
-              style={{ ...fieldStyle, color: "var(--brutalist-fg)" }}
+              style={{ ...fieldStyle, color: 'var(--brutalist-fg)' }}
             >
-              {showSecret ? revealed.key : "•".repeat(40)}
+              {showSecret ? revealed.key : '•'.repeat(40)}
             </code>
             <button
               type="button"
               onClick={() => setShowSecret((v) => !v)}
-              aria-label={showSecret ? "Hide key" : "Show key"}
-              title={showSecret ? "Hide key" : "Show key"}
+              aria-label={showSecret ? 'Hide key' : 'Show key'}
+              title={showSecret ? 'Hide key' : 'Show key'}
               className="px-4 border-2 text-xs font-bold tracking-widest flex items-center gap-2"
               style={fieldStyle}
             >
               {showSecret ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              {showSecret ? "HIDE" : "SHOW"}
+              {showSecret ? 'HIDE' : 'SHOW'}
             </button>
             <button
               type="button"
@@ -137,13 +137,13 @@ export function KeysPage() {
               style={accentBtn}
             >
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-              {copied ? "COPIED" : "COPY"}
+              {copied ? 'COPIED' : 'COPY'}
             </button>
           </div>
           <button
             onClick={() => setRevealed(null)}
             className="mt-4 text-9px font-bold tracking-widest"
-            style={{ color: "var(--brutalist-muted)" }}
+            style={{ color: 'var(--brutalist-muted)' }}
           >
             ▸ DISMISS (I'VE SAVED IT)
           </button>
@@ -155,13 +155,13 @@ export function KeysPage() {
         {/* PROVISION */}
         <Card>
           <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
-            <Sparkles className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
-            <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
+            <Sparkles className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
+            <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
               GENERATE OPENROUTER KEY
             </h2>
           </div>
           <form onSubmit={handleProvision} className="p-5 space-y-4">
-            <p className="text-9px tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+            <p className="text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
               Mints a managed OpenRouter key, tracked against your usage.
             </p>
             <Input
@@ -180,14 +180,9 @@ export function KeysPage() {
               onChange={(e) => setProvLimit(e.target.value)}
             />
             {provision.isError && <ErrorLine message={(provision.error as Error).message} />}
-            <Button
-              type="submit"
-              variant="accent"
-              size="lg"
-              disabled={provision.isPending}
-            >
+            <Button type="submit" variant="accent" size="lg" disabled={provision.isPending}>
               <Sparkles className="h-4 w-4" />
-              {provision.isPending ? "GENERATING..." : "GENERATE KEY ▸"}
+              {provision.isPending ? 'GENERATING...' : 'GENERATE KEY ▸'}
             </Button>
           </form>
         </Card>
@@ -195,13 +190,13 @@ export function KeysPage() {
         {/* BYOK */}
         <Card>
           <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
-            <Plus className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
-            <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
+            <Plus className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
+            <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
               BRING YOUR OWN KEY
             </h2>
           </div>
           <form onSubmit={handleAddKey} className="p-5 space-y-4">
-            <p className="text-9px tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+            <p className="text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
               Register an existing provider key. Stored encrypted, never shown again.
             </p>
             <div className="grid grid-cols-2 gap-4">
@@ -239,14 +234,9 @@ export function KeysPage() {
               onChange={(e) => setByokLimit(e.target.value)}
             />
             {addKey.isError && <ErrorLine message={(addKey.error as Error).message} />}
-            <Button
-              type="submit"
-              variant="accent"
-              size="lg"
-              disabled={addKey.isPending}
-            >
+            <Button type="submit" variant="accent" size="lg" disabled={addKey.isPending}>
               <Plus className="h-4 w-4" />
-              {addKey.isPending ? "ADDING..." : "ADD KEY ▸"}
+              {addKey.isPending ? 'ADDING...' : 'ADD KEY ▸'}
             </Button>
           </form>
         </Card>
@@ -255,39 +245,39 @@ export function KeysPage() {
       {/* KEY LIST */}
       <Card>
         <div className="p-5 border-b-2" style={grid}>
-          <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
-            YOUR KEYS {keys ? `[ ${keys.length} ]` : ""}
+          <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
+            YOUR KEYS {keys ? `[ ${keys.length} ]` : ''}
           </h2>
         </div>
         {isLoading ? (
           <div className="p-5 space-y-3">
             {[...Array(3)].map((_, i) => (
-              <div key={i} className="h-12 animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+              <div key={i} className="h-12 animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
             ))}
           </div>
         ) : !keys || keys.length === 0 ? (
           <div className="p-10 text-center">
-            <p className="text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+            <p className="text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
               NO KEYS YET — GENERATE OR ADD ONE ABOVE
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table style={{ width: "100%", borderCollapse: "collapse" }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ backgroundColor: "var(--brutalist-grid)" }}>
-                  {["Name", "Provider", "Source", "Limit", "Status", "Created", ""].map((h) => (
+                <tr style={{ backgroundColor: 'var(--brutalist-grid)' }}>
+                  {['Name', 'Provider', 'Source', 'Limit', 'Status', 'Created', ''].map((h) => (
                     <th
                       key={h}
                       style={{
-                        padding: "0.75rem 1rem",
-                        textAlign: h === "" ? "right" : "left",
-                        fontSize: "11px",
+                        padding: '0.75rem 1rem',
+                        textAlign: h === '' ? 'right' : 'left',
+                        fontSize: '11px',
                         fontWeight: 700,
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                        color: "var(--brutalist-fg)",
-                        borderBottom: "2px solid var(--brutalist-accent)",
+                        letterSpacing: '0.08em',
+                        textTransform: 'uppercase',
+                        color: 'var(--brutalist-fg)',
+                        borderBottom: '2px solid var(--brutalist-accent)',
                       }}
                     >
                       {h}
@@ -297,7 +287,13 @@ export function KeysPage() {
               </thead>
               <tbody>
                 {keys.map((k, idx) => (
-                  <KeyRow key={k.id} apiKey={k} striped={idx % 2 === 0} onRevoke={() => revoke.mutate(k.id)} revoking={revoke.isPending} />
+                  <KeyRow
+                    key={k.id}
+                    apiKey={k}
+                    striped={idx % 2 === 0}
+                    onRevoke={() => revoke.mutate(k.id)}
+                    revoking={revoke.isPending}
+                  />
                 ))}
               </tbody>
             </table>
@@ -319,51 +315,56 @@ function KeyRow({
   onRevoke: () => void;
   revoking: boolean;
 }) {
-  const isProvisioned = apiKey.source === "provisioned";
+  const isProvisioned = apiKey.source === 'provisioned';
   const cellStyle: React.CSSProperties = {
-    padding: "0.75rem 1rem",
-    fontSize: "13px",
-    color: "var(--brutalist-fg)",
-    borderBottom: "1px solid var(--brutalist-border)",
+    padding: '0.75rem 1rem',
+    fontSize: '13px',
+    color: 'var(--brutalist-fg)',
+    borderBottom: '1px solid var(--brutalist-border)',
   };
   return (
-    <tr style={{ backgroundColor: striped ? "var(--brutalist-grid)" : "var(--brutalist-bg)" }}>
+    <tr style={{ backgroundColor: striped ? 'var(--brutalist-grid)' : 'var(--brutalist-bg)' }}>
       <td style={{ ...cellStyle, fontWeight: 600 }}>{apiKey.name}</td>
-      <td style={{ ...cellStyle, textTransform: "uppercase" }}>{apiKey.provider}</td>
+      <td style={{ ...cellStyle, textTransform: 'uppercase' }}>{apiKey.provider}</td>
       <td style={cellStyle}>
         <span
           className="inline-block px-2 py-0.5 text-9px font-bold tracking-widest border"
           style={
             isProvisioned
-              ? { backgroundColor: "var(--brutalist-accent)", color: "var(--brutalist-bg)", borderColor: "var(--brutalist-accent)" }
-              : { backgroundColor: "var(--brutalist-grid)", color: "var(--brutalist-muted)", borderColor: "var(--brutalist-border)" }
+              ? {
+                  backgroundColor: 'var(--brutalist-accent)',
+                  color: 'var(--brutalist-bg)',
+                  borderColor: 'var(--brutalist-accent)',
+                }
+              : {
+                  backgroundColor: 'var(--brutalist-grid)',
+                  color: 'var(--brutalist-muted)',
+                  borderColor: 'var(--brutalist-border)',
+                }
           }
         >
-          {isProvisioned ? "MANAGED" : "BYOK"}
+          {isProvisioned ? 'MANAGED' : 'BYOK'}
         </span>
       </td>
-      <td style={{ ...cellStyle, fontFamily: "monospace" }}>
-        {apiKey.limitUsd ? `$${Number(apiKey.limitUsd).toFixed(2)}` : "—"}
+      <td style={{ ...cellStyle, fontFamily: 'monospace' }}>
+        {apiKey.limitUsd ? `$${Number(apiKey.limitUsd).toFixed(2)}` : '—'}
       </td>
       <td style={cellStyle}>
-        <span
-          className="text-9px font-bold tracking-widest"
-          style={{ color: apiKey.disabled ? "#8b5b5b" : "#3d7d4d" }}
-        >
-          ■ {apiKey.disabled ? "REVOKED" : "ACTIVE"}
+        <span className="text-9px font-bold tracking-widest" style={{ color: apiKey.disabled ? '#8b5b5b' : '#3d7d4d' }}>
+          ■ {apiKey.disabled ? 'REVOKED' : 'ACTIVE'}
         </span>
       </td>
-      <td style={{ ...cellStyle, color: "var(--brutalist-muted)", fontSize: "11px" }}>
-        {new Date(apiKey.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+      <td style={{ ...cellStyle, color: 'var(--brutalist-muted)', fontSize: '11px' }}>
+        {new Date(apiKey.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
       </td>
-      <td style={{ ...cellStyle, textAlign: "right" }}>
+      <td style={{ ...cellStyle, textAlign: 'right' }}>
         {!apiKey.disabled && (
           <button
             onClick={onRevoke}
             disabled={revoking}
             title="Revoke key"
             className="inline-flex items-center gap-1 px-2 py-1 border text-9px font-bold tracking-widest disabled:opacity-50"
-            style={{ borderColor: "#8b5b5b", color: "#8b5b5b", backgroundColor: "transparent" }}
+            style={{ borderColor: '#8b5b5b', color: '#8b5b5b', backgroundColor: 'transparent' }}
           >
             <Trash2 className="h-3 w-3" />
             REVOKE

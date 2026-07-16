@@ -1,8 +1,8 @@
-import { useState } from "react";
-import { UserAvatar } from "@/ui-elements/common/user-avatar";
-import { useAnalyticsSummary } from "@/app/hooks/use-analytics";
-import { useTeamFilter } from "@/components/dashboard/team-filter";
-import { useMemberEmail } from "@/app/hooks/use-workspace";
+import { useState } from 'react';
+import { UserAvatar } from '@/ui-elements/common/user-avatar';
+import { useAnalyticsSummary } from '@/app/hooks/use-analytics';
+import { useTeamFilter } from '@/components/dashboard/team-filter';
+import { useMemberEmail } from '@/app/hooks/use-workspace';
 
 export function TopUsersTable() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -15,9 +15,9 @@ export function TopUsersTable() {
       <div
         className="border overflow-hidden animate-pulse"
         style={{
-          backgroundColor: "var(--brutalist-bg)",
-          borderColor: "var(--brutalist-border)",
-          height: "400px",
+          backgroundColor: 'var(--brutalist-bg)',
+          borderColor: 'var(--brutalist-border)',
+          height: '400px',
         }}
       />
     );
@@ -29,52 +29,52 @@ export function TopUsersTable() {
     <div
       className="border overflow-hidden"
       style={{
-        backgroundColor: "var(--brutalist-bg)",
-        borderColor: "var(--brutalist-border)",
+        backgroundColor: 'var(--brutalist-bg)',
+        borderColor: 'var(--brutalist-border)',
       }}
     >
       <div className="overflow-x-auto">
-        <table style={{ width: "100%", borderCollapse: "collapse" }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
-            <tr style={{ backgroundColor: "var(--brutalist-grid)" }}>
+            <tr style={{ backgroundColor: 'var(--brutalist-grid)' }}>
               <th
                 style={{
-                  padding: "1rem",
-                  textAlign: "left",
-                  fontSize: "12px",
-                  fontWeight: "700",
-                  color: "var(--brutalist-fg)",
-                  borderBottom: "1px solid var(--brutalist-border)",
-                  letterSpacing: "0.05em",
-                  textTransform: "uppercase",
+                  padding: '1rem',
+                  textAlign: 'left',
+                  fontSize: '12px',
+                  fontWeight: '700',
+                  color: 'var(--brutalist-fg)',
+                  borderBottom: '1px solid var(--brutalist-border)',
+                  letterSpacing: '0.05em',
+                  textTransform: 'uppercase',
                 }}
               >
                 Rank
               </th>
               <th
                 style={{
-                  padding: "1rem",
-                  textAlign: "left",
-                  fontSize: "12px",
-                  fontWeight: "700",
-                  color: "var(--brutalist-fg)",
-                  borderBottom: "1px solid var(--brutalist-border)",
-                  letterSpacing: "0.05em",
-                  textTransform: "uppercase",
+                  padding: '1rem',
+                  textAlign: 'left',
+                  fontSize: '12px',
+                  fontWeight: '700',
+                  color: 'var(--brutalist-fg)',
+                  borderBottom: '1px solid var(--brutalist-border)',
+                  letterSpacing: '0.05em',
+                  textTransform: 'uppercase',
                 }}
               >
                 User
               </th>
               <th
                 style={{
-                  padding: "1rem",
-                  textAlign: "right",
-                  fontSize: "12px",
-                  fontWeight: "700",
-                  color: "var(--brutalist-fg)",
-                  borderBottom: "1px solid var(--brutalist-border)",
-                  letterSpacing: "0.05em",
-                  textTransform: "uppercase",
+                  padding: '1rem',
+                  textAlign: 'right',
+                  fontSize: '12px',
+                  fontWeight: '700',
+                  color: 'var(--brutalist-fg)',
+                  borderBottom: '1px solid var(--brutalist-border)',
+                  letterSpacing: '0.05em',
+                  textTransform: 'uppercase',
                 }}
               >
                 Total Cost
@@ -88,43 +88,43 @@ export function TopUsersTable() {
                 style={{
                   backgroundColor:
                     hoveredId === user.userId
-                      ? "rgba(107, 91, 149, 0.1)"
+                      ? 'rgba(107, 91, 149, 0.1)'
                       : idx % 2 === 0
-                      ? "var(--brutalist-grid)"
-                      : "var(--brutalist-bg)",
-                  borderBottom: "1px solid var(--brutalist-border)",
-                  transition: "background-color 0.2s",
-                  cursor: "pointer",
+                        ? 'var(--brutalist-grid)'
+                        : 'var(--brutalist-bg)',
+                  borderBottom: '1px solid var(--brutalist-border)',
+                  transition: 'background-color 0.2s',
+                  cursor: 'pointer',
                 }}
                 onMouseEnter={() => setHoveredId(user.userId)}
                 onMouseLeave={() => setHoveredId(null)}
               >
                 <td
                   style={{
-                    padding: "1rem",
-                    fontSize: "13px",
-                    color: "var(--brutalist-fg)",
-                    fontWeight: "600",
+                    padding: '1rem',
+                    fontSize: '13px',
+                    color: 'var(--brutalist-fg)',
+                    fontWeight: '600',
                   }}
                 >
                   #{idx + 1}
                 </td>
-                <td style={{ padding: "1rem", fontSize: "13px", color: "var(--brutalist-fg)" }}>
+                <td style={{ padding: '1rem', fontSize: '13px', color: 'var(--brutalist-fg)' }}>
                   <div className="flex items-center gap-3">
                     <UserAvatar name={emailFor(user.userId)} />
                     <div>
-                      <div style={{ fontWeight: "600" }}>{emailFor(user.userId)}</div>
+                      <div style={{ fontWeight: '600' }}>{emailFor(user.userId)}</div>
                     </div>
                   </div>
                 </td>
                 <td
                   style={{
-                    padding: "1rem",
-                    textAlign: "right",
-                    fontSize: "14px",
-                    fontFamily: "monospace",
-                    color: "var(--brutalist-accent)",
-                    fontWeight: "700",
+                    padding: '1rem',
+                    textAlign: 'right',
+                    fontSize: '14px',
+                    fontFamily: 'monospace',
+                    color: 'var(--brutalist-accent)',
+                    fontWeight: '700',
                   }}
                 >
                   ${user.costUsd.toFixed(2)}

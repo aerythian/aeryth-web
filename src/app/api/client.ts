@@ -37,9 +37,7 @@ function buildUrl(path: string, params?: RequestOptions['params']): string {
 
 function readCookie(name: string): string | null {
   const prefix = `${encodeURIComponent(name)}=`;
-  const cookie = document.cookie
-    .split('; ')
-    .find((part) => part.startsWith(prefix));
+  const cookie = document.cookie.split('; ').find((part) => part.startsWith(prefix));
   return cookie ? decodeURIComponent(cookie.slice(prefix.length)) : null;
 }
 
@@ -59,12 +57,7 @@ async function ensureCsrfToken(signal?: AbortSignal): Promise<string> {
   return issued;
 }
 
-async function request<T>(
-  method: string,
-  path: string,
-  body?: unknown,
-  opts: RequestOptions = {},
-): Promise<T> {
+async function request<T>(method: string, path: string, body?: unknown, opts: RequestOptions = {}): Promise<T> {
   const headers: Record<string, string> = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (UNSAFE_METHODS.has(method) && !opts.anonymous) {

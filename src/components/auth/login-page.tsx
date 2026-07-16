@@ -33,12 +33,18 @@ export function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden" style={{ backgroundColor: colors.grid }}>
+    <div
+      className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden"
+      style={{ backgroundColor: colors.grid }}
+    >
       <AuthBackdrop />
       <Card className="relative z-10 w-full max-w-md">
         <AuthEye />
         {/* HEADER BAR */}
-        <div className="flex items-center justify-between px-6 h-16 border-b-2" style={{ backgroundColor: colors.grid, borderColor: colors.border }}>
+        <div
+          className="flex items-center justify-between px-6 h-16 border-b-2"
+          style={{ backgroundColor: colors.grid, borderColor: colors.border }}
+        >
           <div className="flex items-center gap-2">
             <Logo size={26} />
             <span className="text-lg font-bold tracking-widest" style={{ color: colors.fg }}>

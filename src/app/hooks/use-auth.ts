@@ -1,12 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { authStore } from '@/app/auth/auth-store';
-import {
-  authApi,
-  type AcceptInvitationData,
-  type LoginCredentials,
-  type RegisterData,
-} from '@/app/api/auth';
+import { authApi, type AcceptInvitationData, type LoginCredentials, type RegisterData } from '@/app/api/auth';
 
 /** Resolve the post-auth destination from the ?redirect param (default home). */
 function useRedirectTarget() {

@@ -1,9 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  keysService,
-  type AddKeyInput,
-  type ProvisionKeyInput,
-} from '@/app/api/keys';
+import { keysService, type AddKeyInput, type ProvisionKeyInput } from '@/app/api/keys';
 
 const KEYS_QUERY_KEY = ['ai', 'keys'] as const;
 

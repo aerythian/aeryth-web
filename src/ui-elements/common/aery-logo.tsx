@@ -22,10 +22,7 @@ export function AeryLogo({ size = 24, className }: AeryLogoProps) {
     >
       <g fill="none" strokeWidth={6} strokeLinecap="round">
         {/* almond eye outline */}
-        <path
-          d="M 30 60 Q 100 12 170 60 Q 100 108 30 60 Z"
-          stroke="var(--brutalist-fg)"
-        />
+        <path d="M 30 60 Q 100 12 170 60 Q 100 108 30 60 Z" stroke="var(--brutalist-fg)" />
         {/* iris ring */}
         <circle cx={100} cy={60} r={26} stroke="var(--brutalist-accent)" />
         {/* pupil */}

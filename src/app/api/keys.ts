@@ -34,8 +34,7 @@ export const keysService = {
   list: () => apiClient.get<ApiKeyView[]>(endpoints.ai.keys),
 
   /** Mint a brand-new OpenRouter key. Secret is present on the response, once. */
-  provision: (input: ProvisionKeyInput) =>
-    apiClient.post<ProvisionedKey>(endpoints.ai.provisionKey, input),
+  provision: (input: ProvisionKeyInput) => apiClient.post<ProvisionedKey>(endpoints.ai.provisionKey, input),
 
   /** Register an external (bring-your-own) key. */
   addExternal: (input: AddKeyInput) => apiClient.post<ApiKeyView>(endpoints.ai.keys, input),

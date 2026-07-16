@@ -26,9 +26,7 @@ const variantStyle = {
   ghost: { backgroundColor: colors.bg, borderColor: colors.border, color: colors.fg },
 } as const;
 
-export interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {}
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {}
 
 /** Brutalist button. `variant` swaps between the accent CTA and a ghost outline. */
 export function Button({ className, variant = 'accent', size, style, ...props }: ButtonProps) {

@@ -127,15 +127,9 @@ export const workspaceService = {
 
   // --- ingestion keys -------------------------------------------------------
 
-  listKeys: (workspaceId: string) =>
-    apiClient.get<IngestKeyView[]>(`${org.workspaces}/${workspaceId}/keys`),
+  listKeys: (workspaceId: string) => apiClient.get<IngestKeyView[]>(`${org.workspaces}/${workspaceId}/keys`),
 
-  createKey: (
-    workspaceId: string,
-    label: string,
-    memberId: string | null,
-    openRouterKey: string | null = null,
-  ) =>
+  createKey: (workspaceId: string, label: string, memberId: string | null, openRouterKey: string | null = null) =>
     apiClient.post<MintedIngestKey>(`${org.workspaces}/${workspaceId}/keys`, {
       label,
       memberId,
@@ -154,8 +148,7 @@ export const workspaceService = {
 
   removeMember: (id: string) => apiClient.delete<void>(`${org.members}/${id}`),
 
-  setMemberRole: (id: string, role: MemberRole) =>
-    apiClient.patch<Member>(`${org.members}/${id}`, { role }),
+  setMemberRole: (id: string, role: MemberRole) => apiClient.patch<Member>(`${org.members}/${id}`, { role }),
 
   /** Assign/move a member to a team, or remove from any team (workspaceId null). */
   moveMember: (id: string, workspaceId: string | null) =>

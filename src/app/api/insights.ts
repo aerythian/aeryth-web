@@ -37,8 +37,7 @@ export interface ChatResult {
 }
 
 export const insightsService = {
-  getRecommendations: () =>
-    apiClient.get<RecommendationsResult>(endpoints.ai.recommendations),
+  getRecommendations: () => apiClient.get<RecommendationsResult>(endpoints.ai.recommendations),
 
   chat: (question: string, history: ChatTurn[] = []) =>
     apiClient.post<ChatResult>(endpoints.ai.chat, { question, history }),

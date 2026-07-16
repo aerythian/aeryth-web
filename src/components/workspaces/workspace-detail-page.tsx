@@ -1,6 +1,6 @@
-import { FormEvent, useState } from "react";
-import { Link } from "react-router-dom";
-import { useParams } from "react-router-dom";
+import { FormEvent, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   Key,
@@ -13,18 +13,18 @@ import {
   Eye,
   EyeOff,
   AlertTriangle,
-} from "lucide-react";
+} from 'lucide-react';
 import {
   useWorkspace,
   useIngestKeys,
   useCreateIngestKey,
   useRevokeIngestKey,
   useMembers,
-} from "@/app/hooks/use-workspace";
-import type { IngestKeyView, MintedIngestKey } from "@/app/api/workspace";
-import { HierarchyBanner } from "@/components/organization/hierarchy-banner";
-import { Button, Card, Input } from "@/ui-elements";
-import { grid, field, accentBtn, DANGER, OK } from "@/ui-elements/brutalist";
+} from '@/app/hooks/use-workspace';
+import type { IngestKeyView, MintedIngestKey } from '@/app/api/workspace';
+import { HierarchyBanner } from '@/components/organization/hierarchy-banner';
+import { Button, Card, Input } from '@/ui-elements';
+import { grid, field, accentBtn, DANGER, OK } from '@/ui-elements/brutalist';
 
 export function WorkspaceDetailPage() {
   const { id } = useParams() as { id: string };
@@ -34,9 +34,9 @@ export function WorkspaceDetailPage() {
   const createKey = useCreateIngestKey(id);
   const revokeKey = useRevokeIngestKey(id);
 
-  const [label, setLabel] = useState("");
-  const [memberId, setMemberId] = useState("");
-  const [openRouterKey, setOpenRouterKey] = useState("");
+  const [label, setLabel] = useState('');
+  const [memberId, setMemberId] = useState('');
+  const [openRouterKey, setOpenRouterKey] = useState('');
   const [minted, setMinted] = useState<MintedIngestKey | null>(null);
   const [showSecret, setShowSecret] = useState(false);
 
@@ -49,25 +49,29 @@ export function WorkspaceDetailPage() {
     });
     setMinted(k);
     setShowSecret(false);
-    setLabel("");
-    setMemberId("");
-    setOpenRouterKey("");
+    setLabel('');
+    setMemberId('');
+    setOpenRouterKey('');
   };
 
   if (!wsLoading && !ws) {
     return (
       <div className="max-w-3xl mx-auto text-center py-16">
-        <h1 className="text-2xl font-bold" style={{ color: "var(--brutalist-fg)" }}>
+        <h1 className="text-2xl font-bold" style={{ color: 'var(--brutalist-fg)' }}>
           WORKSPACE NOT FOUND
         </h1>
-        <Link to="/workspaces" className="inline-block mt-4 text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-accent)" }}>
+        <Link
+          to="/workspaces"
+          className="inline-block mt-4 text-xs font-bold tracking-widest"
+          style={{ color: 'var(--brutalist-accent)' }}
+        >
           ▸ BACK TO WORKSPACES
         </Link>
       </div>
     );
   }
 
-  const connected = ws?.status === "connected";
+  const connected = ws?.status === 'connected';
   const activeKeys = (keys ?? []).filter((k) => !k.revokedAt);
 
   return (
@@ -77,7 +81,7 @@ export function WorkspaceDetailPage() {
         <Link
           to="/workspaces"
           className="inline-flex items-center gap-1 text-9px font-bold tracking-widest mb-3"
-          style={{ color: "var(--brutalist-muted)" }}
+          style={{ color: 'var(--brutalist-muted)' }}
         >
           <ArrowLeft className="h-3 w-3" />
           WORKSPACES
@@ -86,15 +90,15 @@ export function WorkspaceDetailPage() {
           <div className="flex items-center gap-3">
             <div
               className="h-10 w-10 border-2 flex items-center justify-center font-bold"
-              style={{ borderColor: "var(--brutalist-accent)", color: "var(--brutalist-accent)" }}
+              style={{ borderColor: 'var(--brutalist-accent)', color: 'var(--brutalist-accent)' }}
             >
               ◆
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight" style={{ color: "var(--brutalist-fg)" }}>
-                {ws?.name ?? "…"}
+              <h1 className="text-2xl font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
+                {ws?.name ?? '…'}
               </h1>
-              <p className="text-9px tracking-widest mt-1 font-mono" style={{ color: "var(--brutalist-muted)" }}>
+              <p className="text-9px tracking-widest mt-1 font-mono" style={{ color: 'var(--brutalist-muted)' }}>
                 {id}
               </p>
             </div>
@@ -102,12 +106,11 @@ export function WorkspaceDetailPage() {
           <div
             className="flex items-center gap-2 px-3 py-2 border-2 text-9px font-bold tracking-widest"
             style={{
-              borderColor: connected ? OK : "var(--brutalist-border)",
-              color: connected ? OK : "var(--brutalist-muted)",
-              backgroundColor: "var(--brutalist-bg)",
+              borderColor: connected ? OK : 'var(--brutalist-border)',
+              color: connected ? OK : 'var(--brutalist-muted)',
+              backgroundColor: 'var(--brutalist-bg)',
             }}
-          >
-          </div>
+          ></div>
         </div>
       </div>
 
@@ -127,14 +130,15 @@ export function WorkspaceDetailPage() {
       {/* GENERATE KEY */}
       <Card>
         <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
-          <Plus className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
-          <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
+          <Plus className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
+          <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
             CONNECT A MACHINE — GENERATE INGESTION KEY
           </h2>
         </div>
         <form onSubmit={handleGenerate} className="p-5 space-y-4">
-          <p className="text-9px tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
-            The local proxy forwards real LLM traffic. Paste your OpenRouter key (sk-or-…) so calls reach OpenRouter and usage gets attributed. Leave blank to auto-provision one (needs OPENROUTER_PROVISIONING_KEY).
+          <p className="text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+            The local proxy forwards real LLM traffic. Paste your OpenRouter key (sk-or-…) so calls reach OpenRouter and
+            usage gets attributed. Leave blank to auto-provision one (needs OPENROUTER_PROVISIONING_KEY).
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
@@ -144,7 +148,7 @@ export function WorkspaceDetailPage() {
               placeholder="Laptop — Alice"
             />
             <div className="space-y-2">
-              <label className="block text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+              <label className="block text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
                 Attribute to member (optional)
               </label>
               <select
@@ -173,21 +177,15 @@ export function WorkspaceDetailPage() {
           {createKey.isError && (
             <div
               className="px-3 py-2 text-xs font-bold tracking-widest border-2 flex items-start gap-2"
-              style={{ backgroundColor: "rgba(139,91,91,0.1)", borderColor: DANGER, color: DANGER }}
+              style={{ backgroundColor: 'rgba(139,91,91,0.1)', borderColor: DANGER, color: DANGER }}
             >
               <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
               <span>{(createKey.error as Error).message.toUpperCase()}</span>
             </div>
           )}
-          <Button
-            type="submit"
-            disabled={createKey.isPending}
-            variant="accent"
-            size="lg"
-            className="flex"
-          >
+          <Button type="submit" disabled={createKey.isPending} variant="accent" size="lg" className="flex">
             <Key className="h-4 w-4" />
-            {createKey.isPending ? "GENERATING..." : "GENERATE KEY ▸"}
+            {createKey.isPending ? 'GENERATING...' : 'GENERATE KEY ▸'}
           </Button>
         </form>
       </Card>
@@ -195,39 +193,39 @@ export function WorkspaceDetailPage() {
       {/* KEY LIST */}
       <Card>
         <div className="p-5 border-b-2" style={grid}>
-          <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
-            INGESTION KEYS {keys ? `[ ${activeKeys.length} ACTIVE / ${keys.length} TOTAL ]` : ""}
+          <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
+            INGESTION KEYS {keys ? `[ ${activeKeys.length} ACTIVE / ${keys.length} TOTAL ]` : ''}
           </h2>
         </div>
         {keysLoading ? (
           <div className="p-5 space-y-3">
             {[...Array(2)].map((_, i) => (
-              <div key={i} className="h-12 animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+              <div key={i} className="h-12 animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
             ))}
           </div>
         ) : !keys || keys.length === 0 ? (
           <div className="p-10 text-center">
-            <p className="text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+            <p className="text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
               NO KEYS YET — GENERATE ONE TO CONNECT A MACHINE
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table style={{ width: "100%", borderCollapse: "collapse" }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ backgroundColor: "var(--brutalist-grid)" }}>
-                  {["Label", "Key ID", "Member", "Status", "Created", ""].map((h) => (
+                <tr style={{ backgroundColor: 'var(--brutalist-grid)' }}>
+                  {['Label', 'Key ID', 'Member', 'Status', 'Created', ''].map((h) => (
                     <th
                       key={h}
                       style={{
-                        padding: "0.75rem 1rem",
-                        textAlign: h === "" ? "right" : "left",
-                        fontSize: "11px",
+                        padding: '0.75rem 1rem',
+                        textAlign: h === '' ? 'right' : 'left',
+                        fontSize: '11px',
                         fontWeight: 700,
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                        color: "var(--brutalist-fg)",
-                        borderBottom: "2px solid var(--brutalist-accent)",
+                        letterSpacing: '0.08em',
+                        textTransform: 'uppercase',
+                        color: 'var(--brutalist-fg)',
+                        borderBottom: '2px solid var(--brutalist-accent)',
                       }}
                     >
                       {h}
@@ -272,12 +270,12 @@ function MintedKeyPanel({
 
   const envCommand = `source scripts/proxy-env.sh ${minted.secret}`;
 
-  const copy = async (text: string, which: "cmd" | "secret" | "env") => {
+  const copy = async (text: string, which: 'cmd' | 'secret' | 'env') => {
     await navigator.clipboard.writeText(text);
-    if (which === "cmd") {
+    if (which === 'cmd') {
       setCopiedCmd(true);
       setTimeout(() => setCopiedCmd(false), 2000);
-    } else if (which === "env") {
+    } else if (which === 'env') {
       setCopiedEnv(true);
       setTimeout(() => setCopiedEnv(false), 2000);
     } else {
@@ -287,11 +285,11 @@ function MintedKeyPanel({
   };
 
   return (
-    <Card className="p-6 space-y-5" style={{ borderColor: "var(--brutalist-accent)" }}>
+    <Card className="p-6 space-y-5" style={{ borderColor: 'var(--brutalist-accent)' }}>
       <div>
         <div className="flex items-center gap-2 mb-1">
-          <ShieldCheck className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
-          <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
+          <ShieldCheck className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
+          <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
             KEY CREATED — COPY IT NOW
           </h2>
         </div>
@@ -303,26 +301,26 @@ function MintedKeyPanel({
       {/* CONNECT ALL TRAFFIC — proxy-env.sh (Claude desktop, CLI, SDK…) */}
       <div>
         <div className="flex items-center gap-2 mb-2">
-          <Terminal className="h-4 w-4" style={{ color: "var(--brutalist-muted)" }} />
-          <span className="text-9px font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+          <Terminal className="h-4 w-4" style={{ color: 'var(--brutalist-muted)' }} />
+          <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
             CONNECT THIS MACHINE — ROUTES &amp; IDENTIFIES ALL YOUR LLM TRAFFIC (CLAUDE DESKTOP, CLI…)
           </span>
         </div>
         <div className="flex items-stretch gap-2">
           <code
             className="flex-1 px-3 py-3 border-2 text-xs font-mono break-all"
-            style={{ ...field, color: "var(--brutalist-fg)", whiteSpace: "pre-wrap" }}
+            style={{ ...field, color: 'var(--brutalist-fg)', whiteSpace: 'pre-wrap' }}
           >
             {envCommand}
           </code>
           <button
             type="button"
-            onClick={() => copy(envCommand, "env")}
+            onClick={() => copy(envCommand, 'env')}
             className="px-4 border-2 text-xs font-bold tracking-widest flex items-center gap-2"
             style={accentBtn}
           >
             {copiedEnv ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {copiedEnv ? "COPIED" : "COPY"}
+            {copiedEnv ? 'COPIED' : 'COPY'}
           </button>
         </div>
       </div>
@@ -330,38 +328,41 @@ function MintedKeyPanel({
       {/* INSTALL COMMAND — one-off test call through the proxy */}
       <div>
         <div className="flex items-center gap-2 mb-2">
-          <Terminal className="h-4 w-4" style={{ color: "var(--brutalist-muted)" }} />
-          <span className="text-9px font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+          <Terminal className="h-4 w-4" style={{ color: 'var(--brutalist-muted)' }} />
+          <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
             OR — ONE-OFF TEST CALL THROUGH THE PROXY
           </span>
         </div>
         <div className="flex items-stretch gap-2">
           <code
             className="flex-1 px-3 py-3 border-2 text-xs font-mono break-all"
-            style={{ ...field, color: "var(--brutalist-fg)", whiteSpace: "pre-wrap" }}
+            style={{ ...field, color: 'var(--brutalist-fg)', whiteSpace: 'pre-wrap' }}
           >
             {minted.installCommand}
           </code>
           <button
             type="button"
-            onClick={() => copy(minted.installCommand, "cmd")}
+            onClick={() => copy(minted.installCommand, 'cmd')}
             className="px-4 border-2 text-xs font-bold tracking-widest flex items-center gap-2"
             style={field}
           >
             {copiedCmd ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {copiedCmd ? "COPIED" : "COPY"}
+            {copiedCmd ? 'COPIED' : 'COPY'}
           </button>
         </div>
       </div>
 
       {/* RAW SECRET (fallback) */}
       <div>
-        <span className="text-9px font-bold tracking-widest block mb-2" style={{ color: "var(--brutalist-muted)" }}>
+        <span className="text-9px font-bold tracking-widest block mb-2" style={{ color: 'var(--brutalist-muted)' }}>
           OPENROUTER KEY (USED IN THE CALL ABOVE)
         </span>
         <div className="flex items-stretch gap-2">
-          <code className="flex-1 px-3 py-2 border-2 text-xs font-mono break-all" style={{ ...field, color: "var(--brutalist-fg)" }}>
-            {showSecret ? minted.secret : "•".repeat(40)}
+          <code
+            className="flex-1 px-3 py-2 border-2 text-xs font-mono break-all"
+            style={{ ...field, color: 'var(--brutalist-fg)' }}
+          >
+            {showSecret ? minted.secret : '•'.repeat(40)}
           </code>
           <button
             type="button"
@@ -370,24 +371,28 @@ function MintedKeyPanel({
             style={field}
           >
             {showSecret ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-            {showSecret ? "HIDE" : "SHOW"}
+            {showSecret ? 'HIDE' : 'SHOW'}
           </button>
           <button
             type="button"
-            onClick={() => copy(minted.secret, "secret")}
+            onClick={() => copy(minted.secret, 'secret')}
             className="px-4 border-2 text-xs font-bold tracking-widest flex items-center gap-2"
             style={field}
           >
             {copiedSecret ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {copiedSecret ? "COPIED" : "COPY"}
+            {copiedSecret ? 'COPIED' : 'COPY'}
           </button>
         </div>
-        <p className="text-9px tracking-widest mt-2 font-mono" style={{ color: "var(--brutalist-muted)" }}>
+        <p className="text-9px tracking-widest mt-2 font-mono" style={{ color: 'var(--brutalist-muted)' }}>
           URL: {minted.ingestUrl}
         </p>
       </div>
 
-      <button onClick={onDismiss} className="text-9px font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+      <button
+        onClick={onDismiss}
+        className="text-9px font-bold tracking-widest"
+        style={{ color: 'var(--brutalist-muted)' }}
+      >
         ▸ DISMISS (I&apos;VE SAVED IT)
       </button>
     </Card>
@@ -410,31 +415,31 @@ function KeyRow({
   const revoked = !!k.revokedAt;
   const member = members.find((m) => m.id === k.memberId);
   const cell: React.CSSProperties = {
-    padding: "0.75rem 1rem",
-    fontSize: "13px",
-    color: "var(--brutalist-fg)",
-    borderBottom: "1px solid var(--brutalist-border)",
+    padding: '0.75rem 1rem',
+    fontSize: '13px',
+    color: 'var(--brutalist-fg)',
+    borderBottom: '1px solid var(--brutalist-border)',
   };
   return (
-    <tr style={{ backgroundColor: striped ? "var(--brutalist-grid)" : "var(--brutalist-bg)" }}>
+    <tr style={{ backgroundColor: striped ? 'var(--brutalist-grid)' : 'var(--brutalist-bg)' }}>
       <td style={{ ...cell, fontWeight: 600 }}>{k.label}</td>
-      <td style={{ ...cell, fontFamily: "monospace", fontSize: "11px", color: "var(--brutalist-muted)" }}>{k.id}</td>
-      <td style={{ ...cell, fontSize: "12px" }}>{member ? member.email : "—"}</td>
+      <td style={{ ...cell, fontFamily: 'monospace', fontSize: '11px', color: 'var(--brutalist-muted)' }}>{k.id}</td>
+      <td style={{ ...cell, fontSize: '12px' }}>{member ? member.email : '—'}</td>
       <td style={cell}>
         <span className="text-9px font-bold tracking-widest" style={{ color: revoked ? DANGER : OK }}>
-          ■ {revoked ? "REVOKED" : "ACTIVE"}
+          ■ {revoked ? 'REVOKED' : 'ACTIVE'}
         </span>
       </td>
-      <td style={{ ...cell, color: "var(--brutalist-muted)", fontSize: "11px" }}>
-        {new Date(k.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+      <td style={{ ...cell, color: 'var(--brutalist-muted)', fontSize: '11px' }}>
+        {new Date(k.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
       </td>
-      <td style={{ ...cell, textAlign: "right" }}>
+      <td style={{ ...cell, textAlign: 'right' }}>
         {!revoked && (
           <button
             onClick={onRevoke}
             disabled={revoking}
             className="inline-flex items-center gap-1 px-2 py-1 border text-9px font-bold tracking-widest disabled:opacity-50"
-            style={{ borderColor: DANGER, color: DANGER, backgroundColor: "transparent" }}
+            style={{ borderColor: DANGER, color: DANGER, backgroundColor: 'transparent' }}
           >
             <Trash2 className="h-3 w-3" />
             REVOKE

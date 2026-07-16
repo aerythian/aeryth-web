@@ -1,27 +1,37 @@
-import { useMemo, useRef, useState } from "react";
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { MessageSquare, Search, ShieldAlert, UserX, Sparkles, Loader2, Code2, ChevronDown, ChevronRight } from "lucide-react";
-import { UserAvatar } from "@/ui-elements/common/user-avatar";
-import { RiskBadge } from "@/ui-elements/common/risk-badge";
-import { Card } from "@/ui-elements";
-import { usePromptUsers, usePromptCategories, usePromptSearch } from "@/app/hooks/use-analytics";
-import { useMemberEmail } from "@/app/hooks/use-workspace";
-import type { PromptSearchHit } from "@/app/api/analytics";
-import type { RiskLevel } from "@/types";
+import { useMemo, useRef, useState } from 'react';
+import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import {
+  MessageSquare,
+  Search,
+  ShieldAlert,
+  UserX,
+  Sparkles,
+  Loader2,
+  Code2,
+  ChevronDown,
+  ChevronRight,
+} from 'lucide-react';
+import { UserAvatar } from '@/ui-elements/common/user-avatar';
+import { RiskBadge } from '@/ui-elements/common/risk-badge';
+import { Card } from '@/ui-elements';
+import { usePromptUsers, usePromptCategories, usePromptSearch } from '@/app/hooks/use-analytics';
+import { useMemberEmail } from '@/app/hooks/use-workspace';
+import type { PromptSearchHit } from '@/app/api/analytics';
+import type { RiskLevel } from '@/types';
 
-const FG = "var(--brutalist-fg)";
-const MUTED = "var(--brutalist-muted)";
-const ACCENT = "var(--brutalist-accent)";
-const RED = "#8b5b5b";
-const GREEN = "#3d7d4d";
-const AMBER = "#a87d3d";
-const cardStyle = { backgroundColor: "var(--brutalist-bg)", borderColor: "var(--brutalist-border)" };
-const barStyle = { backgroundColor: "var(--brutalist-grid)", borderColor: "var(--brutalist-border)" };
+const FG = 'var(--brutalist-fg)';
+const MUTED = 'var(--brutalist-muted)';
+const ACCENT = 'var(--brutalist-accent)';
+const RED = '#8b5b5b';
+const GREEN = '#3d7d4d';
+const AMBER = '#a87d3d';
+const cardStyle = { backgroundColor: 'var(--brutalist-bg)', borderColor: 'var(--brutalist-border)' };
+const barStyle = { backgroundColor: 'var(--brutalist-grid)', borderColor: 'var(--brutalist-border)' };
 
 const CLASS_META: Record<string, { label: string; color: string }> = {
-  pro: { label: "Pro", color: GREEN },
-  perso: { label: "Personal", color: RED },
-  ambigu: { label: "Ambiguous", color: AMBER },
+  pro: { label: 'Pro', color: GREEN },
+  perso: { label: 'Personal', color: RED },
+  ambigu: { label: 'Ambiguous', color: AMBER },
 };
 
 const fmtTokens = (n: number) =>
@@ -30,23 +40,28 @@ const fmtTokens = (n: number) =>
 // Composite personal-exposure score per user.
 const personalScore = (u: { personalEvents: number; ambiguousEvents: number; sensitiveEvents: number }) =>
   u.personalEvents * 3 + u.ambiguousEvents + u.sensitiveEvents * 5;
-const scoreLevel = (s: number): RiskLevel => (s >= 60 ? "high" : s >= 20 ? "medium" : "low");
+const scoreLevel = (s: number): RiskLevel => (s >= 60 ? 'high' : s >= 20 ? 'medium' : 'low');
 
 function ClassBadge({ value }: { value: string | null }) {
   const meta = value ? CLASS_META[value] : undefined;
-  if (!meta) return <span className="text-xs" style={{ color: MUTED }}>—</span>;
+  if (!meta)
+    return (
+      <span className="text-xs" style={{ color: MUTED }}>
+        —
+      </span>
+    );
   return (
     <span
       style={{
-        display: "inline-block",
+        display: 'inline-block',
         color: meta.color,
         border: `1px solid ${meta.color}`,
-        padding: "0.2rem 0.45rem",
-        fontSize: "10px",
+        padding: '0.2rem 0.45rem',
+        fontSize: '10px',
         fontWeight: 700,
-        textTransform: "uppercase",
-        letterSpacing: "0.08em",
-        fontFamily: "monospace",
+        textTransform: 'uppercase',
+        letterSpacing: '0.08em',
+        fontFamily: 'monospace',
       }}
     >
       {meta.label}
@@ -60,7 +75,7 @@ export function PromptsPage() {
   const search = usePromptSearch();
   const emailFor = useMemberEmail();
 
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState('');
   const [scope, setScope] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   const searchRef = useRef<HTMLDivElement>(null);
@@ -71,7 +86,11 @@ export function PromptsPage() {
   );
 
   const catData = useMemo(
-    () => [...(categories ?? [])].slice(0, 10).reverse().map((c) => ({ ...c, label: c.category.toUpperCase() })),
+    () =>
+      [...(categories ?? [])]
+        .slice(0, 10)
+        .reverse()
+        .map((c) => ({ ...c, label: c.category.toUpperCase() })),
     [categories],
   );
 
@@ -82,8 +101,8 @@ export function PromptsPage() {
     setExpanded(null);
     setScope(userId ?? null);
     search.mutate({ query: t, k: 12, userId });
-    if (typeof window !== "undefined") {
-      requestAnimationFrame(() => searchRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    if (typeof window !== 'undefined') {
+      requestAnimationFrame(() => searchRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     }
   };
 
@@ -97,46 +116,76 @@ export function PromptsPage() {
 
   return (
     <div className="max-w-[1260px] mx-auto space-y-8">
-        {/* HEADER */}
-        <div>
-          <div className="flex items-center gap-3">
-            <MessageSquare className="h-7 w-7" style={{ color: ACCENT }} />
-            <h1 className="text-3xl font-bold tracking-tight" style={{ color: FG }}>Prompts</h1>
-          </div>
-          <p className="text-xs tracking-widest mt-2" style={{ color: MUTED }}>
-            Semantic investigation of captured AI prompts · DPO / audit access
-          </p>
+      {/* HEADER */}
+      <div>
+        <div className="flex items-center gap-3">
+          <MessageSquare className="h-7 w-7" style={{ color: ACCENT }} />
+          <h1 className="text-3xl font-bold tracking-tight" style={{ color: FG }}>
+            Prompts
+          </h1>
         </div>
+        <p className="text-xs tracking-widest mt-2" style={{ color: MUTED }}>
+          Semantic investigation of captured AI prompts · DPO / audit access
+        </p>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         {/* SENSITIVE CATEGORIES — click a bar to search that category */}
         <Card className="order-2">
           <div className="p-5 border-b-2" style={barStyle}>
             <div className="flex items-center gap-2">
               <ShieldAlert className="h-4 w-4" style={{ color: RED }} />
-              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>SENSITIVE CATEGORIES</h2>
+              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
+                SENSITIVE CATEGORIES
+              </h2>
             </div>
-            <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Data types flagged by the AI judge · click a bar to search</p>
+            <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
+              Data types flagged by the AI judge · click a bar to search
+            </p>
           </div>
           <div className="p-5">
             {catsLoading ? (
-              <div className="h-[280px] animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+              <div className="h-[280px] animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
             ) : catData.length === 0 ? (
-              <div className="h-[280px] flex items-center justify-center text-center text-xs tracking-widest px-4" style={{ color: MUTED }}>
-                NO SENSITIVE CATEGORIES DETECTED YET<br />(populated by full-mode LLM judging)
+              <div
+                className="h-[280px] flex items-center justify-center text-center text-xs tracking-widest px-4"
+                style={{ color: MUTED }}
+              >
+                NO SENSITIVE CATEGORIES DETECTED YET
+                <br />
+                (populated by full-mode LLM judging)
               </div>
             ) : (
               <ResponsiveContainer width="100%" height={Math.max(160, catData.length * 36)}>
                 <BarChart data={catData} layout="vertical" margin={{ left: 12, right: 16 }}>
-                  <XAxis type="number" stroke={MUTED} fontSize={11} tickLine={false} axisLine={false} allowDecimals={false} />
-                  <YAxis type="category" dataKey="label" stroke={MUTED} fontSize={10} width={110} tickLine={false} axisLine={false} />
+                  <XAxis
+                    type="number"
+                    stroke={MUTED}
+                    fontSize={11}
+                    tickLine={false}
+                    axisLine={false}
+                    allowDecimals={false}
+                  />
+                  <YAxis
+                    type="category"
+                    dataKey="label"
+                    stroke={MUTED}
+                    fontSize={10}
+                    width={110}
+                    tickLine={false}
+                    axisLine={false}
+                  />
                   <Tooltip
-                    cursor={{ fill: "var(--brutalist-grid)" }}
+                    cursor={{ fill: 'var(--brutalist-grid)' }}
                     content={({ active, payload }) =>
                       active && payload?.length ? (
                         <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: RED }}>
-                          <div style={{ color: FG }} className="font-bold">{payload[0].payload.label}</div>
-                          <div className="font-mono mt-1" style={{ color: RED }}>{payload[0].payload.count} prompts · click to search</div>
+                          <div style={{ color: FG }} className="font-bold">
+                            {payload[0].payload.label}
+                          </div>
+                          <div className="font-mono mt-1" style={{ color: RED }}>
+                            {payload[0].payload.count} prompts · click to search
+                          </div>
                         </div>
                       ) : null
                     }
@@ -162,45 +211,62 @@ export function PromptsPage() {
           <div className="p-5 border-b-2" style={barStyle}>
             <div className="flex items-center gap-2">
               <UserX className="h-4 w-4" style={{ color: ACCENT }} />
-              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>PERSONAL-USE LEADERBOARD</h2>
+              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
+                PERSONAL-USE LEADERBOARD
+              </h2>
             </div>
-            <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>Users by personal &amp; sensitive prompt volume · click a user to view their prompts</p>
+            <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
+              Users by personal &amp; sensitive prompt volume · click a user to view their prompts
+            </p>
           </div>
           {usersLoading ? (
             <div className="p-5 space-y-3">
               {[...Array(5)].map((_, i) => (
-                <div key={i} className="h-10 animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+                <div key={i} className="h-10 animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
               ))}
             </div>
           ) : userRows.length === 0 ? (
-            <div className="p-10 text-center text-xs tracking-widest" style={{ color: MUTED }}>NO PERSONAL USE DETECTED</div>
+            <div className="p-10 text-center text-xs tracking-widest" style={{ color: MUTED }}>
+              NO PERSONAL USE DETECTED
+            </div>
           ) : (
             <div className="overflow-x-auto">
               <table>
                 <thead>
                   <tr>
                     <th>User</th>
-                    <th style={{ textAlign: "right" }}>Personal</th>
-                    <th style={{ textAlign: "right" }}>Ambiguous</th>
-                    <th style={{ textAlign: "right" }}>Sensitive</th>
-                    <th style={{ textAlign: "right" }}>Total</th>
-                    <th style={{ textAlign: "right" }}>Level</th>
+                    <th style={{ textAlign: 'right' }}>Personal</th>
+                    <th style={{ textAlign: 'right' }}>Ambiguous</th>
+                    <th style={{ textAlign: 'right' }}>Sensitive</th>
+                    <th style={{ textAlign: 'right' }}>Total</th>
+                    <th style={{ textAlign: 'right' }}>Level</th>
                   </tr>
                 </thead>
                 <tbody>
                   {userRows.map((u) => (
-                    <tr key={u.userId} onClick={() => runSearch(u.userId, u.userId)} style={{ cursor: "pointer" }}>
+                    <tr key={u.userId} onClick={() => runSearch(u.userId, u.userId)} style={{ cursor: 'pointer' }}>
                       <td>
                         <div className="flex items-center gap-2">
                           <UserAvatar name={emailFor(u.userId)} />
                           <span style={{ fontWeight: 600, color: FG }}>{emailFor(u.userId)}</span>
                         </div>
                       </td>
-                      <td style={{ textAlign: "right", fontFamily: "monospace", fontWeight: 700, color: RED }}>{u.personalEvents}</td>
-                      <td style={{ textAlign: "right", fontFamily: "monospace", color: AMBER }}>{u.ambiguousEvents}</td>
-                      <td style={{ textAlign: "right", fontFamily: "monospace", fontWeight: 700, color: u.sensitiveEvents > 0 ? RED : MUTED }}>{u.sensitiveEvents}</td>
-                      <td style={{ textAlign: "right", fontFamily: "monospace", color: MUTED }}>{u.totalEvents}</td>
-                      <td style={{ textAlign: "right" }}>
+                      <td style={{ textAlign: 'right', fontFamily: 'monospace', fontWeight: 700, color: RED }}>
+                        {u.personalEvents}
+                      </td>
+                      <td style={{ textAlign: 'right', fontFamily: 'monospace', color: AMBER }}>{u.ambiguousEvents}</td>
+                      <td
+                        style={{
+                          textAlign: 'right',
+                          fontFamily: 'monospace',
+                          fontWeight: 700,
+                          color: u.sensitiveEvents > 0 ? RED : MUTED,
+                        }}
+                      >
+                        {u.sensitiveEvents}
+                      </td>
+                      <td style={{ textAlign: 'right', fontFamily: 'monospace', color: MUTED }}>{u.totalEvents}</td>
+                      <td style={{ textAlign: 'right' }}>
                         <RiskBadge level={scoreLevel(u.score)} />
                       </td>
                     </tr>
@@ -216,7 +282,9 @@ export function PromptsPage() {
           <div className="p-5 border-b-2" style={barStyle}>
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4" style={{ color: ACCENT }} />
-              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>SEMANTIC SEARCH</h2>
+              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
+                SEMANTIC SEARCH
+              </h2>
             </div>
             <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
               Search captured prompts by meaning — pgvector nearest-neighbour over embeddings
@@ -232,16 +300,20 @@ export function PromptsPage() {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="e.g. customer payment details, vacation plans, source code…"
                   className="w-full pl-10 pr-3 py-3 text-sm font-mono outline-none border-2"
-                  style={{ backgroundColor: "var(--brutalist-grid)", borderColor: "var(--brutalist-border)", color: FG }}
+                  style={{
+                    backgroundColor: 'var(--brutalist-grid)',
+                    borderColor: 'var(--brutalist-border)',
+                    color: FG,
+                  }}
                 />
               </div>
               <button
                 type="submit"
                 disabled={search.isPending || !query.trim()}
                 className="px-6 py-3 text-xs font-bold tracking-widest border-2 disabled:opacity-40"
-                style={{ backgroundColor: ACCENT, borderColor: ACCENT, color: "var(--brutalist-bg)" }}
+                style={{ backgroundColor: ACCENT, borderColor: ACCENT, color: 'var(--brutalist-bg)' }}
               >
-                {search.isPending ? "SEARCHING…" : "SEARCH"}
+                {search.isPending ? 'SEARCHING…' : 'SEARCH'}
               </button>
             </form>
 
@@ -249,11 +321,16 @@ export function PromptsPage() {
             {scope && (
               <div className="mt-3 flex items-center gap-2 text-xs tracking-widest" style={{ color: MUTED }}>
                 <span>SCOPED TO USER</span>
-                <span className="font-mono px-2 py-0.5 border" style={{ color: ACCENT, borderColor: ACCENT }}>{emailFor(scope)}</span>
+                <span className="font-mono px-2 py-0.5 border" style={{ color: ACCENT, borderColor: ACCENT }}>
+                  {emailFor(scope)}
+                </span>
                 <button
-                  onClick={() => { setScope(null); runSearch(query); }}
+                  onClick={() => {
+                    setScope(null);
+                    runSearch(query);
+                  }}
                   className="px-2 py-0.5 border text-xs"
-                  style={{ color: MUTED, borderColor: "var(--brutalist-border)" }}
+                  style={{ color: MUTED, borderColor: 'var(--brutalist-border)' }}
                 >
                   SEARCH ALL ✕
                 </button>
@@ -263,11 +340,16 @@ export function PromptsPage() {
             {/* RESULTS */}
             <div className="mt-5">
               {search.isPending ? (
-                <div className="flex items-center justify-center gap-2 py-12 text-xs tracking-widest" style={{ color: MUTED }}>
+                <div
+                  className="flex items-center justify-center gap-2 py-12 text-xs tracking-widest"
+                  style={{ color: MUTED }}
+                >
                   <Loader2 className="h-4 w-4 animate-spin" /> EMBEDDING QUERY · SEARCHING VECTORS
                 </div>
               ) : search.isError ? (
-                <div className="py-10 text-center text-xs tracking-widest" style={{ color: RED }}>SEARCH FAILED</div>
+                <div className="py-10 text-center text-xs tracking-widest" style={{ color: RED }}>
+                  SEARCH FAILED
+                </div>
               ) : !search.data ? (
                 <div className="py-12 text-center text-xs tracking-widest" style={{ color: MUTED }}>
                   ENTER A QUERY, OR CLICK A CATEGORY / USER ABOVE
@@ -279,22 +361,29 @@ export function PromptsPage() {
               ) : (
                 <div className="space-y-2">
                   <div className="text-xs tracking-widest mb-3" style={{ color: MUTED }}>
-                    {hits.length} RESULTS {scope ? `FOR ${emailFor(scope).toUpperCase()}` : `FOR “${search.data.query}”`}
+                    {hits.length} RESULTS{' '}
+                    {scope ? `FOR ${emailFor(scope).toUpperCase()}` : `FOR “${search.data.query}”`}
                   </div>
                   {hits.map((h) => (
-                    <SearchHit key={h.eventRef} hit={h} emailFor={emailFor} open={expanded === h.eventRef} onToggle={() => setExpanded(expanded === h.eventRef ? null : h.eventRef)} />
+                    <SearchHit
+                      key={h.eventRef}
+                      hit={h}
+                      emailFor={emailFor}
+                      open={expanded === h.eventRef}
+                      onToggle={() => setExpanded(expanded === h.eventRef ? null : h.eventRef)}
+                    />
                   ))}
                 </div>
               )}
             </div>
           </div>
         </div>
-        </div>
       </div>
+    </div>
   );
 }
 
-type PayloadKind = "prompt" | "telemetry" | "structured" | "text" | "empty";
+type PayloadKind = 'prompt' | 'telemetry' | 'structured' | 'text' | 'empty';
 interface ParsedPayload {
   kind: PayloadKind;
   label: string | null; // chip label for non-conversational payloads
@@ -303,31 +392,31 @@ interface ParsedPayload {
 }
 
 function messageText(content: unknown): string {
-  if (typeof content === "string") return content;
+  if (typeof content === 'string') return content;
   if (Array.isArray(content)) {
     return content
-      .map((p) => (typeof p === "string" ? p : ((p as { text?: string })?.text ?? "")))
+      .map((p) => (typeof p === 'string' ? p : ((p as { text?: string })?.text ?? '')))
       .filter(Boolean)
-      .join(" ");
+      .join(' ');
   }
-  return "";
+  return '';
 }
 
 /** Turn a raw captured request body into a structured, human-readable view. */
 function parsePayload(raw: string | null): ParsedPayload {
   if (!raw || !raw.trim()) {
-    return { kind: "empty", label: null, preview: "[encrypted — raw prompt purged or unavailable]", raw };
+    return { kind: 'empty', label: null, preview: '[encrypted — raw prompt purged or unavailable]', raw };
   }
   const trimmed = raw.trim();
-  if (trimmed[0] !== "{" && trimmed[0] !== "[") {
-    return { kind: "text", label: null, preview: trimmed, raw: trimmed };
+  if (trimmed[0] !== '{' && trimmed[0] !== '[') {
+    return { kind: 'text', label: null, preview: trimmed, raw: trimmed };
   }
 
   let obj: Record<string, unknown>;
   try {
     obj = JSON.parse(trimmed);
   } catch {
-    return { kind: "text", label: null, preview: trimmed, raw: trimmed };
+    return { kind: 'text', label: null, preview: trimmed, raw: trimmed };
   }
 
   // Claude Code / proxy telemetry bodies — collapse to a summary, never dump.
@@ -336,9 +425,9 @@ function parsePayload(raw: string | null): ParsedPayload {
     const names = events.map((e) => e?.event_data?.event_name ?? e?.event_type).filter(Boolean) as string[];
     const uniq = Array.from(new Set(names));
     return {
-      kind: "telemetry",
-      label: "Telemetry payload",
-      preview: `${events.length} client telemetry event${events.length === 1 ? "" : "s"} · ${uniq.slice(0, 4).join(", ")}${uniq.length > 4 ? "…" : ""}`,
+      kind: 'telemetry',
+      label: 'Telemetry payload',
+      preview: `${events.length} client telemetry event${events.length === 1 ? '' : 's'} · ${uniq.slice(0, 4).join(', ')}${uniq.length > 4 ? '…' : ''}`,
       raw: trimmed,
     };
   }
@@ -347,35 +436,42 @@ function parsePayload(raw: string | null): ParsedPayload {
   if (Array.isArray((obj as { messages?: unknown[] }).messages)) {
     const msgs = (obj as { messages: { role?: string; content?: unknown }[] }).messages;
     const text = msgs
-      .filter((m) => m && m.role !== "assistant")
+      .filter((m) => m && m.role !== 'assistant')
       .map((m) => messageText(m.content))
       .filter(Boolean)
-      .join("\n\n");
-    if (text) return { kind: "prompt", label: null, preview: text, raw: trimmed };
+      .join('\n\n');
+    if (text) return { kind: 'prompt', label: null, preview: text, raw: trimmed };
   }
 
   // Gemini request (contents[].parts[].text)
   if (Array.isArray((obj as { contents?: unknown[] }).contents)) {
     const contents = (obj as { contents: { parts?: { text?: string }[] }[] }).contents;
     const text = contents
-      .map((c) => (Array.isArray(c?.parts) ? c.parts.map((p) => p?.text).filter(Boolean).join(" ") : ""))
+      .map((c) =>
+        Array.isArray(c?.parts)
+          ? c.parts
+              .map((p) => p?.text)
+              .filter(Boolean)
+              .join(' ')
+          : '',
+      )
       .filter(Boolean)
-      .join("\n\n");
-    if (text) return { kind: "prompt", label: null, preview: text, raw: trimmed };
+      .join('\n\n');
+    if (text) return { kind: 'prompt', label: null, preview: text, raw: trimmed };
   }
 
-  if (typeof (obj as { prompt?: unknown }).prompt === "string") {
-    return { kind: "prompt", label: null, preview: (obj as { prompt: string }).prompt, raw: trimmed };
+  if (typeof (obj as { prompt?: unknown }).prompt === 'string') {
+    return { kind: 'prompt', label: null, preview: (obj as { prompt: string }).prompt, raw: trimmed };
   }
-  if (typeof (obj as { input?: unknown }).input === "string") {
-    return { kind: "prompt", label: null, preview: (obj as { input: string }).input, raw: trimmed };
+  if (typeof (obj as { input?: unknown }).input === 'string') {
+    return { kind: 'prompt', label: null, preview: (obj as { input: string }).input, raw: trimmed };
   }
 
-  return { kind: "structured", label: "Structured payload", preview: Object.keys(obj).join(", "), raw: trimmed };
+  return { kind: 'structured', label: 'Structured payload', preview: Object.keys(obj).join(', '), raw: trimmed };
 }
 
 function prettyRaw(raw: string | null): string {
-  if (!raw) return "";
+  if (!raw) return '';
   let out = raw;
   try {
     out = JSON.stringify(JSON.parse(raw), null, 2);
@@ -385,31 +481,63 @@ function prettyRaw(raw: string | null): string {
   return out.length > 6000 ? `${out.slice(0, 6000)}\n… (truncated)` : out;
 }
 
-function SearchHit({ hit, emailFor, open, onToggle }: { hit: PromptSearchHit; emailFor: (id: string | null | undefined) => string; open: boolean; onToggle: () => void }) {
+function SearchHit({
+  hit,
+  emailFor,
+  open,
+  onToggle,
+}: {
+  hit: PromptSearchHit;
+  emailFor: (id: string | null | undefined) => string;
+  open: boolean;
+  onToggle: () => void;
+}) {
   const sim = Math.round(hit.similarity * 100);
-  const date = hit.ts ? new Date(hit.ts).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
+  const date = hit.ts
+    ? new Date(hit.ts).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+    : '—';
   const parsed = parsePayload(hit.text);
-  const isPrompt = parsed.kind === "prompt" || parsed.kind === "text";
+  const isPrompt = parsed.kind === 'prompt' || parsed.kind === 'text';
 
   return (
-    <div className="border" style={{ backgroundColor: "var(--brutalist-grid)", borderColor: open ? ACCENT : "var(--brutalist-border)" }}>
+    <div
+      className="border"
+      style={{ backgroundColor: 'var(--brutalist-grid)', borderColor: open ? ACCENT : 'var(--brutalist-border)' }}
+    >
       {/* HEADER */}
-      <div role="button" tabIndex={0} onClick={onToggle} className="w-full text-left px-4 py-3 block" style={{ cursor: "pointer" }}>
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={onToggle}
+        className="w-full text-left px-4 py-3 block"
+        style={{ cursor: 'pointer' }}
+      >
         <div className="flex items-center gap-3 flex-wrap">
-          {open ? <ChevronDown className="h-4 w-4 shrink-0" style={{ color: ACCENT }} /> : <ChevronRight className="h-4 w-4 shrink-0" style={{ color: MUTED }} />}
-          <span className="font-mono font-bold text-sm" style={{ color: ACCENT, minWidth: "2.75rem" }}>{sim}%</span>
+          {open ? (
+            <ChevronDown className="h-4 w-4 shrink-0" style={{ color: ACCENT }} />
+          ) : (
+            <ChevronRight className="h-4 w-4 shrink-0" style={{ color: MUTED }} />
+          )}
+          <span className="font-mono font-bold text-sm" style={{ color: ACCENT, minWidth: '2.75rem' }}>
+            {sim}%
+          </span>
           <ClassBadge value={hit.classification} />
           {hit.riskLevel && <RiskBadge level={hit.riskLevel as RiskLevel} />}
           {parsed.label && (
-            <span className="flex items-center gap-1 text-xs font-mono px-2 py-0.5 border tracking-widest" style={{ color: MUTED, borderColor: "var(--brutalist-border)" }}>
+            <span
+              className="flex items-center gap-1 text-xs font-mono px-2 py-0.5 border tracking-widest"
+              style={{ color: MUTED, borderColor: 'var(--brutalist-border)' }}
+            >
               <Code2 className="h-3 w-3" /> {parsed.label.toUpperCase()}
             </span>
           )}
           {hit.categories?.map((c) => (
-            <span key={c} className="text-xs font-mono px-2 py-0.5 border" style={{ color: RED, borderColor: RED }}>{c}</span>
+            <span key={c} className="text-xs font-mono px-2 py-0.5 border" style={{ color: RED, borderColor: RED }}>
+              {c}
+            </span>
           ))}
           <span className="ml-auto text-xs tracking-widest font-mono" style={{ color: MUTED }}>
-            {emailFor(hit.userId)} · {hit.model ?? "—"} · {date}
+            {emailFor(hit.userId)} · {hit.model ?? '—'} · {date}
           </span>
         </div>
 
@@ -418,13 +546,13 @@ function SearchHit({ hit, emailFor, open, onToggle }: { hit: PromptSearchHit; em
           className="mt-2 text-sm font-mono pl-7"
           style={{
             color: isPrompt ? FG : MUTED,
-            fontStyle: isPrompt ? "normal" : "italic",
-            opacity: parsed.kind === "empty" ? 0.5 : 1,
-            whiteSpace: open && isPrompt ? "pre-wrap" : "normal",
-            display: open ? "block" : "-webkit-box",
-            WebkitLineClamp: open ? "unset" : 2,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
+            fontStyle: isPrompt ? 'normal' : 'italic',
+            opacity: parsed.kind === 'empty' ? 0.5 : 1,
+            whiteSpace: open && isPrompt ? 'pre-wrap' : 'normal',
+            display: open ? 'block' : '-webkit-box',
+            WebkitLineClamp: open ? 'unset' : 2,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden',
           }}
         >
           {parsed.preview}
@@ -442,8 +570,17 @@ function SearchHit({ hit, emailFor, open, onToggle }: { hit: PromptSearchHit; em
           </div>
           {parsed.raw && (
             <details>
-              <summary className="text-xs font-bold tracking-widest cursor-pointer" style={{ color: ACCENT }}>RAW PAYLOAD</summary>
-              <pre className="mt-2 text-xs p-3 overflow-auto max-h-80" style={{ backgroundColor: "var(--brutalist-bg)", border: "1px solid var(--brutalist-border)", color: MUTED }}>
+              <summary className="text-xs font-bold tracking-widest cursor-pointer" style={{ color: ACCENT }}>
+                RAW PAYLOAD
+              </summary>
+              <pre
+                className="mt-2 text-xs p-3 overflow-auto max-h-80"
+                style={{
+                  backgroundColor: 'var(--brutalist-bg)',
+                  border: '1px solid var(--brutalist-border)',
+                  color: MUTED,
+                }}
+              >
                 {prettyRaw(parsed.raw)}
               </pre>
             </details>

@@ -1,37 +1,35 @@
-import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui-elements/ui/card";
-import { Input } from "@/ui-elements/ui/input";
-import { Button } from "@/ui-elements/ui/button";
-import { Label } from "@/ui-elements/ui/label";
-import { Separator } from "@/ui-elements/ui/separator";
-import { Badge } from "@/ui-elements/ui/badge";
-import { Building2, Link as LinkIcon, Database, Bell } from "lucide-react";
+import { useState } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/ui-elements/ui/card';
+import { Input } from '@/ui-elements/ui/input';
+import { Button } from '@/ui-elements/ui/button';
+import { Label } from '@/ui-elements/ui/label';
+import { Separator } from '@/ui-elements/ui/separator';
+import { Badge } from '@/ui-elements/ui/badge';
+import { Building2, Link as LinkIcon, Database, Bell } from 'lucide-react';
 
 const TABS = [
-  { id: "organization", label: "Organization" },
-  { id: "integrations", label: "Integrations" },
-  { id: "retention", label: "Data Retention" },
-  { id: "notifications", label: "Notifications" },
+  { id: 'organization', label: 'Organization' },
+  { id: 'integrations', label: 'Integrations' },
+  { id: 'retention', label: 'Data Retention' },
+  { id: 'notifications', label: 'Notifications' },
 ] as const;
 
-type TabId = (typeof TABS)[number]["id"];
+type TabId = (typeof TABS)[number]['id'];
 
 export function SettingsPage() {
-  const [tab, setTab] = useState<TabId>("organization");
+  const [tab, setTab] = useState<TabId>('organization');
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
-        <p className="text-muted-foreground">
-          Manage your organization settings and preferences
-        </p>
+        <p className="text-muted-foreground">Manage your organization settings and preferences</p>
       </div>
 
       {/* TAB BAR */}
       <div
         className="flex gap-1 border-b-2 overflow-x-auto"
-        style={{ borderColor: "var(--brutalist-border)" }}
+        style={{ borderColor: 'var(--brutalist-border)' }}
         role="tablist"
       >
         {TABS.map((t) => {
@@ -44,14 +42,12 @@ export function SettingsPage() {
               onClick={() => setTab(t.id)}
               className="text-sm font-bold tracking-widest whitespace-nowrap transition-colors"
               style={{
-                background: "transparent",
-                border: active
-                  ? "2px solid var(--brutalist-accent)"
-                  : "2px solid transparent",
-                color: active ? "var(--brutalist-accent)" : "var(--brutalist-muted)",
-                padding: "1rem 1.75rem",
-                marginBottom: "-2px",
-                cursor: "pointer",
+                background: 'transparent',
+                border: active ? '2px solid var(--brutalist-accent)' : '2px solid transparent',
+                color: active ? 'var(--brutalist-accent)' : 'var(--brutalist-muted)',
+                padding: '1rem 1.75rem',
+                marginBottom: '-2px',
+                cursor: 'pointer',
               }}
             >
               {t.label}
@@ -61,7 +57,7 @@ export function SettingsPage() {
       </div>
 
       {/* PANELS */}
-      {tab === "organization" && (
+      {tab === 'organization' && (
         <div className="space-y-6" role="tabpanel">
           <Card>
             <CardHeader>
@@ -69,9 +65,7 @@ export function SettingsPage() {
                 <Building2 className="h-5 w-5" />
                 <CardTitle>Organization Details</CardTitle>
               </div>
-              <CardDescription>
-                Manage your organization information
-              </CardDescription>
+              <CardDescription>Manage your organization information</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -96,9 +90,7 @@ export function SettingsPage() {
           <Card>
             <CardHeader>
               <CardTitle>Team Members</CardTitle>
-              <CardDescription>
-                20 active users across 6 teams
-              </CardDescription>
+              <CardDescription>20 active users across 6 teams</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
@@ -136,7 +128,7 @@ export function SettingsPage() {
         </div>
       )}
 
-      {tab === "integrations" && (
+      {tab === 'integrations' && (
         <div className="space-y-6" role="tabpanel">
           <Card>
             <CardHeader>
@@ -144,9 +136,7 @@ export function SettingsPage() {
                 <LinkIcon className="h-5 w-5" />
                 <CardTitle>AI Provider Integrations</CardTitle>
               </div>
-              <CardDescription>
-                Connect and manage your AI service providers
-              </CardDescription>
+              <CardDescription>Connect and manage your AI service providers</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between p-4 rounded-lg border">
@@ -159,7 +149,12 @@ export function SettingsPage() {
                     <p className="text-sm text-muted-foreground">Connected</p>
                   </div>
                 </div>
-                <Badge variant="outline" className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">Active</Badge>
+                <Badge
+                  variant="outline"
+                  className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
+                >
+                  Active
+                </Badge>
               </div>
 
               <div className="flex items-center justify-between p-4 rounded-lg border">
@@ -172,7 +167,12 @@ export function SettingsPage() {
                     <p className="text-sm text-muted-foreground">Connected</p>
                   </div>
                 </div>
-                <Badge variant="outline" className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">Active</Badge>
+                <Badge
+                  variant="outline"
+                  className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
+                >
+                  Active
+                </Badge>
               </div>
 
               <div className="flex items-center justify-between p-4 rounded-lg border">
@@ -185,7 +185,12 @@ export function SettingsPage() {
                     <p className="text-sm text-muted-foreground">Connected</p>
                   </div>
                 </div>
-                <Badge variant="outline" className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">Active</Badge>
+                <Badge
+                  variant="outline"
+                  className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
+                >
+                  Active
+                </Badge>
               </div>
 
               <div className="flex items-center justify-between p-4 rounded-lg border border-dashed">
@@ -205,7 +210,7 @@ export function SettingsPage() {
         </div>
       )}
 
-      {tab === "retention" && (
+      {tab === 'retention' && (
         <div className="space-y-6" role="tabpanel">
           <Card>
             <CardHeader>
@@ -213,33 +218,25 @@ export function SettingsPage() {
                 <Database className="h-5 w-5" />
                 <CardTitle>Data Retention Policies</CardTitle>
               </div>
-              <CardDescription>
-                Configure how long data is stored in the system
-              </CardDescription>
+              <CardDescription>Configure how long data is stored in the system</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="prompts-retention">Prompts Retention Period</Label>
                 <Input id="prompts-retention" placeholder="90 days" defaultValue="90 days" />
-                <p className="text-sm text-muted-foreground">
-                  Prompts will be automatically deleted after this period
-                </p>
+                <p className="text-sm text-muted-foreground">Prompts will be automatically deleted after this period</p>
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="logs-retention">Activity Logs Retention</Label>
                 <Input id="logs-retention" placeholder="180 days" defaultValue="180 days" />
-                <p className="text-sm text-muted-foreground">
-                  Activity logs will be retained for compliance purposes
-                </p>
+                <p className="text-sm text-muted-foreground">Activity logs will be retained for compliance purposes</p>
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="analytics-retention">Analytics Data Retention</Label>
                 <Input id="analytics-retention" placeholder="365 days" defaultValue="365 days" />
-                <p className="text-sm text-muted-foreground">
-                  Aggregated analytics data for reporting
-                </p>
+                <p className="text-sm text-muted-foreground">Aggregated analytics data for reporting</p>
               </div>
 
               <Separator />
@@ -251,7 +248,7 @@ export function SettingsPage() {
         </div>
       )}
 
-      {tab === "notifications" && (
+      {tab === 'notifications' && (
         <div className="space-y-6" role="tabpanel">
           <Card>
             <CardHeader>
@@ -259,9 +256,7 @@ export function SettingsPage() {
                 <Bell className="h-5 w-5" />
                 <CardTitle>Notification Preferences</CardTitle>
               </div>
-              <CardDescription>
-                Choose which notifications you want to receive
-              </CardDescription>
+              <CardDescription>Choose which notifications you want to receive</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between p-3 rounded-lg border">
@@ -269,7 +264,12 @@ export function SettingsPage() {
                   <p className="font-medium">High Risk Alerts</p>
                   <p className="text-sm text-muted-foreground">Get notified when high-risk prompts are detected</p>
                 </div>
-                <Badge variant="outline" className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">Enabled</Badge>
+                <Badge
+                  variant="outline"
+                  className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
+                >
+                  Enabled
+                </Badge>
               </div>
 
               <div className="flex items-center justify-between p-3 rounded-lg border">
@@ -277,7 +277,12 @@ export function SettingsPage() {
                   <p className="font-medium">Weekly Reports</p>
                   <p className="text-sm text-muted-foreground">Receive weekly usage and risk summary</p>
                 </div>
-                <Badge variant="outline" className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">Enabled</Badge>
+                <Badge
+                  variant="outline"
+                  className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
+                >
+                  Enabled
+                </Badge>
               </div>
 
               <div className="flex items-center justify-between p-3 rounded-lg border">
@@ -293,7 +298,12 @@ export function SettingsPage() {
                   <p className="font-medium">Compliance Alerts</p>
                   <p className="text-sm text-muted-foreground">Policy violations and compliance issues</p>
                 </div>
-                <Badge variant="outline" className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">Enabled</Badge>
+                <Badge
+                  variant="outline"
+                  className="bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
+                >
+                  Enabled
+                </Badge>
               </div>
 
               <Separator />

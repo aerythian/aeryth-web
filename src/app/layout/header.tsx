@@ -1,14 +1,14 @@
-import { ThemeToggle } from "@/app/theme/theme-toggle";
-import { UserAvatar } from "@/ui-elements/common/user-avatar";
-import { WorkspaceSwitcher } from "@/app/layout/workspace-switcher";
-import { AlertTicker } from "@/components/dashboard/alert-ticker";
-import { LogOut, User } from "lucide-react";
-import { useState, useEffect } from "react";
-import { authStore } from "@/app/auth/auth-store";
-import { useCurrentUser } from "@/app/auth/use-current-user";
-import { useNavigate } from "react-router-dom";
-import { useLogout } from "@/app/hooks/use-auth";
-import { Button } from "@/ui-elements";
+import { ThemeToggle } from '@/app/theme/theme-toggle';
+import { UserAvatar } from '@/ui-elements/common/user-avatar';
+import { WorkspaceSwitcher } from '@/app/layout/workspace-switcher';
+import { AlertTicker } from '@/components/dashboard/alert-ticker';
+import { LogOut, User } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { authStore } from '@/app/auth/auth-store';
+import { useCurrentUser } from '@/app/auth/use-current-user';
+import { useNavigate } from 'react-router-dom';
+import { useLogout } from '@/app/hooks/use-auth';
+import { Button } from '@/ui-elements';
 
 export function Header() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -38,8 +38,8 @@ export function Header() {
     <header
       className="flex h-16 items-center justify-between border-b px-6 gap-4"
       style={{
-        backgroundColor: "var(--brutalist-grid)",
-        borderColor: "var(--brutalist-border)",
+        backgroundColor: 'var(--brutalist-grid)',
+        borderColor: 'var(--brutalist-border)',
       }}
     >
       <div className="flex items-center gap-3 flex-1 min-w-0 h-full">
@@ -50,37 +50,34 @@ export function Header() {
       <div className="flex items-center gap-3">
         <ThemeToggle />
 
-        <div className="text-right hidden md:block text-xs" style={{ color: "var(--brutalist-muted)" }}>
+        <div className="text-right hidden md:block text-xs" style={{ color: 'var(--brutalist-muted)' }}>
           <div className="font-bold tracking-widest">{displayName}</div>
           <div className="tracking-widest">{displayEmail}</div>
         </div>
 
         <div className="relative">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => setDropdownOpen(!dropdownOpen)}
-          >
+          <Button variant="ghost" size="sm" onClick={() => setDropdownOpen(!dropdownOpen)}>
             <UserAvatar name={displayName} className="h-5 w-5" />
-            {roleLabel && (
-              <span className="text-xs font-bold tracking-widest">({roleLabel})</span>
-            )}
+            {roleLabel && <span className="text-xs font-bold tracking-widest">({roleLabel})</span>}
           </Button>
 
           {dropdownOpen && (
             <div
               className="absolute right-0 mt-1 w-48 border-2 z-50"
               style={{
-                backgroundColor: "var(--brutalist-grid)",
-                borderColor: "var(--brutalist-border)",
+                backgroundColor: 'var(--brutalist-grid)',
+                borderColor: 'var(--brutalist-border)',
               }}
             >
               <button
-                onClick={() => { setDropdownOpen(false); navigate('/profile'); }}
+                onClick={() => {
+                  setDropdownOpen(false);
+                  navigate('/profile');
+                }}
                 className="w-full text-left px-4 py-2 border-b text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
                 style={{
-                  borderColor: "var(--brutalist-border)",
-                  color: "var(--brutalist-fg)",
+                  borderColor: 'var(--brutalist-border)',
+                  color: 'var(--brutalist-fg)',
                 }}
               >
                 <User className="inline mr-2 h-3 w-3" />
@@ -90,7 +87,7 @@ export function Header() {
                 onClick={handleLogout}
                 className="w-full text-left px-4 py-2 text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
                 style={{
-                  color: "var(--brutalist-accent)",
+                  color: 'var(--brutalist-accent)',
                 }}
               >
                 <LogOut className="inline mr-2 h-3 w-3" />

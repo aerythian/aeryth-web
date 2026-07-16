@@ -7,10 +7,5 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 /** Small caps tag. `accent` fills it with the theme accent. */
 export function Badge({ accent, className, ...props }: BadgeProps) {
-  return (
-    <span
-      className={cn('brutalist-badge', accent && 'brutalist-badge-accent', className)}
-      {...props}
-    />
-  );
+  return <span className={cn('brutalist-badge', accent && 'brutalist-badge-accent', className)} {...props} />;
 }

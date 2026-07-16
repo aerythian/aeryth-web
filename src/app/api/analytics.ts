@@ -164,8 +164,7 @@ export interface PromptSearchResult {
 }
 
 /** Comma-join a team's member ids for the `userIds` query param (undefined when empty). */
-const teamParam = (userIds?: string[] | null) =>
-  userIds && userIds.length ? userIds.join(',') : undefined;
+const teamParam = (userIds?: string[] | null) => (userIds && userIds.length ? userIds.join(',') : undefined);
 
 const a = endpoints.analytics;
 
@@ -180,13 +179,11 @@ export const analyticsService = {
 
   getToolStatus: () => apiClient.get<ToolStatusSlice[]>(a.toolStatus),
 
-  getUserModels: (userId: string) =>
-    apiClient.get<UserModelRow[]>(`${a.users}/${encodeURIComponent(userId)}/models`),
+  getUserModels: (userId: string) => apiClient.get<UserModelRow[]>(`${a.users}/${encodeURIComponent(userId)}/models`),
 
   getModels: () => apiClient.get<ModelUsageRow[]>(a.models),
 
-  getModelsTimeseries: (days = 30) =>
-    apiClient.get<ModelTrendPoint[]>(a.modelsTimeseries, { params: { days } }),
+  getModelsTimeseries: (days = 30) => apiClient.get<ModelTrendPoint[]>(a.modelsTimeseries, { params: { days } }),
 
   getRiskSummary: () => apiClient.get<RiskSummary>(a.riskSummary),
 
@@ -199,8 +196,7 @@ export const analyticsService = {
 
   getRiskByProvider: () => apiClient.get<RiskProviderRow[]>(a.riskByProvider),
 
-  getRiskTimeseries: (days = 30) =>
-    apiClient.get<RiskTrendPoint[]>(a.riskTimeseries, { params: { days } }),
+  getRiskTimeseries: (days = 30) => apiClient.get<RiskTrendPoint[]>(a.riskTimeseries, { params: { days } }),
 
   getPromptUsers: () => apiClient.get<PromptUserRow[]>(a.promptUsers),
 

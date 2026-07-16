@@ -1,5 +1,5 @@
-import { FormEvent, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { FormEvent, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   Check,
@@ -11,21 +11,17 @@ import {
   CircleDot,
   CheckCircle2,
   FolderKanban,
-} from "lucide-react";
-import { authStore } from "@/app/auth/auth-store";
-import { analyticsService } from "@/app/api/analytics";
-import {
-  workspaceService,
-  type MintedIngestKey,
-  type Workspace,
-} from "@/app/api/workspace";
-import { AeryLogo } from "@/ui-elements/common/aery-logo";
-import { Button, Card, Input } from "@/ui-elements";
-import { grid, field, accentBtn, DANGER, OK } from "@/ui-elements/brutalist";
+} from 'lucide-react';
+import { authStore } from '@/app/auth/auth-store';
+import { analyticsService } from '@/app/api/analytics';
+import { workspaceService, type MintedIngestKey, type Workspace } from '@/app/api/workspace';
+import { AeryLogo } from '@/ui-elements/common/aery-logo';
+import { Button, Card, Input } from '@/ui-elements';
+import { grid, field, accentBtn, DANGER, OK } from '@/ui-elements/brutalist';
 
 type Step = 0 | 1 | 2 | 3;
 
-const STEPS = ["WORKSPACE", "REGISTER DEVICE", "CONNECT", "DONE"] as const;
+const STEPS = ['WORKSPACE', 'REGISTER DEVICE', 'CONNECT', 'DONE'] as const;
 
 export function OnboardingPage() {
   const navigate = useNavigate();
@@ -33,20 +29,20 @@ export function OnboardingPage() {
 
   // Auth gate — onboarding is for a logged-in user.
   useEffect(() => {
-    if (!authStore.isAuthenticated()) navigate("/login?redirect=%2Fonboarding", { replace: true });
+    if (!authStore.isAuthenticated()) navigate('/login?redirect=%2Fonboarding', { replace: true });
   }, [navigate]);
 
   // Step 1 — workspace
-  const [wsName, setWsName] = useState("");
+  const [wsName, setWsName] = useState('');
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   // Prefill a sensible default workspace name from the user, and skip step 1 if
   // a workspace already exists (returning user landing here by accident).
   useEffect(() => {
     const u = authStore.getUser();
-    if (u?.email) setWsName(`${u.email.split("@")[0]}-workspace`);
+    if (u?.email) setWsName(`${u.email.split('@')[0]}-workspace`);
     void workspaceService
       .listWorkspaces()
       .then((ws) => {
@@ -63,28 +59,28 @@ export function OnboardingPage() {
     const name = wsName.trim();
     if (!name) return;
     setBusy(true);
-    setError("");
+    setError('');
     try {
       const ws = await workspaceService.createWorkspace(name);
       workspaceService.setCurrentWorkspaceId(ws.id);
       setWorkspace(ws);
       setStep(1);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not create workspace");
+      setError(err instanceof Error ? err.message : 'Could not create workspace');
     } finally {
       setBusy(false);
     }
   };
 
   // Step 2 — register device (generate ingestion key)
-  const [openRouterKey, setOpenRouterKey] = useState("");
+  const [openRouterKey, setOpenRouterKey] = useState('');
   const [minted, setMinted] = useState<MintedIngestKey | null>(null);
 
   const registerDevice = async (e: FormEvent) => {
     e.preventDefault();
     if (!workspace) return;
     setBusy(true);
-    setError("");
+    setError('');
     try {
       // Attribute the key to the current user if they exist as a member, else machine key.
       const me = authStore.getUser();
@@ -95,16 +91,11 @@ export function OnboardingPage() {
       } catch {
         /* members optional — fall back to machine key */
       }
-      const k = await workspaceService.createKey(
-        workspace.id,
-        "This machine",
-        memberId,
-        openRouterKey.trim() || null,
-      );
+      const k = await workspaceService.createKey(workspace.id, 'This machine', memberId, openRouterKey.trim() || null);
       setMinted(k);
       setStep(2);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not register this device");
+      setError(err instanceof Error ? err.message : 'Could not register this device');
     } finally {
       setBusy(false);
     }
@@ -142,18 +133,18 @@ export function OnboardingPage() {
   return (
     <div
       className="relative min-h-screen flex items-center justify-center px-4 py-12 overflow-hidden"
-      style={{ backgroundColor: "var(--brutalist-grid)" }}
+      style={{ backgroundColor: 'var(--brutalist-grid)' }}
     >
       <div className="relative z-10 w-full max-w-2xl space-y-6">
         {/* HEADER */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <AeryLogo size={26} />
-            <span className="text-lg font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
+            <span className="text-lg font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
               AERY
             </span>
           </div>
-          <span className="text-9px font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+          <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
             [ ONBOARDING ]
           </span>
         </div>
@@ -165,7 +156,7 @@ export function OnboardingPage() {
         <Card>
           {step === 0 && (
             <StepShell
-              icon={<FolderKanban className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />}
+              icon={<FolderKanban className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />}
               title="CREATE YOUR FIRST WORKSPACE"
               subtitle="A workspace isolates one project / team. You can add more later."
             >
@@ -180,7 +171,7 @@ export function OnboardingPage() {
                 {error && <ErrorBox msg={error} />}
                 <Button type="submit" size="lg" disabled={busy}>
                   {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
-                  {busy ? "CREATING..." : "CREATE & CONTINUE ▸"}
+                  {busy ? 'CREATING...' : 'CREATE & CONTINUE ▸'}
                 </Button>
               </form>
             </StepShell>
@@ -188,13 +179,16 @@ export function OnboardingPage() {
 
           {step === 1 && (
             <StepShell
-              icon={<Key className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />}
+              icon={<Key className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />}
               title="REGISTER THIS DEVICE"
               subtitle="Generate an ingestion key. The local proxy uses it to route & attribute your LLM traffic."
             >
               <form onSubmit={registerDevice} className="space-y-4">
                 <div className="space-y-2">
-                  <label className="block text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+                  <label
+                    className="block text-xs font-bold tracking-widest"
+                    style={{ color: 'var(--brutalist-muted)' }}
+                  >
                     OpenRouter key (optional)
                   </label>
                   <input
@@ -205,14 +199,15 @@ export function OnboardingPage() {
                     className="w-full px-3 py-2 border-2 focus:outline-none font-mono"
                     style={field}
                   />
-                  <p className="text-9px tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
-                    Paste your OpenRouter key so real calls reach OpenRouter. Leave blank to auto-provision (needs OPENROUTER_PROVISIONING_KEY).
+                  <p className="text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+                    Paste your OpenRouter key so real calls reach OpenRouter. Leave blank to auto-provision (needs
+                    OPENROUTER_PROVISIONING_KEY).
                   </p>
                 </div>
                 {error && <ErrorBox msg={error} />}
                 <Button type="submit" size="lg" disabled={busy}>
                   {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Key className="h-4 w-4" />}
-                  {busy ? "REGISTERING..." : "REGISTER DEVICE ▸"}
+                  {busy ? 'REGISTERING...' : 'REGISTER DEVICE ▸'}
                 </Button>
               </form>
             </StepShell>
@@ -220,19 +215,22 @@ export function OnboardingPage() {
 
           {step === 2 && minted && (
             <StepShell
-              icon={<ShieldCheck className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />}
+              icon={<ShieldCheck className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />}
               title="CONNECT THIS MACHINE"
               subtitle="Run this in your terminal. It routes & identifies ALL your LLM traffic (Claude desktop, CLI…)."
             >
               <ConnectBlock minted={minted} />
-              <div className="mt-5 flex items-center gap-2 text-9px font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
-                <Loader2 className="h-3.5 w-3.5 animate-spin" style={{ color: "var(--brutalist-accent)" }} />
+              <div
+                className="mt-5 flex items-center gap-2 text-9px font-bold tracking-widest"
+                style={{ color: 'var(--brutalist-muted)' }}
+              >
+                <Loader2 className="h-3.5 w-3.5 animate-spin" style={{ color: 'var(--brutalist-accent)' }} />
                 WAITING FOR YOUR FIRST LLM CALL…
               </div>
               <button
-                onClick={() => navigate("/")}
+                onClick={() => navigate('/')}
                 className="mt-4 text-9px font-bold tracking-widest"
-                style={{ color: "var(--brutalist-muted)" }}
+                style={{ color: 'var(--brutalist-muted)' }}
               >
                 ▸ SKIP — GO TO DASHBOARD
               </button>
@@ -247,12 +245,12 @@ export function OnboardingPage() {
             >
               <div
                 className="flex items-center gap-2 px-3 py-3 border-2 text-xs font-bold tracking-widest mb-4"
-                style={{ borderColor: OK, color: OK, backgroundColor: "var(--brutalist-bg)" }}
+                style={{ borderColor: OK, color: OK, backgroundColor: 'var(--brutalist-bg)' }}
               >
                 <CheckCircle2 className="h-4 w-4" />
                 DEVICE CONNECTED — EVENTS FLOWING
               </div>
-              <Button size="lg" onClick={() => navigate("/")}>
+              <Button size="lg" onClick={() => navigate('/')}>
                 <ArrowRight className="h-4 w-4" />
                 GO TO DASHBOARD ▸
               </Button>
@@ -275,18 +273,21 @@ function Stepper({ current }: { current: Step }) {
             <div
               className="flex items-center gap-2 px-3 py-2 border-2 flex-1"
               style={{
-                borderColor: active || done ? "var(--brutalist-accent)" : "var(--brutalist-border)",
-                backgroundColor: active ? "var(--brutalist-bg)" : "var(--brutalist-grid)",
+                borderColor: active || done ? 'var(--brutalist-accent)' : 'var(--brutalist-border)',
+                backgroundColor: active ? 'var(--brutalist-bg)' : 'var(--brutalist-grid)',
               }}
             >
               {done ? (
                 <Check className="h-3.5 w-3.5" style={{ color: OK }} />
               ) : (
-                <CircleDot className="h-3.5 w-3.5" style={{ color: active ? "var(--brutalist-accent)" : "var(--brutalist-muted)" }} />
+                <CircleDot
+                  className="h-3.5 w-3.5"
+                  style={{ color: active ? 'var(--brutalist-accent)' : 'var(--brutalist-muted)' }}
+                />
               )}
               <span
                 className="text-9px font-bold tracking-widest"
-                style={{ color: active ? "var(--brutalist-fg)" : "var(--brutalist-muted)" }}
+                style={{ color: active ? 'var(--brutalist-fg)' : 'var(--brutalist-muted)' }}
               >
                 {label}
               </span>
@@ -313,12 +314,12 @@ function StepShell({
     <>
       <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
         {icon}
-        <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
+        <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
           {title}
         </h2>
       </div>
       <div className="p-5">
-        <p className="text-9px tracking-widest mb-5" style={{ color: "var(--brutalist-muted)" }}>
+        <p className="text-9px tracking-widest mb-5" style={{ color: 'var(--brutalist-muted)' }}>
           {subtitle}
         </p>
         {children}
@@ -331,7 +332,7 @@ function ErrorBox({ msg }: { msg: string }) {
   return (
     <div
       className="px-3 py-2 text-xs font-bold tracking-widest border-2"
-      style={{ backgroundColor: "rgba(139,91,91,0.1)", borderColor: DANGER, color: DANGER }}
+      style={{ backgroundColor: 'rgba(139,91,91,0.1)', borderColor: DANGER, color: DANGER }}
     >
       ▸ {msg.toUpperCase()}
     </div>
@@ -350,15 +351,15 @@ function ConnectBlock({ minted }: { minted: MintedIngestKey }) {
   return (
     <div>
       <div className="flex items-center gap-2 mb-2">
-        <Terminal className="h-4 w-4" style={{ color: "var(--brutalist-muted)" }} />
-        <span className="text-9px font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+        <Terminal className="h-4 w-4" style={{ color: 'var(--brutalist-muted)' }} />
+        <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
           CONNECT THIS MACHINE — ROUTES &amp; IDENTIFIES ALL YOUR LLM TRAFFIC (CLAUDE DESKTOP, CLI…)
         </span>
       </div>
       <div className="flex items-stretch gap-2">
         <code
           className="flex-1 px-3 py-3 border-2 text-xs font-mono break-all"
-          style={{ ...field, color: "var(--brutalist-fg)", whiteSpace: "pre-wrap" }}
+          style={{ ...field, color: 'var(--brutalist-fg)', whiteSpace: 'pre-wrap' }}
         >
           {cmd}
         </code>
@@ -369,7 +370,7 @@ function ConnectBlock({ minted }: { minted: MintedIngestKey }) {
           style={accentBtn}
         >
           {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-          {copied ? "COPIED" : "COPY"}
+          {copied ? 'COPIED' : 'COPY'}
         </button>
       </div>
       <p className="text-9px tracking-widest mt-2" style={{ color: DANGER }}>

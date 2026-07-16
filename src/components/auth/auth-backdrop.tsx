@@ -194,12 +194,33 @@ export function AuthEye() {
       />
       <svg viewBox="0 0 200 120" className="relative w-full" aria-hidden="true">
         <g fill="none" strokeLinecap="round">
-          <path d="M 30 60 Q 100 12 170 60 Q 100 108 30 60 Z" stroke="var(--brutalist-fg)" strokeWidth={3} opacity={0.35} />
+          <path
+            d="M 30 60 Q 100 12 170 60 Q 100 108 30 60 Z"
+            stroke="var(--brutalist-fg)"
+            strokeWidth={3}
+            opacity={0.35}
+          />
           <g ref={iris1Ref}>
-            <circle cx={100} cy={60} r={30} stroke="var(--brutalist-accent)" strokeWidth={2} strokeDasharray="4 7" opacity={0.7} />
+            <circle
+              cx={100}
+              cy={60}
+              r={30}
+              stroke="var(--brutalist-accent)"
+              strokeWidth={2}
+              strokeDasharray="4 7"
+              opacity={0.7}
+            />
           </g>
           <g ref={iris2Ref}>
-            <circle cx={100} cy={60} r={22} stroke="var(--brutalist-accent)" strokeWidth={1.5} strokeDasharray="2 5" opacity={0.5} />
+            <circle
+              cx={100}
+              cy={60}
+              r={22}
+              stroke="var(--brutalist-accent)"
+              strokeWidth={1.5}
+              strokeDasharray="2 5"
+              opacity={0.5}
+            />
           </g>
           <circle cx={100} cy={60} r={14} stroke="var(--brutalist-accent)" strokeWidth={1.5} opacity={0.6} />
           <line x1={30} y1={60} x2={12} y2={60} stroke="var(--brutalist-accent)" strokeWidth={2} opacity={0.5} />

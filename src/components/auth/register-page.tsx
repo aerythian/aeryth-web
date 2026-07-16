@@ -38,11 +38,17 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-4 py-10 overflow-hidden" style={{ backgroundColor: colors.grid }}>
+    <div
+      className="relative min-h-screen flex items-center justify-center px-4 py-10 overflow-hidden"
+      style={{ backgroundColor: colors.grid }}
+    >
       <AuthBackdrop />
       <Card className="relative z-10 w-full max-w-md">
         <AuthEye />
-        <div className="flex items-center justify-between px-6 h-16 border-b-2" style={{ backgroundColor: colors.grid, borderColor: colors.border }}>
+        <div
+          className="flex items-center justify-between px-6 h-16 border-b-2"
+          style={{ backgroundColor: colors.grid, borderColor: colors.border }}
+        >
           <div className="flex items-center gap-2">
             <Logo size={26} />
             <span className="text-lg font-bold tracking-widest" style={{ color: colors.fg }}>
@@ -95,11 +101,44 @@ export function RegisterPage() {
               placeholder="acme-fr"
             />
             <div className="grid grid-cols-2 gap-4">
-              <Input id="firstName" label="First name" value={form.firstName} onChange={set('firstName')} required autoComplete="given-name" />
-              <Input id="lastName" label="Last name" value={form.lastName} onChange={set('lastName')} required autoComplete="family-name" />
+              <Input
+                id="firstName"
+                label="First name"
+                value={form.firstName}
+                onChange={set('firstName')}
+                required
+                autoComplete="given-name"
+              />
+              <Input
+                id="lastName"
+                label="Last name"
+                value={form.lastName}
+                onChange={set('lastName')}
+                required
+                autoComplete="family-name"
+              />
             </div>
-            <Input id="email" label="Email" type="email" value={form.email} onChange={set('email')} required autoComplete="email" placeholder="you@example.com" />
-            <Input id="password" label="Password" type="password" value={form.password} onChange={set('password')} required minLength={8} autoComplete="new-password" placeholder="••••••••" />
+            <Input
+              id="email"
+              label="Email"
+              type="email"
+              value={form.email}
+              onChange={set('email')}
+              required
+              autoComplete="email"
+              placeholder="you@example.com"
+            />
+            <Input
+              id="password"
+              label="Password"
+              type="password"
+              value={form.password}
+              onChange={set('password')}
+              required
+              minLength={8}
+              autoComplete="new-password"
+              placeholder="••••••••"
+            />
             <Button type="submit" size="lg" disabled={register.isPending}>
               {register.isPending ? 'CREATING...' : 'CREATE ACCOUNT ▸'}
             </Button>

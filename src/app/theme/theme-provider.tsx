@@ -1,12 +1,4 @@
-import {
-  createContext,
-  use,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  type PropsWithChildren,
-} from 'react';
+import { createContext, use, useCallback, useEffect, useMemo, useState, type PropsWithChildren } from 'react';
 
 type Theme = 'light' | 'dark';
 /** What the user picked. 'system' = follow the OS live (the default). */
@@ -82,10 +74,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
 
   const cycle = useCallback(() => setMode(NEXT[readMode()]), [setMode]);
 
-  const value = useMemo(
-    () => ({ mode, theme, setMode, cycle }),
-    [mode, theme, setMode, cycle],
-  );
+  const value = useMemo(() => ({ mode, theme, setMode, cycle }), [mode, theme, setMode, cycle]);
 
   return <ThemeContext value={value}>{children}</ThemeContext>;
 }

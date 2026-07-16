@@ -1,8 +1,8 @@
-import { createContext, useContext, useMemo, useState, type PropsWithChildren } from "react";
-import { Filter } from "lucide-react";
-import { useWorkspaces, useMembers } from "@/app/hooks/use-workspace";
-import { useCurrentUser } from "@/app/auth/use-current-user";
-import { field } from "@/ui-elements/brutalist";
+import { createContext, useContext, useMemo, useState, type PropsWithChildren } from 'react';
+import { Filter } from 'lucide-react';
+import { useWorkspaces, useMembers } from '@/app/hooks/use-workspace';
+import { useCurrentUser } from '@/app/auth/use-current-user';
+import { field } from '@/ui-elements/brutalist';
 
 /**
  * Dashboard team filter. Holds the selected team (workspace) and exposes the
@@ -53,17 +53,17 @@ export function TeamFilterBar() {
   const { data: workspaces } = useWorkspaces();
 
   const [searchOpen, setSearchOpen] = useState(false);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState('');
 
   const q = query.trim().toUpperCase();
   const teams = (workspaces ?? []).map((w) => ({ id: w.id as string | null, name: w.name.toUpperCase() }));
   // "ALL TEAMS" is always available; the search only narrows the actual teams.
   const filteredTeams = q ? teams.filter((t) => t.name.includes(q)) : teams;
-  const options = [{ id: null as string | null, name: "ALL TEAMS" }, ...filteredTeams];
+  const options = [{ id: null as string | null, name: 'ALL TEAMS' }, ...filteredTeams];
 
   const toggleSearch = () => {
     setSearchOpen((v) => {
-      if (v) setQuery(""); // closing clears the filter
+      if (v) setQuery(''); // closing clears the filter
       return !v;
     });
   };
@@ -75,10 +75,14 @@ export function TeamFilterBar() {
     <div className="flex items-center gap-2 flex-wrap">
       <button
         onClick={toggleSearch}
-        title={searchOpen ? "Close team search" : "Search teams"}
-        aria-label={searchOpen ? "Close team search" : "Search teams"}
+        title={searchOpen ? 'Close team search' : 'Search teams'}
+        aria-label={searchOpen ? 'Close team search' : 'Search teams'}
         className="flex items-center justify-center p-1 transition-colors"
-        style={{ background: "transparent", border: "none", color: searchOpen ? "var(--brutalist-accent)" : "var(--brutalist-muted)" }}
+        style={{
+          background: 'transparent',
+          border: 'none',
+          color: searchOpen ? 'var(--brutalist-accent)' : 'var(--brutalist-muted)',
+        }}
       >
         <Filter className="h-4 w-4" />
       </button>
@@ -92,7 +96,7 @@ export function TeamFilterBar() {
           style={field}
         />
       ) : (
-        <span className="text-9px font-bold tracking-widest mr-1" style={{ color: "var(--brutalist-muted)" }}>
+        <span className="text-9px font-bold tracking-widest mr-1" style={{ color: 'var(--brutalist-muted)' }}>
           TEAM
         </span>
       )}
@@ -100,12 +104,16 @@ export function TeamFilterBar() {
         const active = teamId === o.id;
         return (
           <button
-            key={o.id ?? "all"}
+            key={o.id ?? 'all'}
             onClick={() => setTeamId(o.id)}
             className="px-3 py-1.5 border-2 text-9px font-bold tracking-widest transition-all"
             style={
               active
-                ? { backgroundColor: "var(--brutalist-accent)", borderColor: "var(--brutalist-accent)", color: "var(--brutalist-bg)" }
+                ? {
+                    backgroundColor: 'var(--brutalist-accent)',
+                    borderColor: 'var(--brutalist-accent)',
+                    color: 'var(--brutalist-bg)',
+                  }
                 : field
             }
           >

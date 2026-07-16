@@ -1,9 +1,6 @@
 import { useMemo } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  workspaceService,
-  type MemberRole,
-} from '@/app/api/workspace';
+import { workspaceService, type MemberRole } from '@/app/api/workspace';
 import type { Plan } from '@/types';
 
 const QK = {
@@ -141,8 +138,7 @@ export function useRemoveMember() {
 export function useSetMemberRole() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (input: { id: string; role: MemberRole }) =>
-      workspaceService.setMemberRole(input.id, input.role),
+    mutationFn: (input: { id: string; role: MemberRole }) => workspaceService.setMemberRole(input.id, input.role),
     onSuccess: () => qc.invalidateQueries({ queryKey: QK.members }),
   });
 }

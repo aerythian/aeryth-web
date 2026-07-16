@@ -5,7 +5,6 @@ for server state, **pnpm** via corepack (`pnpm install|dev|build|lint`). Alias `
 
 **Commits:** never add a `Co-Authored-By` trailer (no AI/agent co-authors).
 
-
 ## Structure
 
 ```

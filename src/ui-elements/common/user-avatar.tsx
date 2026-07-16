@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/ui-elements/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from '@/ui-elements/ui/avatar';
 
 interface UserAvatarProps {
   name: string;
@@ -8,9 +8,9 @@ interface UserAvatarProps {
 
 export function UserAvatar({ name, avatar, className }: UserAvatarProps) {
   const initials = name
-    .split(" ")
+    .split(' ')
     .map((n) => n[0])
-    .join("")
+    .join('')
     .toUpperCase()
     .slice(0, 2);
 

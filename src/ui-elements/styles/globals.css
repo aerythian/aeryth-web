@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 /* INDUSTRIAL BRUTALIST COLOR SYSTEM */
 :root {
@@ -18,7 +18,7 @@
 }
 
 /* DARK MODE */
-[data-theme="dark"] {
+[data-theme='dark'] {
   --brutalist-bg: #0f0f0f;
   --brutalist-fg: #e8e8e8;
   --brutalist-accent: #9b7fc9;
@@ -44,9 +44,10 @@
     padding: 0;
     overflow: hidden;
     position: relative;
-    transition: background-color 0.2s, color 0.2s;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
   }
-
 
   /* MECHANICAL NOISE/GRAIN */
   body::after {
@@ -64,10 +65,18 @@
   * {
     box-sizing: border-box;
     border-color: var(--brutalist-border);
-    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+    transition:
+      border-color 0.2s,
+      background-color 0.2s,
+      color 0.2s;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
     font-weight: 700;
     letter-spacing: -0.04em;
@@ -93,7 +102,10 @@
     margin-bottom: 0.75rem;
   }
 
-  p, span, label, button {
+  p,
+  span,
+  label,
+  button {
     font-size: 12px;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -104,7 +116,9 @@
     text-decoration: none;
     border-bottom: 1px solid var(--brutalist-accent);
     cursor: pointer;
-    transition: background-color 0.15s, color 0.15s;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
   }
 
   a:hover {
@@ -132,7 +146,9 @@
     border-color: var(--brutalist-accent);
   }
 
-  input, textarea, select {
+  input,
+  textarea,
+  select {
     background: var(--brutalist-bg);
     color: var(--brutalist-fg);
     border: 1px solid var(--brutalist-border);
@@ -142,7 +158,9 @@
     letter-spacing: 0.05em;
   }
 
-  input:focus, textarea:focus, select:focus {
+  input:focus,
+  textarea:focus,
+  select:focus {
     outline: 2px solid var(--brutalist-accent);
     outline-offset: -1px;
   }
@@ -381,7 +399,7 @@
     color: #3d7d4d;
   }
 
-  [data-theme="dark"] .risk-low {
+  [data-theme='dark'] .risk-low {
     color: #5ba970;
   }
 
@@ -389,7 +407,7 @@
     color: #a87d3d;
   }
 
-  [data-theme="dark"] .risk-medium {
+  [data-theme='dark'] .risk-medium {
     color: #d4a857;
   }
 
@@ -397,7 +415,7 @@
     color: #8b5b5b;
   }
 
-  [data-theme="dark"] .risk-high {
+  [data-theme='dark'] .risk-high {
     color: #c97878;
   }
 }

@@ -1,15 +1,29 @@
-import { FormEvent, useEffect, useMemo, useState } from "react";
-import { User, Mail, Building2, IdCard, Briefcase, ShieldCheck, Calendar, Save, RotateCcw, Pencil, X, Loader2, Check } from "lucide-react";
-import { useProfile, useUpdateProfile } from "@/app/hooks/use-profile";
-import type { Profile, UpdateProfileInput } from "@/app/api/profile";
-import { grid, field, accentBtn, ghostBtn, DANGER, OK } from "@/ui-elements/brutalist";
-import { Card } from "@/ui-elements";
+import { FormEvent, useEffect, useMemo, useState } from 'react';
+import {
+  User,
+  Mail,
+  Building2,
+  IdCard,
+  Briefcase,
+  ShieldCheck,
+  Calendar,
+  Save,
+  RotateCcw,
+  Pencil,
+  X,
+  Loader2,
+  Check,
+} from 'lucide-react';
+import { useProfile, useUpdateProfile } from '@/app/hooks/use-profile';
+import type { Profile, UpdateProfileInput } from '@/app/api/profile';
+import { grid, field, accentBtn, ghostBtn, DANGER, OK } from '@/ui-elements/brutalist';
+import { Card } from '@/ui-elements';
 
-const FG = "var(--brutalist-fg)";
-const MUTED = "var(--brutalist-muted)";
-const ACCENT = "var(--brutalist-accent)";
+const FG = 'var(--brutalist-fg)';
+const MUTED = 'var(--brutalist-muted)';
+const ACCENT = 'var(--brutalist-accent)';
 
-const ROLE_LABEL: Record<Profile["role"], string> = { user: "USER", admin: "ADMIN", dpo: "DPO" };
+const ROLE_LABEL: Record<Profile['role'], string> = { user: 'USER', admin: 'ADMIN', dpo: 'DPO' };
 
 type FormState = {
   firstName: string;
@@ -20,16 +34,16 @@ type FormState = {
 };
 
 const toForm = (p: Profile): FormState => ({
-  firstName: p.firstName ?? "",
-  lastName: p.lastName ?? "",
-  employeeId: p.employeeId ?? "",
-  department: p.department ?? "",
-  position: p.position ?? "",
+  firstName: p.firstName ?? '',
+  lastName: p.lastName ?? '',
+  employeeId: p.employeeId ?? '',
+  department: p.department ?? '',
+  position: p.position ?? '',
 });
 
 function fmtDate(iso: string): string {
   // Stable, locale-independent formatting (avoids SSR/CSR hydration drift).
-  return iso ? iso.slice(0, 10) : "—";
+  return iso ? iso.slice(0, 10) : '—';
 }
 
 export function ProfilePage() {
@@ -37,7 +51,13 @@ export function ProfilePage() {
   const update = useUpdateProfile();
 
   const [editing, setEditing] = useState(false);
-  const [form, setForm] = useState<FormState>({ firstName: "", lastName: "", employeeId: "", department: "", position: "" });
+  const [form, setForm] = useState<FormState>({
+    firstName: '',
+    lastName: '',
+    employeeId: '',
+    department: '',
+    position: '',
+  });
 
   // Seed the form whenever fresh profile data arrives (and we're not mid-edit).
   useEffect(() => {
@@ -45,10 +65,10 @@ export function ProfilePage() {
   }, [profile, editing]);
 
   const initials = useMemo(() => {
-    const f = (profile?.firstName ?? "").trim();
-    const l = (profile?.lastName ?? "").trim();
-    const ini = `${f[0] ?? ""}${l[0] ?? ""}`.toUpperCase();
-    return ini || (profile?.email?.[0]?.toUpperCase() ?? "?");
+    const f = (profile?.firstName ?? '').trim();
+    const l = (profile?.lastName ?? '').trim();
+    const ini = `${f[0] ?? ''}${l[0] ?? ''}`.toUpperCase();
+    return ini || (profile?.email?.[0]?.toUpperCase() ?? '?');
   }, [profile]);
 
   const set = (k: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement>) =>
@@ -86,8 +106,8 @@ export function ProfilePage() {
 
   const fullName =
     profile && (profile.firstName || profile.lastName)
-      ? `${profile.firstName ?? ""} ${profile.lastName ?? ""}`.trim()
-      : "Unnamed user";
+      ? `${profile.firstName ?? ''} ${profile.lastName ?? ''}`.trim()
+      : 'Unnamed user';
 
   return (
     <div className="max-w-3xl mx-auto space-y-8">
@@ -95,7 +115,9 @@ export function ProfilePage() {
       <div className="flex items-center gap-3">
         <User className="h-7 w-7" style={{ color: ACCENT }} />
         <div>
-          <h1 className="text-3xl font-bold tracking-tight" style={{ color: FG }}>Profile</h1>
+          <h1 className="text-3xl font-bold tracking-tight" style={{ color: FG }}>
+            Profile
+          </h1>
           <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
             Your account details &amp; identity used to attribute AI usage
           </p>
@@ -105,12 +127,12 @@ export function ProfilePage() {
       {isLoading ? (
         <Card className="p-10 space-y-4">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="h-10 animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+            <div key={i} className="h-10 animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
           ))}
         </Card>
       ) : isError || !profile ? (
         <Card className="p-10 text-center text-xs font-bold tracking-widest" style={{ color: DANGER }}>
-          COULD NOT LOAD PROFILE — {(error as Error)?.message?.toUpperCase() ?? "UNKNOWN ERROR"}
+          COULD NOT LOAD PROFILE — {(error as Error)?.message?.toUpperCase() ?? 'UNKNOWN ERROR'}
         </Card>
       ) : (
         <>
@@ -120,13 +142,17 @@ export function ProfilePage() {
               <div className="flex items-center gap-4 min-w-0">
                 <div
                   className="h-14 w-14 border-2 flex items-center justify-center text-lg font-bold shrink-0"
-                  style={{ borderColor: ACCENT, color: ACCENT, backgroundColor: "var(--brutalist-bg)" }}
+                  style={{ borderColor: ACCENT, color: ACCENT, backgroundColor: 'var(--brutalist-bg)' }}
                 >
                   {initials}
                 </div>
                 <div className="min-w-0">
-                  <h2 className="text-lg font-bold tracking-tight truncate" style={{ color: FG }}>{fullName}</h2>
-                  <p className="text-xs tracking-widest truncate" style={{ color: MUTED }}>{profile.email}</p>
+                  <h2 className="text-lg font-bold tracking-tight truncate" style={{ color: FG }}>
+                    {fullName}
+                  </h2>
+                  <p className="text-xs tracking-widest truncate" style={{ color: MUTED }}>
+                    {profile.email}
+                  </p>
                 </div>
               </div>
               <span
@@ -141,7 +167,7 @@ export function ProfilePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2">
               <ReadField icon={Mail} label="EMAIL" value={profile.email} />
               <ReadField icon={IdCard} label="USER ID" value={profile.id} mono />
-              <ReadField icon={Building2} label="ORGANIZATION" value={profile.orgId ?? "—"} mono />
+              <ReadField icon={Building2} label="ORGANIZATION" value={profile.orgId ?? '—'} mono />
               <ReadField icon={Calendar} label="MEMBER SINCE" value={fmtDate(profile.createdAt)} />
             </div>
           </Card>
@@ -149,7 +175,9 @@ export function ProfilePage() {
           {/* EDITABLE DETAILS */}
           <Card>
             <div className="p-5 border-b-2 flex items-center justify-between" style={grid}>
-              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>DETAILS</h2>
+              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
+                DETAILS
+              </h2>
               {!editing ? (
                 <button
                   onClick={startEdit}
@@ -171,20 +199,66 @@ export function ProfilePage() {
 
             <form onSubmit={handleSubmit} className="p-5 space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <EditField label="First name" icon={User} value={form.firstName} onChange={set("firstName")} editing={editing} placeholder="—" maxLength={50} />
-                <EditField label="Last name" icon={User} value={form.lastName} onChange={set("lastName")} editing={editing} placeholder="—" maxLength={50} />
-                <EditField label="Employee ID" icon={IdCard} value={form.employeeId} onChange={set("employeeId")} editing={editing} placeholder="EMP-00000" maxLength={100} />
-                <EditField label="Department" icon={Building2} value={form.department} onChange={set("department")} editing={editing} placeholder="Engineering" maxLength={100} />
-                <EditField label="Position" icon={Briefcase} value={form.position} onChange={set("position")} editing={editing} placeholder="Senior Engineer" maxLength={100} />
+                <EditField
+                  label="First name"
+                  icon={User}
+                  value={form.firstName}
+                  onChange={set('firstName')}
+                  editing={editing}
+                  placeholder="—"
+                  maxLength={50}
+                />
+                <EditField
+                  label="Last name"
+                  icon={User}
+                  value={form.lastName}
+                  onChange={set('lastName')}
+                  editing={editing}
+                  placeholder="—"
+                  maxLength={50}
+                />
+                <EditField
+                  label="Employee ID"
+                  icon={IdCard}
+                  value={form.employeeId}
+                  onChange={set('employeeId')}
+                  editing={editing}
+                  placeholder="EMP-00000"
+                  maxLength={100}
+                />
+                <EditField
+                  label="Department"
+                  icon={Building2}
+                  value={form.department}
+                  onChange={set('department')}
+                  editing={editing}
+                  placeholder="Engineering"
+                  maxLength={100}
+                />
+                <EditField
+                  label="Position"
+                  icon={Briefcase}
+                  value={form.position}
+                  onChange={set('position')}
+                  editing={editing}
+                  placeholder="Senior Engineer"
+                  maxLength={100}
+                />
               </div>
 
               {update.isError && (
-                <div className="px-4 py-3 text-9px font-bold tracking-widest border-2" style={{ borderColor: DANGER, color: DANGER, backgroundColor: "rgba(139,91,91,0.08)" }}>
+                <div
+                  className="px-4 py-3 text-9px font-bold tracking-widest border-2"
+                  style={{ borderColor: DANGER, color: DANGER, backgroundColor: 'rgba(139,91,91,0.08)' }}
+                >
                   ▸ {(update.error as Error).message.toUpperCase()}
                 </div>
               )}
               {update.isSuccess && !editing && (
-                <div className="px-4 py-3 text-9px font-bold tracking-widest border-2 flex items-center gap-2" style={{ borderColor: OK, color: OK, backgroundColor: "rgba(61,125,77,0.08)" }}>
+                <div
+                  className="px-4 py-3 text-9px font-bold tracking-widest border-2 flex items-center gap-2"
+                  style={{ borderColor: OK, color: OK, backgroundColor: 'rgba(61,125,77,0.08)' }}
+                >
                   <Check className="h-3.5 w-3.5" /> PROFILE UPDATED
                 </div>
               )}
@@ -198,7 +272,7 @@ export function ProfilePage() {
                     style={accentBtn}
                   >
                     {update.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-                    {update.isPending ? "SAVING…" : "SAVE CHANGES"}
+                    {update.isPending ? 'SAVING…' : 'SAVE CHANGES'}
                   </button>
                   <button
                     type="button"
@@ -218,19 +292,37 @@ export function ProfilePage() {
   );
 }
 
-function ReadField({ icon: Icon, label, value, mono }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string; mono?: boolean }) {
+function ReadField({
+  icon: Icon,
+  label,
+  value,
+  mono,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  value: string;
+  mono?: boolean;
+}) {
   return (
-    <div className="p-5 border-b sm:[&:nth-child(odd)]:border-r" style={{ borderColor: "var(--brutalist-border)" }}>
+    <div className="p-5 border-b sm:[&:nth-child(odd)]:border-r" style={{ borderColor: 'var(--brutalist-border)' }}>
       <div className="flex items-center gap-2 text-9px font-bold tracking-widest mb-1.5" style={{ color: MUTED }}>
         <Icon className="h-3 w-3" /> {label}
       </div>
-      <div className={`text-sm break-all ${mono ? "font-mono" : ""}`} style={{ color: FG }}>{value}</div>
+      <div className={`text-sm break-all ${mono ? 'font-mono' : ''}`} style={{ color: FG }}>
+        {value}
+      </div>
     </div>
   );
 }
 
 function EditField({
-  label, icon: Icon, value, onChange, editing, placeholder, maxLength,
+  label,
+  icon: Icon,
+  value,
+  onChange,
+  editing,
+  placeholder,
+  maxLength,
 }: {
   label: string;
   icon: React.ComponentType<{ className?: string }>;
@@ -255,8 +347,16 @@ function EditField({
           style={field}
         />
       ) : (
-        <div className="px-3 py-2 border-2 text-sm" style={{ ...field, borderColor: "transparent", backgroundColor: "var(--brutalist-grid)", color: value ? FG : MUTED }}>
-          {value || placeholder || "—"}
+        <div
+          className="px-3 py-2 border-2 text-sm"
+          style={{
+            ...field,
+            borderColor: 'transparent',
+            backgroundColor: 'var(--brutalist-grid)',
+            color: value ? FG : MUTED,
+          }}
+        >
+          {value || placeholder || '—'}
         </div>
       )}
     </div>

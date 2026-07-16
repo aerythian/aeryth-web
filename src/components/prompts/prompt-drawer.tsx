@@ -1,16 +1,10 @@
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/ui-elements/ui/sheet";
-import { Badge } from "@/ui-elements/ui/badge";
-import { Separator } from "@/ui-elements/ui/separator";
-import { RiskBadge } from "@/ui-elements/common/risk-badge";
-import { ModelBadge } from "@/ui-elements/common/model-badge";
-import { Prompt } from "@/types";
-import { Calendar, User, FileText, Sparkles } from "lucide-react";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/ui-elements/ui/sheet';
+import { Badge } from '@/ui-elements/ui/badge';
+import { Separator } from '@/ui-elements/ui/separator';
+import { RiskBadge } from '@/ui-elements/common/risk-badge';
+import { ModelBadge } from '@/ui-elements/common/model-badge';
+import { Prompt } from '@/types';
+import { Calendar, User, FileText, Sparkles } from 'lucide-react';
 
 interface PromptDrawerProps {
   prompt: Prompt | null;
@@ -27,7 +21,7 @@ export function PromptDrawer({ prompt, open, onClose }: PromptDrawerProps) {
       day: 'numeric',
       year: 'numeric',
       hour: '2-digit',
-      minute: '2-digit'
+      minute: '2-digit',
     });
   };
 
@@ -37,9 +31,7 @@ export function PromptDrawer({ prompt, open, onClose }: PromptDrawerProps) {
         <div className="pt-4">
           <SheetHeader>
             <SheetTitle>Prompt Details</SheetTitle>
-            <SheetDescription>
-              Detailed information and analysis of this prompt
-            </SheetDescription>
+            <SheetDescription>Detailed information and analysis of this prompt</SheetDescription>
           </SheetHeader>
         </div>
 
@@ -114,7 +106,9 @@ export function PromptDrawer({ prompt, open, onClose }: PromptDrawerProps) {
                     <h4 className="text-sm font-medium text-green-600 dark:text-green-400">Strengths:</h4>
                     <ul className="list-disc list-inside space-y-1">
                       {prompt.quality.strengths.map((strength, i) => (
-                        <li key={i} className="text-sm text-muted-foreground">{strength}</li>
+                        <li key={i} className="text-sm text-muted-foreground">
+                          {strength}
+                        </li>
                       ))}
                     </ul>
                   </div>
@@ -122,7 +116,9 @@ export function PromptDrawer({ prompt, open, onClose }: PromptDrawerProps) {
                     <h4 className="text-sm font-medium text-orange-600 dark:text-orange-400">Weaknesses:</h4>
                     <ul className="list-disc list-inside space-y-1">
                       {prompt.quality.weaknesses.map((weakness, i) => (
-                        <li key={i} className="text-sm text-muted-foreground">{weakness}</li>
+                        <li key={i} className="text-sm text-muted-foreground">
+                          {weakness}
+                        </li>
                       ))}
                     </ul>
                   </div>

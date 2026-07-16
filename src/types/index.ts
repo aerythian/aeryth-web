@@ -1,6 +1,6 @@
-export type RiskLevel = "low" | "medium" | "high";
+export type RiskLevel = 'low' | 'medium' | 'high';
 
-export type ModelProvider = "OpenAI" | "Anthropic" | "Google" | "Mistral" | "DeepSeek";
+export type ModelProvider = 'OpenAI' | 'Anthropic' | 'Google' | 'Mistral' | 'DeepSeek';
 
 export interface User {
   id: string;
@@ -94,7 +94,7 @@ export interface DashboardStats {
 export interface ActivityEvent {
   id: string;
   userId: string;
-  type: "prompt" | "conversation" | "risk_event";
+  type: 'prompt' | 'conversation' | 'risk_event';
   description: string;
   timestamp: string;
   metadata?: Record<string, unknown>;

@@ -1,25 +1,25 @@
-import { FormEvent, useState } from "react";
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
-import { FolderKanban, Plus, ChevronRight, AlertTriangle } from "lucide-react";
-import { useWorkspaces, useCreateWorkspace } from "@/app/hooks/use-workspace";
-import { workspaceService, type Workspace } from "@/app/api/workspace";
-import { HierarchyBanner } from "@/components/organization/hierarchy-banner";
-import { Card, Input } from "@/ui-elements";
-import { grid, accentBtn, OK } from "@/ui-elements/brutalist";
+import { FormEvent, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { FolderKanban, Plus, ChevronRight, AlertTriangle } from 'lucide-react';
+import { useWorkspaces, useCreateWorkspace } from '@/app/hooks/use-workspace';
+import { workspaceService, type Workspace } from '@/app/api/workspace';
+import { HierarchyBanner } from '@/components/organization/hierarchy-banner';
+import { Card, Input } from '@/ui-elements';
+import { grid, accentBtn, OK } from '@/ui-elements/brutalist';
 
 export function WorkspacesPage() {
   const navigate = useNavigate();
   const { data: workspaces, isLoading } = useWorkspaces();
   const create = useCreateWorkspace();
-  const [name, setName] = useState("");
+  const [name, setName] = useState('');
 
   const handleCreate = async (e: FormEvent) => {
     e.preventDefault();
     const trimmed = name.trim();
     if (!trimmed) return;
     const ws = await create.mutateAsync(trimmed);
-    setName("");
+    setName('');
     workspaceService.setCurrentWorkspaceId(ws.id);
     navigate(`/workspaces/${ws.id}`);
   };
@@ -29,12 +29,12 @@ export function WorkspacesPage() {
       {/* HEADER */}
       <div>
         <div className="flex items-center gap-3">
-          <FolderKanban className="h-7 w-7" style={{ color: "var(--brutalist-accent)" }} />
-          <h1 className="text-3xl font-bold tracking-tight" style={{ color: "var(--brutalist-fg)" }}>
+          <FolderKanban className="h-7 w-7" style={{ color: 'var(--brutalist-accent)' }} />
+          <h1 className="text-3xl font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
             Workspaces
           </h1>
         </div>
-        <p className="text-xs tracking-widest mt-2" style={{ color: "var(--brutalist-muted)" }}>
+        <p className="text-xs tracking-widest mt-2" style={{ color: 'var(--brutalist-muted)' }}>
           A workspace is an isolated team inside your organization
         </p>
       </div>
@@ -45,8 +45,8 @@ export function WorkspacesPage() {
       {/* CREATE */}
       <Card>
         <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
-          <Plus className="h-5 w-5" style={{ color: "var(--brutalist-accent)" }} />
-          <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
+          <Plus className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
+          <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
             NEW WORKSPACE
           </h2>
         </div>
@@ -67,14 +67,14 @@ export function WorkspacesPage() {
             style={accentBtn}
           >
             <Plus className="h-4 w-4" />
-            {create.isPending ? "CREATING..." : "CREATE WORKSPACE ▸"}
+            {create.isPending ? 'CREATING...' : 'CREATE WORKSPACE ▸'}
           </button>
         </form>
         {create.isError && (
           <div className="px-5 pb-5">
             <div
               className="px-3 py-2 text-xs font-bold tracking-widest border-2 flex items-start gap-2"
-              style={{ backgroundColor: "rgba(139,91,91,0.1)", borderColor: "#8b5b5b", color: "#8b5b5b" }}
+              style={{ backgroundColor: 'rgba(139,91,91,0.1)', borderColor: '#8b5b5b', color: '#8b5b5b' }}
             >
               <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
               <span>{(create.error as Error).message.toUpperCase()}</span>
@@ -86,21 +86,21 @@ export function WorkspacesPage() {
       {/* LIST */}
       <Card>
         <div className="p-5 border-b-2" style={grid}>
-          <h2 className="text-sm font-bold tracking-widest" style={{ color: "var(--brutalist-fg)" }}>
-            YOUR WORKSPACES {workspaces ? `[ ${workspaces.length} ]` : ""}
+          <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
+            YOUR WORKSPACES {workspaces ? `[ ${workspaces.length} ]` : ''}
           </h2>
         </div>
 
         {isLoading ? (
           <div className="p-5 space-y-3">
             {[...Array(3)].map((_, i) => (
-              <div key={i} className="h-16 animate-pulse" style={{ backgroundColor: "var(--brutalist-grid)" }} />
+              <div key={i} className="h-16 animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
             ))}
           </div>
         ) : !workspaces || workspaces.length === 0 ? (
           <div className="p-12 text-center">
-            <FolderKanban className="h-10 w-10 mx-auto mb-4" style={{ color: "var(--brutalist-border)" }} />
-            <p className="text-xs font-bold tracking-widest" style={{ color: "var(--brutalist-muted)" }}>
+            <FolderKanban className="h-10 w-10 mx-auto mb-4" style={{ color: 'var(--brutalist-border)' }} />
+            <p className="text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
               NO PROJECTS YET — CREATE ONE ABOVE TO START MONITORING
             </p>
           </div>
@@ -117,39 +117,38 @@ export function WorkspacesPage() {
 }
 
 function WorkspaceRow({ ws, striped }: { ws: Workspace; striped: boolean }) {
-  const connected = ws.status === "connected";
+  const connected = ws.status === 'connected';
   return (
     <Link
       to={`/workspaces/${ws.id}`}
       onClick={() => workspaceService.setCurrentWorkspaceId(ws.id)}
       className="flex items-center gap-4 px-5 py-4 border-b group transition-all hover:bg-[var(--brutalist-grid)]"
       style={{
-        backgroundColor: striped ? "var(--brutalist-grid)" : "var(--brutalist-bg)",
-        borderColor: "var(--brutalist-border)",
+        backgroundColor: striped ? 'var(--brutalist-grid)' : 'var(--brutalist-bg)',
+        borderColor: 'var(--brutalist-border)',
       }}
     >
       <div
         className="h-10 w-10 border-2 flex items-center justify-center font-bold"
-        style={{ borderColor: "var(--brutalist-accent)", color: "var(--brutalist-accent)" }}
+        style={{ borderColor: 'var(--brutalist-accent)', color: 'var(--brutalist-accent)' }}
       >
         ◆
       </div>
       <div className="flex-1 min-w-0">
-        <div className="font-bold text-sm truncate" style={{ color: "var(--brutalist-fg)" }}>
+        <div className="font-bold text-sm truncate" style={{ color: 'var(--brutalist-fg)' }}>
           {ws.name}
         </div>
-        <div className="text-9px tracking-widest mt-1 font-mono" style={{ color: "var(--brutalist-muted)" }}>
-          {ws.id} · {ws.keyCount} KEY{ws.keyCount === 1 ? "" : "S"} · {ws.eventCount.toLocaleString()} EVENTS
+        <div className="text-9px tracking-widest mt-1 font-mono" style={{ color: 'var(--brutalist-muted)' }}>
+          {ws.id} · {ws.keyCount} KEY{ws.keyCount === 1 ? '' : 'S'} · {ws.eventCount.toLocaleString()} EVENTS
         </div>
       </div>
       <div
         className="flex items-center gap-2 text-9px font-bold tracking-widest"
-        style={{ color: connected ? OK : "var(--brutalist-muted)" }}
-      >
-      </div>
+        style={{ color: connected ? OK : 'var(--brutalist-muted)' }}
+      ></div>
       <ChevronRight
         className="h-5 w-5 transition-transform group-hover:translate-x-1"
-        style={{ color: "var(--brutalist-muted)" }}
+        style={{ color: 'var(--brutalist-muted)' }}
       />
     </Link>
   );

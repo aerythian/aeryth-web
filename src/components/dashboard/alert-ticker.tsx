@@ -1,11 +1,23 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { AlertTriangle, ShieldAlert, Gauge, UserX, Activity, ChevronLeft, ChevronRight, X, CheckCircle2, Pause, Play } from "lucide-react";
-import { useRiskSummary, useAnalyticsSummary } from "@/app/hooks/use-analytics";
-import { useAccount } from "@/app/hooks/use-workspace";
-import { PLAN_QUOTAS } from "@/core/plans";
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  AlertTriangle,
+  ShieldAlert,
+  Gauge,
+  UserX,
+  Activity,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  CheckCircle2,
+  Pause,
+  Play,
+} from 'lucide-react';
+import { useRiskSummary, useAnalyticsSummary } from '@/app/hooks/use-analytics';
+import { useAccount } from '@/app/hooks/use-workspace';
+import { PLAN_QUOTAS } from '@/core/plans';
 
-type Severity = "critical" | "high" | "medium" | "info";
+type Severity = 'critical' | 'high' | 'medium' | 'info';
 
 interface Alert {
   id: string;
@@ -15,14 +27,14 @@ interface Alert {
   href: string;
 }
 
-const PAUSE_KEY = "alert-ticker-paused";
+const PAUSE_KEY = 'alert-ticker-paused';
 const PAUSE_TTL_MS = 24 * 60 * 60 * 1000; // persist the play/pause choice for 24h
 
 const SEV_COLOR: Record<Severity, string> = {
-  critical: "#8b5b5b",
-  high: "#a87d3d",
-  medium: "#5b7a8b",
-  info: "var(--brutalist-accent)",
+  critical: '#8b5b5b',
+  high: '#a87d3d',
+  medium: '#5b7a8b',
+  info: 'var(--brutalist-accent)',
 };
 
 const fmtUsd = (n: number) => `$${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
@@ -42,11 +54,11 @@ export function AlertTicker() {
     // 1 — Shadow AI (unauthorized egress).
     if (risk && risk.shadowEvents > 0) {
       out.push({
-        id: "shadow",
-        severity: risk.shadowShare >= 0.2 ? "critical" : "high",
+        id: 'shadow',
+        severity: risk.shadowShare >= 0.2 ? 'critical' : 'high',
         icon: ShieldAlert,
-        message: `Shadow AI — ${fmtNum(risk.shadowEvents)} unauthorized call${risk.shadowEvents > 1 ? "s" : ""} from ${risk.shadowHosts} host${risk.shadowHosts > 1 ? "s" : ""} (${pct(risk.shadowShare)} of traffic · ${fmtUsd(risk.shadowCostUsd)})`,
-        href: "/risk",
+        message: `Shadow AI — ${fmtNum(risk.shadowEvents)} unauthorized call${risk.shadowEvents > 1 ? 's' : ''} from ${risk.shadowHosts} host${risk.shadowHosts > 1 ? 's' : ''} (${pct(risk.shadowShare)} of traffic · ${fmtUsd(risk.shadowCostUsd)})`,
+        href: '/risk',
       });
     }
 
@@ -57,14 +69,14 @@ export function AlertTicker() {
         const used = summary.totalTokens / quota;
         if (used >= 0.8) {
           out.push({
-            id: "quota",
-            severity: used >= 1 ? "critical" : "high",
+            id: 'quota',
+            severity: used >= 1 ? 'critical' : 'high',
             icon: Gauge,
             message:
               used >= 1
                 ? `Token quota exceeded — ${pct(used)} of the ${account.plan.toUpperCase()} plan limit used this month`
                 : `Token usage at ${pct(used)} of the ${account.plan.toUpperCase()} plan quota`,
-            href: "/pricing",
+            href: '/pricing',
           });
         }
       }
@@ -73,22 +85,22 @@ export function AlertTicker() {
     // 3 — High personal-use share (compliance / RGPD).
     if (risk && risk.personalUseShare >= 0.15) {
       out.push({
-        id: "personal",
-        severity: "medium",
+        id: 'personal',
+        severity: 'medium',
         icon: UserX,
         message: `${pct(risk.personalUseShare)} of prompts classified as personal use — review attribution`,
-        href: "/prompts",
+        href: '/prompts',
       });
     }
 
     // 4 — Always-present neutral pulse so the bar never looks broken.
     if (summary) {
       out.push({
-        id: "pulse",
-        severity: "info",
+        id: 'pulse',
+        severity: 'info',
         icon: Activity,
-        message: `${fmtNum(summary.eventCount)} calls tracked · ${fmtUsd(summary.totalCostUsd)} · ${summary.activeUsers} active user${summary.activeUsers > 1 ? "s" : ""} · ${(summary.totalCo2g / 1000).toFixed(1)} kg CO₂`,
-        href: "/insights",
+        message: `${fmtNum(summary.eventCount)} calls tracked · ${fmtUsd(summary.totalCostUsd)} · ${summary.activeUsers} active user${summary.activeUsers > 1 ? 's' : ''} · ${(summary.totalCo2g / 1000).toFixed(1)} kg CO₂`,
+        href: '/insights',
       });
     }
 
@@ -106,7 +118,7 @@ export function AlertTicker() {
       const raw = localStorage.getItem(PAUSE_KEY);
       if (!raw) return;
       const { paused, ts } = JSON.parse(raw) as { paused?: boolean; ts?: number };
-      if (typeof paused === "boolean" && typeof ts === "number" && Date.now() - ts < PAUSE_TTL_MS) {
+      if (typeof paused === 'boolean' && typeof ts === 'number' && Date.now() - ts < PAUSE_TTL_MS) {
         setManualPaused(paused);
       } else {
         localStorage.removeItem(PAUSE_KEY); // expired
@@ -141,25 +153,28 @@ export function AlertTicker() {
 
   if (dismissed || alerts.length === 0) return null;
 
-  const allClear = alerts.length === 1 && alerts[0].id === "pulse";
+  const allClear = alerts.length === 1 && alerts[0].id === 'pulse';
   const go = (dir: 1 | -1) => setIndex((i) => (i + dir + alerts.length) % alerts.length);
 
   return (
     <div
       className="flex items-center gap-2 flex-1 min-w-0 h-full px-3 border-x-2"
-      style={{ borderColor: "var(--brutalist-border)", backgroundColor: "var(--brutalist-bg)" }}
+      style={{ borderColor: 'var(--brutalist-border)', backgroundColor: 'var(--brutalist-bg)' }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       {/* LABEL */}
       <div className="flex items-center gap-1.5 shrink-0">
         {allClear ? (
-          <CheckCircle2 className="h-4 w-4" style={{ color: "#3d7d4d" }} />
+          <CheckCircle2 className="h-4 w-4" style={{ color: '#3d7d4d' }} />
         ) : (
-          <AlertTriangle className="h-4 w-4" style={{ color: "var(--brutalist-accent)" }} />
+          <AlertTriangle className="h-4 w-4" style={{ color: 'var(--brutalist-accent)' }} />
         )}
-        <span className="text-9px font-bold tracking-widest hidden lg:inline" style={{ color: "var(--brutalist-muted)" }}>
-          {allClear ? "ALL CLEAR" : "ALERTS"}
+        <span
+          className="text-9px font-bold tracking-widest hidden lg:inline"
+          style={{ color: 'var(--brutalist-muted)' }}
+        >
+          {allClear ? 'ALL CLEAR' : 'ALERTS'}
         </span>
       </div>
 
@@ -178,10 +193,10 @@ export function AlertTicker() {
                 to={a.href}
                 title={a.message}
                 className="w-full shrink-0 flex items-center gap-2 pl-2 min-w-0"
-                style={{ borderBottom: "none", backgroundColor: "transparent", borderLeft: `3px solid ${color}` }}
+                style={{ borderBottom: 'none', backgroundColor: 'transparent', borderLeft: `3px solid ${color}` }}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" style={{ color }} />
-                <span className="text-xs font-medium tracking-wide truncate" style={{ color: "var(--brutalist-fg)" }}>
+                <span className="text-xs font-medium tracking-wide truncate" style={{ color: 'var(--brutalist-fg)' }}>
                   {a.message}
                 </span>
               </Link>
@@ -196,10 +211,14 @@ export function AlertTicker() {
           <>
             <button
               onClick={togglePause}
-              aria-label={manualPaused ? "Play alerts" : "Pause alerts"}
-              title={manualPaused ? "Play" : "Pause"}
+              aria-label={manualPaused ? 'Play alerts' : 'Pause alerts'}
+              title={manualPaused ? 'Play' : 'Pause'}
               className="flex items-center justify-center h-6 w-6"
-              style={{ background: "transparent", border: "none", color: manualPaused ? "var(--brutalist-accent)" : "var(--brutalist-muted)" }}
+              style={{
+                background: 'transparent',
+                border: 'none',
+                color: manualPaused ? 'var(--brutalist-accent)' : 'var(--brutalist-muted)',
+              }}
             >
               {manualPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
             </button>
@@ -207,7 +226,7 @@ export function AlertTicker() {
               onClick={() => go(-1)}
               aria-label="Previous alert"
               className="flex items-center justify-center h-6 w-6"
-              style={{ background: "transparent", border: "none", color: "var(--brutalist-muted)" }}
+              style={{ background: 'transparent', border: 'none', color: 'var(--brutalist-muted)' }}
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -218,7 +237,11 @@ export function AlertTicker() {
                   onClick={() => setIndex(i)}
                   aria-label={`Alert ${i + 1}`}
                   className="h-1.5 w-1.5"
-                  style={{ backgroundColor: i === index ? "var(--brutalist-accent)" : "var(--brutalist-border)", border: "none", padding: 0 }}
+                  style={{
+                    backgroundColor: i === index ? 'var(--brutalist-accent)' : 'var(--brutalist-border)',
+                    border: 'none',
+                    padding: 0,
+                  }}
                 />
               ))}
             </div>
@@ -226,7 +249,7 @@ export function AlertTicker() {
               onClick={() => go(1)}
               aria-label="Next alert"
               className="flex items-center justify-center h-6 w-6"
-              style={{ background: "transparent", border: "none", color: "var(--brutalist-muted)" }}
+              style={{ background: 'transparent', border: 'none', color: 'var(--brutalist-muted)' }}
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -237,7 +260,7 @@ export function AlertTicker() {
           aria-label="Dismiss alerts"
           title="Dismiss"
           className="flex items-center justify-center h-6 w-6"
-          style={{ background: "transparent", border: "none", color: "var(--brutalist-muted)" }}
+          style={{ background: 'transparent', border: 'none', color: 'var(--brutalist-muted)' }}
         >
           <X className="h-4 w-4" />
         </button>
