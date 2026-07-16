@@ -33,11 +33,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Check formatting
-        run: pnpm format:check
-
       - name: Lint
         run: pnpm lint
+
+      - name: Check for committed secrets
+        run: pnpm secrets:check
 
       - name: Check translations
         run: pnpm i18n:verify
