@@ -1,0 +1,55 @@
+name: frontend-tools
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Task to run
+        required: true
+        default: build
+        type: choice
+        options:
+          - build
+          - translations
+          - secrets
+          - format-check
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    name: ${{ inputs.task }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        if: inputs.task == 'build'
+        run: pnpm build
+
+      - name: Verify translations
+        if: inputs.task == 'translations'
+        run: pnpm i18n:verify
+
+      - name: Check for committed secrets
+        if: inputs.task == 'secrets'
+        run: pnpm secrets:check
+
+      - name: Check formatting
+        if: inputs.task == 'format-check'
+        run: pnpm format:check
