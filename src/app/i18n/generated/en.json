@@ -17,6 +17,12 @@
       "value": "Permitted"
     }
   ],
+  "+6uXO0JK": [
+    {
+      "type": 0,
+      "value": "NO RISK DATA"
+    }
+  ],
   "+FRXklDn": [
     {
       "type": 0,
@@ -37,6 +43,12 @@
     {
       "type": 0,
       "value": " g"
+    }
+  ],
+  "+KW+sWWs": [
+    {
+      "type": 0,
+      "value": "Violation rate"
     }
   ],
   "+KsOeBt8": [
@@ -66,6 +78,12 @@
     {
       "type": 0,
       "value": "Copy invitation link"
+    }
+  ],
+  "+eVNKnak": [
+    {
+      "type": 0,
+      "value": "NO PROVIDER TRAFFIC"
     }
   ],
   "+g1bt+6n": [
@@ -98,44 +116,10 @@
       "value": "DONE"
     }
   ],
-  "0CNmLd5X": [
-    {
-      "type": 1,
-      "value": "rate"
-    },
+  "0JNxLUg9": [
     {
       "type": 0,
-      "value": " shadow · "
-    },
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " event"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " events"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
+      "value": "Personal prompts"
     }
   ],
   "0O0EyJZX": [
@@ -265,6 +249,12 @@
       "value": "ADD EXISTING MEMBER"
     }
   ],
+  "2BwRExrM": [
+    {
+      "type": 0,
+      "value": "Off-channel"
+    }
+  ],
   "2QmzhRIB": [
     {
       "type": 0,
@@ -299,6 +289,12 @@
     {
       "type": 0,
       "value": "This secret is shown once and cannot be retrieved again."
+    }
+  ],
+  "2zXFkn0L": [
+    {
+      "type": 0,
+      "value": "Off-channel events"
     }
   ],
   "371DelXU": [
@@ -466,6 +462,12 @@
       "value": "MODELS BY REQUESTS"
     }
   ],
+  "5jeq8PJZ": [
+    {
+      "type": 0,
+      "value": "Unknown"
+    }
+  ],
   "5mq01R7Q": [
     {
       "type": 0,
@@ -478,6 +480,12 @@
       "value": "Password"
     }
   ],
+  "5xVeprTv": [
+    {
+      "type": 0,
+      "value": "NO OFF-CHANNEL TRAFFIC"
+    }
+  ],
   "62WJenlr": [
     {
       "type": 0,
@@ -488,12 +496,6 @@
     {
       "type": 0,
       "value": "(reassign)"
-    }
-  ],
-  "67TT6F3V": [
-    {
-      "type": 0,
-      "value": "Shadow rate"
     }
   ],
   "6GOzjCWE": [
@@ -577,6 +579,18 @@
       }
     }
   ],
+  "7D3I/6Si": [
+    {
+      "type": 0,
+      "value": "POLICY VIOLATIONS OVER TIME"
+    }
+  ],
+  "7H8m1uAX": [
+    {
+      "type": 0,
+      "value": "POLICY UNKNOWN"
+    }
+  ],
   "7L86Z5wE": [
     {
       "type": 0,
@@ -587,6 +601,12 @@
     {
       "type": 0,
       "value": "Select member"
+    }
+  ],
+  "7cHGmuSO": [
+    {
+      "type": 0,
+      "value": "Destinations"
     }
   ],
   "7w840T08": [
@@ -659,14 +679,14 @@
       "value": "DETAILS"
     }
   ],
-  "8o4B7lqz": [
-    {
-      "type": 0,
-      "value": "UNAPPROVED TOOLS USED BY "
-    },
+  "8dR35h+c": [
     {
       "type": 1,
-      "value": "email"
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " policy-violation rate"
     }
   ],
   "8tdbkrVu": [
@@ -709,10 +729,16 @@
       "value": "NEW TEAM"
     }
   ],
-  "9rbxLqQb": [
+  "9oGyPy8w": [
     {
       "type": 0,
-      "value": "Approved vs. shadow requests by provider"
+      "value": "Daily traffic classified at ingestion as blocked by policy or off-channel — last 30 days"
+    }
+  ],
+  "A43xmVjl": [
+    {
+      "type": 0,
+      "value": "Current organization policy alongside historical usage status"
     }
   ],
   "A4oClvZP": [
@@ -893,12 +919,6 @@
       "value": "NO WORKSPACE"
     }
   ],
-  "C4KHSQio": [
-    {
-      "type": 0,
-      "value": "OFF-CHANNEL ACCESS"
-    }
-  ],
   "C4WfoP/J": [
     {
       "type": 0,
@@ -931,12 +951,6 @@
       "value": "Apply policy"
     }
   ],
-  "CErdpbrY": [
-    {
-      "type": 0,
-      "value": "SHADOW AI RATE OVER TIME"
-    }
-  ],
   "CHZYTHUO": [
     {
       "type": 0,
@@ -947,6 +961,12 @@
     {
       "type": 0,
       "value": "GO TO DASHBOARD ▸"
+    }
+  ],
+  "CT0JUS7f": [
+    {
+      "type": 0,
+      "value": "NO CLASSIFICATION DATA"
     }
   ],
   "CU40mLiC": [
@@ -965,12 +985,6 @@
     {
       "type": 0,
       "value": "The AI governance policy could not be loaded"
-    }
-  ],
-  "CgfrkpnA": [
-    {
-      "type": 0,
-      "value": "Risk score"
     }
   ],
   "Civz1dHq": [
@@ -1027,12 +1041,6 @@
       "value": "NO DETAILED STEPS AVAILABLE"
     }
   ],
-  "E6oHk94g": [
-    {
-      "type": 0,
-      "value": "Data exposed"
-    }
-  ],
   "EFq1DAde": [
     {
       "type": 0,
@@ -1043,6 +1051,16 @@
     {
       "type": 0,
       "value": "NONE YET"
+    }
+  ],
+  "EiEA8E1l": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " approved"
     }
   ],
   "EwRIOmju": [
@@ -1095,6 +1113,38 @@
     {
       "type": 0,
       "value": "MY MODELS"
+    }
+  ],
+  "FseoJBL4": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " blocked event"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " blocked events"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "Fwy9namO": [
@@ -1197,6 +1247,16 @@
       "value": "Usage Trend"
     }
   ],
+  "Hbpjb3r+": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " unknown"
+    }
+  ],
   "HhJ8RP7q": [
     {
       "type": 6,
@@ -1257,6 +1317,38 @@
     {
       "type": 0,
       "value": "SEMANTIC SEARCH"
+    }
+  ],
+  "IDncrIzK": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " policy-blocked request"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " policy-blocked requests"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "IIwcRtyi": [
@@ -1377,6 +1469,12 @@
       "value": "Saved policy"
     }
   ],
+  "JXitQESW": [
+    {
+      "type": 0,
+      "value": "Ranked by prompt tokens sent outside approved channels"
+    }
+  ],
   "JXpMByTW": [
     {
       "type": 0,
@@ -1403,6 +1501,12 @@
     {
       "type": 0,
       "value": "Organization"
+    }
+  ],
+  "K6mYFyjH": [
+    {
+      "type": 0,
+      "value": "BLOCKED NOW"
     }
   ],
   "KCu1rk//": [
@@ -1521,12 +1625,6 @@
       "value": "NO SENSITIVE CATEGORIES DETECTED YET"
     }
   ],
-  "MUUmAWU9": [
-    {
-      "type": 0,
-      "value": "Shadow AI exposure and data-governance risk"
-    }
-  ],
   "MeZtIPtm": [
     {
       "type": 0,
@@ -1597,12 +1695,6 @@
     {
       "type": 0,
       "value": "Organization name"
-    }
-  ],
-  "NuNEImP5": [
-    {
-      "type": 0,
-      "value": "Composite risk: shadow volume + data exposed + personal use"
     }
   ],
   "OALb1zRp": [
@@ -1703,6 +1795,12 @@
       "value": "Unable to accept invitation"
     }
   ],
+  "Pf/oF0EV": [
+    {
+      "type": 0,
+      "value": "Blocked by policy"
+    }
+  ],
   "PnEnpBeI": [
     {
       "type": 0,
@@ -1721,12 +1819,6 @@
       "value": "ALERTS"
     }
   ],
-  "Q8UxU/DD": [
-    {
-      "type": 0,
-      "value": "Shadow (off-channel)"
-    }
-  ],
   "Q9TkCs4w": [
     {
       "type": 0,
@@ -1737,6 +1829,12 @@
     {
       "type": 0,
       "value": "API Key Secret"
+    }
+  ],
+  "QOXdVnvu": [
+    {
+      "type": 0,
+      "value": "OFF-CHANNEL DESTINATIONS"
     }
   ],
   "QOiYAAQy": [
@@ -1767,10 +1865,10 @@
       "value": "ACCOUNT"
     }
   ],
-  "Qp4G0usa": [
+  "R7PtWsDq": [
     {
       "type": 0,
-      "value": "NO SHADOW TOOLS"
+      "value": "APPROVED NOW"
     }
   ],
   "R9CnnEI/": [
@@ -1853,12 +1951,6 @@
     {
       "type": 0,
       "value": "Sign in"
-    }
-  ],
-  "SaRenD/0": [
-    {
-      "type": 0,
-      "value": "EXPOSURE-RISK LEADERBOARD"
     }
   ],
   "SaYYW73w": [
@@ -1993,12 +2085,6 @@
       "value": "Hide key"
     }
   ],
-  "Sx3QFPx7": [
-    {
-      "type": 0,
-      "value": "Percentage of daily traffic going to unapproved tools — last 30 days"
-    }
-  ],
   "T2jLnW7S": [
     {
       "type": 0,
@@ -2015,6 +2101,12 @@
     {
       "type": 0,
       "value": "Loading AI governance policy…"
+    }
+  ],
+  "T74kIaj8": [
+    {
+      "type": 0,
+      "value": "Tokens at risk"
     }
   ],
   "TDTWXSEU": [
@@ -2069,6 +2161,12 @@
     {
       "type": 0,
       "value": "LOADING..."
+    }
+  ],
+  "Thfn0OfJ": [
+    {
+      "type": 0,
+      "value": "Policy violations"
     }
   ],
   "TmezQ1ka": [
@@ -2139,12 +2237,6 @@
       "value": "Data Exposed"
     }
   ],
-  "UbKqsK5R": [
-    {
-      "type": 0,
-      "value": "AI-assessed: professional vs. personal"
-    }
-  ],
   "UoOAgMZf": [
     {
       "type": 0,
@@ -2201,6 +2293,12 @@
       "value": "MODELS BY COST"
     }
   ],
+  "VWzAZB/b": [
+    {
+      "type": 0,
+      "value": "STATUS BY PROVIDER"
+    }
+  ],
   "VX5cM89C": [
     {
       "type": 0,
@@ -2225,10 +2323,10 @@
       "value": "Most used"
     }
   ],
-  "WeTGqIXd": [
+  "WYf5fC/4": [
     {
       "type": 0,
-      "value": "Unapproved tools"
+      "value": "PROMPT PURPOSE"
     }
   ],
   "Wn+J7XGQ": [
@@ -2333,6 +2431,12 @@
     {
       "type": 0,
       "value": "⚠ THE SECRET IS SHOWN ONCE AND CANNOT BE RETRIEVED AGAIN."
+    }
+  ],
+  "Xq4WgS1D": [
+    {
+      "type": 0,
+      "value": "OFF-CHANNEL REVIEW QUEUE"
     }
   ],
   "XqHKCcRf": [
@@ -2533,6 +2637,12 @@
       "pluralType": "cardinal"
     }
   ],
+  "ZZpSft/e": [
+    {
+      "type": 0,
+      "value": "Unknown provider"
+    }
+  ],
   "ZkJQGa6e": [
     {
       "type": 0,
@@ -2599,12 +2709,6 @@
       "value": "AI-generated from aggregated usage, risk, and classification metrics"
     }
   ],
-  "acBg//qG": [
-    {
-      "type": 0,
-      "value": "DATA CLASSIFICATION"
-    }
-  ],
   "aenLjYfu": [
     {
       "type": 0,
@@ -2627,6 +2731,12 @@
     {
       "type": 0,
       "value": "MY METRICS"
+    }
+  ],
+  "anqBsT5+": [
+    {
+      "type": 0,
+      "value": "Prompt tokens"
     }
   ],
   "azE9i3Gw": [
@@ -2653,6 +2763,12 @@
       "value": "Open AI chat"
     }
   ],
+  "b8GS6Sr7": [
+    {
+      "type": 0,
+      "value": "Affected users"
+    }
+  ],
   "bRZCWjrb": [
     {
       "type": 0,
@@ -2675,12 +2791,6 @@
     {
       "type": 0,
       "value": "Selected"
-    }
-  ],
-  "c/5PuuQc": [
-    {
-      "type": 0,
-      "value": "Data exposed (prompt tokens) by shadow host"
     }
   ],
   "cJl1uQrN": [
@@ -2725,6 +2835,44 @@
       "value": "CREATING..."
     }
   ],
+  "dCcaiPAW": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " off-channel request"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " off-channel requests"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "dTGiB+R3": [
+    {
+      "type": 0,
+      "value": "AI-assessed professional vs. personal use"
+    }
+  ],
   "dYPZKZu+": [
     {
       "type": 0,
@@ -2741,6 +2889,38 @@
     {
       "type": 0,
       "value": "Register"
+    }
+  ],
+  "dfpMy1wD": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " historical event"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " historical events"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "dkCNhwTN": [
@@ -2861,12 +3041,6 @@
       "value": "error"
     }
   ],
-  "gDIBpp9t": [
-    {
-      "type": 0,
-      "value": "Shadow events"
-    }
-  ],
   "gFQfCnKX": [
     {
       "type": 0,
@@ -2939,12 +3113,6 @@
     {
       "type": 0,
       "value": "LOGOUT"
-    }
-  ],
-  "hUBmE6OT": [
-    {
-      "type": 0,
-      "value": "UNAPPROVED DESTINATIONS"
     }
   ],
   "hW8gUhPh": [
@@ -3053,42 +3221,20 @@
       "value": "Personal use"
     }
   ],
+  "ji3vg2bA": [
+    {
+      "type": 0,
+      "value": "OFF-CHANNEL DESTINATIONS USED BY "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    }
+  ],
   "joj/m0j+": [
     {
       "type": 0,
       "value": "NO MODEL USAGE YET"
-    }
-  ],
-  "jrkQ3BzU": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " shadow request"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " shadow requests"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
     }
   ],
   "jyDZD21Q": [
@@ -3241,12 +3387,6 @@
       "value": "MEMBER"
     }
   ],
-  "m7DIffv8": [
-    {
-      "type": 0,
-      "value": "Shadow users"
-    }
-  ],
   "mDMXdVzW": [
     {
       "type": 0,
@@ -3349,18 +3489,6 @@
       "value": "MEMBERS"
     }
   ],
-  "nUT0LvZV": [
-    {
-      "type": 0,
-      "value": "Tools"
-    }
-  ],
-  "nZ3opHK3": [
-    {
-      "type": 0,
-      "value": "NO SHADOW TRAFFIC"
-    }
-  ],
   "nbU7fKNN": [
     {
       "type": 0,
@@ -3401,6 +3529,38 @@
     {
       "type": 0,
       "value": "AUTO"
+    }
+  ],
+  "oD8Femru": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " unknown request"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " unknown requests"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "oFhfttHB": [
@@ -3559,6 +3719,22 @@
       "value": "EFFICIENCY"
     }
   ],
+  "qboGfvGB": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " policy-blocked"
+    }
+  ],
+  "qcTvo9MS": [
+    {
+      "type": 0,
+      "value": "AI policy violations, off-channel exposure and data-governance risk"
+    }
+  ],
   "qvc9uMBB": [
     {
       "type": 0,
@@ -3639,6 +3815,12 @@
       "value": " marked unapproved"
     }
   ],
+  "rxgMIomi": [
+    {
+      "type": 0,
+      "value": "NO OFF-CHANNEL DESTINATIONS"
+    }
+  ],
   "s0QbcPFG": [
     {
       "type": 0,
@@ -3649,6 +3831,16 @@
     {
       "type": 0,
       "value": "NO KEYS YET — GENERATE ONE TO CONNECT A MACHINE"
+    }
+  ],
+  "sGDtzMB5": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " off-channel"
     }
   ],
   "sLcWVRW1": [
@@ -3709,6 +3901,38 @@
             {
               "type": 0,
               "value": " events"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "sPPhndAp": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " off-channel event"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " off-channel events"
             }
           ]
         }
@@ -3971,6 +4195,12 @@
       "value": "ADD MEMBER TO ORGANIZATION"
     }
   ],
+  "trijEe/K": [
+    {
+      "type": 0,
+      "value": "MODEL POLICY & USAGE"
+    }
+  ],
   "ttVISds1": [
     {
       "type": 0,
@@ -4007,10 +4237,22 @@
       "value": "A workspace isolates one project / team. You can add more later."
     }
   ],
+  "uJxggYBn": [
+    {
+      "type": 0,
+      "value": "Prompt tokens sent to consumer AI hosts outside approved channels"
+    }
+  ],
   "uPDgthpq": [
     {
       "type": 0,
       "value": "Hostname"
+    }
+  ],
+  "uQogxXsI": [
+    {
+      "type": 0,
+      "value": "NO MODEL TRAFFIC"
     }
   ],
   "uXobmZ/u": [
@@ -4380,6 +4622,12 @@
     {
       "type": 0,
       "value": "Structured payload"
+    }
+  ],
+  "ybSgNIKh": [
+    {
+      "type": 0,
+      "value": "Historical event status at ingestion time — policy changes do not rewrite history"
     }
   ],
   "ye/UL5Ml": [

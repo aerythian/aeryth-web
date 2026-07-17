@@ -23,6 +23,7 @@ export const endpoints = {
     riskShadowHosts: '/api/analytics/risk/shadow-hosts',
     riskShadowUsers: '/api/analytics/risk/shadow-users',
     riskByProvider: '/api/analytics/risk/by-provider',
+    riskByModel: '/api/analytics/risk/by-model',
     riskTimeseries: '/api/analytics/risk/timeseries',
     promptUsers: '/api/analytics/prompt-users',
     promptCategories: '/api/analytics/prompt-categories',

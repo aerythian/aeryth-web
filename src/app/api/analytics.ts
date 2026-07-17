@@ -73,8 +73,15 @@ export interface ModelTrendPoint {
 export interface RiskSummary {
   totalEvents: number;
   approvedEvents: number;
+  unapprovedEvents: number;
   shadowEvents: number;
   unknownEvents: number;
+  policyViolationEvents: number;
+  policyViolationShare: number;
+  policyViolationUsers: number;
+  policyViolationDestinations: number;
+  policyViolationTokensIn: number;
+  policyViolationCostUsd: number;
   shadowShare: number;
   shadowCostUsd: number;
   shadowUsers: number;
@@ -107,6 +114,17 @@ export interface ShadowUser {
 export interface RiskProviderRow {
   provider: string;
   approved: number;
+  unapproved: number;
+  shadow: number;
+  unknown: number;
+  total: number;
+}
+
+export interface RiskModelRow {
+  model: string;
+  provider: string | null;
+  approved: number;
+  unapproved: number;
   shadow: number;
   unknown: number;
   total: number;
@@ -123,6 +141,7 @@ export interface UserShadowHostRow {
 export interface RiskTrendPoint {
   date: string;
   approved: number;
+  unapproved: number;
   shadow: number;
   unknown: number;
 }
@@ -212,6 +231,8 @@ export const analyticsService = {
     apiClient.get<UserShadowHostRow[]>(`${a.users}/${encodeURIComponent(userId)}/shadow-hosts`),
 
   getRiskByProvider: () => apiClient.get<RiskProviderRow[]>(a.riskByProvider),
+
+  getRiskByModel: () => apiClient.get<RiskModelRow[]>(a.riskByModel),
 
   getRiskTimeseries: (days = 30) => apiClient.get<RiskTrendPoint[]>(a.riskTimeseries, { params: { days } }),
 
