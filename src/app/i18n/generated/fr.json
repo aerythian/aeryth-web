@@ -11,16 +11,16 @@
       "value": "AJOUTER UN MEMBRE ▸"
     }
   ],
+  "+576M7yq": [
+    {
+      "type": 0,
+      "value": "Autorisée"
+    }
+  ],
   "+GOzobnr": [
     {
       "type": 0,
       "value": "CLASSEMENT"
-    }
-  ],
-  "+GpYV+c6": [
-    {
-      "type": 0,
-      "value": "Aucune politique propre à l’organisation n’a encore été enregistrée"
     }
   ],
   "+IkKaOeI": [
@@ -72,18 +72,6 @@
     {
       "type": 0,
       "value": "PAS ENCORE DE MEMBRES DE CETTE ÉQUIPE"
-    }
-  ],
-  "+klQ+vHS": [
-    {
-      "type": 0,
-      "value": "Mode actuel de l’organisation"
-    }
-  ],
-  "+vVZ/G11": [
-    {
-      "type": 0,
-      "value": "Connecter"
     }
   ],
   "/DVi5zUk": [
@@ -154,12 +142,6 @@
     {
       "type": 0,
       "value": "Données / Ingénierie / Finance..."
-    }
-  ],
-  "0u84DbLn": [
-    {
-      "type": 0,
-      "value": "Conservation des journaux d'activités"
     }
   ],
   "0z7L8aIl": [
@@ -271,12 +253,6 @@
       "value": "CONNECTER UNE MACHINE — GÉNÉRER LA CLÉ D'INGESTION"
     }
   ],
-  "2dLswIRA": [
-    {
-      "type": 0,
-      "value": "Je confirme que l’instance représentative du personnel concernée a été informée."
-    }
-  ],
   "2iL2XFzH": [
     {
       "type": 0,
@@ -301,22 +277,10 @@
       "value": "Latence"
     }
   ],
-  "2nQ+upOr": [
-    {
-      "type": 0,
-      "value": "Gérer les paramètres et les préférences de votre organisation"
-    }
-  ],
   "2y8vOD+J": [
     {
       "type": 0,
       "value": "Ce secret ne s’affiche qu’une fois et ne peut pas être récupéré ensuite."
-    }
-  ],
-  "30zudLEL": [
-    {
-      "type": 0,
-      "value": "Enregistrer la politique de traitement"
     }
   ],
   "371DelXU": [
@@ -355,22 +319,10 @@
       "value": " ]"
     }
   ],
-  "3VI9mt1z": [
-    {
-      "type": 0,
-      "value": "Enregistrer les modifications"
-    }
-  ],
   "3XvvJ6B9": [
     {
       "type": 0,
       "value": "Lire les alertes"
-    }
-  ],
-  "3a5wL8wo": [
-    {
-      "type": 0,
-      "value": "Actif"
     }
   ],
   "3hkJs6UT": [
@@ -409,10 +361,10 @@
       "value": "Analyse qualité"
     }
   ],
-  "4tJqOLtt": [
+  "4aVHawRW": [
     {
       "type": 0,
-      "value": "Préférences de notification"
+      "value": "Toutes les preuves sont requises avant d’activer l’analyse du contenu. Les prompts peuvent contenir des données personnelles ou sensibles."
     }
   ],
   "52qGy6zb": [
@@ -496,12 +448,6 @@
       "value": "Mot de passe"
     }
   ],
-  "6/gVaBa5": [
-    {
-      "type": 0,
-      "value": "Contrôlez la manière dont les données d’utilisation de l’IA sont traitées pour votre organisation"
-    }
-  ],
   "62WJenlr": [
     {
       "type": 0,
@@ -512,12 +458,6 @@
     {
       "type": 0,
       "value": "(réaffectation)"
-    }
-  ],
-  "65fu5mCn": [
-    {
-      "type": 0,
-      "value": "Conservation des données analytiques"
     }
   ],
   "67TT6F3V": [
@@ -562,16 +502,16 @@
       "value": "IDENTIFIANT UTILISATEUR"
     }
   ],
-  "6cBDheQq": [
-    {
-      "type": 0,
-      "value": "Intégrations"
-    }
-  ],
   "6o7Qcc+Z": [
     {
       "type": 0,
       "value": "Total des événements"
+    }
+  ],
+  "6qDUzdSi": [
+    {
+      "type": 0,
+      "value": "Sélectionner le niveau de traitement"
     }
   ],
   "753yX5ne": [
@@ -611,12 +551,6 @@
     {
       "type": 0,
       "value": "Membre"
-    }
-  ],
-  "7TITnrKc": [
-    {
-      "type": 0,
-      "value": "Détails de l'organisation"
     }
   ],
   "7bEN//Wl": [
@@ -707,12 +641,6 @@
       "value": "Fermer le chat IA"
     }
   ],
-  "9EVTQOAd": [
-    {
-      "type": 0,
-      "value": "90 jours"
-    }
-  ],
   "9H7GJla8": [
     {
       "type": 1,
@@ -793,12 +721,6 @@
     {
       "type": 0,
       "value": "RÉVOQUÉ"
-    }
-  ],
-  "Ag7zZSvN": [
-    {
-      "type": 0,
-      "value": "180 jours"
     }
   ],
   "Aizcb4ve": [
@@ -945,6 +867,18 @@
       "value": " ]"
     }
   ],
+  "CCcDYTfI": [
+    {
+      "type": 0,
+      "value": "Option sûre par défaut"
+    }
+  ],
+  "CEMy0CW2": [
+    {
+      "type": 0,
+      "value": "Appliquer la politique"
+    }
+  ],
   "CErdpbrY": [
     {
       "type": 0,
@@ -961,12 +895,6 @@
     {
       "type": 0,
       "value": "ALLER AU TABLEAU DE BORD"
-    }
-  ],
-  "CNe6ZVnp": [
-    {
-      "type": 0,
-      "value": "Mode de traitement"
     }
   ],
   "CU40mLiC": [
@@ -999,6 +927,12 @@
       "value": "Basé sur des règles (limite de débit de l’IA atteinte) · dérivé des indicateurs agrégés"
     }
   ],
+  "CwC+jaZn": [
+    {
+      "type": 0,
+      "value": "Uniquement les données d’utilisation, de coût et de modèle. Le contenu des prompts n’est ni capturé ni analysé."
+    }
+  ],
   "D3idYvSL": [
     {
       "type": 0,
@@ -1029,12 +963,6 @@
       "value": "Espaces de travail"
     }
   ],
-  "DlQSDXPy": [
-    {
-      "type": 0,
-      "value": "Mettre à jour les préférences"
-    }
-  ],
   "DopbQEgn": [
     {
       "type": 0,
@@ -1053,18 +981,6 @@
       "value": "COÛT"
     }
   ],
-  "EL00Mi89": [
-    {
-      "type": 0,
-      "value": "Ajouter une nouvelle intégration"
-    }
-  ],
-  "Egdt59w6": [
-    {
-      "type": 0,
-      "value": "Connecter des fournisseurs d'IA supplémentaires"
-    }
-  ],
   "Ei2o3EFj": [
     {
       "type": 0,
@@ -1075,24 +991,6 @@
     {
       "type": 0,
       "value": "Utilisateur"
-    }
-  ],
-  "EyFL/EA4": [
-    {
-      "type": 0,
-      "value": "Alertes à risque élevé"
-    }
-  ],
-  "F0by+Siy": [
-    {
-      "type": 0,
-      "value": "Politiques de conservation des données"
-    }
-  ],
-  "F34ixX9D": [
-    {
-      "type": 0,
-      "value": "Conservation des données"
     }
   ],
   "F7zSUDtz": [
@@ -1123,34 +1021,16 @@
       "value": "Les modèles que vous utilisez, par dépense"
     }
   ],
-  "FQPOSKgt": [
-    {
-      "type": 0,
-      "value": "Gérer les informations de votre organisation"
-    }
-  ],
   "FazwRldA": [
     {
       "type": 0,
       "value": "Réessayer"
     }
   ],
-  "FdlEj0Fb": [
-    {
-      "type": 0,
-      "value": "Données analytiques agrégées pour les rapports"
-    }
-  ],
   "Fj+VtBf2": [
     {
       "type": 0,
       "value": "Coût/1 000 jetons"
-    }
-  ],
-  "Fm3M+yFI": [
-    {
-      "type": 0,
-      "value": "Finance"
     }
   ],
   "FmjPQ2rD": [
@@ -1193,12 +1073,6 @@
       "value": "Lien d'invitation"
     }
   ],
-  "GDy3R6fN": [
-    {
-      "type": 0,
-      "value": "Être averti lorsque des prompts à haut risque sont détectés"
-    }
-  ],
   "GH06woXf": [
     {
       "type": 0,
@@ -1229,22 +1103,10 @@
       "value": "Nom"
     }
   ],
-  "HCYBYT1G": [
-    {
-      "type": 0,
-      "value": "Membres de l'équipe"
-    }
-  ],
   "HFCrYMLO": [
     {
       "type": 0,
       "value": "UTILISATEUR"
-    }
-  ],
-  "HGrkZmjl": [
-    {
-      "type": 0,
-      "value": "Recevoir un résumé hebdomadaire de l’utilisation et des risques"
     }
   ],
   "HIEzgNJT": [
@@ -1409,12 +1271,6 @@
       "value": "SUPPRIMER"
     }
   ],
-  "IvjoDSPG": [
-    {
-      "type": 0,
-      "value": "Connecté"
-    }
-  ],
   "J3ca41Hq": [
     {
       "type": 0,
@@ -1437,18 +1293,6 @@
     {
       "type": 0,
       "value": "UTILISER VOTRE PROPRE CLÉ"
-    }
-  ],
-  "JQRXCXzo": [
-    {
-      "type": 0,
-      "value": "Justificatifs de conformité requis"
-    }
-  ],
-  "JUXvWQau": [
-    {
-      "type": 0,
-      "value": "Configurer la durée de conservation des données dans le système"
     }
   ],
   "JWsQ80iB": [
@@ -1523,12 +1367,6 @@
       "pluralType": "cardinal"
     }
   ],
-  "L9uMnRIu": [
-    {
-      "type": 0,
-      "value": "Intégrations des fournisseurs d’IA"
-    }
-  ],
   "LNMwVXLu": [
     {
       "type": 0,
@@ -1587,12 +1425,6 @@
     {
       "type": 0,
       "value": "Requêtes"
-    }
-  ],
-  "MOr3iEIK": [
-    {
-      "type": 0,
-      "value": "Intégration d’un nouvel utilisateur"
     }
   ],
   "MQovS+04": [
@@ -1691,12 +1523,6 @@
       "value": "Risque composite : volume fantôme + données exposées + usage personnel"
     }
   ],
-  "O9mDkAC7": [
-    {
-      "type": 0,
-      "value": "Marketing"
-    }
-  ],
   "OALb1zRp": [
     {
       "type": 0,
@@ -1737,12 +1563,6 @@
     {
       "type": 0,
       "value": "Posez vos questions en langage naturel — l’agent exécute du SQL et utilise la recherche sémantique en solution de repli"
-    }
-  ],
-  "OQDUOBmb": [
-    {
-      "type": 0,
-      "value": "E-mail de contact"
     }
   ],
   "ORGv1Q6r": [
@@ -1859,12 +1679,6 @@
     {
       "type": 0,
       "value": "AUCUN OUTIL FANTÔME"
-    }
-  ],
-  "Qqz5r6mO": [
-    {
-      "type": 0,
-      "value": "Violations des politiques et problèmes de conformité"
     }
   ],
   "R9CnnEI/": [
@@ -2075,16 +1889,6 @@
       "value": "Personnalisé"
     }
   ],
-  "StUSczTL": [
-    {
-      "type": 1,
-      "value": "count"
-    },
-    {
-      "type": 0,
-      "value": " membres"
-    }
-  ],
   "SvYJZtmu": [
     {
       "type": 0,
@@ -2101,16 +1905,6 @@
     {
       "type": 0,
       "value": "Faiblesses :"
-    }
-  ],
-  "T33gk/9Q": [
-    {
-      "type": 0,
-      "value": "Dernière mise à jour le "
-    },
-    {
-      "type": 1,
-      "value": "date"
     }
   ],
   "T3KZWyRx": [
@@ -2259,12 +2053,6 @@
       "value": "FAIBLE"
     }
   ],
-  "V52jNnY+": [
-    {
-      "type": 0,
-      "value": "Activé"
-    }
-  ],
   "V8ILb9cv": [
     {
       "type": 0,
@@ -2391,12 +2179,6 @@
       "value": "Une erreur s'est produite pendant la connexion"
     }
   ],
-  "XROddcrT": [
-    {
-      "type": 0,
-      "value": "Choisissez les notifications que vous souhaitez recevoir"
-    }
-  ],
   "XS2F25vS": [
     {
       "type": 0,
@@ -2487,12 +2269,6 @@
     {
       "type": 0,
       "value": "Empreinte SHA-256"
-    }
-  ],
-  "Z5Lxfn2Q": [
-    {
-      "type": 0,
-      "value": "Respectueux de la vie privée"
     }
   ],
   "Z6KAKkiM": [
@@ -2689,6 +2465,12 @@
       "value": "Source"
     }
   ],
+  "aJ+QgXtM": [
+    {
+      "type": 0,
+      "value": "Contrôles de collecte des données et de conformité à l’échelle de l’organisation."
+    }
+  ],
   "aMARGUCn": [
     {
       "type": 0,
@@ -2699,12 +2481,6 @@
     {
       "type": 0,
       "value": "Généré par l’IA à partir d’indicateurs agrégés d’utilisation, de risque et de classification"
-    }
-  ],
-  "aVjI0cug": [
-    {
-      "type": 0,
-      "value": "Notifications lorsque les nouveaux utilisateurs rejoignent"
     }
   ],
   "acBg//qG": [
@@ -2737,6 +2513,12 @@
       "value": "MES INDICATEURS"
     }
   ],
+  "azE9i3Gw": [
+    {
+      "type": 0,
+      "value": "Périmètre de l’organisation"
+    }
+  ],
   "b0mc1yWP": [
     {
       "type": 0,
@@ -2761,12 +2543,6 @@
       "value": "Utilisateur sans nom"
     }
   ],
-  "bSkNhB6y": [
-    {
-      "type": 0,
-      "value": "Les prompts seront automatiquement supprimés après cette période"
-    }
-  ],
   "bYhdc3p0": [
     {
       "type": 0,
@@ -2779,16 +2555,16 @@
       "value": "Modèles"
     }
   ],
+  "byP6IC/F": [
+    {
+      "type": 0,
+      "value": "Sélectionné"
+    }
+  ],
   "c/5PuuQc": [
     {
       "type": 0,
       "value": "Données exposées (jetons de prompt) par hôte fantôme"
-    }
-  ],
-  "c8nvms5K": [
-    {
-      "type": 0,
-      "value": "Ventes"
     }
   ],
   "cJl1uQrN": [
@@ -2819,12 +2595,6 @@
     {
       "type": 0,
       "value": "IA non approuvées auxquelles vous avez envoyé des données"
-    }
-  ],
-  "cykLbiFV": [
-    {
-      "type": 0,
-      "value": "Enregistrer les politiques"
     }
   ],
   "d+qSRkcN": [
@@ -2861,6 +2631,12 @@
     {
       "type": 0,
       "value": "Impact du CO2"
+    }
+  ],
+  "dyyjkYo1": [
+    {
+      "type": 0,
+      "value": "Restreint"
     }
   ],
   "dzVbwmWr": [
@@ -2911,6 +2687,12 @@
       "value": "Illimité"
     }
   ],
+  "f+ltMhxd": [
+    {
+      "type": 0,
+      "value": "Pas encore enregistré"
+    }
+  ],
   "f3PaYeg0": [
     {
       "type": 0,
@@ -2941,12 +2723,6 @@
       "value": "Appels"
     }
   ],
-  "fTWodj8m": [
-    {
-      "type": 0,
-      "value": "Nom de l'organisation"
-    }
-  ],
   "fkmMUIhG": [
     {
       "type": 0,
@@ -2967,12 +2743,6 @@
     {
       "type": 1,
       "value": "error"
-    }
-  ],
-  "fyZGRgxP": [
-    {
-      "type": 0,
-      "value": "Alertes de conformité"
     }
   ],
   "gDIBpp9t": [
@@ -3067,12 +2837,6 @@
     {
       "type": 0,
       "value": "Le passage aux métadonnées uniquement arrête toute nouvelle capture et analyse de contenu. Il ne supprime pas les prompts déjà enregistrés."
-    }
-  ],
-  "hjqhy3gw": [
-    {
-      "type": 0,
-      "value": "365 jours"
     }
   ],
   "hvH0rZBh": [
@@ -3243,6 +3007,12 @@
       "value": "MODIFIER"
     }
   ],
+  "kQAf2d9u": [
+    {
+      "type": 0,
+      "value": "Sélectionner"
+    }
+  ],
   "kbcfRexH": [
     {
       "type": 0,
@@ -3393,16 +3163,16 @@
       "value": "Fermer les alertes"
     }
   ],
+  "mZYKRjwX": [
+    {
+      "type": 0,
+      "value": "Dernière modification de la politique"
+    }
+  ],
   "mvTXDhZC": [
     {
       "type": 0,
       "value": "AJOUTER UNE CLÉ ▸"
-    }
-  ],
-  "mxaqp75r": [
-    {
-      "type": 0,
-      "value": "Rapports hebdomadaires"
     }
   ],
   "n5g8ps6z": [
@@ -3459,6 +3229,12 @@
       "value": "Vous avez un compte ?"
     }
   ],
+  "nso3MjkM": [
+    {
+      "type": 0,
+      "value": "Périmètre"
+    }
+  ],
   "nw2JPkkA": [
     {
       "type": 0,
@@ -3481,18 +3257,6 @@
     {
       "type": 0,
       "value": "AUTO"
-    }
-  ],
-  "oAFgOqCG": [
-    {
-      "type": 0,
-      "value": "Domaine"
-    }
-  ],
-  "oAfeDf7J": [
-    {
-      "type": 0,
-      "value": "Classifiez le contenu des prompts et activez l’analyse sémantique avec un stockage brut chiffré."
     }
   ],
   "oFhfttHB": [
@@ -3549,12 +3313,6 @@
       "value": "1B jetons / mois"
     }
   ],
-  "p65nFAAH": [
-    {
-      "type": 0,
-      "value": "Traitez les métadonnées d’utilisation sans capturer ni analyser le contenu des prompts."
-    }
-  ],
   "p7AagK1a": [
     {
       "type": 6,
@@ -3609,30 +3367,6 @@
       "value": "Prénom"
     }
   ],
-  "pT+ilBnX": [
-    {
-      "type": 1,
-      "value": "users"
-    },
-    {
-      "type": 0,
-      "value": " utilisateurs actifs dans "
-    },
-    {
-      "type": 1,
-      "value": "teams"
-    },
-    {
-      "type": 0,
-      "value": " équipes"
-    }
-  ],
-  "pVI3V5eE": [
-    {
-      "type": 0,
-      "value": "RH"
-    }
-  ],
   "pX6dc6kY": [
     {
       "type": 0,
@@ -3663,10 +3397,10 @@
       "value": "Alerte précédente"
     }
   ],
-  "qOuXJXk9": [
+  "qUJTsTFu": [
     {
       "type": 0,
-      "value": "Traitement des données"
+      "value": "Bloquée"
     }
   ],
   "qUrlgzcV": [
@@ -3679,12 +3413,6 @@
     {
       "type": 0,
       "value": "EFFICACITÉ"
-    }
-  ],
-  "quUJ+ClU": [
-    {
-      "type": 0,
-      "value": "Durée de conservation des prompts"
     }
   ],
   "qvc9uMBB": [
@@ -3703,6 +3431,12 @@
     {
       "type": 0,
       "value": "Ce lien d'invitation est incomplet"
+    }
+  ],
+  "rEM71hWd": [
+    {
+      "type": 0,
+      "value": "Classe les prompts et active l’analyse sémantique avec un stockage brut chiffré."
     }
   ],
   "rHDLr/id": [
@@ -3755,12 +3489,6 @@
     {
       "type": 0,
       "value": "PAS ENCORE DE CLÉS — GÉNÉRER UNE POUR CONNECTER UNE MACHINE"
-    }
-  ],
-  "sDiycs8D": [
-    {
-      "type": 0,
-      "value": "L’analyse du contenu ne commence qu’une fois tous les champs ci-dessous remplis. Les prompts peuvent contenir des données personnelles ou sensibles."
     }
   ],
   "sLcWVRW1": [
@@ -4089,12 +3817,6 @@
       "value": "L'agent de données n'a pas pu être atteint."
     }
   ],
-  "tthToSLF": [
-    {
-      "type": 0,
-      "value": "Désactivé"
-    }
-  ],
   "txUL0FML": [
     {
       "type": 0,
@@ -4161,12 +3883,6 @@
       "value": "ÉVOLUTION DE L'UTILISATION"
     }
   ],
-  "vGajQCL1": [
-    {
-      "type": 0,
-      "value": "Choisissez le niveau de traitement"
-    }
-  ],
   "vLGXIzW4": [
     {
       "type": 0,
@@ -4179,22 +3895,16 @@
       "value": "Posez toutes vos questions sur votre utilisation de l’IA…"
     }
   ],
-  "vTFIZkFb": [
-    {
-      "type": 0,
-      "value": "Les journaux d’activité seront conservés à des fins de conformité"
-    }
-  ],
   "vaO9MNS3": [
     {
       "type": 0,
       "value": "AUCUNE EMPREINTE DE CLÉ ENREGISTRÉE"
     }
   ],
-  "vkdUx6qW": [
+  "vxlRYV44": [
     {
       "type": 0,
-      "value": "Connectez et gérez vos fournisseurs de services d'IA"
+      "value": "Politique de traitement des données"
     }
   ],
   "vzdvbMr3": [
@@ -4215,6 +3925,12 @@
       "value": "Alertes + exportation CSV"
     }
   ],
+  "ws8cJ6hK": [
+    {
+      "type": 0,
+      "value": "Politique de contenu de l’organisation"
+    }
+  ],
   "wsUmh9XW": [
     {
       "type": 0,
@@ -4225,12 +3941,6 @@
     {
       "type": 0,
       "value": "Mettre les alertes en pause"
-    }
-  ],
-  "x/ZVlUTP": [
-    {
-      "type": 0,
-      "value": "Produit"
     }
   ],
   "x36YcxpO": [
@@ -4267,6 +3977,12 @@
     {
       "type": 0,
       "value": "Limite mensuelle USD (facultatif)"
+    }
+  ],
+  "xVoPV8wy": [
+    {
+      "type": 0,
+      "value": "Confirmer que l’instance représentative du personnel concernée a été informée."
     }
   ],
   "xYDCevse": [
@@ -4484,6 +4200,12 @@
       "value": "Attribuer à un membre (facultatif)"
     }
   ],
+  "yePhAFER": [
+    {
+      "type": 0,
+      "value": "Contrôle de conformité"
+    }
+  ],
   "ykGJzBzw": [
     {
       "type": 1,
@@ -4568,12 +4290,6 @@
       "pluralType": "cardinal"
     }
   ],
-  "zTFXCgbi": [
-    {
-      "type": 0,
-      "value": "Approbation de conformité requise"
-    }
-  ],
   "zUYyMJoN": [
     {
       "type": 0,
@@ -4584,12 +4300,6 @@
     {
       "type": 0,
       "value": "Part des requêtes"
-    }
-  ],
-  "zmjMfMgJ": [
-    {
-      "type": 0,
-      "value": "Conception"
     }
   ],
   "zpJ4h/Xl": [

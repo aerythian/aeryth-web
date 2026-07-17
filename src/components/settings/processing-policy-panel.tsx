@@ -1,14 +1,11 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { AlertTriangle, CheckCircle2, Loader2, Shield, Sparkles } from 'lucide-react';
+import { AlertTriangle, Check, Loader2, LockKeyhole, ScanText, Shield } from 'lucide-react';
 import { useIntl } from 'react-intl';
-import { useProcessingPolicy, useUpdateProcessingPolicy } from '@/app/hooks/use-analytics';
 import type { ProcessingMode } from '@/app/api/analytics';
 import { ApiError } from '@/app/api/client';
-import { useToast } from '@/ui-elements';
-import { Button } from '@/ui-elements/ui/button';
-import { Input } from '@/ui-elements/ui/input';
-import { Label } from '@/ui-elements/ui/label';
-import { Separator } from '@/ui-elements/ui/separator';
+import { useProcessingPolicy, useUpdateProcessingPolicy } from '@/app/hooks/use-analytics';
+import { Button, Input, useToast } from '@/ui-elements';
+import { accentBtn, DANGER, grid } from '@/ui-elements/brutalist';
 
 export function ProcessingPolicyPanel() {
   const intl = useIntl();
@@ -30,30 +27,34 @@ export function ProcessingPolicyPanel() {
 
   if (policy.isPending) {
     return (
-      <div className="flex min-h-48 items-center justify-center gap-2 text-sm text-muted-foreground">
-        <Loader2 className="h-4 w-4 animate-spin" />
-        {intl.formatMessage({ defaultMessage: 'Loading processing policy…' })}
+      <div className="flex min-h-64 items-center justify-center gap-3 p-6">
+        <Loader2 className="h-4 w-4 animate-spin" style={{ color: 'var(--brutalist-accent)' }} />
+        <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+          {intl.formatMessage({ defaultMessage: 'Loading processing policy…' })}
+        </span>
       </div>
     );
   }
 
   if (policy.isError) {
     return (
-      <div className="space-y-4 border p-4" style={{ borderColor: 'var(--destructive)' }}>
-        <div className="flex items-start gap-3">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
-          <div>
-            <p className="font-bold">
-              {intl.formatMessage({ defaultMessage: 'The processing policy could not be loaded' })}
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {errorMessage(policy.error, intl.formatMessage({ defaultMessage: 'Unexpected error' }))}
-            </p>
+      <div className="p-5">
+        <div className="border-2 p-5" style={{ borderColor: DANGER, color: DANGER }}>
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
+            <div className="min-w-0 flex-1">
+              <p className="font-bold tracking-widest">
+                {intl.formatMessage({ defaultMessage: 'The processing policy could not be loaded' })}
+              </p>
+              <p className="mt-2 break-words text-9px tracking-widest">
+                {errorMessage(policy.error, intl.formatMessage({ defaultMessage: 'Unexpected error' })).toUpperCase()}
+              </p>
+            </div>
           </div>
+          <Button variant="ghost" className="mt-5" onClick={() => policy.refetch()}>
+            {intl.formatMessage({ defaultMessage: 'Try again' })}
+          </Button>
         </div>
-        <Button variant="outline" onClick={() => policy.refetch()}>
-          {intl.formatMessage({ defaultMessage: 'Try again' })}
-        </Button>
       </div>
     );
   }
@@ -80,175 +81,245 @@ export function ProcessingPolicyPanel() {
     }
   };
 
+  const savedMode =
+    policy.data.mode === 'full'
+      ? intl.formatMessage({ defaultMessage: 'Content analysis' })
+      : intl.formatMessage({ defaultMessage: 'Metadata only' });
+
   return (
-    <form className="space-y-6" onSubmit={submit}>
-      <div className="flex flex-wrap items-center justify-between gap-3 border p-3">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-            {intl.formatMessage({ defaultMessage: 'Current organization mode' })}
-          </p>
-          <p className="mt-1 font-bold">
-            {policy.data.mode === 'full'
-              ? intl.formatMessage({ defaultMessage: 'Content analysis' })
-              : intl.formatMessage({ defaultMessage: 'Metadata only' })}
-          </p>
-        </div>
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest">
-          <span
-            className={`h-2.5 w-2.5 rounded-full ${policy.data.mode === 'full' ? 'bg-amber-500' : 'bg-emerald-500'}`}
-          />
-          {intl.formatMessage({ defaultMessage: 'Saved policy' })}
-        </div>
-      </div>
-
-      <fieldset className="space-y-3">
-        <legend className="text-sm font-bold">
-          {intl.formatMessage({ defaultMessage: 'Choose the processing level' })}
-        </legend>
-        <ModeOption
-          checked={mode === 'rgpd'}
-          title={intl.formatMessage({ defaultMessage: 'Metadata only' })}
-          description={intl.formatMessage({
-            defaultMessage: 'Process usage metadata without capturing or analyzing prompt content.',
-          })}
-          badge={intl.formatMessage({ defaultMessage: 'Privacy preserving' })}
-          icon={<Shield className="h-5 w-5" />}
-          onChange={() => setMode('rgpd')}
+    <form onSubmit={submit}>
+      <dl
+        className="grid grid-cols-1 gap-px border-b-2 sm:grid-cols-3"
+        style={{ background: 'var(--brutalist-border)' }}
+      >
+        <StatusCell label={intl.formatMessage({ defaultMessage: 'Saved policy' })} value={savedMode} accent />
+        <StatusCell
+          label={intl.formatMessage({ defaultMessage: 'Scope' })}
+          value={intl.formatMessage({ defaultMessage: 'Organization' })}
         />
-        <ModeOption
-          checked={mode === 'full'}
-          title={intl.formatMessage({ defaultMessage: 'Content analysis' })}
-          description={intl.formatMessage({
-            defaultMessage: 'Classify prompt content and enable semantic analysis with encrypted raw storage.',
-          })}
-          badge={intl.formatMessage({ defaultMessage: 'Compliance approval required' })}
-          icon={<Sparkles className="h-5 w-5" />}
-          onChange={() => setMode('full')}
+        <StatusCell
+          label={intl.formatMessage({ defaultMessage: 'Organization content policy' })}
+          value={
+            policy.data.mode === 'full'
+              ? intl.formatMessage({ defaultMessage: 'Permitted' })
+              : intl.formatMessage({ defaultMessage: 'Blocked' })
+          }
         />
-      </fieldset>
+      </dl>
 
-      {mode === 'full' && (
-        <div className="space-y-5 border-l-4 border-amber-500 bg-amber-500/5 p-4">
-          <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
-            <div>
-              <p className="font-bold">{intl.formatMessage({ defaultMessage: 'Compliance evidence is required' })}</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {intl.formatMessage({
-                  defaultMessage:
-                    'Content analysis begins only after all fields below are completed. Prompts may contain personal or sensitive data.',
-                })}
-              </p>
-            </div>
+      <div className="space-y-8 p-5 sm:p-6">
+        <fieldset>
+          <legend className="mb-3 text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+            {intl.formatMessage({ defaultMessage: 'Select processing level' })}
+          </legend>
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+            <ModeOption
+              index="01"
+              checked={mode === 'rgpd'}
+              title={intl.formatMessage({ defaultMessage: 'Metadata only' })}
+              description={intl.formatMessage({
+                defaultMessage: 'Usage, cost and model telemetry only. Prompt content is not captured or analyzed.',
+              })}
+              marker={intl.formatMessage({ defaultMessage: 'Safe default' })}
+              icon={<Shield className="h-5 w-5" />}
+              onChange={() => setMode('rgpd')}
+            />
+            <ModeOption
+              index="02"
+              checked={mode === 'full'}
+              title={intl.formatMessage({ defaultMessage: 'Content analysis' })}
+              description={intl.formatMessage({
+                defaultMessage: 'Classifies prompts and enables semantic analysis with encrypted raw storage.',
+              })}
+              marker={intl.formatMessage({ defaultMessage: 'Restricted' })}
+              icon={<ScanText className="h-5 w-5" />}
+              onChange={() => setMode('full')}
+            />
           </div>
+        </fieldset>
 
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="processing-legal-basis">{intl.formatMessage({ defaultMessage: 'Legal basis' })}</Label>
+        {mode === 'full' && (
+          <section className="border-2" style={{ borderColor: 'var(--brutalist-accent)' }}>
+            <div className="flex items-start gap-3 border-b-2 p-4" style={grid}>
+              <LockKeyhole className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--brutalist-accent)' }} />
+              <div>
+                <h3 className="m-0 text-xs font-bold tracking-widest">
+                  {intl.formatMessage({ defaultMessage: 'Compliance gate' })}
+                </h3>
+                <p className="mt-2 text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+                  {intl.formatMessage({
+                    defaultMessage:
+                      'All evidence is required before content analysis can be activated. Prompts may contain personal or sensitive data.',
+                  })}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 p-4 md:grid-cols-2">
               <Input
                 id="processing-legal-basis"
+                label={intl.formatMessage({ defaultMessage: 'Legal basis' })}
                 value={legalBasis}
                 onChange={(event) => setLegalBasis(event.target.value)}
                 placeholder={intl.formatMessage({ defaultMessage: 'e.g. Legitimate interests' })}
                 required
               />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="processing-dpia-ref">{intl.formatMessage({ defaultMessage: 'DPIA reference' })}</Label>
               <Input
                 id="processing-dpia-ref"
+                label={intl.formatMessage({ defaultMessage: 'DPIA reference' })}
                 value={dpiaRef}
                 onChange={(event) => setDpiaRef(event.target.value)}
                 placeholder={intl.formatMessage({ defaultMessage: 'e.g. DPIA-2026-001' })}
                 required
               />
+              <label
+                className="flex cursor-pointer items-start gap-3 border-2 p-4 md:col-span-2"
+                style={{ borderColor: cseInformed ? 'var(--brutalist-accent)' : 'var(--brutalist-border)' }}
+              >
+                <span
+                  className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-2"
+                  style={{
+                    background: cseInformed ? 'var(--brutalist-accent)' : 'var(--brutalist-bg)',
+                    borderColor: cseInformed ? 'var(--brutalist-accent)' : 'var(--brutalist-border)',
+                    color: 'var(--brutalist-bg)',
+                  }}
+                >
+                  {cseInformed && <Check className="h-3 w-3" />}
+                </span>
+                <input
+                  type="checkbox"
+                  checked={cseInformed}
+                  onChange={(event) => setCseInformed(event.target.checked)}
+                  className="sr-only"
+                />
+                <span>
+                  <span className="block text-xs font-bold tracking-widest">
+                    {intl.formatMessage({ defaultMessage: 'Employee representatives have been informed' })}
+                  </span>
+                  <span className="mt-2 block text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+                    {intl.formatMessage({
+                      defaultMessage: 'Confirm that the applicable employee representative body has been informed.',
+                    })}
+                  </span>
+                </span>
+              </label>
             </div>
+          </section>
+        )}
+
+        {mode === 'rgpd' && policy.data.mode === 'full' && (
+          <div className="flex items-start gap-3 border-2 p-4" style={{ borderColor: DANGER, color: DANGER }}>
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
+            <p className="text-9px font-bold tracking-widest">
+              {intl.formatMessage({
+                defaultMessage:
+                  'Switching to metadata only stops new content capture and analysis. It does not delete prompts already stored.',
+              })}
+            </p>
           </div>
-
-          <label className="flex cursor-pointer items-start gap-3 border p-3">
-            <input
-              type="checkbox"
-              checked={cseInformed}
-              onChange={(event) => setCseInformed(event.target.checked)}
-              className="mt-1 h-4 w-4 accent-current"
-            />
-            <span>
-              <span className="block text-sm font-bold">
-                {intl.formatMessage({ defaultMessage: 'Employee representatives have been informed' })}
-              </span>
-              <span className="mt-1 block text-xs text-muted-foreground">
-                {intl.formatMessage({
-                  defaultMessage: 'I confirm that the applicable employee representative body has been informed.',
-                })}
-              </span>
-            </span>
-          </label>
-        </div>
-      )}
-
-      {mode === 'rgpd' && policy.data.mode === 'full' && (
-        <div className="flex items-start gap-3 border border-amber-500/60 bg-amber-500/5 p-4">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
-          <p className="text-sm">
-            {intl.formatMessage({
-              defaultMessage:
-                'Switching to metadata only stops new content capture and analysis. It does not delete prompts already stored.',
-            })}
-          </p>
-        </div>
-      )}
-
-      <Separator />
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-muted-foreground">
-          {policy.data.updatedAt
-            ? intl.formatMessage(
-                { defaultMessage: 'Last updated {date}' },
-                { date: intl.formatDate(new Date(policy.data.updatedAt), { dateStyle: 'medium', timeStyle: 'short' }) },
-              )
-            : intl.formatMessage({ defaultMessage: 'No organization-specific policy has been saved yet' })}
-        </p>
-        <Button type="submit" disabled={updatePolicy.isPending || unchanged || (mode === 'full' && !fullModeReady)}>
-          {updatePolicy.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-          {intl.formatMessage({ defaultMessage: 'Save processing policy' })}
-        </Button>
+        )}
       </div>
+
+      <footer className="flex flex-wrap items-center justify-between gap-4 border-t-2 p-5" style={grid}>
+        <div>
+          <p className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+            {intl.formatMessage({ defaultMessage: 'Last policy change' })}
+          </p>
+          <output className="mt-1 block text-xs font-bold tracking-widest">
+            {policy.data.updatedAt
+              ? intl.formatDate(new Date(policy.data.updatedAt), { dateStyle: 'medium', timeStyle: 'short' })
+              : intl.formatMessage({ defaultMessage: 'Not yet recorded' })}
+          </output>
+        </div>
+        <Button
+          type="submit"
+          disabled={updatePolicy.isPending || unchanged || (mode === 'full' && !fullModeReady)}
+          style={accentBtn}
+        >
+          {updatePolicy.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
+          {intl.formatMessage({ defaultMessage: 'Apply policy' })}
+        </Button>
+      </footer>
     </form>
   );
 }
 
+function StatusCell({ label, value, accent = false }: { label: string; value: string; accent?: boolean }) {
+  return (
+    <div className="p-4" style={{ background: 'var(--brutalist-bg)' }}>
+      <dt className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+        {label}
+      </dt>
+      <dd
+        className="mt-2 text-xs font-bold tracking-widest"
+        style={{ color: accent ? 'var(--brutalist-accent)' : 'var(--brutalist-fg)' }}
+      >
+        {value}
+      </dd>
+    </div>
+  );
+}
+
 function ModeOption({
+  index,
   checked,
   title,
   description,
-  badge,
+  marker,
   icon,
   onChange,
 }: {
+  index: string;
   checked: boolean;
   title: string;
   description: string;
-  badge: string;
+  marker: string;
   icon: ReactNode;
   onChange: () => void;
 }) {
+  const intl = useIntl();
+
   return (
     <label
-      className="flex cursor-pointer items-start gap-4 border-2 p-4 transition-colors"
-      style={{ borderColor: checked ? 'var(--brutalist-accent)' : 'var(--brutalist-border)' }}
+      className="relative grid min-h-44 cursor-pointer grid-cols-[auto_1fr] gap-x-4 gap-y-3 border-2 p-4"
+      style={{
+        background: checked ? 'var(--brutalist-grid)' : 'var(--brutalist-bg)',
+        borderColor: checked ? 'var(--brutalist-accent)' : 'var(--brutalist-border)',
+      }}
     >
-      <input type="radio" name="processing-mode" checked={checked} onChange={onChange} className="mt-1" />
-      <span className="mt-0.5 shrink-0">{icon}</span>
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-2">
-          <span className="font-bold">{title}</span>
-          <span className="border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-            {badge}
+      <input type="radio" name="processing-mode" checked={checked} onChange={onChange} className="sr-only" />
+      <span className="flex h-9 w-9 items-center justify-center border-2" style={{ borderColor: 'currentColor' }}>
+        {icon}
+      </span>
+      <span className="min-w-0">
+        <span className="flex flex-wrap items-start justify-between gap-2">
+          <span className="text-sm font-bold tracking-widest">{title}</span>
+          <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+            {index} / {marker}
           </span>
         </span>
-        <span className="mt-1 block text-sm text-muted-foreground">{description}</span>
+        <span
+          className="mt-4 block text-9px leading-relaxed tracking-widest"
+          style={{ color: 'var(--brutalist-muted)' }}
+        >
+          {description}
+        </span>
       </span>
-      {checked && <CheckCircle2 className="h-5 w-5 shrink-0" style={{ color: 'var(--brutalist-accent)' }} />}
+      <span
+        className="col-span-2 mt-auto flex items-center gap-2 border-t pt-3 text-9px font-bold tracking-widest"
+        style={{
+          borderColor: 'var(--brutalist-border)',
+          color: checked ? 'var(--brutalist-accent)' : 'var(--brutalist-muted)',
+        }}
+      >
+        <span
+          className="h-2 w-2"
+          style={{ background: checked ? 'var(--brutalist-accent)' : 'var(--brutalist-border)' }}
+        />
+        {checked
+          ? intl.formatMessage({ defaultMessage: 'Selected' })
+          : intl.formatMessage({ defaultMessage: 'Select' })}
+      </span>
     </label>
   );
 }
