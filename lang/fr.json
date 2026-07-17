@@ -119,9 +119,6 @@
   "3PCIocPK": {
     "defaultMessage": "RÉDUIRE"
   },
-  "3SVI5pV9": {
-    "defaultMessage": "Avertissement"
-  },
   "3U3/HyU8": {
     "defaultMessage": "EMPREINTES DE CLÉS [ {count} ]"
   },
@@ -163,9 +160,6 @@
   },
   "56y4u7/D": {
     "defaultMessage": "Seule l'empreinte SHA-256 est stockée. Ne collez jamais la clé d'API brute."
-  },
-  "5FfpzAIw": {
-    "defaultMessage": "92% de votre limite mensuelle de jeton utilisée."
   },
   "5SOtTNkC": {
     "defaultMessage": "{requests, number} requêtes · {per1k}/1 000 · {total} au total"
@@ -215,9 +209,6 @@
   },
   "6YsMP0Va": {
     "defaultMessage": "IDENTIFIANT UTILISATEUR"
-  },
-  "6c0bpIG1": {
-    "defaultMessage": "DÉMO DE NOTIFICATION"
   },
   "6cBDheQq": {
     "defaultMessage": "Intégrations"
@@ -550,9 +541,6 @@
   "KCu1rk//": {
     "defaultMessage": "Centre des risques"
   },
-  "KN7zKn8z": {
-    "defaultMessage": "Erreur"
-  },
   "KZ31ik7C": {
     "defaultMessage": "Utilisateurs par volume de prompts personnels et sensibles · cliquez sur un utilisateur pour afficher ses prompts"
   },
@@ -842,9 +830,6 @@
   "UAnxTqRP": {
     "defaultMessage": "L’offre gratuite affiche la consommation. Les offres payantes débloquent l’optimisation et la gouvernance. Le quota est rattaché au compte."
   },
-  "UNcKK7TH": {
-    "defaultMessage": "aeryth-demo est prêt à ingérer les événements."
-  },
   "UWQNCNKj": {
     "defaultMessage": "Données exposées"
   },
@@ -926,9 +911,6 @@
   },
   "XVGhEdIM": {
     "defaultMessage": "Analyse sémantique des prompts IA capturés · accès DPO / audit"
-  },
-  "XXQ9Saia": {
-    "defaultMessage": "Nouveau modèle disponible"
   },
   "XclNwtZV": {
     "defaultMessage": "— aucune équipe"
@@ -1278,9 +1260,6 @@
   "m7DIffv8": {
     "defaultMessage": "Utilisateurs fantômes"
   },
-  "m8vTDdgM": {
-    "defaultMessage": "Échec de l’enregistrement"
-  },
   "mDMXdVzW": {
     "defaultMessage": "Authentifiez-vous pour surveiller l’utilisation de l’IA"
   },
@@ -1353,9 +1332,6 @@
   "oAFgOqCG": {
     "defaultMessage": "Domaine"
   },
-  "oEbXFXt0": {
-    "defaultMessage": "Espace de travail créé"
-  },
   "oFhfttHB": {
     "defaultMessage": "ENREGISTRER UNE EMPREINTE DE CLÉ"
   },
@@ -1412,9 +1388,6 @@
   },
   "q8FtDLKv": {
     "defaultMessage": "Alerte précédente"
-  },
-  "qIAiHGqB": {
-    "defaultMessage": "gemma-4-31b est maintenant dans le catalogue."
   },
   "qUrlgzcV": {
     "defaultMessage": "Nom de l'équipe"
@@ -1504,9 +1477,6 @@
   "tSB3WOgm": {
     "defaultMessage": "Requêtes par modèle d’IA"
   },
-  "tZpuedIi": {
-    "defaultMessage": "Quota bientôt atteint"
-  },
   "taMPSDkC": {
     "defaultMessage": "CLÉ OPENROUTER (UTILISÉE DANS L'APPEL CI-DESSUS)"
   },
@@ -1591,9 +1561,6 @@
   "wQ2ppWtv": {
     "defaultMessage": "Alertes + exportation CSV"
   },
-  "we4LbyR2": {
-    "defaultMessage": "Informations"
-  },
   "wsUmh9XW": {
     "defaultMessage": "Équipe"
   },
@@ -1614,9 +1581,6 @@
   },
   "xNpP2ZEu": {
     "defaultMessage": "PROFIL ACTUALISÉ"
-  },
-  "xQyWNFam": {
-    "defaultMessage": "401 Non autorisé — session expirée."
   },
   "xVbdiAIZ": {
     "defaultMessage": "Limite mensuelle USD (facultatif)"
@@ -1641,9 +1605,6 @@
   },
   "xifXkpaD": {
     "defaultMessage": "[ CONFIGURATION INITIALE ]"
-  },
-  "xrKHS6mn": {
-    "defaultMessage": "Succès"
   },
   "xsfBZ42F": {
     "defaultMessage": "ÉLEVÉ"

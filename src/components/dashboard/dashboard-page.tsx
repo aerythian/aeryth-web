@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { KpiCards } from '@/components/dashboard/kpi-cards';
 import { UsageChart } from '@/components/dashboard/usage-chart';
 import { ModelDistribution } from '@/components/dashboard/model-distribution';
@@ -7,7 +6,6 @@ import { MyModels } from '@/components/dashboard/my-models';
 import { MyRisk } from '@/components/dashboard/my-risk';
 import { TeamFilterProvider, TeamFilterBar } from '@/components/dashboard/team-filter';
 import { AeryLogo } from '@/ui-elements/common/aery-logo';
-import { Button, useToast } from '@/ui-elements';
 import { useCurrentUser } from '@/app/auth/use-current-user';
 import { useIntl } from 'react-intl';
 
@@ -23,28 +21,6 @@ function DashboardInner() {
   const intl = useIntl();
   const { isUser, user } = useCurrentUser();
   const firstName = user?.firstName?.trim();
-  const toast = useToast();
-
-  // DEMO: fire all four variants on mount so they're all visible (remove when done).
-  useEffect(() => {
-    toast.success(intl.formatMessage({ defaultMessage: 'Workspace created' }), {
-      description: intl.formatMessage({ defaultMessage: 'aeryth-demo is ready to ingest events.' }),
-      duration: Infinity,
-    });
-    toast.error(intl.formatMessage({ defaultMessage: 'Save failed' }), {
-      description: intl.formatMessage({ defaultMessage: '401 Unauthorized — session expired.' }),
-      duration: Infinity,
-    });
-    toast.warning(intl.formatMessage({ defaultMessage: 'Approaching quota' }), {
-      description: intl.formatMessage({ defaultMessage: '92% of your monthly token limit used.' }),
-      duration: Infinity,
-    });
-    toast.info(intl.formatMessage({ defaultMessage: 'New model available' }), {
-      description: intl.formatMessage({ defaultMessage: 'gemma-4-31b is now in the catalog.' }),
-      duration: Infinity,
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   return (
     <main className="overflow-x-hidden w-full max-w-full">
@@ -71,57 +47,6 @@ function DashboardInner() {
           </p>
           {/* Team filter bar hides itself for regular users. */}
           <TeamFilterBar />
-
-          {/* TOAST DEMO — fires a notification in the top-right corner (remove when done). */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <span className="text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-              {intl.formatMessage({ defaultMessage: 'TOAST DEMO' })}
-            </span>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() =>
-                toast.success(intl.formatMessage({ defaultMessage: 'Workspace created' }), {
-                  description: intl.formatMessage({ defaultMessage: 'aeryth-demo is ready to ingest events.' }),
-                })
-              }
-            >
-              {intl.formatMessage({ defaultMessage: 'Success' })}
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() =>
-                toast.error(intl.formatMessage({ defaultMessage: 'Save failed' }), {
-                  description: intl.formatMessage({ defaultMessage: '401 Unauthorized — session expired.' }),
-                })
-              }
-            >
-              {intl.formatMessage({ defaultMessage: 'Error' })}
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() =>
-                toast.warning(intl.formatMessage({ defaultMessage: 'Approaching quota' }), {
-                  description: intl.formatMessage({ defaultMessage: '92% of your monthly token limit used.' }),
-                })
-              }
-            >
-              {intl.formatMessage({ defaultMessage: 'Warning' })}
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() =>
-                toast.info(intl.formatMessage({ defaultMessage: 'New model available' }), {
-                  description: intl.formatMessage({ defaultMessage: 'gemma-4-31b is now in the catalog.' }),
-                })
-              }
-            >
-              {intl.formatMessage({ defaultMessage: 'Info' })}
-            </Button>
-          </div>
         </div>
       </div>
 

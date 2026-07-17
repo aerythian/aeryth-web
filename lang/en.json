@@ -119,9 +119,6 @@
   "3PCIocPK": {
     "defaultMessage": "COLLAPSE"
   },
-  "3SVI5pV9": {
-    "defaultMessage": "Warning"
-  },
   "3U3/HyU8": {
     "defaultMessage": "KEY FINGERPRINTS [ {count} ]"
   },
@@ -163,9 +160,6 @@
   },
   "56y4u7/D": {
     "defaultMessage": "Only the SHA-256 fingerprint is stored. Never paste the raw API key."
-  },
-  "5FfpzAIw": {
-    "defaultMessage": "92% of your monthly token limit used."
   },
   "5SOtTNkC": {
     "defaultMessage": "{requests, number} requests · {per1k}/1k · {total} total"
@@ -215,9 +209,6 @@
   },
   "6YsMP0Va": {
     "defaultMessage": "USER ID"
-  },
-  "6c0bpIG1": {
-    "defaultMessage": "TOAST DEMO"
   },
   "6cBDheQq": {
     "defaultMessage": "Integrations"
@@ -550,9 +541,6 @@
   "KCu1rk//": {
     "defaultMessage": "Risk Center"
   },
-  "KN7zKn8z": {
-    "defaultMessage": "Error"
-  },
   "KZ31ik7C": {
     "defaultMessage": "Users by personal and sensitive prompt volume · click a user to view their prompts"
   },
@@ -842,9 +830,6 @@
   "UAnxTqRP": {
     "defaultMessage": "Free shows consumption. Paid unlocks optimization & governance. Quota lives on the account."
   },
-  "UNcKK7TH": {
-    "defaultMessage": "aeryth-demo is ready to ingest events."
-  },
   "UWQNCNKj": {
     "defaultMessage": "Data Exposed"
   },
@@ -926,9 +911,6 @@
   },
   "XVGhEdIM": {
     "defaultMessage": "Semantic investigation of captured AI prompts · DPO / audit access"
-  },
-  "XXQ9Saia": {
-    "defaultMessage": "New model available"
   },
   "XclNwtZV": {
     "defaultMessage": "— no team —"
@@ -1278,9 +1260,6 @@
   "m7DIffv8": {
     "defaultMessage": "Shadow users"
   },
-  "m8vTDdgM": {
-    "defaultMessage": "Save failed"
-  },
   "mDMXdVzW": {
     "defaultMessage": "Authenticate to monitor AI usage"
   },
@@ -1353,9 +1332,6 @@
   "oAFgOqCG": {
     "defaultMessage": "Domain"
   },
-  "oEbXFXt0": {
-    "defaultMessage": "Workspace created"
-  },
   "oFhfttHB": {
     "defaultMessage": "REGISTER KEY FINGERPRINT"
   },
@@ -1412,9 +1388,6 @@
   },
   "q8FtDLKv": {
     "defaultMessage": "Previous alert"
-  },
-  "qIAiHGqB": {
-    "defaultMessage": "gemma-4-31b is now in the catalog."
   },
   "qUrlgzcV": {
     "defaultMessage": "Team name"
@@ -1504,9 +1477,6 @@
   "tSB3WOgm": {
     "defaultMessage": "Requests by AI model"
   },
-  "tZpuedIi": {
-    "defaultMessage": "Approaching quota"
-  },
   "taMPSDkC": {
     "defaultMessage": "OPENROUTER KEY (USED IN THE CALL ABOVE)"
   },
@@ -1591,9 +1561,6 @@
   "wQ2ppWtv": {
     "defaultMessage": "Alerts + CSV export"
   },
-  "we4LbyR2": {
-    "defaultMessage": "Info"
-  },
   "wsUmh9XW": {
     "defaultMessage": "Team"
   },
@@ -1614,9 +1581,6 @@
   },
   "xNpP2ZEu": {
     "defaultMessage": "PROFILE UPDATED"
-  },
-  "xQyWNFam": {
-    "defaultMessage": "401 Unauthorized — session expired."
   },
   "xVbdiAIZ": {
     "defaultMessage": "Monthly limit USD (optional)"
@@ -1641,9 +1605,6 @@
   },
   "xifXkpaD": {
     "defaultMessage": "[ ONBOARDING ]"
-  },
-  "xrKHS6mn": {
-    "defaultMessage": "Success"
   },
   "xsfBZ42F": {
     "defaultMessage": "HIGH"
