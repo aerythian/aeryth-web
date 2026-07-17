@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aeryth</title>
+    <meta name="description" content="Monitor and analyze AI model usage across your organization" />
+    <script>
+      // Apply the resolved theme before first paint to avoid a flash of the wrong one.
+      // Mirrors ThemeProvider: 'light'/'dark' is pinned, anything else follows the OS.
+      (function () {
+        try {
+          var mode = localStorage.getItem('theme');
+          var theme =
+            mode === 'light' || mode === 'dark'
+              ? mode
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/App.tsx"></script>
+  </body>
+</html>
