@@ -17,6 +17,12 @@
       "value": "Permitted"
     }
   ],
+  "+FRXklDn": [
+    {
+      "type": 0,
+      "value": "Web application"
+    }
+  ],
   "+GOzobnr": [
     {
       "type": 0,
@@ -132,6 +138,12 @@
       "pluralType": "cardinal"
     }
   ],
+  "0O0EyJZX": [
+    {
+      "type": 0,
+      "value": "Search models or providers"
+    }
+  ],
   "0gdKTxZh": [
     {
       "type": 0,
@@ -142,6 +154,12 @@
     {
       "type": 0,
       "value": "Data / Engineering / Finance…"
+    }
+  ],
+  "0xi8Ofzr": [
+    {
+      "type": 0,
+      "value": "All providers"
     }
   ],
   "0z7L8aIl": [
@@ -367,6 +385,18 @@
       "value": "All evidence is required before content analysis can be activated. Prompts may contain personal or sensitive data."
     }
   ],
+  "4m3n2HX3": [
+    {
+      "type": 0,
+      "value": "No models match this search"
+    }
+  ],
+  "4mzlmbbR": [
+    {
+      "type": 0,
+      "value": "Search models"
+    }
+  ],
   "52qGy6zb": [
     {
       "type": 0,
@@ -569,6 +599,16 @@
     {
       "type": 0,
       "value": "EMBEDDING QUERY · SEARCHING VECTORS"
+    }
+  ],
+  "8ARLl0Pb": [
+    {
+      "type": 1,
+      "value": "model"
+    },
+    {
+      "type": 0,
+      "value": " approved"
     }
   ],
   "8HEZv+dy": [
@@ -811,6 +851,12 @@
       "value": " — click to change"
     }
   ],
+  "AvvsNKk0": [
+    {
+      "type": 0,
+      "value": "Provider policy takes precedence"
+    }
+  ],
   "BE7wFz+U": [
     {
       "type": 0,
@@ -867,6 +913,12 @@
       "value": " ]"
     }
   ],
+  "CCMSAreI": [
+    {
+      "type": 0,
+      "value": "No models are registered in the shared catalog"
+    }
+  ],
   "CCcDYTfI": [
     {
       "type": 0,
@@ -907,6 +959,12 @@
     {
       "type": 0,
       "value": "OpenRouter key (optional)"
+    }
+  ],
+  "CfxVPo9W": [
+    {
+      "type": 0,
+      "value": "The AI governance policy could not be loaded"
     }
   ],
   "CgfrkpnA": [
@@ -1085,6 +1143,12 @@
       "value": "WORKSPACE"
     }
   ],
+  "GONTd45A": [
+    {
+      "type": 0,
+      "value": "Provider policy was not updated"
+    }
+  ],
   "GxNDW/au": [
     {
       "type": 0,
@@ -1107,6 +1171,12 @@
     {
       "type": 0,
       "value": "USER"
+    }
+  ],
+  "HFJIs8k4": [
+    {
+      "type": 0,
+      "value": "API provider"
     }
   ],
   "HIEzgNJT": [
@@ -1199,6 +1269,12 @@
     {
       "type": 0,
       "value": "CREATE & CONTINUE ▸"
+    }
+  ],
+  "IL1UeyVT": [
+    {
+      "type": 0,
+      "value": "Providers"
     }
   ],
   "IPavbkb+": [
@@ -1315,6 +1391,12 @@
     {
       "type": 1,
       "value": "email"
+    }
+  ],
+  "Jyb+rjDb": [
+    {
+      "type": 0,
+      "value": "Organization-level controls for data collection, compliance and AI governance."
     }
   ],
   "K56Dims7": [
@@ -1669,6 +1751,16 @@
       "value": "Avg / User"
     }
   ],
+  "QSEwrbnN": [
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " approved"
+    }
+  ],
   "QVodoyfi": [
     {
       "type": 0,
@@ -1703,6 +1795,12 @@
     {
       "type": 0,
       "value": "All your AI traffic went through sanctioned tools"
+    }
+  ],
+  "ROXGFCo+": [
+    {
+      "type": 0,
+      "value": "Approved models"
     }
   ],
   "RQqjh2dY": [
@@ -1913,6 +2011,18 @@
       "value": "HIDE"
     }
   ],
+  "T3bhiHRd": [
+    {
+      "type": 0,
+      "value": "Loading AI governance policy…"
+    }
+  ],
+  "TDTWXSEU": [
+    {
+      "type": 0,
+      "value": "Model exceptions"
+    }
+  ],
   "TDaF6JVg": [
     {
       "type": 0,
@@ -2015,6 +2125,12 @@
     {
       "type": 0,
       "value": "Free shows consumption. Paid unlocks optimization & governance. Quota lives on the account."
+    }
+  ],
+  "UJiyvMZw": [
+    {
+      "type": 0,
+      "value": "Model policy was not updated"
     }
   ],
   "UWQNCNKj": [
@@ -2453,6 +2569,12 @@
       "value": "CREATE TEAM ▸"
     }
   ],
+  "aD8tpPnL": [
+    {
+      "type": 0,
+      "value": "Org policy"
+    }
+  ],
   "aDlFxtOT": [
     {
       "type": 0,
@@ -2463,12 +2585,6 @@
     {
       "type": 0,
       "value": "Source"
-    }
-  ],
-  "aJ+QgXtM": [
-    {
-      "type": 0,
-      "value": "Organization-level controls for data collection and compliance."
     }
   ],
   "aMARGUCn": [
@@ -2981,6 +3097,12 @@
       "value": "Delete member from org"
     }
   ],
+  "k0rW00zJ": [
+    {
+      "type": 0,
+      "value": "AI governance policy"
+    }
+  ],
   "k3XupLbK": [
     {
       "type": 0,
@@ -3101,6 +3223,12 @@
       "value": "REGENERATE"
     }
   ],
+  "lKv8exH0": [
+    {
+      "type": 0,
+      "value": "Default"
+    }
+  ],
   "lRidqUI+": [
     {
       "type": 0,
@@ -3179,6 +3307,12 @@
       "value": "ADD KEY ▸"
     }
   ],
+  "n/dfseCF": [
+    {
+      "type": 0,
+      "value": "Provider policy still applies to every model used through that provider."
+    }
+  ],
   "n5g8ps6z": [
     {
       "type": 0,
@@ -3195,6 +3329,12 @@
     {
       "type": 0,
       "value": "Cost, tokens, models, CO2"
+    }
+  ],
+  "nFJdj66X": [
+    {
+      "type": 0,
+      "value": "Model policy refines an approved provider. An unapproved provider always takes precedence over its models."
     }
   ],
   "nFZ2qeNP": [
@@ -3449,6 +3589,12 @@
       "value": "ACCEPT INVITATION ▸"
     }
   ],
+  "rItQqNQn": [
+    {
+      "type": 0,
+      "value": "Provider approval"
+    }
+  ],
   "rOH+aeHQ": [
     {
       "type": 1,
@@ -3481,6 +3627,16 @@
     {
       "type": 0,
       "value": "Model"
+    }
+  ],
+  "rmMfczLL": [
+    {
+      "type": 1,
+      "value": "model"
+    },
+    {
+      "type": 0,
+      "value": " marked unapproved"
     }
   ],
   "s0QbcPFG": [
@@ -3905,6 +4061,12 @@
       "value": "NO KEY FINGERPRINTS HAVE BEEN REGISTERED"
     }
   ],
+  "vfWKA1JY": [
+    {
+      "type": 0,
+      "value": "Unapproved"
+    }
+  ],
   "vxlRYV44": [
     {
       "type": 0,
@@ -3921,6 +4083,12 @@
     {
       "type": 0,
       "value": "64 hexadecimal characters"
+    }
+  ],
+  "w6OUy2j8": [
+    {
+      "type": 0,
+      "value": "Approval changes classification and risk reporting for new traffic. It does not block network access."
     }
   ],
   "wQ2ppWtv": [
@@ -3941,6 +4109,12 @@
       "value": "Team"
     }
   ],
+  "wuC37VHO": [
+    {
+      "type": 0,
+      "value": "Approved providers"
+    }
+  ],
   "wxniRdtO": [
     {
       "type": 0,
@@ -3951,6 +4125,16 @@
     {
       "type": 0,
       "value": "This machine"
+    }
+  ],
+  "x8anj70f": [
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " marked unapproved"
     }
   ],
   "x97DxfCO": [

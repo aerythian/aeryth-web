@@ -17,6 +17,12 @@
       "value": "Autorisée"
     }
   ],
+  "+FRXklDn": [
+    {
+      "type": 0,
+      "value": "Application web"
+    }
+  ],
   "+GOzobnr": [
     {
       "type": 0,
@@ -132,6 +138,12 @@
       "pluralType": "cardinal"
     }
   ],
+  "0O0EyJZX": [
+    {
+      "type": 0,
+      "value": "Rechercher des modèles ou fournisseurs"
+    }
+  ],
   "0gdKTxZh": [
     {
       "type": 0,
@@ -142,6 +154,12 @@
     {
       "type": 0,
       "value": "Données / Ingénierie / Finance..."
+    }
+  ],
+  "0xi8Ofzr": [
+    {
+      "type": 0,
+      "value": "Tous les fournisseurs"
     }
   ],
   "0z7L8aIl": [
@@ -367,6 +385,18 @@
       "value": "Toutes les preuves sont requises avant d’activer l’analyse du contenu. Les prompts peuvent contenir des données personnelles ou sensibles."
     }
   ],
+  "4m3n2HX3": [
+    {
+      "type": 0,
+      "value": "Aucun modèle ne correspond à cette recherche"
+    }
+  ],
+  "4mzlmbbR": [
+    {
+      "type": 0,
+      "value": "Rechercher des modèles"
+    }
+  ],
   "52qGy6zb": [
     {
       "type": 0,
@@ -569,6 +599,16 @@
     {
       "type": 0,
       "value": "REQUÊTE VECTORISÉE · RECHERCHE DANS LES VECTEURS"
+    }
+  ],
+  "8ARLl0Pb": [
+    {
+      "type": 1,
+      "value": "model"
+    },
+    {
+      "type": 0,
+      "value": " approuvé"
     }
   ],
   "8HEZv+dy": [
@@ -811,6 +851,12 @@
       "value": " — cliquez pour changer"
     }
   ],
+  "AvvsNKk0": [
+    {
+      "type": 0,
+      "value": "La politique du fournisseur est prioritaire"
+    }
+  ],
   "BE7wFz+U": [
     {
       "type": 0,
@@ -867,6 +913,12 @@
       "value": " ]"
     }
   ],
+  "CCMSAreI": [
+    {
+      "type": 0,
+      "value": "Aucun modèle n’est enregistré dans le catalogue partagé"
+    }
+  ],
   "CCcDYTfI": [
     {
       "type": 0,
@@ -907,6 +959,12 @@
     {
       "type": 0,
       "value": "Clé OpenRouter (facultatif)"
+    }
+  ],
+  "CfxVPo9W": [
+    {
+      "type": 0,
+      "value": "Impossible de charger la politique de gouvernance de l’IA"
     }
   ],
   "CgfrkpnA": [
@@ -1085,6 +1143,12 @@
       "value": "ESPACE DE TRAVAIL"
     }
   ],
+  "GONTd45A": [
+    {
+      "type": 0,
+      "value": "La politique du fournisseur n’a pas été mise à jour"
+    }
+  ],
   "GxNDW/au": [
     {
       "type": 0,
@@ -1107,6 +1171,12 @@
     {
       "type": 0,
       "value": "UTILISATEUR"
+    }
+  ],
+  "HFJIs8k4": [
+    {
+      "type": 0,
+      "value": "Fournisseur d’API"
     }
   ],
   "HIEzgNJT": [
@@ -1199,6 +1269,12 @@
     {
       "type": 0,
       "value": "CRÉER ET CONTINUER ▸"
+    }
+  ],
+  "IL1UeyVT": [
+    {
+      "type": 0,
+      "value": "Fournisseurs"
     }
   ],
   "IPavbkb+": [
@@ -1315,6 +1391,12 @@
     {
       "type": 1,
       "value": "email"
+    }
+  ],
+  "Jyb+rjDb": [
+    {
+      "type": 0,
+      "value": "Contrôles au niveau de l’organisation pour la collecte des données, la conformité et la gouvernance de l’IA."
     }
   ],
   "K56Dims7": [
@@ -1669,6 +1751,16 @@
       "value": "Moy. / utilisateur"
     }
   ],
+  "QSEwrbnN": [
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " approuvé"
+    }
+  ],
   "QVodoyfi": [
     {
       "type": 0,
@@ -1703,6 +1795,12 @@
     {
       "type": 0,
       "value": "Tout votre trafic IA est passé par des outils approuvés"
+    }
+  ],
+  "ROXGFCo+": [
+    {
+      "type": 0,
+      "value": "Modèles approuvés"
     }
   ],
   "RQqjh2dY": [
@@ -1913,6 +2011,18 @@
       "value": "CACHER"
     }
   ],
+  "T3bhiHRd": [
+    {
+      "type": 0,
+      "value": "Chargement de la politique de gouvernance de l’IA…"
+    }
+  ],
+  "TDTWXSEU": [
+    {
+      "type": 0,
+      "value": "Exceptions par modèle"
+    }
+  ],
   "TDaF6JVg": [
     {
       "type": 0,
@@ -2015,6 +2125,12 @@
     {
       "type": 0,
       "value": "L’offre gratuite affiche la consommation. Les offres payantes débloquent l’optimisation et la gouvernance. Le quota est rattaché au compte."
+    }
+  ],
+  "UJiyvMZw": [
+    {
+      "type": 0,
+      "value": "La politique du modèle n’a pas été mise à jour"
     }
   ],
   "UWQNCNKj": [
@@ -2453,6 +2569,12 @@
       "value": "CRÉER UNE ÉQUIPE"
     }
   ],
+  "aD8tpPnL": [
+    {
+      "type": 0,
+      "value": "Politique de l’organisation"
+    }
+  ],
   "aDlFxtOT": [
     {
       "type": 0,
@@ -2463,12 +2585,6 @@
     {
       "type": 0,
       "value": "Source"
-    }
-  ],
-  "aJ+QgXtM": [
-    {
-      "type": 0,
-      "value": "Contrôles de collecte des données et de conformité à l’échelle de l’organisation."
     }
   ],
   "aMARGUCn": [
@@ -2977,6 +3093,12 @@
       "value": "Supprimer le membre de l’organisation"
     }
   ],
+  "k0rW00zJ": [
+    {
+      "type": 0,
+      "value": "Politique de gouvernance de l’IA"
+    }
+  ],
   "k3XupLbK": [
     {
       "type": 0,
@@ -3097,6 +3219,12 @@
       "value": "RÉGÉNÉRER"
     }
   ],
+  "lKv8exH0": [
+    {
+      "type": 0,
+      "value": "Par défaut"
+    }
+  ],
   "lRidqUI+": [
     {
       "type": 0,
@@ -3175,6 +3303,12 @@
       "value": "AJOUTER UNE CLÉ ▸"
     }
   ],
+  "n/dfseCF": [
+    {
+      "type": 0,
+      "value": "La politique du fournisseur continue de s’appliquer à chaque modèle utilisé par ce fournisseur."
+    }
+  ],
   "n5g8ps6z": [
     {
       "type": 0,
@@ -3191,6 +3325,12 @@
     {
       "type": 0,
       "value": "Coût, jetons, modèles, CO2"
+    }
+  ],
+  "nFJdj66X": [
+    {
+      "type": 0,
+      "value": "La politique du modèle affine celle d’un fournisseur approuvé. Un fournisseur non approuvé reste toujours prioritaire sur ses modèles."
     }
   ],
   "nFZ2qeNP": [
@@ -3445,6 +3585,12 @@
       "value": "ACCEPTER L'INVITATION"
     }
   ],
+  "rItQqNQn": [
+    {
+      "type": 0,
+      "value": "Approbation des fournisseurs"
+    }
+  ],
   "rOH+aeHQ": [
     {
       "type": 0,
@@ -3477,6 +3623,16 @@
     {
       "type": 0,
       "value": "Modèle"
+    }
+  ],
+  "rmMfczLL": [
+    {
+      "type": 1,
+      "value": "model"
+    },
+    {
+      "type": 0,
+      "value": " marqué comme non approuvé"
     }
   ],
   "s0QbcPFG": [
@@ -3901,6 +4057,12 @@
       "value": "AUCUNE EMPREINTE DE CLÉ ENREGISTRÉE"
     }
   ],
+  "vfWKA1JY": [
+    {
+      "type": 0,
+      "value": "Non approuvé"
+    }
+  ],
   "vxlRYV44": [
     {
       "type": 0,
@@ -3917,6 +4079,12 @@
     {
       "type": 0,
       "value": "64 caractères hexadécimaux"
+    }
+  ],
+  "w6OUy2j8": [
+    {
+      "type": 0,
+      "value": "L’approbation modifie la classification et les rapports de risque pour le nouveau trafic. Elle ne bloque pas l’accès réseau."
     }
   ],
   "wQ2ppWtv": [
@@ -3937,6 +4105,12 @@
       "value": "Équipe"
     }
   ],
+  "wuC37VHO": [
+    {
+      "type": 0,
+      "value": "Fournisseurs approuvés"
+    }
+  ],
   "wxniRdtO": [
     {
       "type": 0,
@@ -3947,6 +4121,16 @@
     {
       "type": 0,
       "value": "Cette machine"
+    }
+  ],
+  "x8anj70f": [
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " marqué comme non approuvé"
     }
   ],
   "x97DxfCO": [

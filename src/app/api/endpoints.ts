@@ -33,6 +33,10 @@ export const endpoints = {
   content: {
     search: '/api/content/search',
   },
+  catalog: {
+    providers: '/api/catalog/providers',
+    models: '/api/catalog/models',
+  },
   users: {
     profile: '/api/user/profile',
   },

@@ -8,6 +8,9 @@
   "+576M7yq": {
     "defaultMessage": "Permitted"
   },
+  "+FRXklDn": {
+    "defaultMessage": "Web application"
+  },
   "+GOzobnr": {
     "defaultMessage": "LEADERBOARD"
   },
@@ -44,11 +47,17 @@
   "0CNmLd5X": {
     "defaultMessage": "{rate} shadow · {count, plural, one {# event} other {# events}}"
   },
+  "0O0EyJZX": {
+    "defaultMessage": "Search models or providers"
+  },
   "0gdKTxZh": {
     "defaultMessage": "Quality score:"
   },
   "0kzmy4mf": {
     "defaultMessage": "Data / Engineering / Finance…"
+  },
+  "0xi8Ofzr": {
+    "defaultMessage": "All providers"
   },
   "0z7L8aIl": {
     "defaultMessage": "Events per day — last 30 days"
@@ -143,6 +152,12 @@
   "4aVHawRW": {
     "defaultMessage": "All evidence is required before content analysis can be activated. Prompts may contain personal or sensitive data."
   },
+  "4m3n2HX3": {
+    "defaultMessage": "No models match this search"
+  },
+  "4mzlmbbR": {
+    "defaultMessage": "Search models"
+  },
   "52qGy6zb": {
     "defaultMessage": "CURRENT"
   },
@@ -225,6 +240,9 @@
   "8/umj6xo": {
     "defaultMessage": "EMBEDDING QUERY · SEARCHING VECTORS"
   },
+  "8ARLl0Pb": {
+    "defaultMessage": "{model} approved"
+  },
   "8HEZv+dy": {
     "defaultMessage": "RETENTION {days, plural, one {# DAY} other {# DAYS}}"
   },
@@ -288,6 +306,9 @@
   "AtLII9Mu": {
     "defaultMessage": "Theme: {theme} — click to change"
   },
+  "AvvsNKk0": {
+    "defaultMessage": "Provider policy takes precedence"
+  },
   "BE7wFz+U": {
     "defaultMessage": "COULD NOT GENERATE RECOMMENDATIONS · CHECK THE AI SERVICE"
   },
@@ -312,6 +333,9 @@
   "C4WfoP/J": {
     "defaultMessage": "DIRECTORY [ {count} ]"
   },
+  "CCMSAreI": {
+    "defaultMessage": "No models are registered in the shared catalog"
+  },
   "CCcDYTfI": {
     "defaultMessage": "Safe default"
   },
@@ -332,6 +356,9 @@
   },
   "Cf2josdK": {
     "defaultMessage": "OpenRouter key (optional)"
+  },
+  "CfxVPo9W": {
+    "defaultMessage": "The AI governance policy could not be loaded"
   },
   "CgfrkpnA": {
     "defaultMessage": "Risk score"
@@ -418,6 +445,9 @@
   "GI0dXE0J": {
     "defaultMessage": "WORKSPACE"
   },
+  "GONTd45A": {
+    "defaultMessage": "Provider policy was not updated"
+  },
   "GxNDW/au": {
     "defaultMessage": "UNASSIGN"
   },
@@ -429,6 +459,9 @@
   },
   "HFCrYMLO": {
     "defaultMessage": "USER"
+  },
+  "HFJIs8k4": {
+    "defaultMessage": "API provider"
   },
   "HIEzgNJT": {
     "defaultMessage": "Could not create workspace"
@@ -462,6 +495,9 @@
   },
   "IJ3nq+6W": {
     "defaultMessage": "CREATE & CONTINUE ▸"
+  },
+  "IL1UeyVT": {
+    "defaultMessage": "Providers"
   },
   "IPavbkb+": {
     "defaultMessage": "TEAMS"
@@ -501,6 +537,9 @@
   },
   "JYWmqRpw": {
     "defaultMessage": "INVITATION READY FOR {email}"
+  },
+  "Jyb+rjDb": {
+    "defaultMessage": "Organization-level controls for data collection, compliance and AI governance."
   },
   "K56Dims7": {
     "defaultMessage": "Organization"
@@ -662,6 +701,9 @@
   "QPMbwJMw": {
     "defaultMessage": "Avg / User"
   },
+  "QSEwrbnN": {
+    "defaultMessage": "{provider} approved"
+  },
   "QVodoyfi": {
     "defaultMessage": "ACCOUNT"
   },
@@ -679,6 +721,9 @@
   },
   "RMn3vuq0": {
     "defaultMessage": "All your AI traffic went through sanctioned tools"
+  },
+  "ROXGFCo+": {
+    "defaultMessage": "Approved models"
   },
   "RQqjh2dY": {
     "defaultMessage": "INGESTION KEYS"
@@ -731,6 +776,12 @@
   "T3KZWyRx": {
     "defaultMessage": "HIDE"
   },
+  "T3bhiHRd": {
+    "defaultMessage": "Loading AI governance policy…"
+  },
+  "TDTWXSEU": {
+    "defaultMessage": "Model exceptions"
+  },
   "TDaF6JVg": {
     "defaultMessage": "Dismiss"
   },
@@ -778,6 +829,9 @@
   },
   "UAnxTqRP": {
     "defaultMessage": "Free shows consumption. Paid unlocks optimization & governance. Quota lives on the account."
+  },
+  "UJiyvMZw": {
+    "defaultMessage": "Model policy was not updated"
   },
   "UWQNCNKj": {
     "defaultMessage": "Data Exposed"
@@ -929,14 +983,14 @@
   "a385rqJ2": {
     "defaultMessage": "CREATE TEAM ▸"
   },
+  "aD8tpPnL": {
+    "defaultMessage": "Org policy"
+  },
   "aDlFxtOT": {
     "defaultMessage": "▸ SKIP — GO TO DASHBOARD"
   },
   "aH4De2Y2": {
     "defaultMessage": "Source"
-  },
-  "aJ+QgXtM": {
-    "defaultMessage": "Organization-level controls for data collection and compliance."
   },
   "aMARGUCn": {
     "defaultMessage": "CREATE ACCOUNT ▸"
@@ -1161,6 +1215,9 @@
   "jyDZD21Q": {
     "defaultMessage": "Delete member from org"
   },
+  "k0rW00zJ": {
+    "defaultMessage": "AI governance policy"
+  },
   "k3XupLbK": {
     "defaultMessage": "SIGN IN ▸"
   },
@@ -1199,6 +1256,9 @@
   },
   "lBIXRET+": {
     "defaultMessage": "REGENERATE"
+  },
+  "lKv8exH0": {
+    "defaultMessage": "Default"
   },
   "lRidqUI+": {
     "defaultMessage": "AI model usage, cost, and efficiency across your organization"
@@ -1239,6 +1299,9 @@
   "mvTXDhZC": {
     "defaultMessage": "ADD KEY ▸"
   },
+  "n/dfseCF": {
+    "defaultMessage": "Provider policy still applies to every model used through that provider."
+  },
   "n5g8ps6z": {
     "defaultMessage": "LIGHT"
   },
@@ -1247,6 +1310,9 @@
   },
   "nEN/iPc2": {
     "defaultMessage": "Cost, tokens, models, CO2"
+  },
+  "nFJdj66X": {
+    "defaultMessage": "Model policy refines an approved provider. An unapproved provider always takes precedence over its models."
   },
   "nFZ2qeNP": {
     "defaultMessage": "Mints a managed OpenRouter key, tracked against your usage."
@@ -1359,6 +1425,9 @@
   "rHDLr/id": {
     "defaultMessage": "ACCEPT INVITATION ▸"
   },
+  "rItQqNQn": {
+    "defaultMessage": "Provider approval"
+  },
   "rOH+aeHQ": {
     "defaultMessage": "{cost} cost"
   },
@@ -1373,6 +1442,9 @@
   },
   "rhSI1/3g": {
     "defaultMessage": "Model"
+  },
+  "rmMfczLL": {
+    "defaultMessage": "{model} marked unapproved"
   },
   "s0QbcPFG": {
     "defaultMessage": "390-day retention"
@@ -1495,6 +1567,9 @@
   "vaO9MNS3": {
     "defaultMessage": "NO KEY FINGERPRINTS HAVE BEEN REGISTERED"
   },
+  "vfWKA1JY": {
+    "defaultMessage": "Unapproved"
+  },
   "vxlRYV44": {
     "defaultMessage": "Data processing policy"
   },
@@ -1503,6 +1578,9 @@
   },
   "w0wcZpfv": {
     "defaultMessage": "64 hexadecimal characters"
+  },
+  "w6OUy2j8": {
+    "defaultMessage": "Approval changes classification and risk reporting for new traffic. It does not block network access."
   },
   "wQ2ppWtv": {
     "defaultMessage": "Alerts + CSV export"
@@ -1513,11 +1591,17 @@
   "wsUmh9XW": {
     "defaultMessage": "Team"
   },
+  "wuC37VHO": {
+    "defaultMessage": "Approved providers"
+  },
   "wxniRdtO": {
     "defaultMessage": "Pause alerts"
   },
   "x36YcxpO": {
     "defaultMessage": "This machine"
+  },
+  "x8anj70f": {
+    "defaultMessage": "{provider} marked unapproved"
   },
   "x97DxfCO": {
     "defaultMessage": "Save device mapping"
