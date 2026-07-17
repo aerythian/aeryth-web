@@ -17,6 +17,12 @@
       "value": "LEADERBOARD"
     }
   ],
+  "+GpYV+c6": [
+    {
+      "type": 0,
+      "value": "No organization-specific policy has been saved yet"
+    }
+  ],
   "+IkKaOeI": [
     {
       "type": 1,
@@ -66,6 +72,12 @@
     {
       "type": 0,
       "value": "NO MEMBERS IN THIS TEAM YET"
+    }
+  ],
+  "+klQ+vHS": [
+    {
+      "type": 0,
+      "value": "Current organization mode"
     }
   ],
   "+vVZ/G11": [
@@ -207,6 +219,12 @@
       "value": "CONNECT DEVICES ▸"
     }
   ],
+  "1rlBUxWT": [
+    {
+      "type": 0,
+      "value": "Unexpected error"
+    }
+  ],
   "1uCfKA2Q": [
     {
       "type": 0,
@@ -253,6 +271,12 @@
       "value": "CONNECT A MACHINE — GENERATE INGESTION KEY"
     }
   ],
+  "2dLswIRA": [
+    {
+      "type": 0,
+      "value": "I confirm that the applicable employee representative body has been informed."
+    }
+  ],
   "2iL2XFzH": [
     {
       "type": 0,
@@ -287,6 +311,12 @@
     {
       "type": 0,
       "value": "This secret is shown once and cannot be retrieved again."
+    }
+  ],
+  "30zudLEL": [
+    {
+      "type": 0,
+      "value": "Save processing policy"
     }
   ],
   "371DelXU": [
@@ -430,6 +460,12 @@
       "value": " total"
     }
   ],
+  "5VwbfMH4": [
+    {
+      "type": 0,
+      "value": "Employee representatives have been informed"
+    }
+  ],
   "5WwopwNI": [
     {
       "type": 0,
@@ -458,6 +494,12 @@
     {
       "type": 0,
       "value": "Password"
+    }
+  ],
+  "6/gVaBa5": [
+    {
+      "type": 0,
+      "value": "Control how AI usage data is processed for your organization"
     }
   ],
   "62WJenlr": [
@@ -717,6 +759,12 @@
       "value": "GENERATING..."
     }
   ],
+  "AAAoqZKj": [
+    {
+      "type": 0,
+      "value": "Metadata only"
+    }
+  ],
   "ABTSrjCd": [
     {
       "type": 0,
@@ -915,6 +963,12 @@
       "value": "GO TO DASHBOARD ▸"
     }
   ],
+  "CNe6ZVnp": [
+    {
+      "type": 0,
+      "value": "Processing Mode"
+    }
+  ],
   "CU40mLiC": [
     {
       "type": 0,
@@ -1047,6 +1101,12 @@
       "value": "Risk categories"
     }
   ],
+  "F9N5v51Q": [
+    {
+      "type": 0,
+      "value": "Legal basis"
+    }
+  ],
   "FJRqPo7F": [
     {
       "type": 1,
@@ -1067,6 +1127,12 @@
     {
       "type": 0,
       "value": "Manage your organization information"
+    }
+  ],
+  "FazwRldA": [
+    {
+      "type": 0,
+      "value": "Try again"
     }
   ],
   "FdlEj0Fb": [
@@ -1103,6 +1169,12 @@
     {
       "type": 0,
       "value": "NO DEVICES HAVE BEEN REGISTERED"
+    }
+  ],
+  "G4NxLE1V": [
+    {
+      "type": 0,
+      "value": "Content analysis"
     }
   ],
   "G7RSmI76": [
@@ -1279,6 +1351,12 @@
       "value": "User limit reached — upgrade to add seats"
     }
   ],
+  "ITNut6ip": [
+    {
+      "type": 0,
+      "value": "e.g. Legitimate interests"
+    }
+  ],
   "IaonliCe": [
     {
       "type": 0,
@@ -1361,10 +1439,22 @@
       "value": "BRING YOUR OWN KEY"
     }
   ],
+  "JQRXCXzo": [
+    {
+      "type": 0,
+      "value": "Compliance evidence is required"
+    }
+  ],
   "JUXvWQau": [
     {
       "type": 0,
       "value": "Configure how long data is stored in the system"
+    }
+  ],
+  "JWsQ80iB": [
+    {
+      "type": 0,
+      "value": "Saved policy"
     }
   ],
   "JXpMByTW": [
@@ -2013,6 +2103,16 @@
       "value": "Weaknesses:"
     }
   ],
+  "T33gk/9Q": [
+    {
+      "type": 0,
+      "value": "Last updated "
+    },
+    {
+      "type": 1,
+      "value": "date"
+    }
+  ],
   "T3KZWyRx": [
     {
       "type": 0,
@@ -2315,6 +2415,12 @@
       "value": "— no team —"
     }
   ],
+  "XdQwtsPF": [
+    {
+      "type": 0,
+      "value": "Processing policy was not updated"
+    }
+  ],
   "XixrVy9f": [
     {
       "type": 0,
@@ -2381,6 +2487,12 @@
     {
       "type": 0,
       "value": "SHA-256 fingerprint"
+    }
+  ],
+  "Z5Lxfn2Q": [
+    {
+      "type": 0,
+      "value": "Privacy preserving"
     }
   ],
   "Z6KAKkiM": [
@@ -2955,6 +3067,12 @@
       "value": "Click a column to sort"
     }
   ],
+  "hZrAdnV7": [
+    {
+      "type": 0,
+      "value": "Switching to metadata only stops new content capture and analysis. It does not delete prompts already stored."
+    }
+  ],
   "hjqhy3gw": [
     {
       "type": 0,
@@ -3127,6 +3245,12 @@
     {
       "type": 0,
       "value": "EDIT"
+    }
+  ],
+  "kbcfRexH": [
+    {
+      "type": 0,
+      "value": "Processing policy updated"
     }
   ],
   "ki/5wngi": [
@@ -3369,6 +3493,12 @@
       "value": "Domain"
     }
   ],
+  "oAfeDf7J": [
+    {
+      "type": 0,
+      "value": "Classify prompt content and enable semantic analysis with encrypted raw storage."
+    }
+  ],
   "oFhfttHB": [
     {
       "type": 0,
@@ -3393,6 +3523,12 @@
       "value": "Your billing account — manage members & teams. Plan & quota are shared across all teams."
     }
   ],
+  "ohPZaVC3": [
+    {
+      "type": 0,
+      "value": "DPIA reference"
+    }
+  ],
   "okFRL1l/": [
     {
       "type": 0,
@@ -3415,6 +3551,12 @@
     {
       "type": 0,
       "value": "1B tokens / month"
+    }
+  ],
+  "p65nFAAH": [
+    {
+      "type": 0,
+      "value": "Process usage metadata without capturing or analyzing prompt content."
     }
   ],
   "p7AagK1a": [
@@ -3525,6 +3667,12 @@
       "value": "Previous alert"
     }
   ],
+  "qOuXJXk9": [
+    {
+      "type": 0,
+      "value": "Data Processing"
+    }
+  ],
   "qUrlgzcV": [
     {
       "type": 0,
@@ -3613,6 +3761,12 @@
       "value": "NO KEYS YET — GENERATE ONE TO CONNECT A MACHINE"
     }
   ],
+  "sDiycs8D": [
+    {
+      "type": 0,
+      "value": "Content analysis begins only after all fields below are completed. Prompts may contain personal or sensitive data."
+    }
+  ],
   "sLcWVRW1": [
     {
       "type": 0,
@@ -3631,6 +3785,12 @@
     {
       "type": 0,
       "value": " of exposure"
+    }
+  ],
+  "sMqfc3wx": [
+    {
+      "type": 0,
+      "value": "The processing policy could not be loaded"
     }
   ],
   "sO/bObmC": [
@@ -4005,6 +4165,12 @@
       "value": "USAGE TREND"
     }
   ],
+  "vGajQCL1": [
+    {
+      "type": 0,
+      "value": "Choose the processing level"
+    }
+  ],
   "vLGXIzW4": [
     {
       "type": 0,
@@ -4087,6 +4253,12 @@
     {
       "type": 0,
       "value": "Insights"
+    }
+  ],
+  "xMon+sVV": [
+    {
+      "type": 0,
+      "value": "e.g. DPIA-2026-001"
     }
   ],
   "xNpP2ZEu": [
@@ -4398,6 +4570,18 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "zTFXCgbi": [
+    {
+      "type": 0,
+      "value": "Compliance approval required"
+    }
+  ],
+  "zUYyMJoN": [
+    {
+      "type": 0,
+      "value": "Loading processing policy…"
     }
   ],
   "zizCsai+": [

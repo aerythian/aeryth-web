@@ -26,6 +26,7 @@ export const endpoints = {
     riskTimeseries: '/api/analytics/risk/timeseries',
     promptUsers: '/api/analytics/prompt-users',
     promptCategories: '/api/analytics/prompt-categories',
+    processingPolicy: '/api/analytics/processing-policy',
     mode: '/api/analytics/mode',
     events: '/api/analytics/events',
   },

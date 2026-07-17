@@ -5,10 +5,11 @@ import { Button } from '@/ui-elements/ui/button';
 import { Label } from '@/ui-elements/ui/label';
 import { Separator } from '@/ui-elements/ui/separator';
 import { Badge } from '@/ui-elements/ui/badge';
-import { Building2, Link as LinkIcon, Database, Bell } from 'lucide-react';
+import { Building2, Link as LinkIcon, Database, Bell, ShieldCheck } from 'lucide-react';
 import { useIntl } from 'react-intl';
+import { ProcessingPolicyPanel } from './processing-policy-panel';
 
-type TabId = 'organization' | 'integrations' | 'retention' | 'notifications';
+type TabId = 'organization' | 'integrations' | 'processing' | 'retention' | 'notifications';
 
 export function SettingsPage() {
   const intl = useIntl();
@@ -16,6 +17,7 @@ export function SettingsPage() {
   const tabs: { id: TabId; label: string }[] = [
     { id: 'organization', label: intl.formatMessage({ defaultMessage: 'Organization' }) },
     { id: 'integrations', label: intl.formatMessage({ defaultMessage: 'Integrations' }) },
+    { id: 'processing', label: intl.formatMessage({ defaultMessage: 'Data Processing' }) },
     { id: 'retention', label: intl.formatMessage({ defaultMessage: 'Data Retention' }) },
     { id: 'notifications', label: intl.formatMessage({ defaultMessage: 'Notifications' }) },
   ];
@@ -303,6 +305,25 @@ export function SettingsPage() {
               <div className="flex justify-end">
                 <Button>{intl.formatMessage({ defaultMessage: 'Save Policies' })}</Button>
               </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {tab === 'processing' && (
+        <div className="space-y-6" role="tabpanel">
+          <Card>
+            <CardHeader>
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="h-5 w-5" />
+                <CardTitle>{intl.formatMessage({ defaultMessage: 'Processing Mode' })}</CardTitle>
+              </div>
+              <CardDescription>
+                {intl.formatMessage({ defaultMessage: 'Control how AI usage data is processed for your organization' })}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ProcessingPolicyPanel />
             </CardContent>
           </Card>
         </div>

@@ -8,6 +8,9 @@
   "+GOzobnr": {
     "defaultMessage": "CLASSEMENT"
   },
+  "+GpYV+c6": {
+    "defaultMessage": "Aucune politique propre à l’organisation n’a encore été enregistrée"
+  },
   "+IkKaOeI": {
     "defaultMessage": "{value} g"
   },
@@ -28,6 +31,9 @@
   },
   "+jN5jVxE": {
     "defaultMessage": "PAS ENCORE DE MEMBRES DE CETTE ÉQUIPE"
+  },
+  "+klQ+vHS": {
+    "defaultMessage": "Mode actuel de l’organisation"
   },
   "+vVZ/G11": {
     "defaultMessage": "Connecter"
@@ -77,6 +83,9 @@
   "1et89yxg": {
     "defaultMessage": "CONNECTER LES APPAREILS"
   },
+  "1rlBUxWT": {
+    "defaultMessage": "Erreur inattendue"
+  },
   "1uCfKA2Q": {
     "defaultMessage": "SUPPRIMER L'ÉQUIPE"
   },
@@ -91,6 +100,9 @@
   },
   "2QmzhRIB": {
     "defaultMessage": "CONNECTER UNE MACHINE — GÉNÉRER LA CLÉ D'INGESTION"
+  },
+  "2dLswIRA": {
+    "defaultMessage": "Je confirme que l’instance représentative du personnel concernée a été informée."
   },
   "2iL2XFzH": {
     "defaultMessage": "Sensible"
@@ -109,6 +121,9 @@
   },
   "2y8vOD+J": {
     "defaultMessage": "Ce secret ne s’affiche qu’une fois et ne peut pas être récupéré ensuite."
+  },
+  "30zudLEL": {
+    "defaultMessage": "Enregistrer la politique de traitement"
   },
   "371DelXU": {
     "defaultMessage": "{count} jetons"
@@ -164,6 +179,9 @@
   "5SOtTNkC": {
     "defaultMessage": "{requests, number} requêtes · {per1k}/1 000 · {total} au total"
   },
+  "5VwbfMH4": {
+    "defaultMessage": "Les représentants du personnel ont été informés"
+  },
   "5WwopwNI": {
     "defaultMessage": "Tarifs"
   },
@@ -178,6 +196,9 @@
   },
   "5sg7KCrr": {
     "defaultMessage": "Mot de passe"
+  },
+  "6/gVaBa5": {
+    "defaultMessage": "Contrôlez la manière dont les données d’utilisation de l’IA sont traitées pour votre organisation"
   },
   "62WJenlr": {
     "defaultMessage": "RECOMMANDATIONS"
@@ -279,6 +300,9 @@
   "A7Q7fmBt": {
     "defaultMessage": "GÉNÉRATION..."
   },
+  "AAAoqZKj": {
+    "defaultMessage": "Métadonnées uniquement"
+  },
   "ABTSrjCd": {
     "defaultMessage": "PLAN D'ACTION"
   },
@@ -335,6 +359,9 @@
   },
   "CLK82PjU": {
     "defaultMessage": "ALLER AU TABLEAU DE BORD"
+  },
+  "CNe6ZVnp": {
+    "defaultMessage": "Mode de traitement"
   },
   "CU40mLiC": {
     "defaultMessage": "CONNECTER CETTE MACHINE"
@@ -402,6 +429,9 @@
   "F7zSUDtz": {
     "defaultMessage": "Catégories de risque"
   },
+  "F9N5v51Q": {
+    "defaultMessage": "Base juridique"
+  },
   "FJRqPo7F": {
     "defaultMessage": "{share} des prompts classés comme usage personnel — vérifiez l’attribution",
     "description": "Compliance alert for prompts classified as personal use"
@@ -411,6 +441,9 @@
   },
   "FQPOSKgt": {
     "defaultMessage": "Gérer les informations de votre organisation"
+  },
+  "FazwRldA": {
+    "defaultMessage": "Réessayer"
   },
   "FdlEj0Fb": {
     "defaultMessage": "Données analytiques agrégées pour les rapports"
@@ -429,6 +462,9 @@
   },
   "FznojEJv": {
     "defaultMessage": "AUCUN APPAREIL ENREGISTRÉ"
+  },
+  "G4NxLE1V": {
+    "defaultMessage": "Analyse du contenu"
   },
   "G7RSmI76": {
     "defaultMessage": "{id} (identité historique)"
@@ -502,6 +538,9 @@
   "ITHnU2Lb": {
     "defaultMessage": "Limite d’utilisateurs atteinte — changez de forfait pour ajouter des places"
   },
+  "ITNut6ip": {
+    "defaultMessage": "p. ex. Intérêts légitimes"
+  },
   "IaonliCe": {
     "defaultMessage": "ENREGISTREMENT..."
   },
@@ -526,8 +565,14 @@
   "JC5OjXTt": {
     "defaultMessage": "UTILISER VOTRE PROPRE CLÉ"
   },
+  "JQRXCXzo": {
+    "defaultMessage": "Justificatifs de conformité requis"
+  },
   "JUXvWQau": {
     "defaultMessage": "Configurer la durée de conservation des données dans le système"
+  },
+  "JWsQ80iB": {
+    "defaultMessage": "Politique enregistrée"
   },
   "JXpMByTW": {
     "defaultMessage": "PAS ENCORE D'ÉQUIPE — CRÉEZ-EN UNE CI-DESSUS"
@@ -779,6 +824,9 @@
   "T2jLnW7S": {
     "defaultMessage": "Faiblesses :"
   },
+  "T33gk/9Q": {
+    "defaultMessage": "Dernière mise à jour le {date}"
+  },
   "T3KZWyRx": {
     "defaultMessage": "CACHER"
   },
@@ -915,6 +963,9 @@
   "XclNwtZV": {
     "defaultMessage": "— aucune équipe"
   },
+  "XdQwtsPF": {
+    "defaultMessage": "La politique de traitement n’a pas été mise à jour"
+  },
   "XixrVy9f": {
     "defaultMessage": "Forfait : {plan}"
   },
@@ -944,6 +995,9 @@
   },
   "Z+LHoqVq": {
     "defaultMessage": "Empreinte SHA-256"
+  },
+  "Z5Lxfn2Q": {
+    "defaultMessage": "Respectueux de la vie privée"
   },
   "Z6KAKkiM": {
     "defaultMessage": "{events, plural, one {# appel suivi} other {# appels suivis}} · {cost} · {users, plural, one {# utilisateur actif} other {# utilisateurs actifs}} · {co2} kg CO₂",
@@ -1161,6 +1215,9 @@
   "hW8gUhPh": {
     "defaultMessage": "Cliquez sur une colonne pour trier"
   },
+  "hZrAdnV7": {
+    "defaultMessage": "Le passage aux métadonnées uniquement arrête toute nouvelle capture et analyse de contenu. Il ne supprime pas les prompts déjà enregistrés."
+  },
   "hjqhy3gw": {
     "defaultMessage": "365 jours"
   },
@@ -1232,6 +1289,9 @@
   },
   "kNXM9VAX": {
     "defaultMessage": "MODIFIER"
+  },
+  "kbcfRexH": {
+    "defaultMessage": "Politique de traitement mise à jour"
   },
   "ki/5wngi": {
     "defaultMessage": "Accéder à {destination}"
@@ -1332,6 +1392,9 @@
   "oAFgOqCG": {
     "defaultMessage": "Domaine"
   },
+  "oAfeDf7J": {
+    "defaultMessage": "Classifiez le contenu des prompts et activez l’analyse sémantique avec un stockage brut chiffré."
+  },
   "oFhfttHB": {
     "defaultMessage": "ENREGISTRER UNE EMPREINTE DE CLÉ"
   },
@@ -1344,6 +1407,9 @@
   "oawhIZjg": {
     "defaultMessage": "Votre compte de facturation — gérez les membres et les équipes. Le forfait et le quota sont partagés entre toutes les équipes."
   },
+  "ohPZaVC3": {
+    "defaultMessage": "Référence AIPD"
+  },
   "okFRL1l/": {
     "defaultMessage": "CO2"
   },
@@ -1355,6 +1421,9 @@
   },
   "p/ZDMnWj": {
     "defaultMessage": "1B jetons / mois"
+  },
+  "p65nFAAH": {
+    "defaultMessage": "Traitez les métadonnées d’utilisation sans capturer ni analyser le contenu des prompts."
   },
   "p7AagK1a": {
     "defaultMessage": "{count, plural, one {# membre} other {# membres}} et toutes les clés d’ingestion de cette équipe seront supprimés."
@@ -1388,6 +1457,9 @@
   },
   "q8FtDLKv": {
     "defaultMessage": "Alerte précédente"
+  },
+  "qOuXJXk9": {
+    "defaultMessage": "Traitement des données"
   },
   "qUrlgzcV": {
     "defaultMessage": "Nom de l'équipe"
@@ -1431,11 +1503,17 @@
   "s6uedH0/": {
     "defaultMessage": "PAS ENCORE DE CLÉS — GÉNÉRER UNE POUR CONNECTER UNE MACHINE"
   },
+  "sDiycs8D": {
+    "defaultMessage": "L’analyse du contenu ne commence qu’une fois tous les champs ci-dessous remplis. Les prompts peuvent contenir des données personnelles ou sensibles."
+  },
   "sLcWVRW1": {
     "defaultMessage": "Alerte {number}"
   },
   "sM0Mx5UN": {
     "defaultMessage": "{percentage} de l’exposition"
+  },
+  "sMqfc3wx": {
+    "defaultMessage": "La politique de traitement n’a pas pu être chargée"
   },
   "sO/bObmC": {
     "defaultMessage": "{cost} · {events, plural, one {# événement} other {# événements}}"
@@ -1537,6 +1615,9 @@
   "vCLt96RM": {
     "defaultMessage": "ÉVOLUTION DE L'UTILISATION"
   },
+  "vGajQCL1": {
+    "defaultMessage": "Choisissez le niveau de traitement"
+  },
   "vLGXIzW4": {
     "defaultMessage": "Informations détaillées et analyse de ce prompt"
   },
@@ -1578,6 +1659,9 @@
   },
   "xK7rmdSj": {
     "defaultMessage": "Perspectives"
+  },
+  "xMon+sVV": {
+    "defaultMessage": "p. ex. AIPD-2026-001"
   },
   "xNpP2ZEu": {
     "defaultMessage": "PROFIL ACTUALISÉ"
@@ -1653,6 +1737,12 @@
   },
   "zMoQXVOX": {
     "defaultMessage": "{count, plural, one {# appel} other {# appels}}"
+  },
+  "zTFXCgbi": {
+    "defaultMessage": "Approbation de conformité requise"
+  },
+  "zUYyMJoN": {
+    "defaultMessage": "Chargement de la politique de traitement…"
   },
   "zizCsai+": {
     "defaultMessage": "Part des requêtes"

@@ -8,6 +8,9 @@
   "+GOzobnr": {
     "defaultMessage": "LEADERBOARD"
   },
+  "+GpYV+c6": {
+    "defaultMessage": "No organization-specific policy has been saved yet"
+  },
   "+IkKaOeI": {
     "defaultMessage": "{value} g"
   },
@@ -28,6 +31,9 @@
   },
   "+jN5jVxE": {
     "defaultMessage": "NO MEMBERS IN THIS TEAM YET"
+  },
+  "+klQ+vHS": {
+    "defaultMessage": "Current organization mode"
   },
   "+vVZ/G11": {
     "defaultMessage": "Connect"
@@ -77,6 +83,9 @@
   "1et89yxg": {
     "defaultMessage": "CONNECT DEVICES ▸"
   },
+  "1rlBUxWT": {
+    "defaultMessage": "Unexpected error"
+  },
   "1uCfKA2Q": {
     "defaultMessage": "DELETE TEAM"
   },
@@ -91,6 +100,9 @@
   },
   "2QmzhRIB": {
     "defaultMessage": "CONNECT A MACHINE — GENERATE INGESTION KEY"
+  },
+  "2dLswIRA": {
+    "defaultMessage": "I confirm that the applicable employee representative body has been informed."
   },
   "2iL2XFzH": {
     "defaultMessage": "Sensitive"
@@ -109,6 +121,9 @@
   },
   "2y8vOD+J": {
     "defaultMessage": "This secret is shown once and cannot be retrieved again."
+  },
+  "30zudLEL": {
+    "defaultMessage": "Save processing policy"
   },
   "371DelXU": {
     "defaultMessage": "{count} tokens"
@@ -164,6 +179,9 @@
   "5SOtTNkC": {
     "defaultMessage": "{requests, number} requests · {per1k}/1k · {total} total"
   },
+  "5VwbfMH4": {
+    "defaultMessage": "Employee representatives have been informed"
+  },
   "5WwopwNI": {
     "defaultMessage": "Pricing"
   },
@@ -178,6 +196,9 @@
   },
   "5sg7KCrr": {
     "defaultMessage": "Password"
+  },
+  "6/gVaBa5": {
+    "defaultMessage": "Control how AI usage data is processed for your organization"
   },
   "62WJenlr": {
     "defaultMessage": "RECOMMENDATIONS"
@@ -279,6 +300,9 @@
   "A7Q7fmBt": {
     "defaultMessage": "GENERATING..."
   },
+  "AAAoqZKj": {
+    "defaultMessage": "Metadata only"
+  },
   "ABTSrjCd": {
     "defaultMessage": "ACTION PLAN"
   },
@@ -335,6 +359,9 @@
   },
   "CLK82PjU": {
     "defaultMessage": "GO TO DASHBOARD ▸"
+  },
+  "CNe6ZVnp": {
+    "defaultMessage": "Processing Mode"
   },
   "CU40mLiC": {
     "defaultMessage": "CONNECT THIS MACHINE"
@@ -402,6 +429,9 @@
   "F7zSUDtz": {
     "defaultMessage": "Risk categories"
   },
+  "F9N5v51Q": {
+    "defaultMessage": "Legal basis"
+  },
   "FJRqPo7F": {
     "defaultMessage": "{share} of prompts classified as personal use — review attribution",
     "description": "Compliance alert for prompts classified as personal use"
@@ -411,6 +441,9 @@
   },
   "FQPOSKgt": {
     "defaultMessage": "Manage your organization information"
+  },
+  "FazwRldA": {
+    "defaultMessage": "Try again"
   },
   "FdlEj0Fb": {
     "defaultMessage": "Aggregated analytics data for reporting"
@@ -429,6 +462,9 @@
   },
   "FznojEJv": {
     "defaultMessage": "NO DEVICES HAVE BEEN REGISTERED"
+  },
+  "G4NxLE1V": {
+    "defaultMessage": "Content analysis"
   },
   "G7RSmI76": {
     "defaultMessage": "{id} (legacy identity)"
@@ -502,6 +538,9 @@
   "ITHnU2Lb": {
     "defaultMessage": "User limit reached — upgrade to add seats"
   },
+  "ITNut6ip": {
+    "defaultMessage": "e.g. Legitimate interests"
+  },
   "IaonliCe": {
     "defaultMessage": "SAVING..."
   },
@@ -526,8 +565,14 @@
   "JC5OjXTt": {
     "defaultMessage": "BRING YOUR OWN KEY"
   },
+  "JQRXCXzo": {
+    "defaultMessage": "Compliance evidence is required"
+  },
   "JUXvWQau": {
     "defaultMessage": "Configure how long data is stored in the system"
+  },
+  "JWsQ80iB": {
+    "defaultMessage": "Saved policy"
   },
   "JXpMByTW": {
     "defaultMessage": "NO TEAMS YET — CREATE ONE ABOVE"
@@ -779,6 +824,9 @@
   "T2jLnW7S": {
     "defaultMessage": "Weaknesses:"
   },
+  "T33gk/9Q": {
+    "defaultMessage": "Last updated {date}"
+  },
   "T3KZWyRx": {
     "defaultMessage": "HIDE"
   },
@@ -915,6 +963,9 @@
   "XclNwtZV": {
     "defaultMessage": "— no team —"
   },
+  "XdQwtsPF": {
+    "defaultMessage": "Processing policy was not updated"
+  },
   "XixrVy9f": {
     "defaultMessage": "Plan: {plan}"
   },
@@ -944,6 +995,9 @@
   },
   "Z+LHoqVq": {
     "defaultMessage": "SHA-256 fingerprint"
+  },
+  "Z5Lxfn2Q": {
+    "defaultMessage": "Privacy preserving"
   },
   "Z6KAKkiM": {
     "defaultMessage": "{events, plural, one {# call tracked} other {# calls tracked}} · {cost} · {users, plural, one {# active user} other {# active users}} · {co2} kg CO₂",
@@ -1161,6 +1215,9 @@
   "hW8gUhPh": {
     "defaultMessage": "Click a column to sort"
   },
+  "hZrAdnV7": {
+    "defaultMessage": "Switching to metadata only stops new content capture and analysis. It does not delete prompts already stored."
+  },
   "hjqhy3gw": {
     "defaultMessage": "365 days"
   },
@@ -1232,6 +1289,9 @@
   },
   "kNXM9VAX": {
     "defaultMessage": "EDIT"
+  },
+  "kbcfRexH": {
+    "defaultMessage": "Processing policy updated"
   },
   "ki/5wngi": {
     "defaultMessage": "Go to {destination}"
@@ -1332,6 +1392,9 @@
   "oAFgOqCG": {
     "defaultMessage": "Domain"
   },
+  "oAfeDf7J": {
+    "defaultMessage": "Classify prompt content and enable semantic analysis with encrypted raw storage."
+  },
   "oFhfttHB": {
     "defaultMessage": "REGISTER KEY FINGERPRINT"
   },
@@ -1344,6 +1407,9 @@
   "oawhIZjg": {
     "defaultMessage": "Your billing account — manage members & teams. Plan & quota are shared across all teams."
   },
+  "ohPZaVC3": {
+    "defaultMessage": "DPIA reference"
+  },
   "okFRL1l/": {
     "defaultMessage": "CO₂"
   },
@@ -1355,6 +1421,9 @@
   },
   "p/ZDMnWj": {
     "defaultMessage": "1B tokens / month"
+  },
+  "p65nFAAH": {
+    "defaultMessage": "Process usage metadata without capturing or analyzing prompt content."
   },
   "p7AagK1a": {
     "defaultMessage": "{count, plural, one {# member} other {# members}} and all ingestion keys of this team will be deleted."
@@ -1388,6 +1457,9 @@
   },
   "q8FtDLKv": {
     "defaultMessage": "Previous alert"
+  },
+  "qOuXJXk9": {
+    "defaultMessage": "Data Processing"
   },
   "qUrlgzcV": {
     "defaultMessage": "Team name"
@@ -1431,11 +1503,17 @@
   "s6uedH0/": {
     "defaultMessage": "NO KEYS YET — GENERATE ONE TO CONNECT A MACHINE"
   },
+  "sDiycs8D": {
+    "defaultMessage": "Content analysis begins only after all fields below are completed. Prompts may contain personal or sensitive data."
+  },
   "sLcWVRW1": {
     "defaultMessage": "Alert {number}"
   },
   "sM0Mx5UN": {
     "defaultMessage": "{percentage} of exposure"
+  },
+  "sMqfc3wx": {
+    "defaultMessage": "The processing policy could not be loaded"
   },
   "sO/bObmC": {
     "defaultMessage": "{cost} · {events, plural, one {# event} other {# events}}"
@@ -1537,6 +1615,9 @@
   "vCLt96RM": {
     "defaultMessage": "USAGE TREND"
   },
+  "vGajQCL1": {
+    "defaultMessage": "Choose the processing level"
+  },
   "vLGXIzW4": {
     "defaultMessage": "Detailed information and analysis of this prompt"
   },
@@ -1578,6 +1659,9 @@
   },
   "xK7rmdSj": {
     "defaultMessage": "Insights"
+  },
+  "xMon+sVV": {
+    "defaultMessage": "e.g. DPIA-2026-001"
   },
   "xNpP2ZEu": {
     "defaultMessage": "PROFILE UPDATED"
@@ -1653,6 +1737,12 @@
   },
   "zMoQXVOX": {
     "defaultMessage": "{count, plural, one {# call} other {# calls}}"
+  },
+  "zTFXCgbi": {
+    "defaultMessage": "Compliance approval required"
+  },
+  "zUYyMJoN": {
+    "defaultMessage": "Loading processing policy…"
   },
   "zizCsai+": {
     "defaultMessage": "Share of requests"
