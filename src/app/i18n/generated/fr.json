@@ -1175,6 +1175,12 @@
       "value": "Lien d'invitation"
     }
   ],
+  "GBz40JuY": [
+    {
+      "type": 0,
+      "value": "Ce catalogue partagé s’applique à toutes les organisations. L’approbation modifie la classification et les rapports de risque pour le nouveau trafic ; elle ne bloque pas l’accès réseau."
+    }
+  ],
   "GH06woXf": [
     {
       "type": 0,
@@ -1191,6 +1197,12 @@
     {
       "type": 0,
       "value": "La politique du fournisseur n’a pas été mise à jour"
+    }
+  ],
+  "GbwBFwkm": [
+    {
+      "type": 0,
+      "value": "Contrôles pour la collecte des données, la conformité et la gouvernance de l’IA."
     }
   ],
   "GxNDW/au": [
@@ -1467,12 +1479,6 @@
     {
       "type": 1,
       "value": "email"
-    }
-  ],
-  "Jyb+rjDb": [
-    {
-      "type": 0,
-      "value": "Contrôles au niveau de l’organisation pour la collecte des données, la conformité et la gouvernance de l’IA."
     }
   ],
   "K56Dims7": [
@@ -1765,6 +1771,12 @@
     {
       "type": 0,
       "value": "Impossible d'accepter l'invitation"
+    }
+  ],
+  "PiPw1Nxw": [
+    {
+      "type": 0,
+      "value": "Catalogue de gouvernance de l’IA"
     }
   ],
   "PnEnpBeI": [
@@ -2651,12 +2663,6 @@
       "value": "CRÉER UNE ÉQUIPE"
     }
   ],
-  "aD8tpPnL": [
-    {
-      "type": 0,
-      "value": "Politique de l’organisation"
-    }
-  ],
   "aDlFxtOT": [
     {
       "type": 0,
@@ -2899,6 +2905,12 @@
     {
       "type": 0,
       "value": "Impact du CO2"
+    }
+  ],
+  "dyjizkDu": [
+    {
+      "type": 0,
+      "value": "Périmètre partagé de la plateforme"
     }
   ],
   "dyyjkYo1": [
@@ -3211,12 +3223,6 @@
       "value": "Supprimer le membre de l’organisation"
     }
   ],
-  "k0rW00zJ": [
-    {
-      "type": 0,
-      "value": "Politique de gouvernance de l’IA"
-    }
-  ],
   "k3XupLbK": [
     {
       "type": 0,
@@ -3335,12 +3341,6 @@
     {
       "type": 0,
       "value": "RÉGÉNÉRER"
-    }
-  ],
-  "lKv8exH0": [
-    {
-      "type": 0,
-      "value": "Par défaut"
     }
   ],
   "lRidqUI+": [
@@ -4321,12 +4321,6 @@
     {
       "type": 0,
       "value": "64 caractères hexadécimaux"
-    }
-  ],
-  "w6OUy2j8": [
-    {
-      "type": 0,
-      "value": "L’approbation modifie la classification et les rapports de risque pour le nouveau trafic. Elle ne bloque pas l’accès réseau."
     }
   ],
   "wQ2ppWtv": [

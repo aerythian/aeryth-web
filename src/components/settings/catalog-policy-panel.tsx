@@ -141,7 +141,7 @@ export function CatalogPolicyPanel() {
             <p className="mt-2 text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
               {intl.formatMessage({
                 defaultMessage:
-                  'Approval changes classification and risk reporting for new traffic. It does not block network access.',
+                  'This shared catalog applies to every organization. Approval changes classification and risk reporting for new traffic; it does not block network access.',
               })}
             </p>
           </div>
@@ -236,7 +236,6 @@ function ProviderRow({
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <h4 className="truncate text-xs font-bold tracking-widest">{provider.displayName}</h4>
-          <SourceTag inherited={provider.inherited} />
         </div>
         <p className="mt-2 truncate text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
           {provider.kind === 'api'
@@ -274,7 +273,6 @@ function ModelRow({
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <h4 className="truncate text-xs font-bold tracking-widest">{model.name}</h4>
-          <SourceTag inherited={model.inherited} />
         </div>
         {provider && !provider.approved && (
           <p className="mt-1 text-9px font-bold tracking-widest" style={{ color: DANGER }}>
@@ -316,20 +314,6 @@ function ApprovalButton({ approved, pending, onClick }: { approved: boolean; pen
         ? intl.formatMessage({ defaultMessage: 'Approved' })
         : intl.formatMessage({ defaultMessage: 'Unapproved' })}
     </button>
-  );
-}
-
-function SourceTag({ inherited }: { inherited: boolean }) {
-  const intl = useIntl();
-  return (
-    <span
-      className="border px-1.5 py-0.5 text-[8px] font-bold tracking-widest"
-      style={{ color: 'var(--brutalist-muted)' }}
-    >
-      {inherited
-        ? intl.formatMessage({ defaultMessage: 'Default' })
-        : intl.formatMessage({ defaultMessage: 'Org policy' })}
-    </span>
   );
 }
 

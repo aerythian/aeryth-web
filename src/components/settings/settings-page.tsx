@@ -19,7 +19,7 @@ export function SettingsPage() {
         </div>
         <p className="mt-2 text-xs tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
           {intl.formatMessage({
-            defaultMessage: 'Organization-level controls for data collection, compliance and AI governance.',
+            defaultMessage: 'Controls for data collection, compliance and AI governance.',
           })}
         </p>
       </header>
@@ -44,11 +44,11 @@ export function SettingsPage() {
           <div className="flex items-center gap-2">
             <Network className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
             <h2 className="m-0 border-0 p-0 text-sm font-bold tracking-widest">
-              {intl.formatMessage({ defaultMessage: 'AI governance policy' })}
+              {intl.formatMessage({ defaultMessage: 'AI governance catalog' })}
             </h2>
           </div>
           <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-            {intl.formatMessage({ defaultMessage: 'Organization scope' })}
+            {intl.formatMessage({ defaultMessage: 'Shared platform scope' })}
           </span>
         </div>
         <CatalogPolicyPanel />

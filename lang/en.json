@@ -463,6 +463,9 @@
   "G8P44K04": {
     "defaultMessage": "Invitation link"
   },
+  "GBz40JuY": {
+    "defaultMessage": "This shared catalog applies to every organization. Approval changes classification and risk reporting for new traffic; it does not block network access."
+  },
   "GH06woXf": {
     "defaultMessage": "No account?"
   },
@@ -471,6 +474,9 @@
   },
   "GONTd45A": {
     "defaultMessage": "Provider policy was not updated"
+  },
+  "GbwBFwkm": {
+    "defaultMessage": "Controls for data collection, compliance and AI governance."
   },
   "GxNDW/au": {
     "defaultMessage": "UNASSIGN"
@@ -573,9 +579,6 @@
   },
   "JYWmqRpw": {
     "defaultMessage": "INVITATION READY FOR {email}"
-  },
-  "Jyb+rjDb": {
-    "defaultMessage": "Organization-level controls for data collection, compliance and AI governance."
   },
   "K56Dims7": {
     "defaultMessage": "Organization"
@@ -705,6 +708,9 @@
   },
   "PeK7H091": {
     "defaultMessage": "Unable to accept invitation"
+  },
+  "PiPw1Nxw": {
+    "defaultMessage": "AI governance catalog"
   },
   "PnEnpBeI": {
     "defaultMessage": "AI usage and shadow-tool exposure by user"
@@ -1022,9 +1028,6 @@
   "a385rqJ2": {
     "defaultMessage": "CREATE TEAM ▸"
   },
-  "aD8tpPnL": {
-    "defaultMessage": "Org policy"
-  },
   "aDlFxtOT": {
     "defaultMessage": "▸ SKIP — GO TO DASHBOARD"
   },
@@ -1120,6 +1123,9 @@
   },
   "dkCNhwTN": {
     "defaultMessage": "CO2 Impact"
+  },
+  "dyjizkDu": {
+    "defaultMessage": "Shared platform scope"
   },
   "dyyjkYo1": {
     "defaultMessage": "Restricted"
@@ -1257,9 +1263,6 @@
   "jyDZD21Q": {
     "defaultMessage": "Delete member from org"
   },
-  "k0rW00zJ": {
-    "defaultMessage": "AI governance policy"
-  },
   "k3XupLbK": {
     "defaultMessage": "SIGN IN ▸"
   },
@@ -1298,9 +1301,6 @@
   },
   "lBIXRET+": {
     "defaultMessage": "REGENERATE"
-  },
-  "lKv8exH0": {
-    "defaultMessage": "Default"
   },
   "lRidqUI+": {
     "defaultMessage": "AI model usage, cost, and efficiency across your organization"
@@ -1641,9 +1641,6 @@
   },
   "w0wcZpfv": {
     "defaultMessage": "64 hexadecimal characters"
-  },
-  "w6OUy2j8": {
-    "defaultMessage": "Approval changes classification and risk reporting for new traffic. It does not block network access."
   },
   "wQ2ppWtv": {
     "defaultMessage": "Alerts + CSV export"
