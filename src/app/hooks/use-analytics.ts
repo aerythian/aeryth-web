@@ -113,6 +113,15 @@ export function useRiskByProvider() {
   });
 }
 
+export function useRiskByModel() {
+  return useQuery({
+    queryKey: ['analytics', 'risk', 'by-model'],
+    queryFn: () => analyticsService.getRiskByModel(),
+    staleTime: 30 * 1000,
+    refetchInterval: 60 * 1000,
+  });
+}
+
 export function useRiskTimeseries(days = 30) {
   return useQuery({
     queryKey: ['analytics', 'risk', 'timeseries', days],

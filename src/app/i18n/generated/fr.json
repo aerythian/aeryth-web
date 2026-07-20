@@ -17,6 +17,18 @@
       "value": "Autorisée"
     }
   ],
+  "+6uXO0JK": [
+    {
+      "type": 0,
+      "value": "AUCUNE DONNÉE DE RISQUE"
+    }
+  ],
+  "+FRXklDn": [
+    {
+      "type": 0,
+      "value": "Application web"
+    }
+  ],
   "+GOzobnr": [
     {
       "type": 0,
@@ -31,6 +43,12 @@
     {
       "type": 0,
       "value": " g"
+    }
+  ],
+  "+KW+sWWs": [
+    {
+      "type": 0,
+      "value": "Taux de violation"
     }
   ],
   "+KsOeBt8": [
@@ -60,6 +78,12 @@
     {
       "type": 0,
       "value": "Copier le lien d'invitation"
+    }
+  ],
+  "+eVNKnak": [
+    {
+      "type": 0,
+      "value": "AUCUN TRAFIC FOURNISSEUR"
     }
   ],
   "+g1bt+6n": [
@@ -92,44 +116,16 @@
       "value": "FAIT"
     }
   ],
-  "0CNmLd5X": [
-    {
-      "type": 1,
-      "value": "rate"
-    },
+  "0JNxLUg9": [
     {
       "type": 0,
-      "value": " fantôme · "
-    },
+      "value": "Prompts personnels"
+    }
+  ],
+  "0O0EyJZX": [
     {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " événement"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " événements"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
+      "type": 0,
+      "value": "Rechercher des modèles ou fournisseurs"
     }
   ],
   "0gdKTxZh": [
@@ -142,6 +138,12 @@
     {
       "type": 0,
       "value": "Données / Ingénierie / Finance..."
+    }
+  ],
+  "0xi8Ofzr": [
+    {
+      "type": 0,
+      "value": "Tous les fournisseurs"
     }
   ],
   "0z7L8aIl": [
@@ -247,6 +249,12 @@
       "value": "AJOUTER UN MEMBRE EXISTANT"
     }
   ],
+  "2BwRExrM": [
+    {
+      "type": 0,
+      "value": "Hors canal"
+    }
+  ],
   "2QmzhRIB": [
     {
       "type": 0,
@@ -281,6 +289,12 @@
     {
       "type": 0,
       "value": "Ce secret ne s’affiche qu’une fois et ne peut pas être récupéré ensuite."
+    }
+  ],
+  "2zXFkn0L": [
+    {
+      "type": 0,
+      "value": "Événements hors canal"
     }
   ],
   "371DelXU": [
@@ -367,6 +381,18 @@
       "value": "Toutes les preuves sont requises avant d’activer l’analyse du contenu. Les prompts peuvent contenir des données personnelles ou sensibles."
     }
   ],
+  "4m3n2HX3": [
+    {
+      "type": 0,
+      "value": "Aucun modèle ne correspond à cette recherche"
+    }
+  ],
+  "4mzlmbbR": [
+    {
+      "type": 0,
+      "value": "Rechercher des modèles"
+    }
+  ],
   "52qGy6zb": [
     {
       "type": 0,
@@ -436,6 +462,12 @@
       "value": "MODÈLES PAR REQUÊTES"
     }
   ],
+  "5jeq8PJZ": [
+    {
+      "type": 0,
+      "value": "Inconnu"
+    }
+  ],
   "5mq01R7Q": [
     {
       "type": 0,
@@ -448,6 +480,12 @@
       "value": "Mot de passe"
     }
   ],
+  "5xVeprTv": [
+    {
+      "type": 0,
+      "value": "AUCUN TRAFIC HORS CANAL"
+    }
+  ],
   "62WJenlr": [
     {
       "type": 0,
@@ -458,12 +496,6 @@
     {
       "type": 0,
       "value": "(réaffectation)"
-    }
-  ],
-  "67TT6F3V": [
-    {
-      "type": 0,
-      "value": "Taux d’IA fantôme"
     }
   ],
   "6GOzjCWE": [
@@ -547,6 +579,18 @@
       }
     }
   ],
+  "7D3I/6Si": [
+    {
+      "type": 0,
+      "value": "VIOLATIONS DE POLITIQUE DANS LE TEMPS"
+    }
+  ],
+  "7H8m1uAX": [
+    {
+      "type": 0,
+      "value": "POLITIQUE INCONNUE"
+    }
+  ],
   "7L86Z5wE": [
     {
       "type": 0,
@@ -559,6 +603,12 @@
       "value": "Sélectionner un membre"
     }
   ],
+  "7cHGmuSO": [
+    {
+      "type": 0,
+      "value": "Destinations"
+    }
+  ],
   "7w840T08": [
     {
       "type": 0,
@@ -569,6 +619,16 @@
     {
       "type": 0,
       "value": "REQUÊTE VECTORISÉE · RECHERCHE DANS LES VECTEURS"
+    }
+  ],
+  "8ARLl0Pb": [
+    {
+      "type": 1,
+      "value": "model"
+    },
+    {
+      "type": 0,
+      "value": " approuvé"
     }
   ],
   "8HEZv+dy": [
@@ -619,14 +679,14 @@
       "value": "DÉTAILS"
     }
   ],
-  "8o4B7lqz": [
-    {
-      "type": 0,
-      "value": "OUTILS NON APPROUVÉS UTILISÉS PAR "
-    },
+  "8dR35h+c": [
     {
       "type": 1,
-      "value": "email"
+      "value": "rate"
+    },
+    {
+      "type": 0,
+      "value": " de violations de politique"
     }
   ],
   "8tdbkrVu": [
@@ -669,10 +729,10 @@
       "value": "NOUVELLE ÉQUIPE"
     }
   ],
-  "9rbxLqQb": [
+  "A43xmVjl": [
     {
       "type": 0,
-      "value": "Requêtes approuvées et fantômes par fournisseur"
+      "value": "Politique actuelle de l’organisation et statut historique d’utilisation"
     }
   ],
   "A4oClvZP": [
@@ -811,6 +871,12 @@
       "value": " — cliquez pour changer"
     }
   ],
+  "AvvsNKk0": [
+    {
+      "type": 0,
+      "value": "La politique du fournisseur est prioritaire"
+    }
+  ],
   "BE7wFz+U": [
     {
       "type": 0,
@@ -847,12 +913,6 @@
       "value": "AUCUN ESPACE DE TRAVAIL"
     }
   ],
-  "C4KHSQio": [
-    {
-      "type": 0,
-      "value": "ACCÈS HORS CANAL"
-    }
-  ],
   "C4WfoP/J": [
     {
       "type": 0,
@@ -867,6 +927,12 @@
       "value": " ]"
     }
   ],
+  "CCMSAreI": [
+    {
+      "type": 0,
+      "value": "Aucun modèle n’est enregistré dans le catalogue partagé"
+    }
+  ],
   "CCcDYTfI": [
     {
       "type": 0,
@@ -877,12 +943,6 @@
     {
       "type": 0,
       "value": "Appliquer la politique"
-    }
-  ],
-  "CErdpbrY": [
-    {
-      "type": 0,
-      "value": "TAUX D’IA FANTÔME DANS LE TEMPS"
     }
   ],
   "CHZYTHUO": [
@@ -897,6 +957,12 @@
       "value": "ALLER AU TABLEAU DE BORD"
     }
   ],
+  "CT0JUS7f": [
+    {
+      "type": 0,
+      "value": "AUCUNE DONNÉE DE CLASSIFICATION"
+    }
+  ],
   "CU40mLiC": [
     {
       "type": 0,
@@ -909,10 +975,10 @@
       "value": "Clé OpenRouter (facultatif)"
     }
   ],
-  "CgfrkpnA": [
+  "CfxVPo9W": [
     {
       "type": 0,
-      "value": "Score du risque"
+      "value": "Impossible de charger la politique de gouvernance de l’IA"
     }
   ],
   "Civz1dHq": [
@@ -969,10 +1035,36 @@
       "value": "PAS D'ÉTAPES DÉTAILLÉES DISPONIBLES"
     }
   ],
-  "E6oHk94g": [
+  "DwsQ6Y2/": [
     {
-      "type": 0,
-      "value": "Données exposées"
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " événement non approuvé"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " événements non approuvés"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "EFq1DAde": [
@@ -985,6 +1077,16 @@
     {
       "type": 0,
       "value": "AUCUNE POUR L'INSTANT"
+    }
+  ],
+  "EiEA8E1l": [
+    {
+      "type": 0,
+      "value": "Approuvé : "
+    },
+    {
+      "type": 1,
+      "value": "count"
     }
   ],
   "EwRIOmju": [
@@ -1085,6 +1187,12 @@
       "value": "ESPACE DE TRAVAIL"
     }
   ],
+  "GONTd45A": [
+    {
+      "type": 0,
+      "value": "La politique du fournisseur n’a pas été mise à jour"
+    }
+  ],
   "GxNDW/au": [
     {
       "type": 0,
@@ -1109,6 +1217,12 @@
       "value": "UTILISATEUR"
     }
   ],
+  "HFJIs8k4": [
+    {
+      "type": 0,
+      "value": "Fournisseur d’API"
+    }
+  ],
   "HIEzgNJT": [
     {
       "type": 0,
@@ -1125,6 +1239,16 @@
     {
       "type": 0,
       "value": "Tendance d'utilisation"
+    }
+  ],
+  "Hbpjb3r+": [
+    {
+      "type": 0,
+      "value": "Inconnu : "
+    },
+    {
+      "type": 1,
+      "value": "count"
     }
   ],
   "HhJ8RP7q": [
@@ -1189,6 +1313,16 @@
       "value": "RECHERCHE SÉMANTIQUE"
     }
   ],
+  "IDkAK6SL": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " lorsque le modèle n’était pas approuvé"
+    }
+  ],
   "IIwcRtyi": [
     {
       "type": 0,
@@ -1199,6 +1333,12 @@
     {
       "type": 0,
       "value": "CRÉER ET CONTINUER ▸"
+    }
+  ],
+  "IL1UeyVT": [
+    {
+      "type": 0,
+      "value": "Fournisseurs"
     }
   ],
   "IPavbkb+": [
@@ -1295,10 +1435,22 @@
       "value": "UTILISER VOTRE PROPRE CLÉ"
     }
   ],
+  "JHLPbuTa": [
+    {
+      "type": 0,
+      "value": "Non approuvé (modèle/fournisseur)"
+    }
+  ],
   "JWsQ80iB": [
     {
       "type": 0,
       "value": "Politique enregistrée"
+    }
+  ],
+  "JXitQESW": [
+    {
+      "type": 0,
+      "value": "Classé par volume de jetons de prompt envoyés hors des canaux approuvés"
     }
   ],
   "JXpMByTW": [
@@ -1315,6 +1467,12 @@
     {
       "type": 1,
       "value": "email"
+    }
+  ],
+  "Jyb+rjDb": [
+    {
+      "type": 0,
+      "value": "Contrôles au niveau de l’organisation pour la collecte des données, la conformité et la gouvernance de l’IA."
     }
   ],
   "K56Dims7": [
@@ -1439,12 +1597,6 @@
       "value": "AUCUNE CATÉGORIE SENSIBLE ENCORE DÉTECTÉE"
     }
   ],
-  "MUUmAWU9": [
-    {
-      "type": 0,
-      "value": "Exposition à l’IA fantôme et risques liés à la gouvernance des données"
-    }
-  ],
   "MeZtIPtm": [
     {
       "type": 0,
@@ -1515,12 +1667,6 @@
     {
       "type": 0,
       "value": "Nom de l'organisation"
-    }
-  ],
-  "NuNEImP5": [
-    {
-      "type": 0,
-      "value": "Risque composite : volume fantôme + données exposées + usage personnel"
     }
   ],
   "OALb1zRp": [
@@ -1639,12 +1785,6 @@
       "value": "ALERTES"
     }
   ],
-  "Q8UxU/DD": [
-    {
-      "type": 0,
-      "value": "Fantôme (hors canal)"
-    }
-  ],
   "Q9TkCs4w": [
     {
       "type": 0,
@@ -1655,6 +1795,12 @@
     {
       "type": 0,
       "value": "Secret de la clé API"
+    }
+  ],
+  "QOXdVnvu": [
+    {
+      "type": 0,
+      "value": "DESTINATIONS HORS CANAL"
     }
   ],
   "QOiYAAQy": [
@@ -1669,16 +1815,32 @@
       "value": "Moy. / utilisateur"
     }
   ],
+  "QSEwrbnN": [
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " approuvé"
+    }
+  ],
   "QVodoyfi": [
     {
       "type": 0,
       "value": "COMPTE"
     }
   ],
-  "Qp4G0usa": [
+  "R7PtWsDq": [
     {
       "type": 0,
-      "value": "AUCUN OUTIL FANTÔME"
+      "value": "APPROUVÉ ACTUELLEMENT"
+    }
+  ],
+  "R7tuLyZS": [
+    {
+      "type": 0,
+      "value": "MODÈLE NON APPROUVÉ"
     }
   ],
   "R9CnnEI/": [
@@ -1703,6 +1865,12 @@
     {
       "type": 0,
       "value": "Tout votre trafic IA est passé par des outils approuvés"
+    }
+  ],
+  "ROXGFCo+": [
+    {
+      "type": 0,
+      "value": "Modèles approuvés"
     }
   ],
   "RQqjh2dY": [
@@ -1755,12 +1923,6 @@
     {
       "type": 0,
       "value": "Se connecter"
-    }
-  ],
-  "SaRenD/0": [
-    {
-      "type": 0,
-      "value": "TABLEAU DE CLASSEMENT DES RISQUES D'EXPOSITION"
     }
   ],
   "SaYYW73w": [
@@ -1895,12 +2057,6 @@
       "value": "Masquer la clé"
     }
   ],
-  "Sx3QFPx7": [
-    {
-      "type": 0,
-      "value": "Part du trafic quotidien vers des outils non approuvés — 30 derniers jours"
-    }
-  ],
   "T2jLnW7S": [
     {
       "type": 0,
@@ -1911,6 +2067,24 @@
     {
       "type": 0,
       "value": "CACHER"
+    }
+  ],
+  "T3bhiHRd": [
+    {
+      "type": 0,
+      "value": "Chargement de la politique de gouvernance de l’IA…"
+    }
+  ],
+  "T74kIaj8": [
+    {
+      "type": 0,
+      "value": "Jetons à risque"
+    }
+  ],
+  "TDTWXSEU": [
+    {
+      "type": 0,
+      "value": "Exceptions par modèle"
     }
   ],
   "TDaF6JVg": [
@@ -1959,6 +2133,12 @@
     {
       "type": 0,
       "value": "CHARGEMENT..."
+    }
+  ],
+  "Thfn0OfJ": [
+    {
+      "type": 0,
+      "value": "Violations de politique"
     }
   ],
   "TmezQ1ka": [
@@ -2017,16 +2197,16 @@
       "value": "L’offre gratuite affiche la consommation. Les offres payantes débloquent l’optimisation et la gouvernance. Le quota est rattaché au compte."
     }
   ],
+  "UJiyvMZw": [
+    {
+      "type": 0,
+      "value": "La politique du modèle n’a pas été mise à jour"
+    }
+  ],
   "UWQNCNKj": [
     {
       "type": 0,
       "value": "Données exposées"
-    }
-  ],
-  "UbKqsK5R": [
-    {
-      "type": 0,
-      "value": "Évaluation de l'IA : professionnel et personnel"
     }
   ],
   "UoOAgMZf": [
@@ -2085,6 +2265,12 @@
       "value": "MODÈLES PAR COÛT"
     }
   ],
+  "VWzAZB/b": [
+    {
+      "type": 0,
+      "value": "STATUT PAR FOURNISSEUR"
+    }
+  ],
   "VX5cM89C": [
     {
       "type": 0,
@@ -2109,10 +2295,10 @@
       "value": "Le plus utilisé"
     }
   ],
-  "WeTGqIXd": [
+  "WYf5fC/4": [
     {
       "type": 0,
-      "value": "Outils non approuvés"
+      "value": "FINALITÉ DES PROMPTS"
     }
   ],
   "Wn+J7XGQ": [
@@ -2217,6 +2403,12 @@
     {
       "type": 0,
       "value": "⚠ LE SECRET NE S’AFFICHE QU’UNE FOIS ET NE PEUT PAS ÊTRE RÉCUPÉRÉ ENSUITE."
+    }
+  ],
+  "Xq4WgS1D": [
+    {
+      "type": 0,
+      "value": "FILE DE REVUE HORS CANAL"
     }
   ],
   "XqHKCcRf": [
@@ -2417,6 +2609,12 @@
       "pluralType": "cardinal"
     }
   ],
+  "ZZpSft/e": [
+    {
+      "type": 0,
+      "value": "Fournisseur inconnu"
+    }
+  ],
   "ZkJQGa6e": [
     {
       "type": 0,
@@ -2453,6 +2651,12 @@
       "value": "CRÉER UNE ÉQUIPE"
     }
   ],
+  "aD8tpPnL": [
+    {
+      "type": 0,
+      "value": "Politique de l’organisation"
+    }
+  ],
   "aDlFxtOT": [
     {
       "type": 0,
@@ -2465,12 +2669,6 @@
       "value": "Source"
     }
   ],
-  "aJ+QgXtM": [
-    {
-      "type": 0,
-      "value": "Contrôles de collecte des données et de conformité à l’échelle de l’organisation."
-    }
-  ],
   "aMARGUCn": [
     {
       "type": 0,
@@ -2481,12 +2679,6 @@
     {
       "type": 0,
       "value": "Généré par l’IA à partir d’indicateurs agrégés d’utilisation, de risque et de classification"
-    }
-  ],
-  "acBg//qG": [
-    {
-      "type": 0,
-      "value": "CLASSIFICATION DES DONNÉES"
     }
   ],
   "aenLjYfu": [
@@ -2513,6 +2705,12 @@
       "value": "MES INDICATEURS"
     }
   ],
+  "anqBsT5+": [
+    {
+      "type": 0,
+      "value": "Jetons de prompt"
+    }
+  ],
   "azE9i3Gw": [
     {
       "type": 0,
@@ -2537,6 +2735,12 @@
       "value": "Ouvrir le chat IA"
     }
   ],
+  "b8GS6Sr7": [
+    {
+      "type": 0,
+      "value": "Utilisateurs concernés"
+    }
+  ],
   "bRZCWjrb": [
     {
       "type": 0,
@@ -2559,12 +2763,6 @@
     {
       "type": 0,
       "value": "Sélectionné"
-    }
-  ],
-  "c/5PuuQc": [
-    {
-      "type": 0,
-      "value": "Données exposées (jetons de prompt) par hôte fantôme"
     }
   ],
   "cJl1uQrN": [
@@ -2609,6 +2807,44 @@
       "value": "CRÉATION..."
     }
   ],
+  "dCcaiPAW": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requête hors canal"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requêtes hors canal"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "dTGiB+R3": [
+    {
+      "type": 0,
+      "value": "Usage professionnel ou personnel évalué par l’IA"
+    }
+  ],
   "dYPZKZu+": [
     {
       "type": 0,
@@ -2625,6 +2861,38 @@
     {
       "type": 0,
       "value": "S’inscrire"
+    }
+  ],
+  "dfpMy1wD": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " événement historique"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " événements historiques"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "dkCNhwTN": [
@@ -2745,12 +3013,6 @@
       "value": "error"
     }
   ],
-  "gDIBpp9t": [
-    {
-      "type": 0,
-      "value": "Événements fantômes"
-    }
-  ],
   "gFQfCnKX": [
     {
       "type": 0,
@@ -2819,12 +3081,6 @@
     {
       "type": 0,
       "value": "SE DÉCONNECTER"
-    }
-  ],
-  "hUBmE6OT": [
-    {
-      "type": 0,
-      "value": "DESTINATIONS NON AGRÉÉES"
     }
   ],
   "hW8gUhPh": [
@@ -2933,48 +3189,32 @@
       "value": "Usage personnel"
     }
   ],
+  "ji3vg2bA": [
+    {
+      "type": 0,
+      "value": "DESTINATIONS HORS CANAL UTILISÉES PAR "
+    },
+    {
+      "type": 1,
+      "value": "email"
+    }
+  ],
   "joj/m0j+": [
     {
       "type": 0,
       "value": "PAS ENCORE D'UTILISATION DU MODÈLE"
     }
   ],
-  "jrkQ3BzU": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " requête fantôme"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " requêtes fantômes"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    }
-  ],
   "jyDZD21Q": [
     {
       "type": 0,
       "value": "Supprimer le membre de l’organisation"
+    }
+  ],
+  "k0rW00zJ": [
+    {
+      "type": 0,
+      "value": "Politique de gouvernance de l’IA"
     }
   ],
   "k3XupLbK": [
@@ -3097,6 +3337,12 @@
       "value": "RÉGÉNÉRER"
     }
   ],
+  "lKv8exH0": [
+    {
+      "type": 0,
+      "value": "Par défaut"
+    }
+  ],
   "lRidqUI+": [
     {
       "type": 0,
@@ -3107,12 +3353,6 @@
     {
       "type": 0,
       "value": "MEMBRE"
-    }
-  ],
-  "m7DIffv8": [
-    {
-      "type": 0,
-      "value": "Utilisateurs fantômes"
     }
   ],
   "mDMXdVzW": [
@@ -3175,6 +3415,12 @@
       "value": "AJOUTER UNE CLÉ ▸"
     }
   ],
+  "n/dfseCF": [
+    {
+      "type": 0,
+      "value": "La politique du fournisseur continue de s’appliquer à chaque modèle utilisé par ce fournisseur."
+    }
+  ],
   "n5g8ps6z": [
     {
       "type": 0,
@@ -3193,6 +3439,12 @@
       "value": "Coût, jetons, modèles, CO2"
     }
   ],
+  "nFJdj66X": [
+    {
+      "type": 0,
+      "value": "La politique du modèle affine celle d’un fournisseur approuvé. Un fournisseur non approuvé reste toujours prioritaire sur ses modèles."
+    }
+  ],
   "nFZ2qeNP": [
     {
       "type": 0,
@@ -3203,18 +3455,6 @@
     {
       "type": 0,
       "value": "MEMBRES"
-    }
-  ],
-  "nUT0LvZV": [
-    {
-      "type": 0,
-      "value": "Outils"
-    }
-  ],
-  "nZ3opHK3": [
-    {
-      "type": 0,
-      "value": "AUCUN TRAFIC FANTÔME"
     }
   ],
   "nbU7fKNN": [
@@ -3257,6 +3497,38 @@
     {
       "type": 0,
       "value": "AUTO"
+    }
+  ],
+  "oD8Femru": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requête inconnue"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requêtes inconnues"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "oFhfttHB": [
@@ -3415,6 +3687,12 @@
       "value": "EFFICACITÉ"
     }
   ],
+  "qcTvo9MS": [
+    {
+      "type": 0,
+      "value": "Violations de politique IA, exposition hors canal et risques liés à la gouvernance des données"
+    }
+  ],
   "qvc9uMBB": [
     {
       "type": 0,
@@ -3443,6 +3721,12 @@
     {
       "type": 0,
       "value": "ACCEPTER L'INVITATION"
+    }
+  ],
+  "rItQqNQn": [
+    {
+      "type": 0,
+      "value": "Approbation des fournisseurs"
     }
   ],
   "rOH+aeHQ": [
@@ -3479,6 +3763,22 @@
       "value": "Modèle"
     }
   ],
+  "rmMfczLL": [
+    {
+      "type": 1,
+      "value": "model"
+    },
+    {
+      "type": 0,
+      "value": " marqué comme non approuvé"
+    }
+  ],
+  "rxgMIomi": [
+    {
+      "type": 0,
+      "value": "AUCUNE DESTINATION HORS CANAL"
+    }
+  ],
   "s0QbcPFG": [
     {
       "type": 0,
@@ -3489,6 +3789,16 @@
     {
       "type": 0,
       "value": "PAS ENCORE DE CLÉS — GÉNÉRER UNE POUR CONNECTER UNE MACHINE"
+    }
+  ],
+  "sGDtzMB5": [
+    {
+      "type": 0,
+      "value": "Hors canal : "
+    },
+    {
+      "type": 1,
+      "value": "count"
     }
   ],
   "sLcWVRW1": [
@@ -3549,6 +3859,38 @@
             {
               "type": 0,
               "value": " événements"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "sPPhndAp": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " événement hors canal"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " événements hors canal"
             }
           ]
         }
@@ -3811,6 +4153,12 @@
       "value": "AJOUTER MEMBRE À L'ORGANISATION"
     }
   ],
+  "trijEe/K": [
+    {
+      "type": 0,
+      "value": "POLITIQUE ET UTILISATION DES MODÈLES"
+    }
+  ],
   "ttVISds1": [
     {
       "type": 0,
@@ -3835,6 +4183,38 @@
       "value": "Fantôme"
     }
   ],
+  "u8WyQvtQ": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requête non approuvée par l’organisation"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requêtes non approuvées par l’organisation"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
   "uCk8r+nd": [
     {
       "type": 0,
@@ -3847,10 +4227,22 @@
       "value": "Un espace de travail isole un projet/équipe. Vous pouvez ajouter plus tard."
     }
   ],
+  "uJxggYBn": [
+    {
+      "type": 0,
+      "value": "Jetons de prompt envoyés à des hôtes d’IA grand public hors des canaux approuvés"
+    }
+  ],
   "uPDgthpq": [
     {
       "type": 0,
       "value": "Nom de l'hôte"
+    }
+  ],
+  "uQogxXsI": [
+    {
+      "type": 0,
+      "value": "AUCUN TRAFIC DE MODÈLE"
     }
   ],
   "uXobmZ/u": [
@@ -3901,6 +4293,12 @@
       "value": "AUCUNE EMPREINTE DE CLÉ ENREGISTRÉE"
     }
   ],
+  "vfWKA1JY": [
+    {
+      "type": 0,
+      "value": "Non approuvé"
+    }
+  ],
   "vxlRYV44": [
     {
       "type": 0,
@@ -3913,10 +4311,22 @@
       "value": "Contenu de télémétrie"
     }
   ],
+  "w0exSavx": [
+    {
+      "type": 0,
+      "value": "Trafic quotidien classé lors de l’ingestion comme non approuvé par l’organisation ou hors canal — 30 derniers jours"
+    }
+  ],
   "w0wcZpfv": [
     {
       "type": 0,
       "value": "64 caractères hexadécimaux"
+    }
+  ],
+  "w6OUy2j8": [
+    {
+      "type": 0,
+      "value": "L’approbation modifie la classification et les rapports de risque pour le nouveau trafic. Elle ne bloque pas l’accès réseau."
     }
   ],
   "wQ2ppWtv": [
@@ -3937,6 +4347,12 @@
       "value": "Équipe"
     }
   ],
+  "wuC37VHO": [
+    {
+      "type": 0,
+      "value": "Fournisseurs approuvés"
+    }
+  ],
   "wxniRdtO": [
     {
       "type": 0,
@@ -3947,6 +4363,16 @@
     {
       "type": 0,
       "value": "Cette machine"
+    }
+  ],
+  "x8anj70f": [
+    {
+      "type": 1,
+      "value": "provider"
+    },
+    {
+      "type": 0,
+      "value": " marqué comme non approuvé"
     }
   ],
   "x97DxfCO": [
@@ -4192,6 +4618,12 @@
     {
       "type": 0,
       "value": "Contenu structuré"
+    }
+  ],
+  "ybSgNIKh": [
+    {
+      "type": 0,
+      "value": "Statut historique des événements lors de l’ingestion — les changements de politique ne réécrivent pas l’historique"
     }
   ],
   "ye/UL5Ml": [
