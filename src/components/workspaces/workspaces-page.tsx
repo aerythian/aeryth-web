@@ -78,7 +78,11 @@ export function WorkspacesPage() {
           <div className="px-5 pb-5">
             <div
               className="px-3 py-2 text-xs font-bold tracking-widest border-2 flex items-start gap-2"
-              style={{ backgroundColor: 'rgba(139,91,91,0.1)', borderColor: '#8b5b5b', color: '#8b5b5b' }}
+              style={{
+                backgroundColor: 'var(--brutalist-grid)',
+                borderColor: 'var(--status-danger)',
+                color: 'var(--status-danger)',
+              }}
             >
               <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
               <span>{(create.error as Error).message.toUpperCase()}</span>

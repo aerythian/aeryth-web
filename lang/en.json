@@ -240,6 +240,9 @@
   "6qDUzdSi": {
     "defaultMessage": "Select processing level"
   },
+  "6tT/Q32j": {
+    "defaultMessage": "SYS:ONLINE · TLS:ACTIVE · REF:AE-01"
+  },
   "753yX5ne": {
     "defaultMessage": "Label"
   },
@@ -544,6 +547,9 @@
   "ITNut6ip": {
     "defaultMessage": "e.g. Legitimate interests"
   },
+  "IVTm2DcO": {
+    "defaultMessage": "30D"
+  },
   "IaonliCe": {
     "defaultMessage": "SAVING..."
   },
@@ -661,6 +667,9 @@
   "NIwpI5rX": {
     "defaultMessage": "Create your account to get started"
   },
+  "NR7+M9HW": {
+    "defaultMessage": "// OPERATIONS"
+  },
   "NdO+zhQF": {
     "defaultMessage": "Organization name"
   },
@@ -717,6 +726,9 @@
   },
   "PrDaYFQo": {
     "defaultMessage": "Monitor and analyze AI usage across your organization"
+  },
+  "Pwspo2ob": {
+    "defaultMessage": "// AERYTH OPERATIONS / LIVE OVERVIEW"
   },
   "PxwXcieC": {
     "defaultMessage": "ALERTS",
@@ -878,6 +890,9 @@
   "UoOAgMZf": {
     "defaultMessage": "CONNECT"
   },
+  "UqyNCCyg": {
+    "defaultMessage": "LIVE"
+  },
   "Uy5OyFPL": {
     "defaultMessage": "Per-user AI usage"
   },
@@ -1013,6 +1028,9 @@
   "ZkJQGa6e": {
     "defaultMessage": "USER LIMIT REACHED — UPGRADE TO ADD SEATS."
   },
+  "ZlBCsqSp": {
+    "defaultMessage": "MODE"
+  },
   "ZmAPbnL8": {
     "defaultMessage": "One proxy behind the VPN"
   },
@@ -1021,6 +1039,9 @@
   },
   "ZvKSfJ21": {
     "defaultMessage": "Events"
+  },
+  "a1fAXnUE": {
+    "defaultMessage": "STATUS"
   },
   "a2qiS9V7": {
     "defaultMessage": "REGISTER FINGERPRINT"
@@ -1081,6 +1102,9 @@
   },
   "byP6IC/F": {
     "defaultMessage": "Selected"
+  },
+  "c7TUKonV": {
+    "defaultMessage": "SYS / NOMINAL"
   },
   "cJl1uQrN": {
     "defaultMessage": "[encrypted — raw prompt purged or unavailable]"
@@ -1153,6 +1177,9 @@
   },
   "ekXoodDs": {
     "defaultMessage": "Unlimited"
+  },
+  "elRjV9y/": {
+    "defaultMessage": "[ ONLINE ]"
   },
   "f+ltMhxd": {
     "defaultMessage": "Not yet recorded"
@@ -1229,6 +1256,9 @@
   },
   "iOkBDUO/": {
     "defaultMessage": "MEDIUM"
+  },
+  "ibXMTFET": {
+    "defaultMessage": "ID/{email}"
   },
   "iijTXyCH": {
     "defaultMessage": "REF {reference}"
@@ -1347,6 +1377,9 @@
   "nCDsyyN2": {
     "defaultMessage": "GENERATE OPENROUTER KEY"
   },
+  "nDCdFe+B": {
+    "defaultMessage": "CTRL / OVERVIEW"
+  },
   "nEN/iPc2": {
     "defaultMessage": "Cost, tokens, models, CO2"
   },
@@ -1451,6 +1484,9 @@
   },
   "qvc9uMBB": {
     "defaultMessage": "This cannot be undone."
+  },
+  "r/BUvR48": {
+    "defaultMessage": "AERYTH // CONTROL SURFACE"
   },
   "r8/S+8h4": {
     "defaultMessage": "Professional"
@@ -1642,6 +1678,9 @@
   "w0wcZpfv": {
     "defaultMessage": "64 hexadecimal characters"
   },
+  "wJeZPGhB": {
+    "defaultMessage": "WINDOW"
+  },
   "wQ2ppWtv": {
     "defaultMessage": "Alerts + CSV export"
   },
@@ -1708,6 +1747,9 @@
   "y1Qr811P": {
     "defaultMessage": "Level"
   },
+  "yEOCi/iW": {
+    "defaultMessage": "COMMAND / 01"
+  },
   "yES3fuf+": {
     "defaultMessage": "7-day retention"
   },
@@ -1758,6 +1800,9 @@
   },
   "zUYyMJoN": {
     "defaultMessage": "Loading processing policy…"
+  },
+  "zZwc9Gzu": {
+    "defaultMessage": "OBSERVABILITY GRID"
   },
   "zizCsai+": {
     "defaultMessage": "Share of requests"

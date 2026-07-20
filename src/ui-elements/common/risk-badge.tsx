@@ -8,29 +8,15 @@ interface RiskBadgeProps {
 
 export function RiskBadge({ level, className }: RiskBadgeProps) {
   const intl = useIntl();
-  // Light mode colors
-  let bg = 'rgba(61, 125, 77, 0.1)';
-  let color = '#3d7d4d';
-  let border = '#3d7d4d';
-
-  // Dark mode colors will be handled by CSS with [data-theme="dark"]
-  if (level === 'medium') {
-    bg = 'rgba(168, 125, 61, 0.1)';
-    color = '#a87d3d';
-    border = '#a87d3d';
-  } else if (level === 'high') {
-    bg = 'rgba(139, 91, 91, 0.1)';
-    color = '#8b5b5b';
-    border = '#8b5b5b';
-  }
+  const glyph = level === 'low' ? '□' : level === 'medium' ? '▨' : '■';
 
   return (
     <span
       style={{
         display: 'inline-block',
-        backgroundColor: bg,
-        color: color,
-        border: `1px solid ${border}`,
+        backgroundColor: level === 'high' ? 'var(--brutalist-fg)' : 'var(--brutalist-grid)',
+        color: level === 'high' ? 'var(--brutalist-bg)' : 'var(--brutalist-fg)',
+        border: '1px solid var(--brutalist-fg)',
         padding: '0.25rem 0.5rem',
         fontSize: '10px',
         fontWeight: '700',
@@ -40,7 +26,7 @@ export function RiskBadge({ level, className }: RiskBadgeProps) {
       }}
       className={className}
     >
-      ■{' '}
+      {glyph}{' '}
       {level === 'low'
         ? intl.formatMessage({ defaultMessage: 'LOW' })
         : level === 'medium'

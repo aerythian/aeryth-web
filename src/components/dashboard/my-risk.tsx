@@ -5,8 +5,8 @@ import { useIntl } from 'react-intl';
 
 const FG = 'var(--brutalist-fg)';
 const MUTED = 'var(--brutalist-muted)';
-const RED = '#8b5b5b';
-const GREEN = '#3d7d4d';
+const RED = 'var(--status-danger)';
+const GREEN = 'var(--status-ok)';
 const card = { backgroundColor: 'var(--brutalist-bg)', borderColor: 'var(--brutalist-border)' };
 const bar = { backgroundColor: 'var(--brutalist-grid)', borderColor: 'var(--brutalist-border)' };
 

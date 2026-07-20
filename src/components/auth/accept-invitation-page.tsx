@@ -78,7 +78,7 @@ export function AcceptInvitationPage() {
           {error && (
             <div
               className="px-4 py-3 text-xs font-bold tracking-widest border-2"
-              style={{ backgroundColor: 'rgba(139,91,91,0.1)', borderColor: status.danger, color: status.danger }}
+              style={{ backgroundColor: 'var(--brutalist-grid)', borderColor: status.danger, color: status.danger }}
             >
               ▸ {error.toUpperCase()}
             </div>

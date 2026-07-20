@@ -21,7 +21,7 @@ const MEDIA = '(prefers-color-scheme: dark)';
 
 function readMode(): ThemeMode {
   const stored = localStorage.getItem(STORAGE_KEY);
-  return stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
+  return stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'dark';
 }
 
 function systemTheme(): Theme {
@@ -42,7 +42,8 @@ const NEXT: Record<ThemeMode, ThemeMode> = {
 /**
  * Owns the active theme and reflects it onto <html data-theme>.
  *
- * Defaults to 'system': auto-detects the OS preference and tracks it in real
+ * Defaults to the command center's dark canvas. System and light remain
+ * available and system mode tracks the OS preference in real
  * time (responds to OS light/dark switches while the app is open). Picking
  * 'light' or 'dark' pins the choice in localStorage; 'system' resumes tracking.
  */

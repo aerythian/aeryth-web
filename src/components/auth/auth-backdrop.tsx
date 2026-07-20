@@ -22,7 +22,7 @@ export function AuthBackdrop() {
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const accent =
-      getComputedStyle(document.documentElement).getPropertyValue('--brutalist-accent').trim() || '#9b7fc9';
+      getComputedStyle(document.documentElement).getPropertyValue('--brutalist-accent').trim() || '#f4f4ef';
 
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let w = 0;

@@ -3,7 +3,7 @@ import { useAnalyticsSummary } from '@/app/hooks/use-analytics';
 import { useTeamFilter } from '@/components/dashboard/team-filter';
 import { useIntl } from 'react-intl';
 
-const COLORS = ['#9b7fc9', '#b8a5d1', '#d4c5e0', '#a890d0', '#7f6ab5'];
+const COLORS = ['#d6ff38', '#38d6ff', '#ff6b38', '#e65cff', '#f3f3ee'];
 
 export function ModelDistribution() {
   const intl = useIntl();
@@ -44,14 +44,14 @@ export function ModelDistribution() {
 
   return (
     <div
-      className="border overflow-hidden transition-all duration-500 hover:shadow-lg"
+      className="command-panel overflow-hidden"
       style={{
         backgroundColor: 'var(--brutalist-bg)',
         borderColor: 'var(--brutalist-border)',
       }}
     >
       <div
-        className="p-6 border-b"
+        className="px-4 py-3 border-b"
         style={{
           backgroundColor: 'var(--brutalist-grid)',
           borderColor: 'var(--brutalist-border)',
@@ -65,7 +65,7 @@ export function ModelDistribution() {
         </p>
       </div>
 
-      <div className="p-6">
+      <div className="p-3">
         <ResponsiveContainer width="100%" height={300}>
           <PieChart>
             <Pie

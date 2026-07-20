@@ -41,24 +41,41 @@ export function Header() {
 
   return (
     <header
-      className="flex h-16 items-center justify-between border-b px-6 gap-4"
+      className="flex h-14 items-stretch justify-between border-b gap-0"
       style={{
         backgroundColor: 'var(--brutalist-grid)',
         borderColor: 'var(--brutalist-border)',
       }}
     >
-      <div className="flex items-center gap-3 flex-1 min-w-0 h-full">
+      <div className="flex items-center gap-2 flex-1 min-w-0 h-full px-3">
+        <div
+          className="hidden xl:flex items-center gap-2 pr-3 border-r h-full"
+          style={{ borderColor: 'var(--brutalist-border)' }}
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping bg-[var(--brutalist-fg)] opacity-30" />
+            <span className="relative inline-flex h-2 w-2 bg-[var(--brutalist-fg)]" />
+          </span>
+          <span className="telemetry-label">{intl.formatMessage({ defaultMessage: 'SYS / NOMINAL' })}</span>
+        </div>
         {isPrivileged && <WorkspaceSwitcher />}
         {isPrivileged && <AlertTicker />}
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1 border-l px-2" style={{ borderColor: 'var(--brutalist-border)' }}>
         <LocaleToggle />
         <ThemeToggle />
 
-        <div className="text-right hidden md:block text-xs" style={{ color: 'var(--brutalist-muted)' }}>
-          <div className="font-bold tracking-widest">{displayName}</div>
-          <div className="tracking-widest">{displayEmail}</div>
+        <div
+          className="text-right hidden md:block text-[9px] leading-tight"
+          style={{ color: 'var(--brutalist-muted)' }}
+        >
+          <div className="font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
+            {displayName}
+          </div>
+          <div className="tracking-widest mt-1">
+            {intl.formatMessage({ defaultMessage: 'ID/{email}' }, { email: displayEmail })}
+          </div>
         </div>
 
         <div className="relative">
@@ -80,7 +97,7 @@ export function Header() {
                   setDropdownOpen(false);
                   navigate('/profile');
                 }}
-                className="w-full text-left px-4 py-2 border-b text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
+                className="w-full text-left px-4 py-2 border-b text-xs font-bold tracking-widest hover:bg-[var(--brutalist-fg)] hover:text-[var(--brutalist-bg)] transition-none"
                 style={{
                   borderColor: 'var(--brutalist-border)',
                   color: 'var(--brutalist-fg)',
@@ -91,9 +108,9 @@ export function Header() {
               </button>
               <button
                 onClick={handleLogout}
-                className="w-full text-left px-4 py-2 text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
+                className="w-full text-left px-4 py-2 text-xs font-bold tracking-widest hover:bg-[var(--brutalist-fg)] hover:text-[var(--brutalist-bg)] transition-none"
                 style={{
-                  color: 'var(--brutalist-accent)',
+                  color: 'var(--brutalist-fg)',
                 }}
               >
                 <LogOut className="inline mr-2 h-3 w-3" />

@@ -25,7 +25,11 @@ import { useIntl } from 'react-intl';
 /** Regular users only get the dashboard, their API keys and their profile. */
 export const USER_ALLOWED_PATHS = new Set(['/', '/keys', '/profile']);
 
-type NavItem = { name: string; href: string; icon: React.ComponentType<{ className?: string }> };
+type NavItem = {
+  name: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+};
 
 function NavLink({ item, pathname, collapsed }: { item: NavItem; pathname: string; collapsed: boolean }) {
   const isActive =
@@ -36,14 +40,15 @@ function NavLink({ item, pathname, collapsed }: { item: NavItem; pathname: strin
       to={item.href}
       title={collapsed ? item.name : undefined}
       style={{
-        backgroundColor: isActive ? 'var(--brutalist-accent)' : 'var(--brutalist-bg)',
+        backgroundColor: isActive ? 'var(--brutalist-fg)' : 'var(--brutalist-bg)',
         color: isActive ? 'var(--brutalist-bg)' : 'var(--brutalist-muted)',
         borderColor: 'var(--brutalist-border)',
       }}
-      className={`flex items-center ${collapsed ? 'justify-center px-0' : 'gap-3 px-4'} py-3 border-b text-sm font-medium transition-all duration-100 hover:text-[var(--brutalist-fg)] hover:bg-[var(--brutalist-grid)]`}
+      className={`group flex items-center ${collapsed ? 'justify-center px-0' : 'gap-2 px-3'} py-2 border-b text-xs font-medium transition-none hover:text-[var(--brutalist-fg)] hover:bg-[var(--brutalist-grid)]`}
     >
-      <Icon className="h-4 w-4 shrink-0" />
-      {!collapsed && <span className="whitespace-nowrap">{item.name}</span>}
+      {!collapsed && <span className="w-4 font-mono text-9px opacity-60">{isActive ? '■' : '□'}</span>}
+      <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
+      {!collapsed && <span className="whitespace-nowrap tracking-[0.12em]">{item.name}</span>}
     </Link>
   );
 }
@@ -92,14 +97,14 @@ export function Sidebar() {
     <div
       className="flex flex-col border-r overflow-hidden transition-[width] duration-200"
       style={{
-        width: collapsed ? '64px' : '240px',
+        width: collapsed ? '52px' : '216px',
         backgroundColor: 'var(--brutalist-grid)',
         borderColor: 'var(--brutalist-border)',
       }}
     >
       {/* HEADER */}
       <div
-        className="h-16 flex items-center px-4 border-b"
+        className="h-14 flex items-center px-3 border-b"
         style={{
           backgroundColor: 'var(--brutalist-bg)',
           borderColor: 'var(--brutalist-border)',
@@ -115,27 +120,42 @@ export function Sidebar() {
             color: 'var(--brutalist-fg)',
           }}
         >
-          <AeryLogo size={collapsed ? 30 : 44} />
-          {!collapsed && <span style={{ color: 'var(--brutalist-fg)' }}>Aery</span>}
+          <AeryLogo size={collapsed ? 26 : 34} />
+          {!collapsed && (
+            <span className="flex flex-col leading-none" style={{ color: 'var(--brutalist-fg)' }}>
+              <span>AERYTH</span>
+              <span
+                className="mt-1 text-[7px] font-normal tracking-[0.22em]"
+                style={{ color: 'var(--brutalist-muted)' }}
+              >
+                {intl.formatMessage({ defaultMessage: 'COMMAND / 01' })}
+              </span>
+            </span>
+          )}
         </Link>
       </div>
 
       {/* NAVIGATION */}
-      <nav className="flex-1 overflow-y-auto" style={{ backgroundColor: 'var(--brutalist-bg)' }}>
+      <nav className="command-scrollbar flex-1 overflow-y-auto" style={{ backgroundColor: 'var(--brutalist-bg)' }}>
+        {!collapsed && (
+          <div className="telemetry-label border-b px-3 py-2">
+            {intl.formatMessage({ defaultMessage: '// OPERATIONS' })}
+          </div>
+        )}
         {navItems.map((item) => (
           <NavLink key={item.name} item={item} pathname={pathname} collapsed={collapsed} />
         ))}
 
         {/* ORG SECTION */}
         <div
-          className="px-4 py-2 border-y text-9px font-bold tracking-widest text-center"
+          className="px-3 py-2 border-y text-9px font-bold tracking-widest text-left"
           style={{
             backgroundColor: 'var(--brutalist-grid)',
             borderColor: 'var(--brutalist-border)',
             color: 'var(--brutalist-muted)',
           }}
         >
-          {collapsed ? '•••' : intl.formatMessage({ defaultMessage: 'ACCOUNT' })}
+          {collapsed ? '•••' : `// ${intl.formatMessage({ defaultMessage: 'ACCOUNT' })}`}
         </div>
         {orgItems.map((item) => (
           <NavLink key={item.name} item={item} pathname={pathname} collapsed={collapsed} />

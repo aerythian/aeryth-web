@@ -32,9 +32,9 @@ const PAUSE_KEY = 'alert-ticker-paused';
 const PAUSE_TTL_MS = 24 * 60 * 60 * 1000; // persist the play/pause choice for 24h
 
 const SEV_COLOR: Record<Severity, string> = {
-  critical: '#8b5b5b',
-  high: '#a87d3d',
-  medium: '#5b7a8b',
+  critical: 'var(--status-danger)',
+  high: 'var(--status-warn)',
+  medium: 'var(--brutalist-muted)',
   info: 'var(--brutalist-accent)',
 };
 
@@ -211,7 +211,7 @@ export function AlertTicker() {
       {/* LABEL */}
       <div className="flex items-center gap-1.5 shrink-0">
         {allClear ? (
-          <CheckCircle2 className="h-4 w-4" style={{ color: '#3d7d4d' }} />
+          <CheckCircle2 className="h-4 w-4" style={{ color: 'var(--status-ok)' }} />
         ) : (
           <AlertTriangle className="h-4 w-4" style={{ color: 'var(--brutalist-accent)' }} />
         )}

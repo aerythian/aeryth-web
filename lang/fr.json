@@ -240,6 +240,9 @@
   "6qDUzdSi": {
     "defaultMessage": "Sélectionner le niveau de traitement"
   },
+  "6tT/Q32j": {
+    "defaultMessage": "SYS:EN LIGNE · TLS:ACTIF · RÉF:AE-01"
+  },
   "753yX5ne": {
     "defaultMessage": "Étiquette"
   },
@@ -544,6 +547,9 @@
   "ITNut6ip": {
     "defaultMessage": "p. ex. Intérêts légitimes"
   },
+  "IVTm2DcO": {
+    "defaultMessage": "30J"
+  },
   "IaonliCe": {
     "defaultMessage": "ENREGISTREMENT..."
   },
@@ -661,6 +667,9 @@
   "NIwpI5rX": {
     "defaultMessage": "Créez votre compte pour commencer"
   },
+  "NR7+M9HW": {
+    "defaultMessage": "// OPÉRATIONS"
+  },
   "NdO+zhQF": {
     "defaultMessage": "Nom de l'organisation"
   },
@@ -717,6 +726,9 @@
   },
   "PrDaYFQo": {
     "defaultMessage": "Surveiller et analyser l'utilisation de l'IA dans votre organisation"
+  },
+  "Pwspo2ob": {
+    "defaultMessage": "// OPÉRATIONS AERYTH / APERÇU EN DIRECT"
   },
   "PxwXcieC": {
     "defaultMessage": "ALERTES",
@@ -878,6 +890,9 @@
   "UoOAgMZf": {
     "defaultMessage": "CONNECTER"
   },
+  "UqyNCCyg": {
+    "defaultMessage": "DIRECT"
+  },
   "Uy5OyFPL": {
     "defaultMessage": "Utilisation de l'IA par utilisateur"
   },
@@ -1013,6 +1028,9 @@
   "ZkJQGa6e": {
     "defaultMessage": "LIMITE D’UTILISATEURS ATTEINTE — CHANGEZ DE FORFAIT POUR AJOUTER DES PLACES."
   },
+  "ZlBCsqSp": {
+    "defaultMessage": "MODE"
+  },
   "ZmAPbnL8": {
     "defaultMessage": "Un proxy derrière le VPN"
   },
@@ -1021,6 +1039,9 @@
   },
   "ZvKSfJ21": {
     "defaultMessage": "Événements"
+  },
+  "a1fAXnUE": {
+    "defaultMessage": "STATUT"
   },
   "a2qiS9V7": {
     "defaultMessage": "ENREGISTRER L’EMPREINTE"
@@ -1081,6 +1102,9 @@
   },
   "byP6IC/F": {
     "defaultMessage": "Sélectionné"
+  },
+  "c7TUKonV": {
+    "defaultMessage": "SYS / NOMINAL"
   },
   "cJl1uQrN": {
     "defaultMessage": "[chiffré — prompt brut purgé ou indisponible]"
@@ -1153,6 +1177,9 @@
   },
   "ekXoodDs": {
     "defaultMessage": "Illimité"
+  },
+  "elRjV9y/": {
+    "defaultMessage": "[ EN LIGNE ]"
   },
   "f+ltMhxd": {
     "defaultMessage": "Pas encore enregistré"
@@ -1229,6 +1256,9 @@
   },
   "iOkBDUO/": {
     "defaultMessage": "MOYEN"
+  },
+  "ibXMTFET": {
+    "defaultMessage": "ID/{email}"
   },
   "iijTXyCH": {
     "defaultMessage": "RÉF. {reference}"
@@ -1347,6 +1377,9 @@
   "nCDsyyN2": {
     "defaultMessage": "GÉNÉRER LA CLÉ OPENROUTER"
   },
+  "nDCdFe+B": {
+    "defaultMessage": "CTRL / APERÇU"
+  },
   "nEN/iPc2": {
     "defaultMessage": "Coût, jetons, modèles, CO2"
   },
@@ -1451,6 +1484,9 @@
   },
   "qvc9uMBB": {
     "defaultMessage": "Cela ne peut pas être annulé."
+  },
+  "r/BUvR48": {
+    "defaultMessage": "AERYTH // SURFACE DE CONTRÔLE"
   },
   "r8/S+8h4": {
     "defaultMessage": "Professionnel"
@@ -1642,6 +1678,9 @@
   "w0wcZpfv": {
     "defaultMessage": "64 caractères hexadécimaux"
   },
+  "wJeZPGhB": {
+    "defaultMessage": "FENÊTRE"
+  },
   "wQ2ppWtv": {
     "defaultMessage": "Alertes + exportation CSV"
   },
@@ -1708,6 +1747,9 @@
   "y1Qr811P": {
     "defaultMessage": "Niveau"
   },
+  "yEOCi/iW": {
+    "defaultMessage": "COMMANDE / 01"
+  },
   "yES3fuf+": {
     "defaultMessage": "Rétention de 7 jours"
   },
@@ -1758,6 +1800,9 @@
   },
   "zUYyMJoN": {
     "defaultMessage": "Chargement de la politique de traitement…"
+  },
+  "zZwc9Gzu": {
+    "defaultMessage": "GRILLE D’OBSERVABILITÉ"
   },
   "zizCsai+": {
     "defaultMessage": "Part des requêtes"

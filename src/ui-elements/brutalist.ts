@@ -29,5 +29,5 @@ export const ghostBtn: CSSProperties = {
   color: 'var(--brutalist-fg)',
 };
 
-export const DANGER = '#8b5b5b';
-export const OK = '#3d7d4d';
+export const DANGER = 'var(--status-danger)';
+export const OK = 'var(--status-ok)';

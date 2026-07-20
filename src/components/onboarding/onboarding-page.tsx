@@ -368,7 +368,7 @@ function ErrorBox({ msg }: { msg: string }) {
   return (
     <div
       className="px-3 py-2 text-xs font-bold tracking-widest border-2"
-      style={{ backgroundColor: 'rgba(139,91,91,0.1)', borderColor: DANGER, color: DANGER }}
+      style={{ backgroundColor: 'var(--brutalist-grid)', borderColor: DANGER, color: DANGER }}
     >
       ▸ {msg.toUpperCase()}
     </div>

@@ -4,7 +4,7 @@ import { cn } from '@/shared/utils/cn';
 import { colors } from '../tokens';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 border-2 font-bold tracking-widest uppercase transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed',
+  'inline-flex items-center justify-center gap-2 border font-bold tracking-widest uppercase transition-none disabled:opacity-50 disabled:cursor-not-allowed active:translate-x-px active:translate-y-px',
   {
     variants: {
       variant: {
@@ -28,7 +28,7 @@ const variantStyle = {
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {}
 
-/** Brutalist button. `variant` swaps between the accent CTA and a ghost outline. */
+/** Hard-edged command button. The former accent variant is now high-contrast monochrome. */
 export function Button({ className, variant = 'accent', size, style, ...props }: ButtonProps) {
   return (
     <button
