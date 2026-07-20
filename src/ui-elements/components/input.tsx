@@ -21,7 +21,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       <input
         ref={ref}
         id={id}
-        className={cn('w-full px-3 py-2 border-2 focus:outline-none', className)}
+        className={cn('w-full px-4 py-3 border-2 focus:outline-none', className)}
         style={{ backgroundColor: colors.bg, color: colors.fg, borderColor: colors.border, ...style }}
         {...props}
       />

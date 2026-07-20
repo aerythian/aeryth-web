@@ -9,7 +9,7 @@ interface MetricCardProps {
 }
 
 export function MetricCard({ title, value, change, icon: Icon, trend }: MetricCardProps) {
-  const trendColor = trend === 'up' ? '#5ba970' : trend === 'down' ? '#8b5b5b' : '#787870';
+  const trendColor = trend === 'neutral' ? 'var(--brutalist-muted)' : 'var(--brutalist-fg)';
 
   return (
     <div
@@ -23,7 +23,7 @@ export function MetricCard({ title, value, change, icon: Icon, trend }: MetricCa
         <div className="text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
           [ {title.toUpperCase()} ]
         </div>
-        <Icon className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
+        <Icon className="h-5 w-5" style={{ color: 'var(--brutalist-fg)' }} />
       </div>
 
       <div className="text-3xl font-bold font-mono tracking-tight mb-2" style={{ color: 'var(--brutalist-fg)' }}>

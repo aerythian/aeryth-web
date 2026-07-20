@@ -13,7 +13,7 @@ export function ModelDistribution() {
   if (isLoading || !summary) {
     return (
       <div
-        className="border overflow-hidden animate-pulse"
+        className="border-4 overflow-hidden animate-pulse"
         style={{
           backgroundColor: 'var(--brutalist-bg)',
           borderColor: 'var(--brutalist-border)',
@@ -21,13 +21,13 @@ export function ModelDistribution() {
         }}
       >
         <div
-          className="p-6 border-b"
+          className="p-6 border-b-4"
           style={{
             backgroundColor: 'var(--brutalist-grid)',
             borderColor: 'var(--brutalist-border)',
           }}
         >
-          <div className="h-6 w-48 bg-gray-300 rounded" />
+          <div className="h-6 w-48 bg-gray-300" />
         </div>
       </div>
     );
@@ -44,14 +44,14 @@ export function ModelDistribution() {
 
   return (
     <div
-      className="border overflow-hidden transition-all duration-500 hover:shadow-lg"
+      className="border-4 overflow-hidden"
       style={{
         backgroundColor: 'var(--brutalist-bg)',
         borderColor: 'var(--brutalist-border)',
       }}
     >
       <div
-        className="p-6 border-b"
+        className="p-6 md:p-8 border-b-4"
         style={{
           backgroundColor: 'var(--brutalist-grid)',
           borderColor: 'var(--brutalist-border)',

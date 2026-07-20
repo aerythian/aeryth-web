@@ -8,7 +8,7 @@ type AeryLogoProps = {
  * Aery "eye" brand mark — the almond eye + iris + aperture ticks from the
  * pitch deck. Colors follow the brutalist theme:
  *   - eye outline → --brutalist-fg
- *   - iris / pupil / ticks → --brutalist-accent
+ *   - iris / pupil / ticks → monochrome emphasis token
  */
 export function AeryLogo({ size = 24, className }: AeryLogoProps) {
   return (

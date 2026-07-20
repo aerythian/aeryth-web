@@ -9,11 +9,11 @@ interface ModelBadgeProps {
 
 export function ModelBadge({ model, provider, className }: ModelBadgeProps) {
   const providerColors: Record<ModelProvider, string> = {
-    OpenAI: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400',
-    Anthropic: 'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400',
-    Google: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
-    Mistral: 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400',
-    DeepSeek: 'bg-pink-100 text-pink-800 dark:bg-pink-900/30 dark:text-pink-400',
+    OpenAI: 'border-[var(--brutalist-border)] text-[var(--brutalist-fg)]',
+    Anthropic: 'border-[var(--brutalist-border)] text-[var(--brutalist-fg)]',
+    Google: 'border-[var(--brutalist-border)] text-[var(--brutalist-fg)]',
+    Mistral: 'border-[var(--brutalist-border)] text-[var(--brutalist-fg)]',
+    DeepSeek: 'border-[var(--brutalist-border)] text-[var(--brutalist-fg)]',
   };
 
   return (

@@ -27,7 +27,17 @@ export const USER_ALLOWED_PATHS = new Set(['/', '/keys', '/profile']);
 
 type NavItem = { name: string; href: string; icon: React.ComponentType<{ className?: string }> };
 
-function NavLink({ item, pathname, collapsed }: { item: NavItem; pathname: string; collapsed: boolean }) {
+function NavLink({
+  item,
+  pathname,
+  collapsed,
+  index,
+}: {
+  item: NavItem;
+  pathname: string;
+  collapsed: boolean;
+  index: number;
+}) {
   const isActive =
     item.href === '/' ? pathname === '/' : pathname === item.href || pathname.startsWith(`${item.href}/`);
   const Icon = item.icon;
@@ -36,14 +46,20 @@ function NavLink({ item, pathname, collapsed }: { item: NavItem; pathname: strin
       to={item.href}
       title={collapsed ? item.name : undefined}
       style={{
-        backgroundColor: isActive ? 'var(--brutalist-accent)' : 'var(--brutalist-bg)',
-        color: isActive ? 'var(--brutalist-bg)' : 'var(--brutalist-muted)',
+        backgroundColor: isActive ? 'var(--brutalist-fg)' : 'var(--brutalist-bg)',
+        color: isActive ? 'var(--brutalist-inverse)' : 'var(--brutalist-fg)',
         borderColor: 'var(--brutalist-border)',
       }}
-      className={`flex items-center ${collapsed ? 'justify-center px-0' : 'gap-3 px-4'} py-3 border-b text-sm font-medium transition-all duration-100 hover:text-[var(--brutalist-fg)] hover:bg-[var(--brutalist-grid)]`}
+      className={`group flex items-center ${collapsed ? 'justify-center px-0' : 'gap-3 px-3'} min-h-14 border-b-2 text-sm font-bold transition-none hover:bg-[var(--brutalist-fg)] hover:text-[var(--brutalist-inverse)]`}
     >
+      {!collapsed && <span className="architectural-index w-7 opacity-60">{String(index + 1).padStart(2, '0')}</span>}
       <Icon className="h-4 w-4 shrink-0" />
-      {!collapsed && <span className="whitespace-nowrap">{item.name}</span>}
+      {!collapsed && <span className="whitespace-nowrap flex-1">{item.name}</span>}
+      {!collapsed && (
+        <span aria-hidden="true" className="text-base">
+          {isActive ? '■' : '□'}
+        </span>
+      )}
     </Link>
   );
 }
@@ -90,16 +106,16 @@ export function Sidebar() {
 
   return (
     <div
-      className="flex flex-col border-r overflow-hidden transition-[width] duration-200"
       style={{
-        width: collapsed ? '64px' : '240px',
-        backgroundColor: 'var(--brutalist-grid)',
+        width: collapsed ? '72px' : '292px',
+        backgroundColor: 'var(--brutalist-bg)',
         borderColor: 'var(--brutalist-border)',
       }}
+      className="flex flex-col border-r-4 overflow-hidden transition-[width] duration-200"
     >
       {/* HEADER */}
       <div
-        className="h-16 flex items-center px-4 border-b"
+        className="h-24 flex items-center px-4 border-b-4"
         style={{
           backgroundColor: 'var(--brutalist-bg)',
           borderColor: 'var(--brutalist-border)',
@@ -115,20 +131,24 @@ export function Sidebar() {
             color: 'var(--brutalist-fg)',
           }}
         >
-          <AeryLogo size={collapsed ? 30 : 44} />
-          {!collapsed && <span style={{ color: 'var(--brutalist-fg)' }}>Aery</span>}
+          <AeryLogo size={collapsed ? 38 : 50} />
+          {!collapsed && (
+            <span className="text-3xl tracking-[-0.12em]" style={{ color: 'var(--brutalist-fg)' }}>
+              AERY
+            </span>
+          )}
         </Link>
       </div>
 
       {/* NAVIGATION */}
       <nav className="flex-1 overflow-y-auto" style={{ backgroundColor: 'var(--brutalist-bg)' }}>
-        {navItems.map((item) => (
-          <NavLink key={item.name} item={item} pathname={pathname} collapsed={collapsed} />
+        {navItems.map((item, index) => (
+          <NavLink key={item.name} item={item} pathname={pathname} collapsed={collapsed} index={index} />
         ))}
 
         {/* ORG SECTION */}
         <div
-          className="px-4 py-2 border-y text-9px font-bold tracking-widest text-center"
+          className="px-4 py-3 border-y-4 text-9px font-bold tracking-widest text-left"
           style={{
             backgroundColor: 'var(--brutalist-grid)',
             borderColor: 'var(--brutalist-border)',
@@ -137,8 +157,14 @@ export function Sidebar() {
         >
           {collapsed ? '•••' : intl.formatMessage({ defaultMessage: 'ACCOUNT' })}
         </div>
-        {orgItems.map((item) => (
-          <NavLink key={item.name} item={item} pathname={pathname} collapsed={collapsed} />
+        {orgItems.map((item, index) => (
+          <NavLink
+            key={item.name}
+            item={item}
+            pathname={pathname}
+            collapsed={collapsed}
+            index={navItems.length + index}
+          />
         ))}
       </nav>
 
@@ -155,7 +181,7 @@ export function Sidebar() {
             ? intl.formatMessage({ defaultMessage: 'Expand sidebar' })
             : intl.formatMessage({ defaultMessage: 'Collapse sidebar' })
         }
-        className="flex items-center justify-center gap-2 p-4 border-t text-9px font-bold tracking-widest transition-colors hover:text-[var(--brutalist-fg)]"
+        className="flex items-center justify-center gap-2 p-5 border-t-4 text-9px font-bold tracking-widest transition-none"
         style={{
           backgroundColor: 'var(--brutalist-grid)',
           borderColor: 'var(--brutalist-border)',

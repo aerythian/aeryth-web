@@ -24,80 +24,118 @@ function DashboardInner() {
 
   return (
     <main className="overflow-x-hidden w-full max-w-full">
-      {/* HERO */}
-      <div className="w-full py-20 md:py-28 px-6">
-        <div className="max-w-4xl mx-auto">
-          <h1
-            className="text-5xl md:text-6xl font-bold tracking-tight mb-3 flex items-center gap-4"
-            style={{ color: 'var(--brutalist-fg)' }}
-          >
-            <AeryLogo size={72} />
-            Aery
-          </h1>
-          <p className="text-lg md:text-xl font-light tracking-wide mb-8" style={{ color: 'var(--brutalist-muted)' }}>
-            {isUser
-              ? intl.formatMessage(
-                  {
-                    defaultMessage:
-                      'Your personal AI usage, spend and exposure{firstName, select, none {} other { — {firstName}}}',
-                  },
-                  { firstName: firstName ?? 'none' },
-                )
-              : intl.formatMessage({ defaultMessage: 'Monitor and analyze AI usage across your organization' })}
-          </p>
-          {/* Team filter bar hides itself for regular users. */}
-          <TeamFilterBar />
+      {/* MONUMENTAL HERO: an asymmetrical facade, not a centered welcome card. */}
+      <section
+        className="grid grid-cols-1 lg:grid-cols-12 min-h-[440px] border-b-4"
+        style={{ borderColor: 'var(--brutalist-border)' }}
+      >
+        <div className="lg:col-span-8 p-6 md:p-10 lg:p-12 flex flex-col justify-between architectural-slab">
+          <div className="flex items-start justify-between">
+            <span className="architectural-index">
+              {intl.formatMessage({ defaultMessage: 'AERY / SYSTEM 00' })}
+            </span>
+            <AeryLogo
+              size={82}
+              className="[--brutalist-fg:var(--brutalist-inverse)] [--brutalist-accent:var(--brutalist-inverse)]"
+            />
+          </div>
+          <h1 className="text-[clamp(5rem,13vw,12rem)] leading-[0.7] tracking-[-0.12em] mt-20">AERY</h1>
         </div>
-      </div>
-
-      {/* KPIs + CHARTS (scoped to the team filter — or to the user themselves) */}
-      <div className="px-6 pb-24">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 auto-rows-max">
-            <div className="lg:col-span-1 h-fit sticky top-32">
-              <div
-                className="border p-6"
-                style={{ backgroundColor: 'var(--brutalist-bg)', borderColor: 'var(--brutalist-border)' }}
-              >
-                <h2 className="text-sm font-bold tracking-widest mb-6" style={{ color: 'var(--brutalist-muted)' }}>
-                  {isUser
-                    ? intl.formatMessage({ defaultMessage: 'MY METRICS' })
-                    : intl.formatMessage({ defaultMessage: 'KEY METRICS' })}
-                </h2>
-                <KpiCards />
-              </div>
+        <div
+          className="lg:col-span-4 flex flex-col justify-between border-l-0 lg:border-l-4"
+          style={{ borderColor: 'var(--brutalist-border)' }}
+        >
+          <div className="p-6 md:p-10">
+            <div className="architectural-index mb-14" style={{ color: 'var(--brutalist-muted)' }}>
+              00 / —
             </div>
-            <div className="lg:col-span-2 space-y-8">
-              <UsageChart />
-              <ModelDistribution />
-            </div>
+            <p
+              className="text-lg md:text-2xl font-bold tracking-[-0.03em] leading-tight normal-case"
+              style={{ color: 'var(--brutalist-fg)' }}
+            >
+              {isUser
+                ? intl.formatMessage(
+                    {
+                      defaultMessage:
+                        'Your personal AI usage, spend and exposure{firstName, select, none {} other { — {firstName}}}',
+                    },
+                    { firstName: firstName ?? 'none' },
+                  )
+                : intl.formatMessage({ defaultMessage: 'Monitor and analyze AI usage across your organization' })}
+            </p>
+          </div>
+          <div
+            className="border-t-4 p-6"
+            style={{ borderColor: 'var(--brutalist-border)', background: 'var(--brutalist-grid)' }}
+          >
+            <TeamFilterBar />
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* KPI column acts as a concrete pier beside wide data spans. */}
+      <section
+        className="grid grid-cols-1 xl:grid-cols-12 border-b-4"
+        style={{ borderColor: 'var(--brutalist-border)' }}
+      >
+        <div
+          className="xl:col-span-4 h-fit xl:sticky xl:top-0 border-r-0 xl:border-r-4"
+          style={{ borderColor: 'var(--brutalist-border)' }}
+        >
+          <div className="p-6 md:p-10" style={{ backgroundColor: 'var(--brutalist-bg)' }}>
+            <div className="architectural-index mb-10" style={{ color: 'var(--brutalist-muted)' }}>
+              01 / —
+            </div>
+            <h2
+              className="text-3xl md:text-5xl font-bold mb-10 border-b-4 pb-5"
+              style={{ color: 'var(--brutalist-fg)', borderColor: 'var(--brutalist-border)' }}
+            >
+              {isUser
+                ? intl.formatMessage({ defaultMessage: 'MY METRICS' })
+                : intl.formatMessage({ defaultMessage: 'KEY METRICS' })}
+            </h2>
+            <KpiCards />
+          </div>
+        </div>
+        <div className="xl:col-span-8">
+          <div className="p-5 md:p-8 border-b-4" style={{ borderColor: 'var(--brutalist-border)' }}>
+            <UsageChart />
+          </div>
+          <div className="p-5 md:p-8">
+            <ModelDistribution />
+          </div>
+        </div>
+      </section>
 
       {/* BOTTOM — personal view for users, org-wide leaderboard for admins/DPOs */}
-      <div className="px-6 pb-24">
-        <div className="max-w-7xl mx-auto">
+      <section className="p-6 md:p-10 lg:p-16 pb-24">
+        <div className="max-w-[1600px] ml-0">
           {isUser ? (
             <>
-              <h2 className="text-3xl font-bold tracking-tight mb-12" style={{ color: 'var(--brutalist-fg)' }}>
+              <div className="architectural-index mb-8" style={{ color: 'var(--brutalist-muted)' }}>
+                02 / —
+              </div>
+              <h2 className="text-5xl md:text-8xl font-bold mb-16 max-w-4xl" style={{ color: 'var(--brutalist-fg)' }}>
                 {intl.formatMessage({ defaultMessage: 'My Activity' })}
               </h2>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 items-start architectural-panel">
                 <MyModels />
                 <MyRisk />
               </div>
             </>
           ) : (
             <>
-              <h2 className="text-3xl font-bold tracking-tight mb-12" style={{ color: 'var(--brutalist-fg)' }}>
+              <div className="architectural-index mb-8" style={{ color: 'var(--brutalist-muted)' }}>
+                02 / —
+              </div>
+              <h2 className="text-5xl md:text-8xl font-bold mb-16 max-w-4xl" style={{ color: 'var(--brutalist-fg)' }}>
                 {intl.formatMessage({ defaultMessage: 'Active Users' })}
               </h2>
               <TopUsersTable />
             </>
           )}
         </div>
-      </div>
+      </section>
     </main>
   );
 }

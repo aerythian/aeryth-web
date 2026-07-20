@@ -7,20 +7,20 @@ interface MetricProps {
   icon?: ComponentType<{ className?: string; style?: React.CSSProperties }>;
 }
 
-/** A single KPI cell: caps label + mono value, with an optional accent icon. */
+/** A numbered, facade-like KPI bay with oversized tabular value. */
 export function Metric({ label, value, icon: Icon }: MetricProps) {
   return (
     <div
-      className="group overflow-hidden transition-all duration-300 hover:scale-105"
-      style={{ backgroundColor: colors.grid, border: `1px solid ${colors.border}`, padding: '1rem' }}
+      className="group overflow-hidden border-t-2 py-5 first:border-t-0"
+      style={{ backgroundColor: colors.bg, borderColor: colors.border }}
     >
       <div className="flex items-start justify-between mb-3">
-        <span className="text-xs font-semibold tracking-widest" style={{ color: colors.muted }}>
+        <span className="architectural-index" style={{ color: colors.muted }}>
           {label}
         </span>
-        {Icon && <Icon className="h-4 w-4" style={{ color: colors.accent }} />}
+        {Icon && <Icon className="h-5 w-5" style={{ color: colors.fg }} />}
       </div>
-      <div className="text-2xl font-bold font-mono" style={{ color: colors.fg }}>
+      <div className="text-4xl md:text-5xl font-bold font-mono tracking-[-0.08em]" style={{ color: colors.fg }}>
         {value}
       </div>
     </div>

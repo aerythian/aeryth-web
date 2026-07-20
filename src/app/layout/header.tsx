@@ -41,18 +41,29 @@ export function Header() {
 
   return (
     <header
-      className="flex h-16 items-center justify-between border-b px-6 gap-4"
+      className="flex h-24 items-stretch justify-between border-b-4 gap-0"
       style={{
-        backgroundColor: 'var(--brutalist-grid)',
+        backgroundColor: 'var(--brutalist-fg)',
+        color: 'var(--brutalist-inverse)',
         borderColor: 'var(--brutalist-border)',
       }}
     >
-      <div className="flex items-center gap-3 flex-1 min-w-0 h-full">
+      <div className="flex items-center gap-3 flex-1 min-w-0 h-full px-5">
+        <span className="architectural-index hidden lg:block" style={{ color: 'var(--brutalist-inverse)' }}>
+          {intl.formatMessage({ defaultMessage: 'SYSTEM / 00' })}
+        </span>
         {isPrivileged && <WorkspaceSwitcher />}
         {isPrivileged && <AlertTicker />}
       </div>
 
-      <div className="flex items-center gap-3">
+      <div
+        className="flex items-center gap-3 px-4 border-l-4"
+        style={{
+          backgroundColor: 'var(--brutalist-bg)',
+          color: 'var(--brutalist-fg)',
+          borderColor: 'var(--brutalist-inverse)',
+        }}
+      >
         <LocaleToggle />
         <ThemeToggle />
 
@@ -69,7 +80,7 @@ export function Header() {
 
           {dropdownOpen && (
             <div
-              className="absolute right-0 mt-1 w-48 border-2 z-50"
+              className="absolute right-0 mt-1 w-56 border-4 z-50"
               style={{
                 backgroundColor: 'var(--brutalist-grid)',
                 borderColor: 'var(--brutalist-border)',
@@ -80,7 +91,7 @@ export function Header() {
                   setDropdownOpen(false);
                   navigate('/profile');
                 }}
-                className="w-full text-left px-4 py-2 border-b text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
+                className="w-full text-left px-4 py-3 border-b-2 text-xs font-bold tracking-widest hover:bg-[var(--brutalist-fg)] hover:text-[var(--brutalist-inverse)] transition-none"
                 style={{
                   borderColor: 'var(--brutalist-border)',
                   color: 'var(--brutalist-fg)',
@@ -91,9 +102,9 @@ export function Header() {
               </button>
               <button
                 onClick={handleLogout}
-                className="w-full text-left px-4 py-2 text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
+                className="w-full text-left px-4 py-3 text-xs font-bold tracking-widest hover:bg-[var(--brutalist-fg)] hover:text-[var(--brutalist-inverse)] transition-none"
                 style={{
-                  color: 'var(--brutalist-accent)',
+                  color: 'var(--brutalist-fg)',
                 }}
               >
                 <LogOut className="inline mr-2 h-3 w-3" />

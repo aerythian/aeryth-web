@@ -14,11 +14,11 @@ export const colors = {
   muted: 'var(--brutalist-muted)',
 } as const;
 
-/** Semantic status colors (kept literal — they don't theme-swap by token). */
+/** Status is communicated by label, weight and pattern; never by hue. */
 export const status = {
-  danger: '#8b5b5b',
-  ok: '#3d7d4d',
-  warn: '#a87d3d',
+  danger: 'var(--brutalist-fg)',
+  ok: 'var(--brutalist-muted)',
+  warn: 'var(--brutalist-mono-fg)',
 } as const;
 
 /** Ready-made inline-style fragments for the most common surfaces. */

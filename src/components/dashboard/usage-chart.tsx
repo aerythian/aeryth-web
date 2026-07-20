@@ -15,14 +15,14 @@ export function UsageChart() {
 
   return (
     <div
-      className="border overflow-hidden transition-all duration-500 hover:shadow-lg"
+      className="border-4 overflow-hidden"
       style={{
         backgroundColor: 'var(--brutalist-bg)',
         borderColor: 'var(--brutalist-border)',
       }}
     >
       <div
-        className="p-6 border-b"
+        className="p-6 md:p-8 border-b-4"
         style={{
           backgroundColor: 'var(--brutalist-grid)',
           borderColor: 'var(--brutalist-border)',
@@ -50,12 +50,6 @@ export function UsageChart() {
         <div className="p-6">
           <ResponsiveContainer width="100%" height={300}>
             <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-              <defs>
-                <linearGradient id="colorEvents" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#9b7fc9" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#9b7fc9" stopOpacity={0.05} />
-                </linearGradient>
-              </defs>
               <CartesianGrid
                 strokeDasharray="3 3"
                 stroke="var(--brutalist-border)"
@@ -119,7 +113,8 @@ export function UsageChart() {
                 type="monotone"
                 dataKey="eventCount"
                 stroke="#9b7fc9"
-                fill="url(#colorEvents)"
+                fill="#9b7fc9"
+                fillOpacity={0.14}
                 strokeWidth={2}
                 dot={false}
                 activeDot={{
