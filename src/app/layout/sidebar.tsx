@@ -36,11 +36,11 @@ function NavLink({ item, pathname, collapsed }: { item: NavItem; pathname: strin
       to={item.href}
       title={collapsed ? item.name : undefined}
       style={{
-        backgroundColor: isActive ? 'var(--brutalist-accent)' : 'var(--brutalist-bg)',
-        color: isActive ? 'var(--brutalist-bg)' : 'var(--brutalist-muted)',
+        backgroundColor: isActive ? 'var(--brutalist-fg)' : 'var(--brutalist-bg)',
+        color: isActive ? 'var(--brutalist-inverse)' : 'var(--brutalist-muted)',
         borderColor: 'var(--brutalist-border)',
       }}
-      className={`flex items-center ${collapsed ? 'justify-center px-0' : 'gap-3 px-4'} py-3 border-b text-sm font-medium transition-all duration-100 hover:text-[var(--brutalist-fg)] hover:bg-[var(--brutalist-grid)]`}
+      className={`group flex items-center ${collapsed ? 'justify-center px-0' : 'gap-4 px-5'} py-3.5 border-b text-sm font-medium transition-colors duration-100 hover:text-[var(--brutalist-fg)] hover:bg-[var(--brutalist-grid)]`}
     >
       <Icon className="h-4 w-4 shrink-0" />
       {!collapsed && <span className="whitespace-nowrap">{item.name}</span>}
@@ -92,14 +92,14 @@ export function Sidebar() {
     <div
       className="flex flex-col border-r overflow-hidden transition-[width] duration-200"
       style={{
-        width: collapsed ? '64px' : '240px',
-        backgroundColor: 'var(--brutalist-grid)',
+        width: collapsed ? '64px' : '264px',
+        backgroundColor: 'var(--brutalist-bg)',
         borderColor: 'var(--brutalist-border)',
       }}
     >
       {/* HEADER */}
       <div
-        className="h-16 flex items-center px-4 border-b"
+        className="h-20 flex items-center px-5 border-b"
         style={{
           backgroundColor: 'var(--brutalist-bg)',
           borderColor: 'var(--brutalist-border)',
@@ -107,16 +107,21 @@ export function Sidebar() {
       >
         <Link
           to="/"
-          title="Aery"
-          className={`flex items-center gap-2 font-bold text-lg ${collapsed ? 'justify-center w-full' : ''}`}
+          title="AERYTH"
+          className={`flex items-center gap-3 font-semibold text-xl tracking-tight ${collapsed ? 'justify-center w-full' : ''}`}
           style={{
             borderBottom: 'none',
             backgroundColor: 'transparent',
             color: 'var(--brutalist-fg)',
           }}
         >
-          <AeryLogo size={collapsed ? 30 : 44} />
-          {!collapsed && <span style={{ color: 'var(--brutalist-fg)' }}>Aery</span>}
+          <AeryLogo size={collapsed ? 28 : 36} />
+          {!collapsed && (
+            <span className="flex flex-col leading-none" style={{ color: 'var(--brutalist-fg)' }}>
+              <span>AERYTH</span>
+              <span className="mt-1 font-mono text-[8px] font-normal tracking-[0.22em]">// 01</span>
+            </span>
+          )}
         </Link>
       </div>
 
@@ -128,7 +133,7 @@ export function Sidebar() {
 
         {/* ORG SECTION */}
         <div
-          className="px-4 py-2 border-y text-9px font-bold tracking-widest text-center"
+          className="px-5 py-3 border-y text-[9px] font-mono tracking-[0.18em] text-left"
           style={{
             backgroundColor: 'var(--brutalist-grid)',
             borderColor: 'var(--brutalist-border)',
@@ -155,7 +160,7 @@ export function Sidebar() {
             ? intl.formatMessage({ defaultMessage: 'Expand sidebar' })
             : intl.formatMessage({ defaultMessage: 'Collapse sidebar' })
         }
-        className="flex items-center justify-center gap-2 p-4 border-t text-9px font-bold tracking-widest transition-colors hover:text-[var(--brutalist-fg)]"
+        className="flex items-center justify-center gap-2 p-4 border-t font-mono text-[9px] tracking-[0.14em] transition-colors hover:text-[var(--brutalist-fg)]"
         style={{
           backgroundColor: 'var(--brutalist-grid)',
           borderColor: 'var(--brutalist-border)',

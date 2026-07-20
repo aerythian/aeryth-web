@@ -13,15 +13,15 @@ interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
 /** Bordered brutalist surface, optionally with a titled header bar. */
 export function Card({ title, subtitle, action, className, children, style, ...props }: CardProps) {
   return (
-    <div className={cn('border-2', className)} style={{ ...surfaces.card, ...style }} {...props}>
+    <div className={cn('border', className)} style={{ ...surfaces.card, ...style }} {...props}>
       {title && (
-        <div className="flex items-center justify-between p-5 border-b-2" style={surfaces.panel}>
+        <div className="flex items-center justify-between px-6 py-5 border-b" style={surfaces.panel}>
           <div>
-            <h2 className="text-sm font-bold tracking-widest" style={{ color: colors.fg }}>
+            <h2 className="text-xl font-semibold tracking-tight" style={{ color: colors.fg }}>
               {title}
             </h2>
             {subtitle && (
-              <p className="text-xs tracking-widest mt-1" style={{ color: colors.muted }}>
+              <p className="text-sm mt-1" style={{ color: colors.muted }}>
                 {subtitle}
               </p>
             )}

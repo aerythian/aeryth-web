@@ -11,7 +11,7 @@ export function KpiCards() {
 
   if (isLoading || !summary) {
     return (
-      <div className="space-y-4">
+      <div className="grid grid-cols-1 gap-px bg-[var(--brutalist-border)] p-px">
         {[...Array(6)].map((_, idx) => (
           <MetricSkeleton key={idx} />
         ))}
@@ -48,7 +48,7 @@ export function KpiCards() {
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="grid grid-cols-1 gap-px bg-[var(--brutalist-border)] p-px">
       {cards.map((card, idx) => (
         <Metric key={idx} label={card.label} value={card.value} icon={card.icon} />
       ))}

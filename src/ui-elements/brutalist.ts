@@ -18,9 +18,9 @@ export const field: CSSProperties = {
 };
 
 export const accentBtn: CSSProperties = {
-  backgroundColor: 'var(--brutalist-accent)',
-  borderColor: 'var(--brutalist-accent)',
-  color: 'var(--brutalist-bg)',
+  backgroundColor: 'var(--brutalist-fg)',
+  borderColor: 'var(--brutalist-fg)',
+  color: 'var(--brutalist-inverse)',
 };
 
 export const ghostBtn: CSSProperties = {
@@ -29,5 +29,5 @@ export const ghostBtn: CSSProperties = {
   color: 'var(--brutalist-fg)',
 };
 
-export const DANGER = '#8b5b5b';
-export const OK = '#3d7d4d';
+export const DANGER = 'var(--brutalist-fg)';
+export const OK = 'var(--brutalist-muted)';

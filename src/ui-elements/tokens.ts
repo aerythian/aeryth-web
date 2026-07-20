@@ -16,9 +16,9 @@ export const colors = {
 
 /** Semantic status colors (kept literal — they don't theme-swap by token). */
 export const status = {
-  danger: '#8b5b5b',
-  ok: '#3d7d4d',
-  warn: '#a87d3d',
+  danger: 'var(--brutalist-fg)',
+  ok: 'var(--brutalist-muted)',
+  warn: 'var(--brutalist-fg)',
 } as const;
 
 /** Ready-made inline-style fragments for the most common surfaces. */

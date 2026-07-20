@@ -11,16 +11,16 @@ interface MetricProps {
 export function Metric({ label, value, icon: Icon }: MetricProps) {
   return (
     <div
-      className="group overflow-hidden transition-all duration-300 hover:scale-105"
+      className="group overflow-hidden transition-colors duration-100 hover:bg-[var(--brutalist-bg)]"
       style={{ backgroundColor: colors.grid, border: `1px solid ${colors.border}`, padding: '1rem' }}
     >
       <div className="flex items-start justify-between mb-3">
-        <span className="text-xs font-semibold tracking-widest" style={{ color: colors.muted }}>
+        <span className="text-sm font-medium tracking-tight" style={{ color: colors.muted }}>
           {label}
         </span>
         {Icon && <Icon className="h-4 w-4" style={{ color: colors.accent }} />}
       </div>
-      <div className="text-2xl font-bold font-mono" style={{ color: colors.fg }}>
+      <div className="text-3xl font-semibold font-mono tracking-[-0.05em]" style={{ color: colors.fg }}>
         {value}
       </div>
     </div>

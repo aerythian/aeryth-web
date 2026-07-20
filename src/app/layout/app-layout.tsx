@@ -18,10 +18,9 @@ export function AppLayout() {
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header />
         <main
-          className="flex-1 overflow-y-auto p-6 border-t-2"
+          className="flex-1 overflow-y-auto"
           style={{
             backgroundColor: 'var(--brutalist-bg)',
-            borderColor: 'var(--brutalist-border)',
           }}
         >
           <Outlet />

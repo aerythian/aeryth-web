@@ -33,17 +33,17 @@ export function Header() {
   };
 
   const displayName = user
-    ? `${user.firstName.toUpperCase()} ${user.lastName.toUpperCase()}`
+    ? `${user.firstName} ${user.lastName}`
     : intl.formatMessage({ defaultMessage: 'GUEST USER' });
-  const displayEmail = user ? user.email.toUpperCase() : '';
+  const displayEmail = user ? user.email : '';
   const role = user?.role?.toLowerCase();
   const roleLabel = role === 'admin' ? 'ADMIN' : role === 'dpo' ? 'DPO' : null;
 
   return (
     <header
-      className="flex h-16 items-center justify-between border-b px-6 gap-4"
+      className="flex h-20 items-center justify-between border-b px-5 md:px-8 gap-4"
       style={{
-        backgroundColor: 'var(--brutalist-grid)',
+        backgroundColor: 'var(--brutalist-bg)',
         borderColor: 'var(--brutalist-border)',
       }}
     >
@@ -56,9 +56,11 @@ export function Header() {
         <LocaleToggle />
         <ThemeToggle />
 
-        <div className="text-right hidden md:block text-xs" style={{ color: 'var(--brutalist-muted)' }}>
-          <div className="font-bold tracking-widest">{displayName}</div>
-          <div className="tracking-widest">{displayEmail}</div>
+        <div className="text-right hidden md:block" style={{ color: 'var(--brutalist-muted)' }}>
+          <div className="text-sm font-semibold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
+            {displayName}
+          </div>
+          <div className="font-mono text-[9px] tracking-wide">{displayEmail}</div>
         </div>
 
         <div className="relative">
@@ -69,7 +71,7 @@ export function Header() {
 
           {dropdownOpen && (
             <div
-              className="absolute right-0 mt-1 w-48 border-2 z-50"
+              className="absolute right-0 mt-2 w-52 border z-50"
               style={{
                 backgroundColor: 'var(--brutalist-grid)',
                 borderColor: 'var(--brutalist-border)',
@@ -80,7 +82,7 @@ export function Header() {
                   setDropdownOpen(false);
                   navigate('/profile');
                 }}
-                className="w-full text-left px-4 py-2 border-b text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
+                className="w-full text-left px-4 py-3 border-b text-sm font-medium hover:bg-[var(--brutalist-fg)] hover:text-[var(--brutalist-inverse)] transition-colors"
                 style={{
                   borderColor: 'var(--brutalist-border)',
                   color: 'var(--brutalist-fg)',
@@ -91,9 +93,9 @@ export function Header() {
               </button>
               <button
                 onClick={handleLogout}
-                className="w-full text-left px-4 py-2 text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
+                className="w-full text-left px-4 py-3 text-sm font-medium hover:bg-[var(--brutalist-fg)] hover:text-[var(--brutalist-inverse)] transition-colors"
                 style={{
-                  color: 'var(--brutalist-accent)',
+                  color: 'var(--brutalist-fg)',
                 }}
               >
                 <LogOut className="inline mr-2 h-3 w-3" />

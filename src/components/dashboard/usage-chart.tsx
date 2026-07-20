@@ -15,23 +15,23 @@ export function UsageChart() {
 
   return (
     <div
-      className="border overflow-hidden transition-all duration-500 hover:shadow-lg"
+      className="border overflow-hidden"
       style={{
         backgroundColor: 'var(--brutalist-bg)',
         borderColor: 'var(--brutalist-border)',
       }}
     >
       <div
-        className="p-6 border-b"
+        className="p-6 md:p-8 border-b"
         style={{
           backgroundColor: 'var(--brutalist-grid)',
           borderColor: 'var(--brutalist-border)',
         }}
       >
-        <h3 className="text-lg font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
+        <h3 className="text-2xl font-semibold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
           {intl.formatMessage({ defaultMessage: 'Usage Trend' })}
         </h3>
-        <p className="text-xs tracking-widest mt-1" style={{ color: 'var(--brutalist-muted)' }}>
+        <p className="text-sm mt-1" style={{ color: 'var(--brutalist-muted)' }}>
           {intl.formatMessage({ defaultMessage: 'Events per day — last 30 days' })}
         </p>
       </div>
@@ -47,7 +47,7 @@ export function UsageChart() {
           </p>
         </div>
       ) : (
-        <div className="p-6">
+        <div className="p-6 md:p-8">
           <ResponsiveContainer width="100%" height={300}>
             <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
               <defs>

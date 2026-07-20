@@ -9,11 +9,11 @@ interface MetricCardProps {
 }
 
 export function MetricCard({ title, value, change, icon: Icon, trend }: MetricCardProps) {
-  const trendColor = trend === 'up' ? '#5ba970' : trend === 'down' ? '#8b5b5b' : '#787870';
+  const trendColor = trend === 'neutral' ? 'var(--brutalist-muted)' : 'var(--brutalist-fg)';
 
   return (
     <div
-      className="border-2 p-4"
+      className="border p-5"
       style={{
         backgroundColor: 'var(--brutalist-bg)',
         borderColor: 'var(--brutalist-border)',
