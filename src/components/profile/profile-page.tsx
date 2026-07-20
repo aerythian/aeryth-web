@@ -270,7 +270,7 @@ export function ProfilePage() {
               {update.isError && (
                 <div
                   className="px-4 py-3 text-9px font-bold tracking-widest border-2"
-                  style={{ borderColor: DANGER, color: DANGER, backgroundColor: 'rgba(139,91,91,0.08)' }}
+                  style={{ borderColor: DANGER, color: DANGER, backgroundColor: 'var(--brutalist-grid)' }}
                 >
                   ▸ {(update.error as Error).message.toUpperCase()}
                 </div>
@@ -278,7 +278,7 @@ export function ProfilePage() {
               {update.isSuccess && !editing && (
                 <div
                   className="px-4 py-3 text-9px font-bold tracking-widest border-2 flex items-center gap-2"
-                  style={{ borderColor: OK, color: OK, backgroundColor: 'rgba(61,125,77,0.08)' }}
+                  style={{ borderColor: OK, color: OK, backgroundColor: 'var(--brutalist-bg)' }}
                 >
                   <Check className="h-3.5 w-3.5" /> {intl.formatMessage({ defaultMessage: 'PROFILE UPDATED' })}
                 </div>

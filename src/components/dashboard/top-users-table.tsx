@@ -90,7 +90,7 @@ export function TopUsersTable() {
                 style={{
                   backgroundColor:
                     hoveredId === user.userId
-                      ? 'rgba(107, 91, 149, 0.1)'
+                      ? 'var(--brutalist-subtle)'
                       : idx % 2 === 0
                         ? 'var(--brutalist-grid)'
                         : 'var(--brutalist-bg)',

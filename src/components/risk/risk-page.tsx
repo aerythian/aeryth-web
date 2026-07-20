@@ -42,10 +42,10 @@ import { useIntl } from 'react-intl';
 const FG = 'var(--brutalist-fg)';
 const MUTED = 'var(--brutalist-muted)';
 const ACCENT = 'var(--brutalist-accent)';
-const RED = '#8b5b5b';
-const AMBER = '#a87d3d';
-const GREEN = '#3d7d4d';
-const UNKNOWN = '#6f747a';
+const RED = 'var(--brutalist-fg)';
+const AMBER = 'var(--brutalist-mono-fg)';
+const GREEN = 'var(--brutalist-muted)';
+const UNKNOWN = 'var(--brutalist-subtle)';
 const barStyle = { backgroundColor: 'var(--brutalist-grid)', borderColor: 'var(--brutalist-border)' };
 
 const CLASS_COLORS: Record<string, string> = {

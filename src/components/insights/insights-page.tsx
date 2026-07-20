@@ -23,10 +23,10 @@ const ACCENT = 'var(--brutalist-accent)';
 const barStyle = { backgroundColor: 'var(--brutalist-grid)', borderColor: 'var(--brutalist-border)' };
 
 const SEV_COLORS: Record<Severity, string> = {
-  critical: '#8b5b5b',
-  high: '#a87d3d',
-  medium: '#5b7a8b',
-  low: '#3d7d4d',
+  critical: 'var(--brutalist-fg)',
+  high: 'var(--brutalist-mono-fg)',
+  medium: 'var(--brutalist-muted)',
+  low: 'var(--brutalist-subtle)',
 };
 const SEV_ORDER: Severity[] = ['critical', 'high', 'medium', 'low'];
 
@@ -144,7 +144,10 @@ export function InsightsPage() {
                 ))}
               </div>
             ) : recsError ? (
-              <div className="py-10 text-center text-xs tracking-widest" style={{ color: '#8b5b5b' }}>
+              <div
+                className="py-10 text-center text-xs font-bold tracking-widest underline decoration-2"
+                style={{ color: 'var(--brutalist-fg)' }}
+              >
                 {intl.formatMessage({ defaultMessage: 'COULD NOT GENERATE RECOMMENDATIONS · CHECK THE AI SERVICE' })}
               </div>
             ) : sortedRecs.length === 0 ? (
@@ -320,7 +323,7 @@ export function InsightsPage() {
                       {m.content}
                     </p>
                   ) : m.error ? (
-                    <p className="text-sm" style={{ color: '#8b5b5b' }}>
+                    <p className="text-sm font-bold underline decoration-2" style={{ color: 'var(--brutalist-fg)' }}>
                       {m.content}
                     </p>
                   ) : (

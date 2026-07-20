@@ -153,7 +153,7 @@ export function OrganizationPage() {
       {usersOverLimit && (
         <div
           className="border-2 p-4 flex flex-wrap items-center justify-between gap-3"
-          style={{ borderColor: DANGER, backgroundColor: 'rgba(139,91,91,0.08)' }}
+          style={{ borderColor: DANGER, backgroundColor: 'var(--brutalist-grid)' }}
         >
           <div className="flex items-center gap-2 text-xs font-bold tracking-widest" style={{ color: DANGER }}>
             <AlertTriangle className="h-4 w-4" />
@@ -588,7 +588,7 @@ function TeamCard({
       {deleteError && (
         <div
           className="px-4 py-2 text-9px font-bold tracking-widest border-b flex items-center gap-2"
-          style={{ backgroundColor: 'rgba(139,91,91,0.1)', borderColor: DANGER, color: DANGER }}
+          style={{ backgroundColor: 'var(--brutalist-grid)', borderColor: DANGER, color: DANGER }}
         >
           <AlertTriangle className="h-3 w-3 shrink-0" />
           {deleteError.toUpperCase()}
@@ -733,7 +733,7 @@ function ErrorLine({ message }: { message: string }) {
   return (
     <div
       className="px-3 py-2 text-xs font-bold tracking-widest border-2 flex items-start gap-2"
-      style={{ backgroundColor: 'rgba(139,91,91,0.1)', borderColor: DANGER, color: DANGER }}
+      style={{ backgroundColor: 'var(--brutalist-grid)', borderColor: DANGER, color: DANGER }}
     >
       <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
       <span>{message.toUpperCase()}</span>
@@ -754,7 +754,7 @@ function QuotaCard({
   pct: number;
   over: boolean;
 }) {
-  const barColor = over ? DANGER : pct > 80 ? '#b5893d' : OK;
+  const barColor = over ? DANGER : pct > 80 ? 'var(--brutalist-mono-fg)' : OK;
   return (
     <Card>
       <div className="p-5 border-b-2" style={grid}>

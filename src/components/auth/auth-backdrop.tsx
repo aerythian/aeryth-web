@@ -21,8 +21,7 @@ export function AuthBackdrop() {
     if (!ctx) return;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const accent =
-      getComputedStyle(document.documentElement).getPropertyValue('--brutalist-accent').trim() || '#9b7fc9';
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--brutalist-fg').trim() || '#080808';
 
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let w = 0;
