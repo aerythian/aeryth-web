@@ -163,6 +163,23 @@ export interface PromptSearchResult {
   results: PromptSearchHit[];
 }
 
+export type ProcessingMode = 'rgpd' | 'full';
+
+export interface ProcessingPolicy {
+  mode: ProcessingMode;
+  legalBasis: string | null;
+  dpiaRef: string | null;
+  cseInformed: boolean;
+  updatedAt: string | null;
+}
+
+export interface UpdateProcessingPolicyInput {
+  mode: ProcessingMode;
+  legalBasis?: string;
+  dpiaRef?: string;
+  cseInformed?: boolean;
+}
+
 /** Comma-join a team's member ids for the `userIds` query param (undefined when empty). */
 const teamParam = (userIds?: string[] | null) => (userIds && userIds.length ? userIds.join(',') : undefined);
 
@@ -201,6 +218,11 @@ export const analyticsService = {
   getPromptUsers: () => apiClient.get<PromptUserRow[]>(a.promptUsers),
 
   getPromptCategories: () => apiClient.get<SensitiveCategory[]>(a.promptCategories),
+
+  getProcessingPolicy: () => apiClient.get<ProcessingPolicy>(a.processingPolicy),
+
+  updateProcessingPolicy: (input: UpdateProcessingPolicyInput) =>
+    apiClient.post<ProcessingPolicy>(a.processingPolicy, input),
 
   searchPrompts: (query: string, k = 10, userId?: string | null) =>
     apiClient.post<PromptSearchResult>(endpoints.content.search, { query, k, ...(userId ? { userId } : {}) }),

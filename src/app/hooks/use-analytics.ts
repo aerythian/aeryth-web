@@ -1,5 +1,7 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { analyticsService } from '@/app/api/analytics';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { analyticsService, type ProcessingPolicy, type UpdateProcessingPolicyInput } from '@/app/api/analytics';
+
+const processingPolicyQueryKey = ['analytics', 'processing-policy'] as const;
 
 export function useAnalyticsSummary(userIds?: string[] | null) {
   const ids = userIds && userIds.length ? userIds : null;
@@ -135,6 +137,22 @@ export function usePromptCategories() {
     queryFn: () => analyticsService.getPromptCategories(),
     staleTime: 30 * 1000,
     refetchInterval: 60 * 1000,
+  });
+}
+
+export function useProcessingPolicy() {
+  return useQuery({
+    queryKey: processingPolicyQueryKey,
+    queryFn: () => analyticsService.getProcessingPolicy(),
+    staleTime: 30 * 1000,
+  });
+}
+
+export function useUpdateProcessingPolicy() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: UpdateProcessingPolicyInput) => analyticsService.updateProcessingPolicy(input),
+    onSuccess: (policy: ProcessingPolicy) => queryClient.setQueryData(processingPolicyQueryKey, policy),
   });
 }
 

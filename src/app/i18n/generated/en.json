@@ -11,6 +11,12 @@
       "value": "ADD MEMBER ▸"
     }
   ],
+  "+576M7yq": [
+    {
+      "type": 0,
+      "value": "Permitted"
+    }
+  ],
   "+GOzobnr": [
     {
       "type": 0,
@@ -66,12 +72,6 @@
     {
       "type": 0,
       "value": "NO MEMBERS IN THIS TEAM YET"
-    }
-  ],
-  "+vVZ/G11": [
-    {
-      "type": 0,
-      "value": "Connect"
     }
   ],
   "/DVi5zUk": [
@@ -144,12 +144,6 @@
       "value": "Data / Engineering / Finance…"
     }
   ],
-  "0u84DbLn": [
-    {
-      "type": 0,
-      "value": "Activity Logs Retention"
-    }
-  ],
   "0z7L8aIl": [
     {
       "type": 0,
@@ -205,6 +199,12 @@
     {
       "type": 0,
       "value": "CONNECT DEVICES ▸"
+    }
+  ],
+  "1rlBUxWT": [
+    {
+      "type": 0,
+      "value": "Unexpected error"
     }
   ],
   "1uCfKA2Q": [
@@ -277,12 +277,6 @@
       "value": "Latency"
     }
   ],
-  "2nQ+upOr": [
-    {
-      "type": 0,
-      "value": "Manage your organization settings and preferences"
-    }
-  ],
   "2y8vOD+J": [
     {
       "type": 0,
@@ -325,22 +319,10 @@
       "value": " ]"
     }
   ],
-  "3VI9mt1z": [
-    {
-      "type": 0,
-      "value": "Save Changes"
-    }
-  ],
   "3XvvJ6B9": [
     {
       "type": 0,
       "value": "Play alerts"
-    }
-  ],
-  "3a5wL8wo": [
-    {
-      "type": 0,
-      "value": "Active"
     }
   ],
   "3hkJs6UT": [
@@ -379,10 +361,10 @@
       "value": "Quality analysis"
     }
   ],
-  "4tJqOLtt": [
+  "4aVHawRW": [
     {
       "type": 0,
-      "value": "Notification Preferences"
+      "value": "All evidence is required before content analysis can be activated. Prompts may contain personal or sensitive data."
     }
   ],
   "52qGy6zb": [
@@ -430,6 +412,12 @@
       "value": " total"
     }
   ],
+  "5VwbfMH4": [
+    {
+      "type": 0,
+      "value": "Employee representatives have been informed"
+    }
+  ],
   "5WwopwNI": [
     {
       "type": 0,
@@ -470,12 +458,6 @@
     {
       "type": 0,
       "value": "(reassign)"
-    }
-  ],
-  "65fu5mCn": [
-    {
-      "type": 0,
-      "value": "Analytics Data Retention"
     }
   ],
   "67TT6F3V": [
@@ -520,16 +502,16 @@
       "value": "USER ID"
     }
   ],
-  "6cBDheQq": [
-    {
-      "type": 0,
-      "value": "Integrations"
-    }
-  ],
   "6o7Qcc+Z": [
     {
       "type": 0,
       "value": "Total Events"
+    }
+  ],
+  "6qDUzdSi": [
+    {
+      "type": 0,
+      "value": "Select processing level"
     }
   ],
   "753yX5ne": [
@@ -569,12 +551,6 @@
     {
       "type": 0,
       "value": "Member"
-    }
-  ],
-  "7TITnrKc": [
-    {
-      "type": 0,
-      "value": "Organization Details"
     }
   ],
   "7bEN//Wl": [
@@ -665,12 +641,6 @@
       "value": "Close AI chat"
     }
   ],
-  "9EVTQOAd": [
-    {
-      "type": 0,
-      "value": "90 days"
-    }
-  ],
   "9H7GJla8": [
     {
       "type": 1,
@@ -717,6 +687,12 @@
       "value": "GENERATING..."
     }
   ],
+  "AAAoqZKj": [
+    {
+      "type": 0,
+      "value": "Metadata only"
+    }
+  ],
   "ABTSrjCd": [
     {
       "type": 0,
@@ -745,12 +721,6 @@
     {
       "type": 0,
       "value": "REVOKED"
-    }
-  ],
-  "Ag7zZSvN": [
-    {
-      "type": 0,
-      "value": "180 days"
     }
   ],
   "Aizcb4ve": [
@@ -897,6 +867,18 @@
       "value": " ]"
     }
   ],
+  "CCcDYTfI": [
+    {
+      "type": 0,
+      "value": "Safe default"
+    }
+  ],
+  "CEMy0CW2": [
+    {
+      "type": 0,
+      "value": "Apply policy"
+    }
+  ],
   "CErdpbrY": [
     {
       "type": 0,
@@ -945,6 +927,12 @@
       "value": "Rule-based (AI rate-limited) · derived from aggregated metrics"
     }
   ],
+  "CwC+jaZn": [
+    {
+      "type": 0,
+      "value": "Usage, cost and model telemetry only. Prompt content is not captured or analyzed."
+    }
+  ],
   "D3idYvSL": [
     {
       "type": 0,
@@ -975,12 +963,6 @@
       "value": "Workspaces"
     }
   ],
-  "DlQSDXPy": [
-    {
-      "type": 0,
-      "value": "Update Preferences"
-    }
-  ],
   "DopbQEgn": [
     {
       "type": 0,
@@ -999,18 +981,6 @@
       "value": "COST"
     }
   ],
-  "EL00Mi89": [
-    {
-      "type": 0,
-      "value": "Add New Integration"
-    }
-  ],
-  "Egdt59w6": [
-    {
-      "type": 0,
-      "value": "Connect additional AI providers"
-    }
-  ],
   "Ei2o3EFj": [
     {
       "type": 0,
@@ -1023,28 +993,16 @@
       "value": "User"
     }
   ],
-  "EyFL/EA4": [
-    {
-      "type": 0,
-      "value": "High Risk Alerts"
-    }
-  ],
-  "F0by+Siy": [
-    {
-      "type": 0,
-      "value": "Data Retention Policies"
-    }
-  ],
-  "F34ixX9D": [
-    {
-      "type": 0,
-      "value": "Data Retention"
-    }
-  ],
   "F7zSUDtz": [
     {
       "type": 0,
       "value": "Risk categories"
+    }
+  ],
+  "F9N5v51Q": [
+    {
+      "type": 0,
+      "value": "Legal basis"
     }
   ],
   "FJRqPo7F": [
@@ -1063,28 +1021,16 @@
       "value": "The models you use, by spend"
     }
   ],
-  "FQPOSKgt": [
+  "FazwRldA": [
     {
       "type": 0,
-      "value": "Manage your organization information"
-    }
-  ],
-  "FdlEj0Fb": [
-    {
-      "type": 0,
-      "value": "Aggregated analytics data for reporting"
+      "value": "Try again"
     }
   ],
   "Fj+VtBf2": [
     {
       "type": 0,
       "value": "Cost/1k tokens"
-    }
-  ],
-  "Fm3M+yFI": [
-    {
-      "type": 0,
-      "value": "Finance"
     }
   ],
   "FmjPQ2rD": [
@@ -1105,6 +1051,12 @@
       "value": "NO DEVICES HAVE BEEN REGISTERED"
     }
   ],
+  "G4NxLE1V": [
+    {
+      "type": 0,
+      "value": "Content analysis"
+    }
+  ],
   "G7RSmI76": [
     {
       "type": 1,
@@ -1119,12 +1071,6 @@
     {
       "type": 0,
       "value": "Invitation link"
-    }
-  ],
-  "GDy3R6fN": [
-    {
-      "type": 0,
-      "value": "Get notified when high-risk prompts are detected"
     }
   ],
   "GH06woXf": [
@@ -1157,22 +1103,10 @@
       "value": "Name"
     }
   ],
-  "HCYBYT1G": [
-    {
-      "type": 0,
-      "value": "Team Members"
-    }
-  ],
   "HFCrYMLO": [
     {
       "type": 0,
       "value": "USER"
-    }
-  ],
-  "HGrkZmjl": [
-    {
-      "type": 0,
-      "value": "Receive weekly usage and risk summary"
     }
   ],
   "HIEzgNJT": [
@@ -1279,6 +1213,12 @@
       "value": "User limit reached — upgrade to add seats"
     }
   ],
+  "ITNut6ip": [
+    {
+      "type": 0,
+      "value": "e.g. Legitimate interests"
+    }
+  ],
   "IaonliCe": [
     {
       "type": 0,
@@ -1331,12 +1271,6 @@
       "value": "REMOVE"
     }
   ],
-  "IvjoDSPG": [
-    {
-      "type": 0,
-      "value": "Connected"
-    }
-  ],
   "J3ca41Hq": [
     {
       "type": 0,
@@ -1361,10 +1295,10 @@
       "value": "BRING YOUR OWN KEY"
     }
   ],
-  "JUXvWQau": [
+  "JWsQ80iB": [
     {
       "type": 0,
-      "value": "Configure how long data is stored in the system"
+      "value": "Saved policy"
     }
   ],
   "JXpMByTW": [
@@ -1433,12 +1367,6 @@
       "pluralType": "cardinal"
     }
   ],
-  "L9uMnRIu": [
-    {
-      "type": 0,
-      "value": "AI Provider Integrations"
-    }
-  ],
   "LNMwVXLu": [
     {
       "type": 0,
@@ -1497,12 +1425,6 @@
     {
       "type": 0,
       "value": "Requests"
-    }
-  ],
-  "MOr3iEIK": [
-    {
-      "type": 0,
-      "value": "New User Onboarding"
     }
   ],
   "MQovS+04": [
@@ -1601,12 +1523,6 @@
       "value": "Composite risk: shadow volume + data exposed + personal use"
     }
   ],
-  "O9mDkAC7": [
-    {
-      "type": 0,
-      "value": "Marketing"
-    }
-  ],
   "OALb1zRp": [
     {
       "type": 0,
@@ -1647,12 +1563,6 @@
     {
       "type": 0,
       "value": "Ask in natural language — the agent runs SQL and falls back to semantic search"
-    }
-  ],
-  "OQDUOBmb": [
-    {
-      "type": 0,
-      "value": "Contact Email"
     }
   ],
   "ORGv1Q6r": [
@@ -1769,12 +1679,6 @@
     {
       "type": 0,
       "value": "NO SHADOW TOOLS"
-    }
-  ],
-  "Qqz5r6mO": [
-    {
-      "type": 0,
-      "value": "Policy violations and compliance issues"
     }
   ],
   "R9CnnEI/": [
@@ -1985,16 +1889,6 @@
       "value": "Custom"
     }
   ],
-  "StUSczTL": [
-    {
-      "type": 1,
-      "value": "count"
-    },
-    {
-      "type": 0,
-      "value": " members"
-    }
-  ],
   "SvYJZtmu": [
     {
       "type": 0,
@@ -2159,12 +2053,6 @@
       "value": "LOW"
     }
   ],
-  "V52jNnY+": [
-    {
-      "type": 0,
-      "value": "Enabled"
-    }
-  ],
   "V8ILb9cv": [
     {
       "type": 0,
@@ -2291,12 +2179,6 @@
       "value": "An error occurred during login"
     }
   ],
-  "XROddcrT": [
-    {
-      "type": 0,
-      "value": "Choose which notifications you want to receive"
-    }
-  ],
   "XS2F25vS": [
     {
       "type": 0,
@@ -2313,6 +2195,12 @@
     {
       "type": 0,
       "value": "— no team —"
+    }
+  ],
+  "XdQwtsPF": [
+    {
+      "type": 0,
+      "value": "Processing policy was not updated"
     }
   ],
   "XixrVy9f": [
@@ -2577,6 +2465,12 @@
       "value": "Source"
     }
   ],
+  "aJ+QgXtM": [
+    {
+      "type": 0,
+      "value": "Organization-level controls for data collection and compliance."
+    }
+  ],
   "aMARGUCn": [
     {
       "type": 0,
@@ -2587,12 +2481,6 @@
     {
       "type": 0,
       "value": "AI-generated from aggregated usage, risk, and classification metrics"
-    }
-  ],
-  "aVjI0cug": [
-    {
-      "type": 0,
-      "value": "Notifications when new users join"
     }
   ],
   "acBg//qG": [
@@ -2625,6 +2513,12 @@
       "value": "MY METRICS"
     }
   ],
+  "azE9i3Gw": [
+    {
+      "type": 0,
+      "value": "Organization scope"
+    }
+  ],
   "b0mc1yWP": [
     {
       "type": 0,
@@ -2649,12 +2543,6 @@
       "value": "Unnamed user"
     }
   ],
-  "bSkNhB6y": [
-    {
-      "type": 0,
-      "value": "Prompts will be automatically deleted after this period"
-    }
-  ],
   "bYhdc3p0": [
     {
       "type": 0,
@@ -2667,16 +2555,16 @@
       "value": "Models"
     }
   ],
+  "byP6IC/F": [
+    {
+      "type": 0,
+      "value": "Selected"
+    }
+  ],
   "c/5PuuQc": [
     {
       "type": 0,
       "value": "Data exposed (prompt tokens) by shadow host"
-    }
-  ],
-  "c8nvms5K": [
-    {
-      "type": 0,
-      "value": "Sales"
     }
   ],
   "cJl1uQrN": [
@@ -2707,12 +2595,6 @@
     {
       "type": 0,
       "value": "Unsanctioned AI you've sent data to"
-    }
-  ],
-  "cykLbiFV": [
-    {
-      "type": 0,
-      "value": "Save Policies"
     }
   ],
   "d+qSRkcN": [
@@ -2749,6 +2631,12 @@
     {
       "type": 0,
       "value": "CO2 Impact"
+    }
+  ],
+  "dyyjkYo1": [
+    {
+      "type": 0,
+      "value": "Restricted"
     }
   ],
   "dzVbwmWr": [
@@ -2799,6 +2687,12 @@
       "value": "Unlimited"
     }
   ],
+  "f+ltMhxd": [
+    {
+      "type": 0,
+      "value": "Not yet recorded"
+    }
+  ],
   "f3PaYeg0": [
     {
       "type": 0,
@@ -2829,12 +2723,6 @@
       "value": "Calls"
     }
   ],
-  "fTWodj8m": [
-    {
-      "type": 0,
-      "value": "Organization Name"
-    }
-  ],
   "fkmMUIhG": [
     {
       "type": 0,
@@ -2855,12 +2743,6 @@
     {
       "type": 1,
       "value": "error"
-    }
-  ],
-  "fyZGRgxP": [
-    {
-      "type": 0,
-      "value": "Compliance Alerts"
     }
   ],
   "gDIBpp9t": [
@@ -2955,10 +2837,10 @@
       "value": "Click a column to sort"
     }
   ],
-  "hjqhy3gw": [
+  "hZrAdnV7": [
     {
       "type": 0,
-      "value": "365 days"
+      "value": "Switching to metadata only stops new content capture and analysis. It does not delete prompts already stored."
     }
   ],
   "hvH0rZBh": [
@@ -3129,6 +3011,18 @@
       "value": "EDIT"
     }
   ],
+  "kQAf2d9u": [
+    {
+      "type": 0,
+      "value": "Select"
+    }
+  ],
+  "kbcfRexH": [
+    {
+      "type": 0,
+      "value": "Processing policy updated"
+    }
+  ],
   "ki/5wngi": [
     {
       "type": 0,
@@ -3273,16 +3167,16 @@
       "value": "Dismiss alerts"
     }
   ],
+  "mZYKRjwX": [
+    {
+      "type": 0,
+      "value": "Last policy change"
+    }
+  ],
   "mvTXDhZC": [
     {
       "type": 0,
       "value": "ADD KEY ▸"
-    }
-  ],
-  "mxaqp75r": [
-    {
-      "type": 0,
-      "value": "Weekly Reports"
     }
   ],
   "n5g8ps6z": [
@@ -3339,6 +3233,12 @@
       "value": "Have an account?"
     }
   ],
+  "nso3MjkM": [
+    {
+      "type": 0,
+      "value": "Scope"
+    }
+  ],
   "nw2JPkkA": [
     {
       "type": 0,
@@ -3363,12 +3263,6 @@
       "value": "AUTO"
     }
   ],
-  "oAFgOqCG": [
-    {
-      "type": 0,
-      "value": "Domain"
-    }
-  ],
   "oFhfttHB": [
     {
       "type": 0,
@@ -3391,6 +3285,12 @@
     {
       "type": 0,
       "value": "Your billing account — manage members & teams. Plan & quota are shared across all teams."
+    }
+  ],
+  "ohPZaVC3": [
+    {
+      "type": 0,
+      "value": "DPIA reference"
     }
   ],
   "okFRL1l/": [
@@ -3471,30 +3371,6 @@
       "value": "First name"
     }
   ],
-  "pT+ilBnX": [
-    {
-      "type": 1,
-      "value": "users"
-    },
-    {
-      "type": 0,
-      "value": " active users across "
-    },
-    {
-      "type": 1,
-      "value": "teams"
-    },
-    {
-      "type": 0,
-      "value": " teams"
-    }
-  ],
-  "pVI3V5eE": [
-    {
-      "type": 0,
-      "value": "HR"
-    }
-  ],
   "pX6dc6kY": [
     {
       "type": 0,
@@ -3525,6 +3401,12 @@
       "value": "Previous alert"
     }
   ],
+  "qUJTsTFu": [
+    {
+      "type": 0,
+      "value": "Blocked"
+    }
+  ],
   "qUrlgzcV": [
     {
       "type": 0,
@@ -3535,12 +3417,6 @@
     {
       "type": 0,
       "value": "EFFICIENCY"
-    }
-  ],
-  "quUJ+ClU": [
-    {
-      "type": 0,
-      "value": "Prompts Retention Period"
     }
   ],
   "qvc9uMBB": [
@@ -3559,6 +3435,12 @@
     {
       "type": 0,
       "value": "This invitation link is incomplete"
+    }
+  ],
+  "rEM71hWd": [
+    {
+      "type": 0,
+      "value": "Classifies prompts and enables semantic analysis with encrypted raw storage."
     }
   ],
   "rHDLr/id": [
@@ -3631,6 +3513,12 @@
     {
       "type": 0,
       "value": " of exposure"
+    }
+  ],
+  "sMqfc3wx": [
+    {
+      "type": 0,
+      "value": "The processing policy could not be loaded"
     }
   ],
   "sO/bObmC": [
@@ -3933,12 +3821,6 @@
       "value": "⚠ The data agent could not be reached."
     }
   ],
-  "tthToSLF": [
-    {
-      "type": 0,
-      "value": "Disabled"
-    }
-  ],
   "txUL0FML": [
     {
       "type": 0,
@@ -4017,22 +3899,16 @@
       "value": "Ask anything about your AI usage…"
     }
   ],
-  "vTFIZkFb": [
-    {
-      "type": 0,
-      "value": "Activity logs will be retained for compliance purposes"
-    }
-  ],
   "vaO9MNS3": [
     {
       "type": 0,
       "value": "NO KEY FINGERPRINTS HAVE BEEN REGISTERED"
     }
   ],
-  "vkdUx6qW": [
+  "vxlRYV44": [
     {
       "type": 0,
-      "value": "Connect and manage your AI service providers"
+      "value": "Data processing policy"
     }
   ],
   "vzdvbMr3": [
@@ -4053,6 +3929,12 @@
       "value": "Alerts + CSV export"
     }
   ],
+  "ws8cJ6hK": [
+    {
+      "type": 0,
+      "value": "Organization content policy"
+    }
+  ],
   "wsUmh9XW": [
     {
       "type": 0,
@@ -4063,12 +3945,6 @@
     {
       "type": 0,
       "value": "Pause alerts"
-    }
-  ],
-  "x/ZVlUTP": [
-    {
-      "type": 0,
-      "value": "Product"
     }
   ],
   "x36YcxpO": [
@@ -4089,6 +3965,12 @@
       "value": "Insights"
     }
   ],
+  "xMon+sVV": [
+    {
+      "type": 0,
+      "value": "e.g. DPIA-2026-001"
+    }
+  ],
   "xNpP2ZEu": [
     {
       "type": 0,
@@ -4099,6 +3981,12 @@
     {
       "type": 0,
       "value": "Monthly limit USD (optional)"
+    }
+  ],
+  "xVoPV8wy": [
+    {
+      "type": 0,
+      "value": "Confirm that the applicable employee representative body has been informed."
     }
   ],
   "xYDCevse": [
@@ -4316,6 +4204,12 @@
       "value": "Attribute to member (optional)"
     }
   ],
+  "yePhAFER": [
+    {
+      "type": 0,
+      "value": "Compliance gate"
+    }
+  ],
   "ykGJzBzw": [
     {
       "type": 1,
@@ -4400,16 +4294,16 @@
       "pluralType": "cardinal"
     }
   ],
+  "zUYyMJoN": [
+    {
+      "type": 0,
+      "value": "Loading processing policy…"
+    }
+  ],
   "zizCsai+": [
     {
       "type": 0,
       "value": "Share of requests"
-    }
-  ],
-  "zmjMfMgJ": [
-    {
-      "type": 0,
-      "value": "Design"
     }
   ],
   "zpJ4h/Xl": [

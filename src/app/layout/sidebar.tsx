@@ -16,6 +16,7 @@ import {
   Zap,
   UserCircle,
   MonitorCog,
+  Settings as SettingsIcon,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -67,6 +68,7 @@ export function Sidebar() {
   const orgNavigation = [
     { name: intl.formatMessage({ defaultMessage: 'Profile' }), href: '/profile', icon: UserCircle },
     { name: intl.formatMessage({ defaultMessage: 'Organization' }), href: '/organization', icon: Building2 },
+    { name: intl.formatMessage({ defaultMessage: 'Settings' }), href: '/settings', icon: SettingsIcon },
     { name: intl.formatMessage({ defaultMessage: 'Pricing' }), href: '/pricing', icon: Zap },
   ];
 
