@@ -1175,6 +1175,12 @@
       "value": "Invitation link"
     }
   ],
+  "GBz40JuY": [
+    {
+      "type": 0,
+      "value": "This shared catalog applies to every organization. Approval changes classification and risk reporting for new traffic; it does not block network access."
+    }
+  ],
   "GH06woXf": [
     {
       "type": 0,
@@ -1191,6 +1197,12 @@
     {
       "type": 0,
       "value": "Provider policy was not updated"
+    }
+  ],
+  "GbwBFwkm": [
+    {
+      "type": 0,
+      "value": "Controls for data collection, compliance and AI governance."
     }
   ],
   "GxNDW/au": [
@@ -1467,12 +1479,6 @@
     {
       "type": 1,
       "value": "email"
-    }
-  ],
-  "Jyb+rjDb": [
-    {
-      "type": 0,
-      "value": "Organization-level controls for data collection, compliance and AI governance."
     }
   ],
   "K56Dims7": [
@@ -1765,6 +1771,12 @@
     {
       "type": 0,
       "value": "Unable to accept invitation"
+    }
+  ],
+  "PiPw1Nxw": [
+    {
+      "type": 0,
+      "value": "AI governance catalog"
     }
   ],
   "PnEnpBeI": [
@@ -2651,12 +2663,6 @@
       "value": "CREATE TEAM ▸"
     }
   ],
-  "aD8tpPnL": [
-    {
-      "type": 0,
-      "value": "Org policy"
-    }
-  ],
   "aDlFxtOT": [
     {
       "type": 0,
@@ -2899,6 +2905,12 @@
     {
       "type": 0,
       "value": "CO2 Impact"
+    }
+  ],
+  "dyjizkDu": [
+    {
+      "type": 0,
+      "value": "Shared platform scope"
     }
   ],
   "dyyjkYo1": [
@@ -3215,12 +3227,6 @@
       "value": "Delete member from org"
     }
   ],
-  "k0rW00zJ": [
-    {
-      "type": 0,
-      "value": "AI governance policy"
-    }
-  ],
   "k3XupLbK": [
     {
       "type": 0,
@@ -3339,12 +3345,6 @@
     {
       "type": 0,
       "value": "REGENERATE"
-    }
-  ],
-  "lKv8exH0": [
-    {
-      "type": 0,
-      "value": "Default"
     }
   ],
   "lRidqUI+": [
@@ -4325,12 +4325,6 @@
     {
       "type": 0,
       "value": "64 hexadecimal characters"
-    }
-  ],
-  "w6OUy2j8": [
-    {
-      "type": 0,
-      "value": "Approval changes classification and risk reporting for new traffic. It does not block network access."
     }
   ],
   "wQ2ppWtv": [

@@ -463,6 +463,9 @@
   "G8P44K04": {
     "defaultMessage": "Lien d'invitation"
   },
+  "GBz40JuY": {
+    "defaultMessage": "Ce catalogue partagé s’applique à toutes les organisations. L’approbation modifie la classification et les rapports de risque pour le nouveau trafic ; elle ne bloque pas l’accès réseau."
+  },
   "GH06woXf": {
     "defaultMessage": "Pas de compte ?"
   },
@@ -471,6 +474,9 @@
   },
   "GONTd45A": {
     "defaultMessage": "La politique du fournisseur n’a pas été mise à jour"
+  },
+  "GbwBFwkm": {
+    "defaultMessage": "Contrôles pour la collecte des données, la conformité et la gouvernance de l’IA."
   },
   "GxNDW/au": {
     "defaultMessage": "DISSOCIER"
@@ -573,9 +579,6 @@
   },
   "JYWmqRpw": {
     "defaultMessage": "INVITATION PRÊTE POUR {email}"
-  },
-  "Jyb+rjDb": {
-    "defaultMessage": "Contrôles au niveau de l’organisation pour la collecte des données, la conformité et la gouvernance de l’IA."
   },
   "K56Dims7": {
     "defaultMessage": "Organisation"
@@ -705,6 +708,9 @@
   },
   "PeK7H091": {
     "defaultMessage": "Impossible d'accepter l'invitation"
+  },
+  "PiPw1Nxw": {
+    "defaultMessage": "Catalogue de gouvernance de l’IA"
   },
   "PnEnpBeI": {
     "defaultMessage": "Utilisation de l’IA et exposition aux outils fantômes par utilisateur"
@@ -1022,9 +1028,6 @@
   "a385rqJ2": {
     "defaultMessage": "CRÉER UNE ÉQUIPE"
   },
-  "aD8tpPnL": {
-    "defaultMessage": "Politique de l’organisation"
-  },
   "aDlFxtOT": {
     "defaultMessage": "▸ IGNORER — ACCÉDER AU TABLEAU DE BORD"
   },
@@ -1120,6 +1123,9 @@
   },
   "dkCNhwTN": {
     "defaultMessage": "Impact du CO2"
+  },
+  "dyjizkDu": {
+    "defaultMessage": "Périmètre partagé de la plateforme"
   },
   "dyyjkYo1": {
     "defaultMessage": "Restreint"
@@ -1257,9 +1263,6 @@
   "jyDZD21Q": {
     "defaultMessage": "Supprimer le membre de l’organisation"
   },
-  "k0rW00zJ": {
-    "defaultMessage": "Politique de gouvernance de l’IA"
-  },
   "k3XupLbK": {
     "defaultMessage": "SE CONNECTER ▸"
   },
@@ -1298,9 +1301,6 @@
   },
   "lBIXRET+": {
     "defaultMessage": "RÉGÉNÉRER"
-  },
-  "lKv8exH0": {
-    "defaultMessage": "Par défaut"
   },
   "lRidqUI+": {
     "defaultMessage": "Utilisation, coût et efficacité des modèles d’IA dans votre organisation"
@@ -1641,9 +1641,6 @@
   },
   "w0wcZpfv": {
     "defaultMessage": "64 caractères hexadécimaux"
-  },
-  "w6OUy2j8": {
-    "defaultMessage": "L’approbation modifie la classification et les rapports de risque pour le nouveau trafic. Elle ne bloque pas l’accès réseau."
   },
   "wQ2ppWtv": {
     "defaultMessage": "Alertes + exportation CSV"

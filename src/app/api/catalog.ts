@@ -8,7 +8,6 @@ export interface CatalogProvider {
   kind: 'api' | 'shadow';
   hosts: string[];
   approved: boolean;
-  inherited: boolean;
 }
 
 export interface CatalogModel {
@@ -16,7 +15,6 @@ export interface CatalogModel {
   name: string;
   providerId: string | null;
   approved: boolean;
-  inherited: boolean;
 }
 
 export const catalogService = {
