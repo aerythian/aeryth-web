@@ -300,9 +300,6 @@
   "9fm5rXit": {
     "defaultMessage": "NEW TEAM"
   },
-  "9oGyPy8w": {
-    "defaultMessage": "Daily traffic classified at ingestion as blocked by policy or off-channel — last 30 days"
-  },
   "A43xmVjl": {
     "defaultMessage": "Current organization policy alongside historical usage status"
   },
@@ -414,6 +411,9 @@
   "DopbQEgn": {
     "defaultMessage": "NO DETAILED STEPS AVAILABLE"
   },
+  "DwsQ6Y2/": {
+    "defaultMessage": "{count, plural, one {# not-approved event} other {# not-approved events}}"
+  },
   "EFq1DAde": {
     "defaultMessage": "COST"
   },
@@ -447,9 +447,6 @@
   },
   "FmjPQ2rD": {
     "defaultMessage": "MY MODELS"
-  },
-  "FseoJBL4": {
-    "defaultMessage": "{count, plural, one {# blocked event} other {# blocked events}}"
   },
   "Fwy9namO": {
     "defaultMessage": "SAVING…"
@@ -520,8 +517,8 @@
   "ICVAbHrA": {
     "defaultMessage": "SEMANTIC SEARCH"
   },
-  "IDncrIzK": {
-    "defaultMessage": "{count, plural, one {# policy-blocked request} other {# policy-blocked requests}}"
+  "IDkAK6SL": {
+    "defaultMessage": "{count} while model not approved"
   },
   "IIwcRtyi": {
     "defaultMessage": "Create machine member associations. Route & attribute traffic."
@@ -562,6 +559,9 @@
   "JC5OjXTt": {
     "defaultMessage": "BRING YOUR OWN KEY"
   },
+  "JHLPbuTa": {
+    "defaultMessage": "Not approved (model/provider)"
+  },
   "JWsQ80iB": {
     "defaultMessage": "Saved policy"
   },
@@ -579,9 +579,6 @@
   },
   "K56Dims7": {
     "defaultMessage": "Organization"
-  },
-  "K6mYFyjH": {
-    "defaultMessage": "BLOCKED NOW"
   },
   "KCu1rk//": {
     "defaultMessage": "Risk Center"
@@ -709,9 +706,6 @@
   "PeK7H091": {
     "defaultMessage": "Unable to accept invitation"
   },
-  "Pf/oF0EV": {
-    "defaultMessage": "Blocked by policy"
-  },
   "PnEnpBeI": {
     "defaultMessage": "AI usage and shadow-tool exposure by user"
   },
@@ -745,6 +739,9 @@
   },
   "R7PtWsDq": {
     "defaultMessage": "APPROVED NOW"
+  },
+  "R7tuLyZS": {
+    "defaultMessage": "MODEL NOT APPROVED"
   },
   "R9CnnEI/": {
     "defaultMessage": "Total events"
@@ -1449,9 +1446,6 @@
   "qWuX9NdK": {
     "defaultMessage": "EFFICIENCY"
   },
-  "qboGfvGB": {
-    "defaultMessage": "{count} policy-blocked"
-  },
   "qcTvo9MS": {
     "defaultMessage": "AI policy violations, off-channel exposure and data-governance risk"
   },
@@ -1591,6 +1585,9 @@
   "u4jNiOKs": {
     "defaultMessage": "Shadow"
   },
+  "u8WyQvtQ": {
+    "defaultMessage": "{count, plural, one {# request not approved by the organization} other {# requests not approved by the organization}}"
+  },
   "uCk8r+nd": {
     "defaultMessage": "Already have an account?"
   },
@@ -1638,6 +1635,9 @@
   },
   "vzdvbMr3": {
     "defaultMessage": "Telemetry payload"
+  },
+  "w0exSavx": {
+    "defaultMessage": "Daily traffic classified at ingestion as not approved by the organization or off-channel — last 30 days"
   },
   "w0wcZpfv": {
     "defaultMessage": "64 hexadecimal characters"

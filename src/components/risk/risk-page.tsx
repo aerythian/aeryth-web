@@ -242,7 +242,7 @@ export function RiskPage() {
             <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
               {intl.formatMessage({
                 defaultMessage:
-                  'Daily traffic classified at ingestion as blocked by policy or off-channel — last 30 days',
+                  'Daily traffic classified at ingestion as not approved by the organization or off-channel — last 30 days',
               })}
             </p>
           </div>
@@ -306,7 +306,10 @@ export function RiskPage() {
                           </div>
                           <div className="font-mono mt-1" style={{ color: AMBER }}>
                             {intl.formatMessage(
-                              { defaultMessage: '{count, plural, one {# blocked event} other {# blocked events}}' },
+                              {
+                                defaultMessage:
+                                  '{count, plural, one {# not-approved event} other {# not-approved events}}',
+                              },
                               { count: payload[0].payload.unapproved },
                             )}
                           </div>
@@ -343,7 +346,7 @@ export function RiskPage() {
               </ResponsiveContainer>
             )}
             <div className="flex flex-wrap gap-4 mt-3">
-              <Legend color={AMBER} label={intl.formatMessage({ defaultMessage: 'Blocked by policy' })} />
+              <Legend color={AMBER} label={intl.formatMessage({ defaultMessage: 'Not approved (model/provider)' })} />
               <Legend color={RED} label={intl.formatMessage({ defaultMessage: 'Off-channel' })} />
             </div>
           </div>
@@ -488,7 +491,7 @@ export function RiskPage() {
                               {intl.formatMessage(
                                 {
                                   defaultMessage:
-                                    '{count, plural, one {# policy-blocked request} other {# policy-blocked requests}}',
+                                    '{count, plural, one {# request not approved by the organization} other {# requests not approved by the organization}}',
                                 },
                                 { count: payload[0].payload.unapproved },
                               )}
@@ -522,7 +525,10 @@ export function RiskPage() {
                 </ResponsiveContainer>
                 <div className="flex flex-wrap gap-4 mt-3">
                   <Legend color={GREEN} label={intl.formatMessage({ defaultMessage: 'Approved' })} />
-                  <Legend color={AMBER} label={intl.formatMessage({ defaultMessage: 'Blocked by policy' })} />
+                  <Legend
+                    color={AMBER}
+                    label={intl.formatMessage({ defaultMessage: 'Not approved (model/provider)' })}
+                  />
                   <Legend color={RED} label={intl.formatMessage({ defaultMessage: 'Off-channel' })} />
                   <Legend color={UNKNOWN} label={intl.formatMessage({ defaultMessage: 'Unknown' })} />
                 </div>
@@ -730,7 +736,7 @@ function ModelPolicyRow({ model }: { model: RiskModelRow & { currentlyApproved: 
     model.currentlyApproved === true
       ? intl.formatMessage({ defaultMessage: 'APPROVED NOW' })
       : model.currentlyApproved === false
-        ? intl.formatMessage({ defaultMessage: 'BLOCKED NOW' })
+        ? intl.formatMessage({ defaultMessage: 'MODEL NOT APPROVED' })
         : intl.formatMessage({ defaultMessage: 'POLICY UNKNOWN' });
   const policyColor = model.currentlyApproved === true ? GREEN : model.currentlyApproved === false ? AMBER : UNKNOWN;
 
@@ -769,7 +775,7 @@ function ModelPolicyRow({ model }: { model: RiskModelRow & { currentlyApproved: 
           {intl.formatMessage({ defaultMessage: '{count} approved' }, { count: model.approved })}
         </span>
         <span style={{ color: AMBER }}>
-          {intl.formatMessage({ defaultMessage: '{count} policy-blocked' }, { count: model.unapproved })}
+          {intl.formatMessage({ defaultMessage: '{count} while model not approved' }, { count: model.unapproved })}
         </span>
         <span style={{ color: RED }}>
           {intl.formatMessage({ defaultMessage: '{count} off-channel' }, { count: model.shadow })}

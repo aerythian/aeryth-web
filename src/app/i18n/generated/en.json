@@ -729,12 +729,6 @@
       "value": "NEW TEAM"
     }
   ],
-  "9oGyPy8w": [
-    {
-      "type": 0,
-      "value": "Daily traffic classified at ingestion as blocked by policy or off-channel — last 30 days"
-    }
-  ],
   "A43xmVjl": [
     {
       "type": 0,
@@ -1041,6 +1035,38 @@
       "value": "NO DETAILED STEPS AVAILABLE"
     }
   ],
+  "DwsQ6Y2/": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " not-approved event"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " not-approved events"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
   "EFq1DAde": [
     {
       "type": 0,
@@ -1113,38 +1139,6 @@
     {
       "type": 0,
       "value": "MY MODELS"
-    }
-  ],
-  "FseoJBL4": [
-    {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " blocked event"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " blocked events"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
     }
   ],
   "Fwy9namO": [
@@ -1319,36 +1313,14 @@
       "value": "SEMANTIC SEARCH"
     }
   ],
-  "IDncrIzK": [
+  "IDkAK6SL": [
     {
-      "type": 6,
-      "value": "count",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " policy-blocked request"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " policy-blocked requests"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " while model not approved"
     }
   ],
   "IIwcRtyi": [
@@ -1463,6 +1435,12 @@
       "value": "BRING YOUR OWN KEY"
     }
   ],
+  "JHLPbuTa": [
+    {
+      "type": 0,
+      "value": "Not approved (model/provider)"
+    }
+  ],
   "JWsQ80iB": [
     {
       "type": 0,
@@ -1501,12 +1479,6 @@
     {
       "type": 0,
       "value": "Organization"
-    }
-  ],
-  "K6mYFyjH": [
-    {
-      "type": 0,
-      "value": "BLOCKED NOW"
     }
   ],
   "KCu1rk//": [
@@ -1795,12 +1767,6 @@
       "value": "Unable to accept invitation"
     }
   ],
-  "Pf/oF0EV": [
-    {
-      "type": 0,
-      "value": "Blocked by policy"
-    }
-  ],
   "PnEnpBeI": [
     {
       "type": 0,
@@ -1869,6 +1835,12 @@
     {
       "type": 0,
       "value": "APPROVED NOW"
+    }
+  ],
+  "R7tuLyZS": [
+    {
+      "type": 0,
+      "value": "MODEL NOT APPROVED"
     }
   ],
   "R9CnnEI/": [
@@ -3719,16 +3691,6 @@
       "value": "EFFICIENCY"
     }
   ],
-  "qboGfvGB": [
-    {
-      "type": 1,
-      "value": "count"
-    },
-    {
-      "type": 0,
-      "value": " policy-blocked"
-    }
-  ],
   "qcTvo9MS": [
     {
       "type": 0,
@@ -4225,6 +4187,38 @@
       "value": "Shadow"
     }
   ],
+  "u8WyQvtQ": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " request not approved by the organization"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requests not approved by the organization"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
   "uCk8r+nd": [
     {
       "type": 0,
@@ -4319,6 +4313,12 @@
     {
       "type": 0,
       "value": "Telemetry payload"
+    }
+  ],
+  "w0exSavx": [
+    {
+      "type": 0,
+      "value": "Daily traffic classified at ingestion as not approved by the organization or off-channel — last 30 days"
     }
   ],
   "w0wcZpfv": [
