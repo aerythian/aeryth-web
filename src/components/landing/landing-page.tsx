@@ -28,7 +28,12 @@ function MonitorVisual() {
         <div><small>{intl.formatMessage({ defaultMessage: 'ACTIVE MODELS' })}</small><strong>14</strong><em>{intl.formatMessage({ defaultMessage: 'GOVERNED' })}</em></div>
       </div>
       <div className="ledger-monitor__table" aria-hidden="true">
-        <div className="ledger-monitor__head"><span>TIME</span><span>PROVIDER</span><span>MODEL</span><span>CHECK</span></div>
+        <div className="ledger-monitor__head">
+          <span>{intl.formatMessage({ defaultMessage: 'TIME' })}</span>
+          <span>{intl.formatMessage({ defaultMessage: 'PROVIDER' })}</span>
+          <span>{intl.formatMessage({ defaultMessage: 'MODEL' })}</span>
+          <span>{intl.formatMessage({ defaultMessage: 'CHECK' })}</span>
+        </div>
         {telemetry.map(([time, provider, model, check]) => (
           <div className="ledger-monitor__row" key={`${time}-${model}`}>
             <span>{time}</span><span>{provider}</span><span>{model}</span><span><Check size={13} /> {check}</span>
@@ -59,7 +64,7 @@ export function LandingPage() {
   return (
     <main className="landing-ledger">
       <header className="landing-header">
-        <Link className="landing-brand" to="/" aria-label="Aeryth home"><AeryLogo size={34} /><span>AERYTH</span></Link>
+        <Link className="landing-brand" to="/" aria-label={intl.formatMessage({ defaultMessage: 'Aeryth home' })}><AeryLogo size={34} /><span>AERYTH</span></Link>
         <nav aria-label={intl.formatMessage({ defaultMessage: 'Main navigation' })}>
           <a href="#system">{intl.formatMessage({ defaultMessage: 'SYSTEM' })}</a>
           <a href="#workflow">{intl.formatMessage({ defaultMessage: 'WORKFLOW' })}</a>

@@ -98,6 +98,12 @@
       "value": "NO MEMBERS IN THIS TEAM YET"
     }
   ],
+  "/83wxNLl": [
+    {
+      "type": 0,
+      "value": "EXPLORE THE SYSTEM"
+    }
+  ],
   "/DVi5zUk": [
     {
       "type": 0,
@@ -203,6 +209,12 @@
       "value": "CONNECT DEVICES ▸"
     }
   ],
+  "1jfw/Okg": [
+    {
+      "type": 0,
+      "value": "BUILD YOUR LEDGER"
+    }
+  ],
   "1rlBUxWT": [
     {
       "type": 0,
@@ -297,6 +309,12 @@
       "value": "Off-channel events"
     }
   ],
+  "33fuV0cJ": [
+    {
+      "type": 0,
+      "value": "Aeryth live monitoring interface preview"
+    }
+  ],
   "371DelXU": [
     {
       "type": 1,
@@ -367,6 +385,12 @@
     {
       "type": 0,
       "value": "NO MODEL DATA"
+    }
+  ],
+  "4GXHlVjN": [
+    {
+      "type": 0,
+      "value": "Retain a useful, reviewable record for the people responsible."
     }
   ],
   "4YVZjaI4": [
@@ -454,6 +478,12 @@
     {
       "type": 0,
       "value": "CRITICAL"
+    }
+  ],
+  "5gR8sV3P": [
+    {
+      "type": 0,
+      "value": "VISIBLE"
     }
   ],
   "5hHDBv+a": [
@@ -609,6 +639,12 @@
       "value": "Destinations"
     }
   ],
+  "7iwfLgfd": [
+    {
+      "type": 0,
+      "value": "LIVE LEDGER"
+    }
+  ],
   "7w840T08": [
     {
       "type": 0,
@@ -727,6 +763,12 @@
     {
       "type": 0,
       "value": "NEW TEAM"
+    }
+  ],
+  "9yIpEMgQ": [
+    {
+      "type": 0,
+      "value": "Collect usage and context across your AI estate."
     }
   ],
   "A43xmVjl": [
@@ -945,6 +987,12 @@
       "value": "Apply policy"
     }
   ],
+  "CFS8/C4q": [
+    {
+      "type": 0,
+      "value": "Main navigation"
+    }
+  ],
   "CHZYTHUO": [
     {
       "type": 0,
@@ -1067,6 +1115,12 @@
       "pluralType": "cardinal"
     }
   ],
+  "E4hnlz9v": [
+    {
+      "type": 0,
+      "value": "DECIDE"
+    }
+  ],
   "EFq1DAde": [
     {
       "type": 0,
@@ -1105,6 +1159,12 @@
     {
       "type": 0,
       "value": "Legal basis"
+    }
+  ],
+  "FEKU2G8/": [
+    {
+      "type": 0,
+      "value": "SEE EVERY CALL"
     }
   ],
   "FJRqPo7F": [
@@ -1173,6 +1233,12 @@
     {
       "type": 0,
       "value": "Invitation link"
+    }
+  ],
+  "GASpqgah": [
+    {
+      "type": 0,
+      "value": "CHECK"
     }
   ],
   "GBz40JuY": [
@@ -1423,6 +1489,12 @@
       "value": "REMOVE"
     }
   ],
+  "Iv7OT0Od": [
+    {
+      "type": 0,
+      "value": "DEFENSIBLE"
+    }
+  ],
   "J3ca41Hq": [
     {
       "type": 0,
@@ -1481,6 +1553,12 @@
       "value": "email"
     }
   ],
+  "Ju9/KJnZ": [
+    {
+      "type": 0,
+      "value": "Turn ongoing AI activity into defensible evidence for security, finance and privacy teams."
+    }
+  ],
   "K56Dims7": [
     {
       "type": 0,
@@ -1529,6 +1607,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "KvCJ63Gf": [
+    {
+      "type": 0,
+      "value": "SET THE RULES"
     }
   ],
   "LNMwVXLu": [
@@ -1621,6 +1705,12 @@
       "value": "Shadow Users"
     }
   ],
+  "Mm0BtBQo": [
+    {
+      "type": 0,
+      "value": "Bring provider, model, team, cost and purpose into one readable system of record."
+    }
+  ],
   "N+0EUazO": [
     {
       "type": 0,
@@ -1631,6 +1721,12 @@
     {
       "type": 0,
       "value": "e.g. customer payment details, vacation plans, source code…"
+    }
+  ],
+  "N6h5Wts0": [
+    {
+      "type": 0,
+      "value": "One factual record for every AI decision."
     }
   ],
   "N9vKTOaB": [
@@ -1741,6 +1837,12 @@
       "value": "PERSONAL-USE LEADERBOARD"
     }
   ],
+  "PCWAu4JH": [
+    {
+      "type": 0,
+      "value": "IN RANGE"
+    }
+  ],
   "PFzhk7ea": [
     {
       "type": 0,
@@ -1753,6 +1855,12 @@
     {
       "type": 0,
       "value": " ]"
+    }
+  ],
+  "PP4E3esq": [
+    {
+      "type": 0,
+      "value": "TIME"
     }
   ],
   "PSqUiyTd": [
@@ -1771,6 +1879,12 @@
     {
       "type": 0,
       "value": "Unable to accept invitation"
+    }
+  ],
+  "PgaxAZeC": [
+    {
+      "type": 0,
+      "value": "POLICY COVERAGE"
     }
   ],
   "PiPw1Nxw": [
@@ -1907,6 +2021,12 @@
       "value": "query"
     }
   ],
+  "S0J89hiE": [
+    {
+      "type": 0,
+      "value": "AI moves quickly. Accountability should move with it."
+    }
+  ],
   "S5PbYebD": [
     {
       "type": 0,
@@ -1929,6 +2049,12 @@
     {
       "type": 0,
       "value": "Average cost/1k tokens"
+    }
+  ],
+  "SNITI+Kn": [
+    {
+      "type": 0,
+      "value": "OBSERVE"
     }
   ],
   "SQJto27U": [
@@ -2277,6 +2403,12 @@
       "value": "MODELS BY COST"
     }
   ],
+  "VV1Bt69N": [
+    {
+      "type": 0,
+      "value": "A clear account of every AI decision."
+    }
+  ],
   "VWzAZB/b": [
     {
       "type": 0,
@@ -2287,6 +2419,12 @@
     {
       "type": 0,
       "value": "MANAGED"
+    }
+  ],
+  "VsKJYQOR": [
+    {
+      "type": 0,
+      "value": "Decide which models, data paths and spending thresholds are acceptable before usage happens."
     }
   ],
   "W9sN0XW4": [
@@ -2301,6 +2439,12 @@
       "value": "REGISTER DEVICE ▸"
     }
   ],
+  "WHxhYiQ2": [
+    {
+      "type": 0,
+      "value": "REGISTER"
+    }
+  ],
   "WQyg8j/9": [
     {
       "type": 0,
@@ -2313,10 +2457,22 @@
       "value": "PROMPT PURPOSE"
     }
   ],
+  "WeeSQyJs": [
+    {
+      "type": 0,
+      "value": "MAKE AI OPERABLE"
+    }
+  ],
   "Wn+J7XGQ": [
     {
       "type": 0,
       "value": "Paste your OpenRouter key so real calls reach OpenRouter. Leave blank to auto-provision (needs OPENROUTER_PROVISIONING_KEY)."
+    }
+  ],
+  "X3zeKrnu": [
+    {
+      "type": 0,
+      "value": "WORKFLOW"
     }
   ],
   "X5ckIcLb": [
@@ -2439,10 +2595,28 @@
       "value": " tokens"
     }
   ],
+  "XyOuaRz0": [
+    {
+      "type": 0,
+      "value": "The work is already happening. Make it legible."
+    }
+  ],
+  "Y0XkdV6v": [
+    {
+      "type": 0,
+      "value": "AI SPEND / MONTH"
+    }
+  ],
   "Y16TzA08": [
     {
       "type": 0,
       "value": "Highest AI spend"
+    }
+  ],
+  "YBQl7f4A": [
+    {
+      "type": 0,
+      "value": "Aeryth home"
     }
   ],
   "YBaGnhLA": [
@@ -2747,6 +2921,12 @@
       "value": "Affected users"
     }
   ],
+  "bBsDJLSi": [
+    {
+      "type": 0,
+      "value": "MODEL"
+    }
+  ],
   "bRZCWjrb": [
     {
       "type": 0,
@@ -2771,6 +2951,12 @@
       "value": "Selected"
     }
   ],
+  "c0vVbD3g": [
+    {
+      "type": 0,
+      "value": "SIGN IN"
+    }
+  ],
   "cJl1uQrN": [
     {
       "type": 0,
@@ -2783,6 +2969,12 @@
       "value": "[ REGISTER ]"
     }
   ],
+  "cYe1d+Af": [
+    {
+      "type": 0,
+      "value": "ONE OPERATING VIEW"
+    }
+  ],
   "cZskeyZ3": [
     {
       "type": 0,
@@ -2793,6 +2985,12 @@
     {
       "type": 0,
       "value": "TOKENS / MONTH"
+    }
+  ],
+  "cguQTryc": [
+    {
+      "type": 0,
+      "value": "Aeryth is the operating ledger for governed AI: visibility for every call, practical policy for every team, and evidence when it matters."
     }
   ],
   "chvuirKN": [
@@ -2811,6 +3009,12 @@
     {
       "type": 0,
       "value": "CREATING..."
+    }
+  ],
+  "dBz9vRWy": [
+    {
+      "type": 0,
+      "value": "Apply policy where decisions are made, not after the fact."
     }
   ],
   "dCcaiPAW": [
@@ -2931,6 +3135,12 @@
       "value": "TOP USERS BY COST"
     }
   ],
+  "eHj2glGz": [
+    {
+      "type": 0,
+      "value": "Aeryth keeps the important context attached to the work: who used what, under which rule, at what cost, and with what outcome."
+    }
+  ],
   "eOJ4QUCT": [
     {
       "type": 0,
@@ -2991,6 +3201,12 @@
       "value": "Cost"
     }
   ],
+  "fFDe/kNv": [
+    {
+      "type": 0,
+      "value": "GOVERNED AI, CLEARLY ACCOUNTED."
+    }
+  ],
   "fLv9exef": [
     {
       "type": 0,
@@ -3023,6 +3239,12 @@
     {
       "type": 1,
       "value": "error"
+    }
+  ],
+  "gBH6sVeI": [
+    {
+      "type": 0,
+      "value": "A CONTROL LOOP, NOT A REPORT"
     }
   ],
   "gFQfCnKX": [
@@ -3099,6 +3321,12 @@
       "value": "LOGOUT"
     }
   ],
+  "hOgBsygo": [
+    {
+      "type": 0,
+      "value": "EVENTS FLOWING"
+    }
+  ],
   "hW8gUhPh": [
     {
       "type": 0,
@@ -3133,6 +3361,12 @@
     {
       "type": 0,
       "value": "Dashboard"
+    }
+  ],
+  "i0jVV6hY": [
+    {
+      "type": 0,
+      "value": "PROVE THE CONTROLS"
     }
   ],
   "i34zYDeA": [
@@ -3347,6 +3581,12 @@
       "value": "REGENERATE"
     }
   ],
+  "lELtdYPy": [
+    {
+      "type": 0,
+      "value": "GOVERNED"
+    }
+  ],
   "lRidqUI+": [
     {
       "type": 0,
@@ -3431,6 +3671,12 @@
       "value": "LIGHT"
     }
   ],
+  "n5pCwDU8": [
+    {
+      "type": 0,
+      "value": "CONTACT"
+    }
+  ],
   "nCDsyyN2": [
     {
       "type": 0,
@@ -3465,6 +3711,12 @@
     {
       "type": 0,
       "value": "(no team)"
+    }
+  ],
+  "ndUNkYH8": [
+    {
+      "type": 0,
+      "value": "REQUEST ACCESS"
     }
   ],
   "ngfHStxn": [
@@ -3661,6 +3913,12 @@
       "value": "Prompt content"
     }
   ],
+  "pjCyVFov": [
+    {
+      "type": 0,
+      "value": "ACTIVE MODELS"
+    }
+  ],
   "pojFGziP": [
     {
       "type": 0,
@@ -3775,6 +4033,12 @@
     {
       "type": 0,
       "value": " marked unapproved"
+    }
+  ],
+  "rpizMehn": [
+    {
+      "type": 0,
+      "value": "SYSTEM"
     }
   ],
   "rxgMIomi": [
@@ -4097,6 +4361,12 @@
       "value": "SEARCH..."
     }
   ],
+  "sxxJw+RZ": [
+    {
+      "type": 0,
+      "value": "Aeryth promise"
+    }
+  ],
   "sy+pv5U9": [
     {
       "type": 0,
@@ -4115,6 +4385,12 @@
       "value": "Requests by AI model"
     }
   ],
+  "tX5ybprZ": [
+    {
+      "type": 0,
+      "value": "PROVIDER"
+    }
+  ],
   "taMPSDkC": [
     {
       "type": 0,
@@ -4125,6 +4401,12 @@
     {
       "type": 0,
       "value": "Save fingerprint mapping"
+    }
+  ],
+  "tcWUhzYV": [
+    {
+      "type": 0,
+      "value": "AI GOVERNANCE / CONTINUOUSLY ACCOUNTED"
     }
   ],
   "tfYraNsH": [
@@ -4143,6 +4425,12 @@
     {
       "type": 0,
       "value": "ERROR"
+    }
+  ],
+  "tnwije8o": [
+    {
+      "type": 0,
+      "value": "A system of record for the systems changing your work."
     }
   ],
   "toLeZ2fI": [
@@ -4355,6 +4643,12 @@
     {
       "type": 0,
       "value": "Pause alerts"
+    }
+  ],
+  "x/5+rpMU": [
+    {
+      "type": 0,
+      "value": "From a live request to a considered record."
     }
   ],
   "x36YcxpO": [
@@ -4738,51 +5032,6 @@
       "value": "30-day retention"
     }
   ],
-  "33fuV0cJ": [{ "type": 0, "value": "Aeryth live monitoring interface preview" }],
-  "7iwfLgfd": [{ "type": 0, "value": "LIVE LEDGER" }],
-  "hOgBsygo": [{ "type": 0, "value": "EVENTS FLOWING" }],
-  "Y0XkdV6v": [{ "type": 0, "value": "AI SPEND / MONTH" }],
-  "PgaxAZeC": [{ "type": 0, "value": "POLICY COVERAGE" }],
-  "PCWAu4JH": [{ "type": 0, "value": "IN RANGE" }],
-  "pjCyVFov": [{ "type": 0, "value": "ACTIVE MODELS" }],
-  "lELtdYPy": [{ "type": 0, "value": "GOVERNED" }],
-  "N6h5Wts0": [{ "type": 0, "value": "One factual record for every AI decision." }],
-  "FEKU2G8/": [{ "type": 0, "value": "SEE EVERY CALL" }],
-  "Mm0BtBQo": [{ "type": 0, "value": "Bring provider, model, team, cost and purpose into one readable system of record." }],
-  "KvCJ63Gf": [{ "type": 0, "value": "SET THE RULES" }],
-  "VsKJYQOR": [{ "type": 0, "value": "Decide which models, data paths and spending thresholds are acceptable before usage happens." }],
-  "i0jVV6hY": [{ "type": 0, "value": "PROVE THE CONTROLS" }],
-  "Ju9/KJnZ": [{ "type": 0, "value": "Turn ongoing AI activity into defensible evidence for security, finance and privacy teams." }],
-  "CFS8/C4q": [{ "type": 0, "value": "Main navigation" }],
-  "rpizMehn": [{ "type": 0, "value": "SYSTEM" }],
-  "X3zeKrnu": [{ "type": 0, "value": "WORKFLOW" }],
-  "n5pCwDU8": [{ "type": 0, "value": "CONTACT" }],
-  "c0vVbD3g": [{ "type": 0, "value": "SIGN IN" }],
-  "ndUNkYH8": [{ "type": 0, "value": "REQUEST ACCESS" }],
-  "tcWUhzYV": [{ "type": 0, "value": "AI GOVERNANCE / CONTINUOUSLY ACCOUNTED" }],
-  "VV1Bt69N": [{ "type": 0, "value": "A clear account of every AI decision." }],
-  "cguQTryc": [{ "type": 0, "value": "Aeryth is the operating ledger for governed AI: visibility for every call, practical policy for every team, and evidence when it matters." }],
-  "1jfw/Okg": [{ "type": 0, "value": "BUILD YOUR LEDGER" }],
-  "/83wxNLl": [{ "type": 0, "value": "EXPLORE THE SYSTEM" }],
-  "sxxJw+RZ": [{ "type": 0, "value": "Aeryth promise" }],
-  "S0J89hiE": [{ "type": 0, "value": "AI moves quickly. Accountability should move with it." }],
-  "5gR8sV3P": [{ "type": 0, "value": "VISIBLE" }],
-  "Iv7OT0Od": [{ "type": 0, "value": "DEFENSIBLE" }],
-  "cYe1d+Af": [{ "type": 0, "value": "ONE OPERATING VIEW" }],
-  "XyOuaRz0": [{ "type": 0, "value": "The work is already happening. Make it legible." }],
-  "gBH6sVeI": [{ "type": 0, "value": "A CONTROL LOOP, NOT A REPORT" }],
-  "x/5+rpMU": [{ "type": 0, "value": "From a live request to a considered record." }],
-  "eHj2glGz": [{ "type": 0, "value": "Aeryth keeps the important context attached to the work: who used what, under which rule, at what cost, and with what outcome." }],
-  "SNITI+Kn": [{ "type": 0, "value": "OBSERVE" }],
-  "9yIpEMgQ": [{ "type": 0, "value": "Collect usage and context across your AI estate." }],
-  "E4hnlz9v": [{ "type": 0, "value": "DECIDE" }],
-  "dBz9vRWy": [{ "type": 0, "value": "Apply policy where decisions are made, not after the fact." }],
-  "QVodoyfi": [{ "type": 0, "value": "ACCOUNT" }],
-  "4GXHlVjN": [{ "type": 0, "value": "Retain a useful, reviewable record for the people responsible." }],
-  "WeeSQyJs": [{ "type": 0, "value": "MAKE AI OPERABLE" }],
-  "tnwije8o": [{ "type": 0, "value": "A system of record for the systems changing your work." }],
-  "fFDe/kNv": [{ "type": 0, "value": "GOVERNED AI, CLEARLY ACCOUNTED." }],
-  "WHxhYiQ2": [{ "type": 0, "value": "REGISTER" }],
   "zzEFpeHc": [
     {
       "type": 0,

@@ -98,6 +98,12 @@
       "value": "PAS ENCORE DE MEMBRES DE CETTE ÉQUIPE"
     }
   ],
+  "/83wxNLl": [
+    {
+      "type": 0,
+      "value": "EXPLORER LE SYSTÈME"
+    }
+  ],
   "/DVi5zUk": [
     {
       "type": 0,
@@ -203,6 +209,12 @@
       "value": "CONNECTER LES APPAREILS"
     }
   ],
+  "1jfw/Okg": [
+    {
+      "type": 0,
+      "value": "CRÉER VOTRE REGISTRE"
+    }
+  ],
   "1rlBUxWT": [
     {
       "type": 0,
@@ -297,6 +309,12 @@
       "value": "Événements hors canal"
     }
   ],
+  "33fuV0cJ": [
+    {
+      "type": 0,
+      "value": "Aperçu de l'interface de supervision Aeryth"
+    }
+  ],
   "371DelXU": [
     {
       "type": 1,
@@ -367,6 +385,12 @@
     {
       "type": 0,
       "value": "PAS DE DONNÉES DE MODÈLE"
+    }
+  ],
+  "4GXHlVjN": [
+    {
+      "type": 0,
+      "value": "Conservez un registre utile et vérifiable pour les personnes responsables."
     }
   ],
   "4YVZjaI4": [
@@ -454,6 +478,12 @@
     {
       "type": 0,
       "value": "CRITIQUE"
+    }
+  ],
+  "5gR8sV3P": [
+    {
+      "type": 0,
+      "value": "VISIBLE"
     }
   ],
   "5hHDBv+a": [
@@ -609,6 +639,12 @@
       "value": "Destinations"
     }
   ],
+  "7iwfLgfd": [
+    {
+      "type": 0,
+      "value": "REGISTRE EN DIRECT"
+    }
+  ],
   "7w840T08": [
     {
       "type": 0,
@@ -727,6 +763,12 @@
     {
       "type": 0,
       "value": "NOUVELLE ÉQUIPE"
+    }
+  ],
+  "9yIpEMgQ": [
+    {
+      "type": 0,
+      "value": "Collectez l'usage et le contexte dans tout votre environnement IA."
     }
   ],
   "A43xmVjl": [
@@ -945,6 +987,12 @@
       "value": "Appliquer la politique"
     }
   ],
+  "CFS8/C4q": [
+    {
+      "type": 0,
+      "value": "Navigation principale"
+    }
+  ],
   "CHZYTHUO": [
     {
       "type": 0,
@@ -1067,6 +1115,12 @@
       "pluralType": "cardinal"
     }
   ],
+  "E4hnlz9v": [
+    {
+      "type": 0,
+      "value": "DÉCIDER"
+    }
+  ],
   "EFq1DAde": [
     {
       "type": 0,
@@ -1105,6 +1159,12 @@
     {
       "type": 0,
       "value": "Base juridique"
+    }
+  ],
+  "FEKU2G8/": [
+    {
+      "type": 0,
+      "value": "VOIR CHAQUE APPEL"
     }
   ],
   "FJRqPo7F": [
@@ -1173,6 +1233,12 @@
     {
       "type": 0,
       "value": "Lien d'invitation"
+    }
+  ],
+  "GASpqgah": [
+    {
+      "type": 0,
+      "value": "VÉRIFICATION"
     }
   ],
   "GBz40JuY": [
@@ -1423,6 +1489,12 @@
       "value": "SUPPRIMER"
     }
   ],
+  "Iv7OT0Od": [
+    {
+      "type": 0,
+      "value": "DÉFENDABLE"
+    }
+  ],
   "J3ca41Hq": [
     {
       "type": 0,
@@ -1481,6 +1553,12 @@
       "value": "email"
     }
   ],
+  "Ju9/KJnZ": [
+    {
+      "type": 0,
+      "value": "Transformez l'activité IA continue en éléments défendables pour les équipes sécurité, finance et confidentialité."
+    }
+  ],
   "K56Dims7": [
     {
       "type": 0,
@@ -1529,6 +1607,12 @@
       },
       "offset": 0,
       "pluralType": "cardinal"
+    }
+  ],
+  "KvCJ63Gf": [
+    {
+      "type": 0,
+      "value": "DÉFINIR LES RÈGLES"
     }
   ],
   "LNMwVXLu": [
@@ -1621,6 +1705,12 @@
       "value": "Utilisateurs fantômes"
     }
   ],
+  "Mm0BtBQo": [
+    {
+      "type": 0,
+      "value": "Réunissez fournisseur, modèle, équipe, coût et finalité dans un registre lisible."
+    }
+  ],
   "N+0EUazO": [
     {
       "type": 0,
@@ -1631,6 +1721,12 @@
     {
       "type": 0,
       "value": "Par exemple, détails de paiement du client, plans de vacances, code source..."
+    }
+  ],
+  "N6h5Wts0": [
+    {
+      "type": 0,
+      "value": "Un registre factuel pour chaque décision IA."
     }
   ],
   "N9vKTOaB": [
@@ -1741,6 +1837,12 @@
       "value": "CLASSEMENT DE L’USAGE PERSONNEL"
     }
   ],
+  "PCWAu4JH": [
+    {
+      "type": 0,
+      "value": "DANS LA PLAGE"
+    }
+  ],
   "PFzhk7ea": [
     {
       "type": 0,
@@ -1753,6 +1855,12 @@
     {
       "type": 0,
       "value": " ]"
+    }
+  ],
+  "PP4E3esq": [
+    {
+      "type": 0,
+      "value": "HEURE"
     }
   ],
   "PSqUiyTd": [
@@ -1771,6 +1879,12 @@
     {
       "type": 0,
       "value": "Impossible d'accepter l'invitation"
+    }
+  ],
+  "PgaxAZeC": [
+    {
+      "type": 0,
+      "value": "COUVERTURE DES POLITIQUES"
     }
   ],
   "PiPw1Nxw": [
@@ -1840,7 +1954,7 @@
   "QVodoyfi": [
     {
       "type": 0,
-      "value": "COMPTE"
+      "value": "RENDRE COMPTE"
     }
   ],
   "R7PtWsDq": [
@@ -1907,6 +2021,12 @@
       "value": "query"
     }
   ],
+  "S0J89hiE": [
+    {
+      "type": 0,
+      "value": "L'IA avance vite. La responsabilité doit suivre."
+    }
+  ],
   "S5PbYebD": [
     {
       "type": 0,
@@ -1929,6 +2049,12 @@
     {
       "type": 0,
       "value": "Coût moyen/1 000 jetons"
+    }
+  ],
+  "SNITI+Kn": [
+    {
+      "type": 0,
+      "value": "OBSERVER"
     }
   ],
   "SQJto27U": [
@@ -2277,6 +2403,12 @@
       "value": "MODÈLES PAR COÛT"
     }
   ],
+  "VV1Bt69N": [
+    {
+      "type": 0,
+      "value": "Un compte clair de chaque décision IA."
+    }
+  ],
   "VWzAZB/b": [
     {
       "type": 0,
@@ -2287,6 +2419,12 @@
     {
       "type": 0,
       "value": "GÉRÉ"
+    }
+  ],
+  "VsKJYQOR": [
+    {
+      "type": 0,
+      "value": "Décidez quels modèles, parcours de données et seuils de dépense sont acceptables avant l'usage."
     }
   ],
   "W9sN0XW4": [
@@ -2301,6 +2439,12 @@
       "value": "ENREGISTRER L’APPAREIL ▸"
     }
   ],
+  "WHxhYiQ2": [
+    {
+      "type": 0,
+      "value": "S'INSCRIRE"
+    }
+  ],
   "WQyg8j/9": [
     {
       "type": 0,
@@ -2313,10 +2457,22 @@
       "value": "FINALITÉ DES PROMPTS"
     }
   ],
+  "WeeSQyJs": [
+    {
+      "type": 0,
+      "value": "RENDRE L'IA OPÉRABLE"
+    }
+  ],
   "Wn+J7XGQ": [
     {
       "type": 0,
       "value": "Collez votre clé OpenRouter pour que les appels réels atteignent OpenRouter. Laissez le champ vide pour en créer une automatiquement (nécessite OPENROUTER_PROVISIONING_KEY)."
+    }
+  ],
+  "X3zeKrnu": [
+    {
+      "type": 0,
+      "value": "FLUX DE TRAVAIL"
     }
   ],
   "X5ckIcLb": [
@@ -2439,10 +2595,28 @@
       "value": " jetons"
     }
   ],
+  "XyOuaRz0": [
+    {
+      "type": 0,
+      "value": "Le travail est déjà en cours. Rendez-le lisible."
+    }
+  ],
+  "Y0XkdV6v": [
+    {
+      "type": 0,
+      "value": "DÉPENSE IA / MOIS"
+    }
+  ],
   "Y16TzA08": [
     {
       "type": 0,
       "value": "Dépenses d'IA les plus élevées"
+    }
+  ],
+  "YBQl7f4A": [
+    {
+      "type": 0,
+      "value": "Accueil Aeryth"
     }
   ],
   "YBaGnhLA": [
@@ -2747,6 +2921,12 @@
       "value": "Utilisateurs concernés"
     }
   ],
+  "bBsDJLSi": [
+    {
+      "type": 0,
+      "value": "MODÈLE"
+    }
+  ],
   "bRZCWjrb": [
     {
       "type": 0,
@@ -2771,6 +2951,12 @@
       "value": "Sélectionné"
     }
   ],
+  "c0vVbD3g": [
+    {
+      "type": 0,
+      "value": "CONNEXION"
+    }
+  ],
   "cJl1uQrN": [
     {
       "type": 0,
@@ -2783,6 +2969,12 @@
       "value": "[ INSCRIPTION ]"
     }
   ],
+  "cYe1d+Af": [
+    {
+      "type": 0,
+      "value": "UNE VUE OPÉRATIONNELLE"
+    }
+  ],
   "cZskeyZ3": [
     {
       "type": 0,
@@ -2793,6 +2985,12 @@
     {
       "type": 0,
       "value": "JETONS / MOIS"
+    }
+  ],
+  "cguQTryc": [
+    {
+      "type": 0,
+      "value": "Aeryth est le registre opérationnel de l'IA gouvernée : visibilité de chaque appel, politique pratique pour chaque équipe et preuves quand elles comptent."
     }
   ],
   "chvuirKN": [
@@ -2811,6 +3009,12 @@
     {
       "type": 0,
       "value": "CRÉATION..."
+    }
+  ],
+  "dBz9vRWy": [
+    {
+      "type": 0,
+      "value": "Appliquez la politique là où les décisions sont prises, pas après coup."
     }
   ],
   "dCcaiPAW": [
@@ -2931,6 +3135,12 @@
       "value": "PRINCIPAUX UTILISATEURS PAR COÛT"
     }
   ],
+  "eHj2glGz": [
+    {
+      "type": 0,
+      "value": "Aeryth conserve le contexte important avec le travail : qui a utilisé quoi, selon quelle règle, à quel coût et avec quel résultat."
+    }
+  ],
   "eOJ4QUCT": [
     {
       "type": 0,
@@ -2991,6 +3201,12 @@
       "value": "Coût"
     }
   ],
+  "fFDe/kNv": [
+    {
+      "type": 0,
+      "value": "IA GOUVERNÉE, CLAIREMENT ENREGISTRÉE."
+    }
+  ],
   "fLv9exef": [
     {
       "type": 0,
@@ -3023,6 +3239,12 @@
     {
       "type": 1,
       "value": "error"
+    }
+  ],
+  "gBH6sVeI": [
+    {
+      "type": 0,
+      "value": "UNE BOUCLE DE CONTRÔLE, PAS UN RAPPORT"
     }
   ],
   "gFQfCnKX": [
@@ -3095,6 +3317,12 @@
       "value": "SE DÉCONNECTER"
     }
   ],
+  "hOgBsygo": [
+    {
+      "type": 0,
+      "value": "ÉVÉNEMENTS EN COURS"
+    }
+  ],
   "hW8gUhPh": [
     {
       "type": 0,
@@ -3129,6 +3357,12 @@
     {
       "type": 0,
       "value": "Tableau de bord"
+    }
+  ],
+  "i0jVV6hY": [
+    {
+      "type": 0,
+      "value": "PROUVER LES CONTRÔLES"
     }
   ],
   "i34zYDeA": [
@@ -3343,6 +3577,12 @@
       "value": "RÉGÉNÉRER"
     }
   ],
+  "lELtdYPy": [
+    {
+      "type": 0,
+      "value": "GOUVERNÉ"
+    }
+  ],
   "lRidqUI+": [
     {
       "type": 0,
@@ -3427,6 +3667,12 @@
       "value": "CLAIR"
     }
   ],
+  "n5pCwDU8": [
+    {
+      "type": 0,
+      "value": "CONTACT"
+    }
+  ],
   "nCDsyyN2": [
     {
       "type": 0,
@@ -3461,6 +3707,12 @@
     {
       "type": 0,
       "value": "(aucune équipe)"
+    }
+  ],
+  "ndUNkYH8": [
+    {
+      "type": 0,
+      "value": "DEMANDER L'ACCÈS"
     }
   ],
   "ngfHStxn": [
@@ -3657,6 +3909,12 @@
       "value": "Contenu du prompt"
     }
   ],
+  "pjCyVFov": [
+    {
+      "type": 0,
+      "value": "MODÈLES ACTIFS"
+    }
+  ],
   "pojFGziP": [
     {
       "type": 0,
@@ -3771,6 +4029,12 @@
     {
       "type": 0,
       "value": " marqué comme non approuvé"
+    }
+  ],
+  "rpizMehn": [
+    {
+      "type": 0,
+      "value": "SYSTÈME"
     }
   ],
   "rxgMIomi": [
@@ -4093,6 +4357,12 @@
       "value": "RECHERCHER..."
     }
   ],
+  "sxxJw+RZ": [
+    {
+      "type": 0,
+      "value": "Promesse Aeryth"
+    }
+  ],
   "sy+pv5U9": [
     {
       "type": 0,
@@ -4111,6 +4381,12 @@
       "value": "Requêtes par modèle d’IA"
     }
   ],
+  "tX5ybprZ": [
+    {
+      "type": 0,
+      "value": "FOURNISSEUR"
+    }
+  ],
   "taMPSDkC": [
     {
       "type": 0,
@@ -4121,6 +4397,12 @@
     {
       "type": 0,
       "value": "Enregistrer l’association d’empreinte"
+    }
+  ],
+  "tcWUhzYV": [
+    {
+      "type": 0,
+      "value": "GOUVERNANCE IA / ENREGISTRÉE EN CONTINU"
     }
   ],
   "tfYraNsH": [
@@ -4139,6 +4421,12 @@
     {
       "type": 0,
       "value": "ERREUR"
+    }
+  ],
+  "tnwije8o": [
+    {
+      "type": 0,
+      "value": "Un système de référence pour les systèmes qui changent votre travail."
     }
   ],
   "toLeZ2fI": [
@@ -4351,6 +4639,12 @@
     {
       "type": 0,
       "value": "Mettre les alertes en pause"
+    }
+  ],
+  "x/5+rpMU": [
+    {
+      "type": 0,
+      "value": "D'une requête en direct à un registre réfléchi."
     }
   ],
   "x36YcxpO": [
@@ -4734,51 +5028,6 @@
       "value": "Conservation pendant 30 jours"
     }
   ],
-  "33fuV0cJ": [{ "type": 0, "value": "Aperçu de l'interface de supervision Aeryth" }],
-  "7iwfLgfd": [{ "type": 0, "value": "REGISTRE EN DIRECT" }],
-  "hOgBsygo": [{ "type": 0, "value": "ÉVÉNEMENTS EN COURS" }],
-  "Y0XkdV6v": [{ "type": 0, "value": "DÉPENSE IA / MOIS" }],
-  "PgaxAZeC": [{ "type": 0, "value": "COUVERTURE DES POLITIQUES" }],
-  "PCWAu4JH": [{ "type": 0, "value": "DANS LA PLAGE" }],
-  "pjCyVFov": [{ "type": 0, "value": "MODÈLES ACTIFS" }],
-  "lELtdYPy": [{ "type": 0, "value": "GOUVERNÉ" }],
-  "N6h5Wts0": [{ "type": 0, "value": "Un registre factuel pour chaque décision IA." }],
-  "FEKU2G8/": [{ "type": 0, "value": "VOIR CHAQUE APPEL" }],
-  "Mm0BtBQo": [{ "type": 0, "value": "Réunissez fournisseur, modèle, équipe, coût et finalité dans un registre lisible." }],
-  "KvCJ63Gf": [{ "type": 0, "value": "DÉFINIR LES RÈGLES" }],
-  "VsKJYQOR": [{ "type": 0, "value": "Décidez quels modèles, parcours de données et seuils de dépense sont acceptables avant l'usage." }],
-  "i0jVV6hY": [{ "type": 0, "value": "PROUVER LES CONTRÔLES" }],
-  "Ju9/KJnZ": [{ "type": 0, "value": "Transformez l'activité IA continue en éléments défendables pour les équipes sécurité, finance et confidentialité." }],
-  "CFS8/C4q": [{ "type": 0, "value": "Navigation principale" }],
-  "rpizMehn": [{ "type": 0, "value": "SYSTÈME" }],
-  "X3zeKrnu": [{ "type": 0, "value": "FLUX DE TRAVAIL" }],
-  "n5pCwDU8": [{ "type": 0, "value": "CONTACT" }],
-  "c0vVbD3g": [{ "type": 0, "value": "CONNEXION" }],
-  "ndUNkYH8": [{ "type": 0, "value": "DEMANDER L'ACCÈS" }],
-  "tcWUhzYV": [{ "type": 0, "value": "GOUVERNANCE IA / ENREGISTRÉE EN CONTINU" }],
-  "VV1Bt69N": [{ "type": 0, "value": "Un compte clair de chaque décision IA." }],
-  "cguQTryc": [{ "type": 0, "value": "Aeryth est le registre opérationnel de l'IA gouvernée : visibilité de chaque appel, politique pratique pour chaque équipe et preuves quand elles comptent." }],
-  "1jfw/Okg": [{ "type": 0, "value": "CRÉER VOTRE REGISTRE" }],
-  "/83wxNLl": [{ "type": 0, "value": "EXPLORER LE SYSTÈME" }],
-  "sxxJw+RZ": [{ "type": 0, "value": "Promesse Aeryth" }],
-  "S0J89hiE": [{ "type": 0, "value": "L'IA avance vite. La responsabilité doit suivre." }],
-  "5gR8sV3P": [{ "type": 0, "value": "VISIBLE" }],
-  "Iv7OT0Od": [{ "type": 0, "value": "DÉFENDABLE" }],
-  "cYe1d+Af": [{ "type": 0, "value": "UNE VUE OPÉRATIONNELLE" }],
-  "XyOuaRz0": [{ "type": 0, "value": "Le travail est déjà en cours. Rendez-le lisible." }],
-  "gBH6sVeI": [{ "type": 0, "value": "UNE BOUCLE DE CONTRÔLE, PAS UN RAPPORT" }],
-  "x/5+rpMU": [{ "type": 0, "value": "D'une requête en direct à un registre réfléchi." }],
-  "eHj2glGz": [{ "type": 0, "value": "Aeryth conserve le contexte important avec le travail : qui a utilisé quoi, selon quelle règle, à quel coût et avec quel résultat." }],
-  "SNITI+Kn": [{ "type": 0, "value": "OBSERVER" }],
-  "9yIpEMgQ": [{ "type": 0, "value": "Collectez l'usage et le contexte dans tout votre environnement IA." }],
-  "E4hnlz9v": [{ "type": 0, "value": "DÉCIDER" }],
-  "dBz9vRWy": [{ "type": 0, "value": "Appliquez la politique là où les décisions sont prises, pas après coup." }],
-  "QVodoyfi": [{ "type": 0, "value": "RENDRE COMPTE" }],
-  "4GXHlVjN": [{ "type": 0, "value": "Conservez un registre utile et vérifiable pour les personnes responsables." }],
-  "WeeSQyJs": [{ "type": 0, "value": "RENDRE L'IA OPÉRABLE" }],
-  "tnwije8o": [{ "type": 0, "value": "Un système de référence pour les systèmes qui changent votre travail." }],
-  "fFDe/kNv": [{ "type": 0, "value": "IA GOUVERNÉE, CLAIREMENT ENREGISTRÉE." }],
-  "WHxhYiQ2": [{ "type": 0, "value": "S'INSCRIRE" }],
   "zzEFpeHc": [
     {
       "type": 0,

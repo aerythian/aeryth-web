@@ -44,6 +44,9 @@
   "+jN5jVxE": {
     "defaultMessage": "NO MEMBERS IN THIS TEAM YET"
   },
+  "/83wxNLl": {
+    "defaultMessage": "EXPLORE THE SYSTEM"
+  },
   "/DVi5zUk": {
     "defaultMessage": "Unknown user"
   },
@@ -92,6 +95,9 @@
   "1et89yxg": {
     "defaultMessage": "CONNECT DEVICES ▸"
   },
+  "1jfw/Okg": {
+    "defaultMessage": "BUILD YOUR LEDGER"
+  },
   "1rlBUxWT": {
     "defaultMessage": "Unexpected error"
   },
@@ -131,6 +137,9 @@
   "2zXFkn0L": {
     "defaultMessage": "Off-channel events"
   },
+  "33fuV0cJ": {
+    "defaultMessage": "Aeryth live monitoring interface preview"
+  },
   "371DelXU": {
     "defaultMessage": "{count} tokens"
   },
@@ -160,6 +169,9 @@
   },
   "4GJ1QDIZ": {
     "defaultMessage": "NO MODEL DATA"
+  },
+  "4GXHlVjN": {
+    "defaultMessage": "Retain a useful, reviewable record for the people responsible."
   },
   "4YVZjaI4": {
     "defaultMessage": "Quality analysis"
@@ -193,6 +205,9 @@
   },
   "5foj+r8F": {
     "defaultMessage": "CRITICAL"
+  },
+  "5gR8sV3P": {
+    "defaultMessage": "VISIBLE"
   },
   "5hHDBv+a": {
     "defaultMessage": "MODELS BY REQUESTS"
@@ -261,6 +276,9 @@
   "7cHGmuSO": {
     "defaultMessage": "Destinations"
   },
+  "7iwfLgfd": {
+    "defaultMessage": "LIVE LEDGER"
+  },
   "7w840T08": {
     "defaultMessage": "ORGANIZATION"
   },
@@ -299,6 +317,9 @@
   },
   "9fm5rXit": {
     "defaultMessage": "NEW TEAM"
+  },
+  "9yIpEMgQ": {
+    "defaultMessage": "Collect usage and context across your AI estate."
   },
   "A43xmVjl": {
     "defaultMessage": "Current organization policy alongside historical usage status"
@@ -366,6 +387,9 @@
   "CEMy0CW2": {
     "defaultMessage": "Apply policy"
   },
+  "CFS8/C4q": {
+    "defaultMessage": "Main navigation"
+  },
   "CHZYTHUO": {
     "defaultMessage": "KEY METRICS"
   },
@@ -414,6 +438,9 @@
   "DwsQ6Y2/": {
     "defaultMessage": "{count, plural, one {# not-approved event} other {# not-approved events}}"
   },
+  "E4hnlz9v": {
+    "defaultMessage": "DECIDE"
+  },
   "EFq1DAde": {
     "defaultMessage": "COST"
   },
@@ -431,6 +458,9 @@
   },
   "F9N5v51Q": {
     "defaultMessage": "Legal basis"
+  },
+  "FEKU2G8/": {
+    "defaultMessage": "SEE EVERY CALL"
   },
   "FJRqPo7F": {
     "defaultMessage": "{share} of prompts classified as personal use — review attribution",
@@ -462,6 +492,9 @@
   },
   "G8P44K04": {
     "defaultMessage": "Invitation link"
+  },
+  "GASpqgah": {
+    "defaultMessage": "CHECK"
   },
   "GBz40JuY": {
     "defaultMessage": "This shared catalog applies to every organization. Approval changes classification and risk reporting for new traffic; it does not block network access."
@@ -553,6 +586,9 @@
   "IrUU6gOd": {
     "defaultMessage": "REMOVE"
   },
+  "Iv7OT0Od": {
+    "defaultMessage": "DEFENSIBLE"
+  },
   "J3ca41Hq": {
     "defaultMessage": "Play"
   },
@@ -580,6 +616,9 @@
   "JYWmqRpw": {
     "defaultMessage": "INVITATION READY FOR {email}"
   },
+  "Ju9/KJnZ": {
+    "defaultMessage": "Turn ongoing AI activity into defensible evidence for security, finance and privacy teams."
+  },
   "K56Dims7": {
     "defaultMessage": "Organization"
   },
@@ -591,6 +630,9 @@
   },
   "KgDoGs0S": {
     "defaultMessage": "{count, plural, one {# approved request} other {# approved requests}}"
+  },
+  "KvCJ63Gf": {
+    "defaultMessage": "SET THE RULES"
   },
   "LNMwVXLu": {
     "defaultMessage": "Access Terminal"
@@ -637,11 +679,17 @@
   "MetGNSod": {
     "defaultMessage": "Shadow Users"
   },
+  "Mm0BtBQo": {
+    "defaultMessage": "Bring provider, model, team, cost and purpose into one readable system of record."
+  },
   "N+0EUazO": {
     "defaultMessage": "— Unattributed (machine) —"
   },
   "N2MCYybV": {
     "defaultMessage": "e.g. customer payment details, vacation plans, source code…"
+  },
+  "N6h5Wts0": {
+    "defaultMessage": "One factual record for every AI decision."
   },
   "N9vKTOaB": {
     "defaultMessage": "Total requests"
@@ -697,8 +745,14 @@
   "P6HEbDf4": {
     "defaultMessage": "PERSONAL-USE LEADERBOARD"
   },
+  "PCWAu4JH": {
+    "defaultMessage": "IN RANGE"
+  },
   "PFzhk7ea": {
     "defaultMessage": "KNOWN DEVICES [ {count} ]"
+  },
+  "PP4E3esq": {
+    "defaultMessage": "TIME"
   },
   "PSqUiyTd": {
     "defaultMessage": "Join Organization"
@@ -708,6 +762,9 @@
   },
   "PeK7H091": {
     "defaultMessage": "Unable to accept invitation"
+  },
+  "PgaxAZeC": {
+    "defaultMessage": "POLICY COVERAGE"
   },
   "PiPw1Nxw": {
     "defaultMessage": "AI governance catalog"
@@ -773,6 +830,9 @@
   "RgKRJDEw": {
     "defaultMessage": "NO MATCHING PROMPTS · {query}"
   },
+  "S0J89hiE": {
+    "defaultMessage": "AI moves quickly. Accountability should move with it."
+  },
   "S5PbYebD": {
     "defaultMessage": "Your first LLM call landed. Aery is now tracking your usage."
   },
@@ -784,6 +844,9 @@
   },
   "SJw5IGGC": {
     "defaultMessage": "Average cost/1k tokens"
+  },
+  "SNITI+Kn": {
+    "defaultMessage": "OBSERVE"
   },
   "SQJto27U": {
     "defaultMessage": "Sign in"
@@ -899,11 +962,17 @@
   "VRtqJWH9": {
     "defaultMessage": "MODELS BY COST"
   },
+  "VV1Bt69N": {
+    "defaultMessage": "A clear account of every AI decision."
+  },
   "VWzAZB/b": {
     "defaultMessage": "STATUS BY PROVIDER"
   },
   "VX5cM89C": {
     "defaultMessage": "MANAGED"
+  },
+  "VsKJYQOR": {
+    "defaultMessage": "Decide which models, data paths and spending thresholds are acceptable before usage happens."
   },
   "W9sN0XW4": {
     "defaultMessage": "Govern the whole fleet"
@@ -911,14 +980,23 @@
   "WBYd1Mib": {
     "defaultMessage": "REGISTER DEVICE ▸"
   },
+  "WHxhYiQ2": {
+    "defaultMessage": "REGISTER"
+  },
   "WQyg8j/9": {
     "defaultMessage": "Most used"
   },
   "WYf5fC/4": {
     "defaultMessage": "PROMPT PURPOSE"
   },
+  "WeeSQyJs": {
+    "defaultMessage": "MAKE AI OPERABLE"
+  },
   "Wn+J7XGQ": {
     "defaultMessage": "Paste your OpenRouter key so real calls reach OpenRouter. Leave blank to auto-provision (needs OPENROUTER_PROVISIONING_KEY)."
+  },
+  "X3zeKrnu": {
+    "defaultMessage": "WORKFLOW"
   },
   "X5ckIcLb": {
     "defaultMessage": "Token quota exceeded — {used} of the {plan} plan limit used this month",
@@ -969,8 +1047,17 @@
   "XyN2qD28": {
     "defaultMessage": "{tokens} tokens"
   },
+  "XyOuaRz0": {
+    "defaultMessage": "The work is already happening. Make it legible."
+  },
+  "Y0XkdV6v": {
+    "defaultMessage": "AI SPEND / MONTH"
+  },
   "Y16TzA08": {
     "defaultMessage": "Highest AI spend"
+  },
+  "YBQl7f4A": {
+    "defaultMessage": "Aeryth home"
   },
   "YBaGnhLA": {
     "defaultMessage": "AI response"
@@ -1070,6 +1157,9 @@
   "b8GS6Sr7": {
     "defaultMessage": "Affected users"
   },
+  "bBsDJLSi": {
+    "defaultMessage": "MODEL"
+  },
   "bRZCWjrb": {
     "defaultMessage": "Unnamed user"
   },
@@ -1082,17 +1172,26 @@
   "byP6IC/F": {
     "defaultMessage": "Selected"
   },
+  "c0vVbD3g": {
+    "defaultMessage": "SIGN IN"
+  },
   "cJl1uQrN": {
     "defaultMessage": "[encrypted — raw prompt purged or unavailable]"
   },
   "cNUtsQUj": {
     "defaultMessage": "[ REGISTER ]"
   },
+  "cYe1d+Af": {
+    "defaultMessage": "ONE OPERATING VIEW"
+  },
   "cZskeyZ3": {
     "defaultMessage": "/ MO"
   },
   "cbkoQwoj": {
     "defaultMessage": "TOKENS / MONTH"
+  },
+  "cguQTryc": {
+    "defaultMessage": "Aeryth is the operating ledger for governed AI: visibility for every call, practical policy for every team, and evidence when it matters."
   },
   "chvuirKN": {
     "defaultMessage": "Unsanctioned AI you've sent data to"
@@ -1102,6 +1201,9 @@
   },
   "d4s4X9Ky": {
     "defaultMessage": "CREATING..."
+  },
+  "dBz9vRWy": {
+    "defaultMessage": "Apply policy where decisions are made, not after the fact."
   },
   "dCcaiPAW": {
     "defaultMessage": "{count, plural, one {# off-channel request} other {# off-channel requests}}"
@@ -1136,6 +1238,9 @@
   "e/IFmw7g": {
     "defaultMessage": "TOP USERS BY COST"
   },
+  "eHj2glGz": {
+    "defaultMessage": "Aeryth keeps the important context attached to the work: who used what, under which rule, at what cost, and with what outcome."
+  },
   "eOJ4QUCT": {
     "defaultMessage": "Collapse sidebar"
   },
@@ -1166,6 +1271,9 @@
   "fBG/GeW9": {
     "defaultMessage": "Cost"
   },
+  "fFDe/kNv": {
+    "defaultMessage": "GOVERNED AI, CLEARLY ACCOUNTED."
+  },
   "fLv9exef": {
     "defaultMessage": "UPGRADE PLAN"
   },
@@ -1180,6 +1288,9 @@
   },
   "fqc8L6Gn": {
     "defaultMessage": "COULD NOT LOAD PROFILE — {error}"
+  },
+  "gBH6sVeI": {
+    "defaultMessage": "A CONTROL LOOP, NOT A REPORT"
   },
   "gFQfCnKX": {
     "defaultMessage": "Register an existing provider key. Stored encrypted, never shown again."
@@ -1203,6 +1314,9 @@
   "hGJWilzZ": {
     "defaultMessage": "LOGOUT"
   },
+  "hOgBsygo": {
+    "defaultMessage": "EVENTS FLOWING"
+  },
   "hW8gUhPh": {
     "defaultMessage": "Click a column to sort"
   },
@@ -1220,6 +1334,9 @@
   },
   "hzSNj4+s": {
     "defaultMessage": "Dashboard"
+  },
+  "i0jVV6hY": {
+    "defaultMessage": "PROVE THE CONTROLS"
   },
   "i34zYDeA": {
     "defaultMessage": "WORKSPACE NOT FOUND"
@@ -1302,6 +1419,9 @@
   "lBIXRET+": {
     "defaultMessage": "REGENERATE"
   },
+  "lELtdYPy": {
+    "defaultMessage": "GOVERNED"
+  },
   "lRidqUI+": {
     "defaultMessage": "AI model usage, cost, and efficiency across your organization"
   },
@@ -1344,6 +1464,9 @@
   "n5g8ps6z": {
     "defaultMessage": "LIGHT"
   },
+  "n5pCwDU8": {
+    "defaultMessage": "CONTACT"
+  },
   "nCDsyyN2": {
     "defaultMessage": "GENERATE OPENROUTER KEY"
   },
@@ -1361,6 +1484,9 @@
   },
   "nbU7fKNN": {
     "defaultMessage": "(no team)"
+  },
+  "ndUNkYH8": {
+    "defaultMessage": "REQUEST ACCESS"
   },
   "ngfHStxn": {
     "defaultMessage": "Have an account?"
@@ -1431,6 +1557,9 @@
   "pfLxvlN+": {
     "defaultMessage": "Prompt content"
   },
+  "pjCyVFov": {
+    "defaultMessage": "ACTIVE MODELS"
+  },
   "pojFGziP": {
     "defaultMessage": "YOU'RE CONNECTED"
   },
@@ -1484,6 +1613,9 @@
   },
   "rmMfczLL": {
     "defaultMessage": "{model} marked unapproved"
+  },
+  "rpizMehn": {
+    "defaultMessage": "SYSTEM"
   },
   "rxgMIomi": {
     "defaultMessage": "NO OFF-CHANNEL DESTINATIONS"
@@ -1540,6 +1672,9 @@
   "sua5Tn0Q": {
     "defaultMessage": "SEARCH..."
   },
+  "sxxJw+RZ": {
+    "defaultMessage": "Aeryth promise"
+  },
   "sy+pv5U9": {
     "defaultMessage": "Email"
   },
@@ -1549,11 +1684,17 @@
   "tSB3WOgm": {
     "defaultMessage": "Requests by AI model"
   },
+  "tX5ybprZ": {
+    "defaultMessage": "PROVIDER"
+  },
   "taMPSDkC": {
     "defaultMessage": "OPENROUTER KEY (USED IN THE CALL ABOVE)"
   },
   "taOIIi9x": {
     "defaultMessage": "Save fingerprint mapping"
+  },
+  "tcWUhzYV": {
+    "defaultMessage": "AI GOVERNANCE / CONTINUOUSLY ACCOUNTED"
   },
   "tfYraNsH": {
     "defaultMessage": "Models in use"
@@ -1563,6 +1704,9 @@
   },
   "tl5nKoer": {
     "defaultMessage": "ERROR"
+  },
+  "tnwije8o": {
+    "defaultMessage": "A system of record for the systems changing your work."
   },
   "toLeZ2fI": {
     "defaultMessage": "(populated by full-mode LLM assessment)"
@@ -1656,6 +1800,9 @@
   },
   "wxniRdtO": {
     "defaultMessage": "Pause alerts"
+  },
+  "x/5+rpMU": {
+    "defaultMessage": "From a live request to a considered record."
   },
   "x36YcxpO": {
     "defaultMessage": "This machine"
@@ -1765,51 +1912,6 @@
   "zpJ4h/Xl": {
     "defaultMessage": "30-day retention"
   },
-  "33fuV0cJ": { "defaultMessage": "Aeryth live monitoring interface preview" },
-  "7iwfLgfd": { "defaultMessage": "LIVE LEDGER" },
-  "hOgBsygo": { "defaultMessage": "EVENTS FLOWING" },
-  "Y0XkdV6v": { "defaultMessage": "AI SPEND / MONTH" },
-  "PgaxAZeC": { "defaultMessage": "POLICY COVERAGE" },
-  "PCWAu4JH": { "defaultMessage": "IN RANGE" },
-  "pjCyVFov": { "defaultMessage": "ACTIVE MODELS" },
-  "lELtdYPy": { "defaultMessage": "GOVERNED" },
-  "N6h5Wts0": { "defaultMessage": "One factual record for every AI decision." },
-  "FEKU2G8/": { "defaultMessage": "SEE EVERY CALL" },
-  "Mm0BtBQo": { "defaultMessage": "Bring provider, model, team, cost and purpose into one readable system of record." },
-  "KvCJ63Gf": { "defaultMessage": "SET THE RULES" },
-  "VsKJYQOR": { "defaultMessage": "Decide which models, data paths and spending thresholds are acceptable before usage happens." },
-  "i0jVV6hY": { "defaultMessage": "PROVE THE CONTROLS" },
-  "Ju9/KJnZ": { "defaultMessage": "Turn ongoing AI activity into defensible evidence for security, finance and privacy teams." },
-  "CFS8/C4q": { "defaultMessage": "Main navigation" },
-  "rpizMehn": { "defaultMessage": "SYSTEM" },
-  "X3zeKrnu": { "defaultMessage": "WORKFLOW" },
-  "n5pCwDU8": { "defaultMessage": "CONTACT" },
-  "c0vVbD3g": { "defaultMessage": "SIGN IN" },
-  "ndUNkYH8": { "defaultMessage": "REQUEST ACCESS" },
-  "tcWUhzYV": { "defaultMessage": "AI GOVERNANCE / CONTINUOUSLY ACCOUNTED" },
-  "VV1Bt69N": { "defaultMessage": "A clear account of every AI decision." },
-  "cguQTryc": { "defaultMessage": "Aeryth is the operating ledger for governed AI: visibility for every call, practical policy for every team, and evidence when it matters." },
-  "1jfw/Okg": { "defaultMessage": "BUILD YOUR LEDGER" },
-  "/83wxNLl": { "defaultMessage": "EXPLORE THE SYSTEM" },
-  "sxxJw+RZ": { "defaultMessage": "Aeryth promise" },
-  "S0J89hiE": { "defaultMessage": "AI moves quickly. Accountability should move with it." },
-  "5gR8sV3P": { "defaultMessage": "VISIBLE" },
-  "Iv7OT0Od": { "defaultMessage": "DEFENSIBLE" },
-  "cYe1d+Af": { "defaultMessage": "ONE OPERATING VIEW" },
-  "XyOuaRz0": { "defaultMessage": "The work is already happening. Make it legible." },
-  "gBH6sVeI": { "defaultMessage": "A CONTROL LOOP, NOT A REPORT" },
-  "x/5+rpMU": { "defaultMessage": "From a live request to a considered record." },
-  "eHj2glGz": { "defaultMessage": "Aeryth keeps the important context attached to the work: who used what, under which rule, at what cost, and with what outcome." },
-  "SNITI+Kn": { "defaultMessage": "OBSERVE" },
-  "9yIpEMgQ": { "defaultMessage": "Collect usage and context across your AI estate." },
-  "E4hnlz9v": { "defaultMessage": "DECIDE" },
-  "dBz9vRWy": { "defaultMessage": "Apply policy where decisions are made, not after the fact." },
-  "QVodoyfi": { "defaultMessage": "ACCOUNT" },
-  "4GXHlVjN": { "defaultMessage": "Retain a useful, reviewable record for the people responsible." },
-  "WeeSQyJs": { "defaultMessage": "MAKE AI OPERABLE" },
-  "tnwije8o": { "defaultMessage": "A system of record for the systems changing your work." },
-  "fFDe/kNv": { "defaultMessage": "GOVERNED AI, CLEARLY ACCOUNTED." },
-  "WHxhYiQ2": { "defaultMessage": "REGISTER" },
   "zzEFpeHc": {
     "defaultMessage": "Invitations are pending until accepted. Accepted members start with no team."
   }
