@@ -1,0 +1,7 @@
+# Shell scripts and nginx config are executed inside Linux containers. A CRLF
+# working copy (Windows checkout with core.autocrlf=true) would ship `#!/bin/sh\r`,
+# which fails at runtime with a confusing "bad interpreter" error. Pin them to LF
+# regardless of the developer's platform.
+*.sh text eol=lf
+*.conf text eol=lf
+Dockerfile* text eol=lf

@@ -57,13 +57,8 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          # Repo variables, not secrets: these end up in the public client bundle.
-          # An undefined variable renders as an empty string here, which the
-          # Dockerfile rejects so the build fails instead of shipping a bundle
-          # that silently calls the wrong host.
-          build-args: |
-            VITE_API_URL=${{ vars.VITE_API_URL }}
-            VITE_INGEST_HOST=${{ vars.VITE_INGEST_HOST }}
+          # No build-args: the image carries no environment. The backend URL is
+          # injected at container start from $API_URL, set in Coolify.
           cache-from: type=gha
           cache-to: type=gha,mode=max
 

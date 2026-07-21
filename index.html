@@ -22,6 +22,9 @@
         } catch (e) {}
       })();
     </script>
+    <!-- Runtime config (backend URL), rewritten at container start. Classic
+         script, not a module: it must run before the deferred bundle reads it. -->
+    <script src="/config.js"></script>
   </head>
   <body>
     <div id="root"></div>
