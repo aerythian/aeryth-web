@@ -11,7 +11,7 @@
  * server without ever reaching the backend, and without a console error.
  */
 function resolveApiBaseUrl(): string {
-  const runtime = window.__AERYTH_CONFIG__?.apiUrl?.trim();
+  const runtime = window.__AERYTH_CONFIG__?.API_URL?.trim();
   if (runtime) return runtime;
 
   const buildTime = import.meta.env.VITE_API_URL?.trim();
