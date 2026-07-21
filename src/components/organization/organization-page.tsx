@@ -112,7 +112,7 @@ export function OrganizationPage() {
                   {planFeatures.toUpperCase()}
                 </p>
                 <Link
-                  to="/pricing"
+                  to="/app/pricing"
                   className="mt-2 w-full py-2 text-xs font-bold tracking-widest border-2 flex items-center justify-center gap-2"
                   style={accentBtn}
                 >
@@ -159,7 +159,7 @@ export function OrganizationPage() {
             <AlertTriangle className="h-4 w-4" />
             {intl.formatMessage({ defaultMessage: 'USER LIMIT REACHED — UPGRADE TO ADD SEATS.' })}
           </div>
-          <Link to="/pricing" className="px-4 py-2 text-9px font-bold tracking-widest border-2" style={accentBtn}>
+          <Link to="/app/pricing" className="px-4 py-2 text-9px font-bold tracking-widest border-2" style={accentBtn}>
             {intl.formatMessage({ defaultMessage: 'UPGRADE ▸' })}
           </Link>
         </div>
@@ -566,7 +566,7 @@ function TeamCard({
         </div>
         <div className="flex items-center gap-3">
           <Link
-            to={`/workspaces/${team.id}`}
+            to={`/app/workspaces/${team.id}`}
             className="text-9px font-bold tracking-widest"
             style={{ color: 'var(--brutalist-accent)', borderBottom: 'none', backgroundColor: 'transparent' }}
           >

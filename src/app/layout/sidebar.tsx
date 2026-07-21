@@ -23,13 +23,13 @@ import {
 import { useIntl } from 'react-intl';
 
 /** Regular users only get the dashboard, their API keys and their profile. */
-export const USER_ALLOWED_PATHS = new Set(['/', '/keys', '/profile']);
+export const USER_ALLOWED_PATHS = new Set(['/app', '/app/keys', '/app/profile']);
 
 type NavItem = { name: string; href: string; icon: React.ComponentType<{ className?: string }> };
 
 function NavLink({ item, pathname, collapsed }: { item: NavItem; pathname: string; collapsed: boolean }) {
   const isActive =
-    item.href === '/' ? pathname === '/' : pathname === item.href || pathname.startsWith(`${item.href}/`);
+    item.href === '/app' ? pathname === '/app' : pathname === item.href || pathname.startsWith(`${item.href}/`);
   const Icon = item.icon;
   return (
     <Link
@@ -55,21 +55,21 @@ export function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
 
   const navigation = [
-    { name: intl.formatMessage({ defaultMessage: 'Dashboard' }), href: '/', icon: LayoutDashboard },
-    { name: intl.formatMessage({ defaultMessage: 'Workspaces' }), href: '/workspaces', icon: FolderKanban },
-    { name: intl.formatMessage({ defaultMessage: 'Users' }), href: '/users', icon: Users },
-    { name: intl.formatMessage({ defaultMessage: 'Models' }), href: '/models', icon: Database },
-    { name: intl.formatMessage({ defaultMessage: 'Prompts' }), href: '/prompts', icon: MessageSquare },
-    { name: intl.formatMessage({ defaultMessage: 'Risk' }), href: '/risk', icon: ShieldAlert },
-    { name: intl.formatMessage({ defaultMessage: 'Insights' }), href: '/insights', icon: Sparkles },
-    { name: intl.formatMessage({ defaultMessage: 'API Keys' }), href: '/keys', icon: Key },
-    { name: intl.formatMessage({ defaultMessage: 'Devices' }), href: '/devices', icon: MonitorCog },
+    { name: intl.formatMessage({ defaultMessage: 'Dashboard' }), href: '/app', icon: LayoutDashboard },
+    { name: intl.formatMessage({ defaultMessage: 'Workspaces' }), href: '/app/workspaces', icon: FolderKanban },
+    { name: intl.formatMessage({ defaultMessage: 'Users' }), href: '/app/users', icon: Users },
+    { name: intl.formatMessage({ defaultMessage: 'Models' }), href: '/app/models', icon: Database },
+    { name: intl.formatMessage({ defaultMessage: 'Prompts' }), href: '/app/prompts', icon: MessageSquare },
+    { name: intl.formatMessage({ defaultMessage: 'Risk' }), href: '/app/risk', icon: ShieldAlert },
+    { name: intl.formatMessage({ defaultMessage: 'Insights' }), href: '/app/insights', icon: Sparkles },
+    { name: intl.formatMessage({ defaultMessage: 'API Keys' }), href: '/app/keys', icon: Key },
+    { name: intl.formatMessage({ defaultMessage: 'Devices' }), href: '/app/devices', icon: MonitorCog },
   ];
   const orgNavigation = [
-    { name: intl.formatMessage({ defaultMessage: 'Profile' }), href: '/profile', icon: UserCircle },
-    { name: intl.formatMessage({ defaultMessage: 'Organization' }), href: '/organization', icon: Building2 },
-    { name: intl.formatMessage({ defaultMessage: 'Settings' }), href: '/settings', icon: SettingsIcon },
-    { name: intl.formatMessage({ defaultMessage: 'Pricing' }), href: '/pricing', icon: Zap },
+    { name: intl.formatMessage({ defaultMessage: 'Profile' }), href: '/app/profile', icon: UserCircle },
+    { name: intl.formatMessage({ defaultMessage: 'Organization' }), href: '/app/organization', icon: Building2 },
+    { name: intl.formatMessage({ defaultMessage: 'Settings' }), href: '/app/settings', icon: SettingsIcon },
+    { name: intl.formatMessage({ defaultMessage: 'Pricing' }), href: '/app/pricing', icon: Zap },
   ];
 
   // Regular users only see Dashboard / API Keys / Profile.
@@ -106,7 +106,7 @@ export function Sidebar() {
         }}
       >
         <Link
-          to="/"
+          to="/app"
           title="Aery"
           className={`flex items-center gap-2 font-bold text-lg ${collapsed ? 'justify-center w-full' : ''}`}
           style={{

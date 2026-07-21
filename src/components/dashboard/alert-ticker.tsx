@@ -67,7 +67,7 @@ export function AlertTicker() {
             cost: intl.formatNumber(risk.shadowCostUsd, { style: 'currency', currency: 'USD' }),
           },
         ),
-        href: '/risk',
+        href: '/app/risk',
       });
     }
 
@@ -103,7 +103,7 @@ export function AlertTicker() {
                       plan: account.plan.toUpperCase(),
                     },
                   ),
-            href: '/pricing',
+            href: '/app/pricing',
           });
         }
       }
@@ -122,7 +122,7 @@ export function AlertTicker() {
           },
           { share: intl.formatNumber(risk.personalUseShare, { style: 'percent', maximumFractionDigits: 0 }) },
         ),
-        href: '/prompts',
+        href: '/app/prompts',
       });
     }
 
@@ -145,7 +145,7 @@ export function AlertTicker() {
             co2: intl.formatNumber(summary.totalCo2g / 1000, { maximumFractionDigits: 1 }),
           },
         ),
-        href: '/insights',
+        href: '/app/insights',
       });
     }
 

@@ -80,6 +80,12 @@
       "value": "Copy invitation link"
     }
   ],
+  "+XnmKGQ8": [
+    {
+      "type": 0,
+      "value": "Design the controls once. Put them in the flow. Let the evidence accumulate as work moves."
+    }
+  ],
   "+eVNKnak": [
     {
       "type": 0,
@@ -126,6 +132,12 @@
     {
       "type": 0,
       "value": "Search models or providers"
+    }
+  ],
+  "0fMX+Fch": [
+    {
+      "type": 0,
+      "value": "Keep the proof."
     }
   ],
   "0gdKTxZh": [
@@ -393,6 +405,12 @@
       "value": "Search models"
     }
   ],
+  "4tkCziFK": [
+    {
+      "type": 0,
+      "value": "BACK TO TOP"
+    }
+  ],
   "52qGy6zb": [
     {
       "type": 0,
@@ -631,6 +649,12 @@
       "value": " approved"
     }
   ],
+  "8AlCgLTY": [
+    {
+      "type": 0,
+      "value": "START NOW"
+    }
+  ],
   "8HEZv+dy": [
     {
       "type": 0,
@@ -679,6 +703,12 @@
       "value": "DETAILS"
     }
   ],
+  "8aiFc+2y": [
+    {
+      "type": 0,
+      "value": "Turn governance intent into rules that are visible where work happens."
+    }
+  ],
   "8dR35h+c": [
     {
       "type": 1,
@@ -693,6 +723,12 @@
     {
       "type": 0,
       "value": "The local proxy forwards real LLM traffic. Paste your OpenRouter key (sk-or-…) so calls reach OpenRouter and usage gets attributed. Leave blank to auto-provision one (needs OPENROUTER_PROVISIONING_KEY)."
+    }
+  ],
+  "8u/u6Al1": [
+    {
+      "type": 0,
+      "value": "FROM INPUT TO EVIDENCE"
     }
   ],
   "91lFOn06": [
@@ -945,6 +981,12 @@
       "value": "Apply policy"
     }
   ],
+  "CFS8/C4q": [
+    {
+      "type": 0,
+      "value": "Main navigation"
+    }
+  ],
   "CHZYTHUO": [
     {
       "type": 0,
@@ -1027,6 +1069,12 @@
     {
       "type": 0,
       "value": "Workspaces"
+    }
+  ],
+  "DlOmlMPu": [
+    {
+      "type": 0,
+      "value": "CREATE ACCOUNT"
     }
   ],
   "DopbQEgn": [
@@ -1211,6 +1259,12 @@
       "value": "UNASSIGN"
     }
   ],
+  "H6M8fAuZ": [
+    {
+      "type": 0,
+      "value": "Toggle navigation menu"
+    }
+  ],
   "H9weEDTH": [
     {
       "type": 0,
@@ -1313,10 +1367,22 @@
       "value": "SEARCH"
     }
   ],
+  "I0Gqb5CP": [
+    {
+      "type": 0,
+      "value": "Aeryth governance map"
+    }
+  ],
   "I4uQ5uI4": [
     {
       "type": 0,
       "value": "ADMIN"
+    }
+  ],
+  "I5UtJzAE": [
+    {
+      "type": 0,
+      "value": "BUILD YOUR RECORD"
     }
   ],
   "ICVAbHrA": [
@@ -1785,6 +1851,12 @@
       "value": "AI usage and shadow-tool exposure by user"
     }
   ],
+  "PoV1vJss": [
+    {
+      "type": 0,
+      "value": "Set the boundary."
+    }
+  ],
   "PrDaYFQo": [
     {
       "type": 0,
@@ -1907,6 +1979,12 @@
       "value": "query"
     }
   ],
+  "Rjxk6Us6": [
+    {
+      "type": 0,
+      "value": "START WITH AERYTH"
+    }
+  ],
   "S5PbYebD": [
     {
       "type": 0,
@@ -1923,6 +2001,12 @@
     {
       "type": 0,
       "value": "FILTER BY USER..."
+    }
+  ],
+  "SInlY3Mk": [
+    {
+      "type": 0,
+      "value": "FR / EU"
     }
   ],
   "SJw5IGGC": [
@@ -2221,6 +2305,12 @@
       "value": "Data Exposed"
     }
   ],
+  "UkH7B17H": [
+    {
+      "type": 0,
+      "value": "INPUT"
+    }
+  ],
   "UoOAgMZf": [
     {
       "type": 0,
@@ -2347,6 +2437,12 @@
       "value": "CANCEL"
     }
   ],
+  "X67thHrt": [
+    {
+      "type": 0,
+      "value": "Locate every decision."
+    }
+  ],
   "X7TSBHo/": [
     {
       "type": 0,
@@ -2445,6 +2541,12 @@
       "value": "Highest AI spend"
     }
   ],
+  "YBQl7f4A": [
+    {
+      "type": 0,
+      "value": "Aeryth home"
+    }
+  ],
   "YBaGnhLA": [
     {
       "type": 0,
@@ -2473,6 +2575,12 @@
     {
       "type": 0,
       "value": "SHA-256 fingerprint"
+    }
+  ],
+  "Z4U0CZpy": [
+    {
+      "type": 0,
+      "value": "AI governance is not a report you finish. It is a structure you operate."
     }
   ],
   "Z6KAKkiM": [
@@ -2559,6 +2667,12 @@
     {
       "type": 0,
       "value": " kg CO₂"
+    }
+  ],
+  "ZAWKyjbP": [
+    {
+      "type": 0,
+      "value": "POLICY PATH"
     }
   ],
   "ZBUdize9": [
@@ -2651,6 +2765,12 @@
       "value": "Events"
     }
   ],
+  "a2j1/IO1": [
+    {
+      "type": 0,
+      "value": "Build a living evidence trail, ready for the next question."
+    }
+  ],
   "a2qiS9V7": [
     {
       "type": 0,
@@ -2673,6 +2793,12 @@
     {
       "type": 0,
       "value": "Source"
+    }
+  ],
+  "aIUUx+CY": [
+    {
+      "type": 0,
+      "value": "A CLEARER WAY TO HOLD COMPLEXITY."
     }
   ],
   "aMARGUCn": [
@@ -2747,6 +2873,12 @@
       "value": "Affected users"
     }
   ],
+  "bBsDJLSi": [
+    {
+      "type": 0,
+      "value": "MODEL"
+    }
+  ],
   "bRZCWjrb": [
     {
       "type": 0,
@@ -2769,6 +2901,12 @@
     {
       "type": 0,
       "value": "Selected"
+    }
+  ],
+  "c4eSUxVM": [
+    {
+      "type": 0,
+      "value": "Aeryth turns scattered activity into a coherent field: every use case, policy and decision has a place, an owner and an accountable history."
     }
   ],
   "cJl1uQrN": [
@@ -2799,6 +2937,12 @@
     {
       "type": 0,
       "value": "Unsanctioned AI you've sent data to"
+    }
+  ],
+  "ciksDj/z": [
+    {
+      "type": 0,
+      "value": "SEE THE SYSTEM"
     }
   ],
   "d+qSRkcN": [
@@ -3045,6 +3189,18 @@
       "value": " ]"
     }
   ],
+  "gMgIi7o4": [
+    {
+      "type": 0,
+      "value": "A SINGLE SOURCE OF OPERATIONAL TRUTH"
+    }
+  ],
+  "go+xr9nK": [
+    {
+      "type": 0,
+      "value": "LOG IN"
+    }
+  ],
   "h0GONAWa": [
     {
       "type": 0,
@@ -3109,6 +3265,12 @@
     {
       "type": 0,
       "value": "Switching to metadata only stops new content capture and analysis. It does not delete prompts already stored."
+    }
+  ],
+  "heSELXNV": [
+    {
+      "type": 0,
+      "value": "POLICY"
     }
   ],
   "hvH0rZBh": [
@@ -3227,6 +3389,12 @@
       "value": "Delete member from org"
     }
   ],
+  "k0/4bCaM": [
+    {
+      "type": 0,
+      "value": "CLARITY FOR EVERY AI DECISION."
+    }
+  ],
   "k3XupLbK": [
     {
       "type": 0,
@@ -3261,6 +3429,12 @@
     {
       "type": 0,
       "value": "Select"
+    }
+  ],
+  "kZa4Qikj": [
+    {
+      "type": 0,
+      "value": "EVIDENCE"
     }
   ],
   "kbcfRexH": [
@@ -3341,6 +3515,12 @@
       "value": "MODEL LEADERBOARD"
     }
   ],
+  "l9VBCj3Y": [
+    {
+      "type": 0,
+      "value": "GOVERNANCE, GIVEN FORM."
+    }
+  ],
   "lBIXRET+": [
     {
       "type": 0,
@@ -3351,6 +3531,12 @@
     {
       "type": 0,
       "value": "AI model usage, cost, and efficiency across your organization"
+    }
+  ],
+  "lUXe31ce": [
+    {
+      "type": 0,
+      "value": "EST. 2026"
     }
   ],
   "lvEcSJVY": [
@@ -3387,6 +3573,12 @@
     {
       "type": 0,
       "value": "Optimize spend"
+    }
+  ],
+  "mMZUeFpn": [
+    {
+      "type": 0,
+      "value": "METHOD"
     }
   ],
   "mNTb5jV9": [
@@ -3489,6 +3681,12 @@
     {
       "type": 0,
       "value": "Organization identifier"
+    }
+  ],
+  "o/gXjxu/": [
+    {
+      "type": 0,
+      "value": "AI GOVERNANCE"
     }
   ],
   "o3fVVccL": [
@@ -3637,6 +3835,12 @@
       "value": "Optimization & re-routing"
     }
   ],
+  "pJ4Dk50O": [
+    {
+      "type": 0,
+      "value": "OPERATE"
+    }
+  ],
   "pONqz8J2": [
     {
       "type": 0,
@@ -3775,6 +3979,12 @@
     {
       "type": 0,
       "value": " marked unapproved"
+    }
+  ],
+  "rpizMehn": [
+    {
+      "type": 0,
+      "value": "SYSTEM"
     }
   ],
   "rxgMIomi": [
@@ -4053,6 +4263,12 @@
       "value": "DOWNGRADE ▸"
     }
   ],
+  "shVrG330": [
+    {
+      "type": 0,
+      "value": "Aeryth makes AI activity legible—so teams can move quickly without leaving oversight behind."
+    }
+  ],
   "snh6R6Mq": [
     {
       "type": 0,
@@ -4101,6 +4317,12 @@
     {
       "type": 0,
       "value": "Email"
+    }
+  ],
+  "tE/pQQeQ": [
+    {
+      "type": 0,
+      "value": "AN OPERATING SYSTEM FOR RESPONSIBLE AI"
     }
   ],
   "tFFMkFDB": [
@@ -4301,6 +4523,12 @@
     {
       "type": 0,
       "value": "Unapproved"
+    }
+  ],
+  "vogKn4s9": [
+    {
+      "type": 0,
+      "value": "THE WORKING MAP"
     }
   ],
   "vxlRYV44": [
@@ -4594,6 +4822,12 @@
       "value": "Level"
     }
   ],
+  "y5IuSe1/": [
+    {
+      "type": 0,
+      "value": "AERYTH IN PRACTICE"
+    }
+  ],
   "yES3fuf+": [
     {
       "type": 0,
@@ -4604,6 +4838,12 @@
     {
       "type": 0,
       "value": "REGISTERING..."
+    }
+  ],
+  "yQcpuRTa": [
+    {
+      "type": 0,
+      "value": "Make your AI program defensible without making it slow."
     }
   ],
   "ySVd7XKI": [
@@ -4724,6 +4964,12 @@
     {
       "type": 0,
       "value": "Loading processing policy…"
+    }
+  ],
+  "zXuZuU92": [
+    {
+      "type": 0,
+      "value": "Trace prompts, models, people and policies through one working record."
     }
   ],
   "zizCsai+": [

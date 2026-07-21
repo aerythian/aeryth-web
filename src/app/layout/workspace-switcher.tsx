@@ -74,7 +74,7 @@ export function WorkspaceSwitcher() {
             </button>
           ))}
           <Link
-            to="/workspaces"
+            to="/app/workspaces"
             onClick={() => setOpen(false)}
             className="w-full text-left px-3 py-2 text-xs font-bold tracking-widest flex items-center gap-2 hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
             style={{ color: 'var(--brutalist-accent)' }}

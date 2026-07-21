@@ -35,6 +35,9 @@
   "+WV+Cmp3": {
     "defaultMessage": "Copy invitation link"
   },
+  "+XnmKGQ8": {
+    "defaultMessage": "Design the controls once. Put them in the flow. Let the evidence accumulate as work moves."
+  },
   "+eVNKnak": {
     "defaultMessage": "NO PROVIDER TRAFFIC"
   },
@@ -58,6 +61,9 @@
   },
   "0O0EyJZX": {
     "defaultMessage": "Search models or providers"
+  },
+  "0fMX+Fch": {
+    "defaultMessage": "Keep the proof."
   },
   "0gdKTxZh": {
     "defaultMessage": "Quality score:"
@@ -173,6 +179,9 @@
   "4mzlmbbR": {
     "defaultMessage": "Search models"
   },
+  "4tkCziFK": {
+    "defaultMessage": "BACK TO TOP"
+  },
   "52qGy6zb": {
     "defaultMessage": "CURRENT"
   },
@@ -270,6 +279,9 @@
   "8ARLl0Pb": {
     "defaultMessage": "{model} approved"
   },
+  "8AlCgLTY": {
+    "defaultMessage": "START NOW"
+  },
   "8HEZv+dy": {
     "defaultMessage": "RETENTION {days, plural, one {# DAY} other {# DAYS}}"
   },
@@ -279,11 +291,17 @@
   "8TOrLWAN": {
     "defaultMessage": "DETAILS"
   },
+  "8aiFc+2y": {
+    "defaultMessage": "Turn governance intent into rules that are visible where work happens."
+  },
   "8dR35h+c": {
     "defaultMessage": "{rate} policy-violation rate"
   },
   "8tdbkrVu": {
     "defaultMessage": "The local proxy forwards real LLM traffic. Paste your OpenRouter key (sk-or-…) so calls reach OpenRouter and usage gets attributed. Leave blank to auto-provision one (needs OPENROUTER_PROVISIONING_KEY)."
+  },
+  "8u/u6Al1": {
+    "defaultMessage": "FROM INPUT TO EVIDENCE"
   },
   "91lFOn06": {
     "defaultMessage": "Close AI chat"
@@ -366,6 +384,9 @@
   "CEMy0CW2": {
     "defaultMessage": "Apply policy"
   },
+  "CFS8/C4q": {
+    "defaultMessage": "Main navigation"
+  },
   "CHZYTHUO": {
     "defaultMessage": "KEY METRICS"
   },
@@ -407,6 +428,9 @@
   },
   "DVb13UpL": {
     "defaultMessage": "Workspaces"
+  },
+  "DlOmlMPu": {
+    "defaultMessage": "CREATE ACCOUNT"
   },
   "DopbQEgn": {
     "defaultMessage": "NO DETAILED STEPS AVAILABLE"
@@ -481,6 +505,9 @@
   "GxNDW/au": {
     "defaultMessage": "UNASSIGN"
   },
+  "H6M8fAuZ": {
+    "defaultMessage": "Toggle navigation menu"
+  },
   "H9weEDTH": {
     "defaultMessage": "DARK"
   },
@@ -517,8 +544,14 @@
   "I0/nQWA4": {
     "defaultMessage": "SEARCH"
   },
+  "I0Gqb5CP": {
+    "defaultMessage": "Aeryth governance map"
+  },
   "I4uQ5uI4": {
     "defaultMessage": "ADMIN"
+  },
+  "I5UtJzAE": {
+    "defaultMessage": "BUILD YOUR RECORD"
   },
   "ICVAbHrA": {
     "defaultMessage": "SEMANTIC SEARCH"
@@ -715,6 +748,9 @@
   "PnEnpBeI": {
     "defaultMessage": "AI usage and shadow-tool exposure by user"
   },
+  "PoV1vJss": {
+    "defaultMessage": "Set the boundary."
+  },
   "PrDaYFQo": {
     "defaultMessage": "Monitor and analyze AI usage across your organization"
   },
@@ -773,6 +809,9 @@
   "RgKRJDEw": {
     "defaultMessage": "NO MATCHING PROMPTS · {query}"
   },
+  "Rjxk6Us6": {
+    "defaultMessage": "START WITH AERYTH"
+  },
   "S5PbYebD": {
     "defaultMessage": "Your first LLM call landed. Aery is now tracking your usage."
   },
@@ -781,6 +820,9 @@
   },
   "SFcDIZqn": {
     "defaultMessage": "FILTER BY USER..."
+  },
+  "SInlY3Mk": {
+    "defaultMessage": "FR / EU"
   },
   "SJw5IGGC": {
     "defaultMessage": "Average cost/1k tokens"
@@ -875,6 +917,9 @@
   "UWQNCNKj": {
     "defaultMessage": "Data Exposed"
   },
+  "UkH7B17H": {
+    "defaultMessage": "INPUT"
+  },
   "UoOAgMZf": {
     "defaultMessage": "CONNECT"
   },
@@ -927,6 +972,9 @@
   "X5wtUo9J": {
     "defaultMessage": "CANCEL"
   },
+  "X67thHrt": {
+    "defaultMessage": "Locate every decision."
+  },
   "X7TSBHo/": {
     "defaultMessage": "YOUR KEYS"
   },
@@ -972,6 +1020,9 @@
   "Y16TzA08": {
     "defaultMessage": "Highest AI spend"
   },
+  "YBQl7f4A": {
+    "defaultMessage": "Aeryth home"
+  },
   "YBaGnhLA": {
     "defaultMessage": "AI response"
   },
@@ -987,9 +1038,15 @@
   "Z+LHoqVq": {
     "defaultMessage": "SHA-256 fingerprint"
   },
+  "Z4U0CZpy": {
+    "defaultMessage": "AI governance is not a report you finish. It is a structure you operate."
+  },
   "Z6KAKkiM": {
     "defaultMessage": "{events, plural, one {# call tracked} other {# calls tracked}} · {cost} · {users, plural, one {# active user} other {# active users}} · {co2} kg CO₂",
     "description": "Neutral dashboard activity summary shown in the alert ticker"
+  },
+  "ZAWKyjbP": {
+    "defaultMessage": "POLICY PATH"
   },
   "ZBUdize9": {
     "defaultMessage": "Total Cost"
@@ -1022,6 +1079,9 @@
   "ZvKSfJ21": {
     "defaultMessage": "Events"
   },
+  "a2j1/IO1": {
+    "defaultMessage": "Build a living evidence trail, ready for the next question."
+  },
   "a2qiS9V7": {
     "defaultMessage": "REGISTER FINGERPRINT"
   },
@@ -1033,6 +1093,9 @@
   },
   "aH4De2Y2": {
     "defaultMessage": "Source"
+  },
+  "aIUUx+CY": {
+    "defaultMessage": "A CLEARER WAY TO HOLD COMPLEXITY."
   },
   "aMARGUCn": {
     "defaultMessage": "CREATE ACCOUNT ▸"
@@ -1070,6 +1133,9 @@
   "b8GS6Sr7": {
     "defaultMessage": "Affected users"
   },
+  "bBsDJLSi": {
+    "defaultMessage": "MODEL"
+  },
   "bRZCWjrb": {
     "defaultMessage": "Unnamed user"
   },
@@ -1081,6 +1147,9 @@
   },
   "byP6IC/F": {
     "defaultMessage": "Selected"
+  },
+  "c4eSUxVM": {
+    "defaultMessage": "Aeryth turns scattered activity into a coherent field: every use case, policy and decision has a place, an owner and an accountable history."
   },
   "cJl1uQrN": {
     "defaultMessage": "[encrypted — raw prompt purged or unavailable]"
@@ -1096,6 +1165,9 @@
   },
   "chvuirKN": {
     "defaultMessage": "Unsanctioned AI you've sent data to"
+  },
+  "ciksDj/z": {
+    "defaultMessage": "SEE THE SYSTEM"
   },
   "d+qSRkcN": {
     "defaultMessage": "+ Shadow AI, team attribution, chargeback"
@@ -1187,6 +1259,12 @@
   "gHprB3+S": {
     "defaultMessage": "YOUR WORKSPACES [ {count} ]"
   },
+  "gMgIi7o4": {
+    "defaultMessage": "A SINGLE SOURCE OF OPERATIONAL TRUTH"
+  },
+  "go+xr9nK": {
+    "defaultMessage": "LOG IN"
+  },
   "h0GONAWa": {
     "defaultMessage": "Share this one-time link through an approved channel. EXPIRES {expires}."
   },
@@ -1208,6 +1286,9 @@
   },
   "hZrAdnV7": {
     "defaultMessage": "Switching to metadata only stops new content capture and analysis. It does not delete prompts already stored."
+  },
+  "heSELXNV": {
+    "defaultMessage": "POLICY"
   },
   "hvH0rZBh": {
     "defaultMessage": "Search teams"
@@ -1263,6 +1344,9 @@
   "jyDZD21Q": {
     "defaultMessage": "Delete member from org"
   },
+  "k0/4bCaM": {
+    "defaultMessage": "CLARITY FOR EVERY AI DECISION."
+  },
   "k3XupLbK": {
     "defaultMessage": "SIGN IN ▸"
   },
@@ -1280,6 +1364,9 @@
   },
   "kQAf2d9u": {
     "defaultMessage": "Select"
+  },
+  "kZa4Qikj": {
+    "defaultMessage": "EVIDENCE"
   },
   "kbcfRexH": {
     "defaultMessage": "Processing policy updated"
@@ -1299,11 +1386,17 @@
   "l44VAPq4": {
     "defaultMessage": "MODEL LEADERBOARD"
   },
+  "l9VBCj3Y": {
+    "defaultMessage": "GOVERNANCE, GIVEN FORM."
+  },
   "lBIXRET+": {
     "defaultMessage": "REGENERATE"
   },
   "lRidqUI+": {
     "defaultMessage": "AI model usage, cost, and efficiency across your organization"
+  },
+  "lUXe31ce": {
+    "defaultMessage": "EST. 2026"
   },
   "lvEcSJVY": {
     "defaultMessage": "MEMBER"
@@ -1322,6 +1415,9 @@
   },
   "mIC8KZ4A": {
     "defaultMessage": "Optimize spend"
+  },
+  "mMZUeFpn": {
+    "defaultMessage": "METHOD"
   },
   "mNTb5jV9": {
     "defaultMessage": "Device Identity"
@@ -1374,6 +1470,9 @@
   "nzaeQJyN": {
     "defaultMessage": "Organization identifier"
   },
+  "o/gXjxu/": {
+    "defaultMessage": "AI GOVERNANCE"
+  },
   "o3fVVccL": {
     "defaultMessage": "YOUR WORKSPACES"
   },
@@ -1418,6 +1517,9 @@
   },
   "p9STIk8K": {
     "defaultMessage": "Optimization & re-routing"
+  },
+  "pJ4Dk50O": {
+    "defaultMessage": "OPERATE"
   },
   "pONqz8J2": {
     "defaultMessage": "First name"
@@ -1485,6 +1587,9 @@
   "rmMfczLL": {
     "defaultMessage": "{model} marked unapproved"
   },
+  "rpizMehn": {
+    "defaultMessage": "SYSTEM"
+  },
   "rxgMIomi": {
     "defaultMessage": "NO OFF-CHANNEL DESTINATIONS"
   },
@@ -1531,6 +1636,9 @@
   "sgOdxMmH": {
     "defaultMessage": "DOWNGRADE ▸"
   },
+  "shVrG330": {
+    "defaultMessage": "Aeryth makes AI activity legible—so teams can move quickly without leaving oversight behind."
+  },
   "snh6R6Mq": {
     "defaultMessage": "Label (optional)"
   },
@@ -1542,6 +1650,9 @@
   },
   "sy+pv5U9": {
     "defaultMessage": "Email"
+  },
+  "tE/pQQeQ": {
+    "defaultMessage": "AN OPERATING SYSTEM FOR RESPONSIBLE AI"
   },
   "tFFMkFDB": {
     "defaultMessage": "Pause"
@@ -1630,6 +1741,9 @@
   "vfWKA1JY": {
     "defaultMessage": "Unapproved"
   },
+  "vogKn4s9": {
+    "defaultMessage": "THE WORKING MAP"
+  },
   "vxlRYV44": {
     "defaultMessage": "Data processing policy"
   },
@@ -1708,11 +1822,17 @@
   "y1Qr811P": {
     "defaultMessage": "Level"
   },
+  "y5IuSe1/": {
+    "defaultMessage": "AERYTH IN PRACTICE"
+  },
   "yES3fuf+": {
     "defaultMessage": "7-day retention"
   },
   "yJplfLAV": {
     "defaultMessage": "REGISTERING..."
+  },
+  "yQcpuRTa": {
+    "defaultMessage": "Make your AI program defensible without making it slow."
   },
   "ySVd7XKI": {
     "defaultMessage": "10M tokens / month"
@@ -1758,6 +1878,9 @@
   },
   "zUYyMJoN": {
     "defaultMessage": "Loading processing policy…"
+  },
+  "zXuZuU92": {
+    "defaultMessage": "Trace prompts, models, people and policies through one working record."
   },
   "zizCsai+": {
     "defaultMessage": "Share of requests"

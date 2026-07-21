@@ -80,6 +80,12 @@
       "value": "Copier le lien d'invitation"
     }
   ],
+  "+XnmKGQ8": [
+    {
+      "type": 0,
+      "value": "Définissez les contrôles une fois. Placez-les dans le flux. Laissez les preuves s'accumuler au fil du travail."
+    }
+  ],
   "+eVNKnak": [
     {
       "type": 0,
@@ -126,6 +132,12 @@
     {
       "type": 0,
       "value": "Rechercher des modèles ou fournisseurs"
+    }
+  ],
+  "0fMX+Fch": [
+    {
+      "type": 0,
+      "value": "Conservez la preuve."
     }
   ],
   "0gdKTxZh": [
@@ -393,6 +405,12 @@
       "value": "Rechercher des modèles"
     }
   ],
+  "4tkCziFK": [
+    {
+      "type": 0,
+      "value": "RETOUR EN HAUT"
+    }
+  ],
   "52qGy6zb": [
     {
       "type": 0,
@@ -631,6 +649,12 @@
       "value": " approuvé"
     }
   ],
+  "8AlCgLTY": [
+    {
+      "type": 0,
+      "value": "COMMENCER"
+    }
+  ],
   "8HEZv+dy": [
     {
       "type": 0,
@@ -679,6 +703,12 @@
       "value": "DÉTAILS"
     }
   ],
+  "8aiFc+2y": [
+    {
+      "type": 0,
+      "value": "Transformez les intentions de gouvernance en règles visibles là où le travail a lieu."
+    }
+  ],
   "8dR35h+c": [
     {
       "type": 1,
@@ -693,6 +723,12 @@
     {
       "type": 0,
       "value": "Le proxy local transmet le trafic LLM réel. Collez votre clé OpenRouter (sk-or-…) pour que les appels atteignent OpenRouter et que l’utilisation soit attribuée. Laissez le champ vide pour en créer une automatiquement (nécessite OPENROUTER_PROVISIONING_KEY)."
+    }
+  ],
+  "8u/u6Al1": [
+    {
+      "type": 0,
+      "value": "DE L'ENTRÉE À LA PREUVE"
     }
   ],
   "91lFOn06": [
@@ -945,6 +981,12 @@
       "value": "Appliquer la politique"
     }
   ],
+  "CFS8/C4q": [
+    {
+      "type": 0,
+      "value": "Navigation principale"
+    }
+  ],
   "CHZYTHUO": [
     {
       "type": 0,
@@ -1027,6 +1069,12 @@
     {
       "type": 0,
       "value": "Espaces de travail"
+    }
+  ],
+  "DlOmlMPu": [
+    {
+      "type": 0,
+      "value": "CRÉER UN COMPTE"
     }
   ],
   "DopbQEgn": [
@@ -1211,6 +1259,12 @@
       "value": "DISSOCIER"
     }
   ],
+  "H6M8fAuZ": [
+    {
+      "type": 0,
+      "value": "Afficher ou masquer le menu de navigation"
+    }
+  ],
   "H9weEDTH": [
     {
       "type": 0,
@@ -1313,10 +1367,22 @@
       "value": "RECHERCHE"
     }
   ],
+  "I0Gqb5CP": [
+    {
+      "type": 0,
+      "value": "Carte de gouvernance Aeryth"
+    }
+  ],
   "I4uQ5uI4": [
     {
       "type": 0,
       "value": "ADMINISTRATEUR"
+    }
+  ],
+  "I5UtJzAE": [
+    {
+      "type": 0,
+      "value": "CONSTRUIRE VOTRE REGISTRE"
     }
   ],
   "ICVAbHrA": [
@@ -1785,6 +1851,12 @@
       "value": "Utilisation de l’IA et exposition aux outils fantômes par utilisateur"
     }
   ],
+  "PoV1vJss": [
+    {
+      "type": 0,
+      "value": "Définissez la frontière."
+    }
+  ],
   "PrDaYFQo": [
     {
       "type": 0,
@@ -1907,6 +1979,12 @@
       "value": "query"
     }
   ],
+  "Rjxk6Us6": [
+    {
+      "type": 0,
+      "value": "COMMENCER AVEC AERYTH"
+    }
+  ],
   "S5PbYebD": [
     {
       "type": 0,
@@ -1923,6 +2001,12 @@
     {
       "type": 0,
       "value": "FILTRER PAR UTILISATEUR..."
+    }
+  ],
+  "SInlY3Mk": [
+    {
+      "type": 0,
+      "value": "FR / UE"
     }
   ],
   "SJw5IGGC": [
@@ -2221,6 +2305,12 @@
       "value": "Données exposées"
     }
   ],
+  "UkH7B17H": [
+    {
+      "type": 0,
+      "value": "ENTRÉE"
+    }
+  ],
   "UoOAgMZf": [
     {
       "type": 0,
@@ -2347,6 +2437,12 @@
       "value": "ANNULER"
     }
   ],
+  "X67thHrt": [
+    {
+      "type": 0,
+      "value": "Situez chaque décision."
+    }
+  ],
   "X7TSBHo/": [
     {
       "type": 0,
@@ -2445,6 +2541,12 @@
       "value": "Dépenses d'IA les plus élevées"
     }
   ],
+  "YBQl7f4A": [
+    {
+      "type": 0,
+      "value": "Accueil Aeryth"
+    }
+  ],
   "YBaGnhLA": [
     {
       "type": 0,
@@ -2473,6 +2575,12 @@
     {
       "type": 0,
       "value": "Empreinte SHA-256"
+    }
+  ],
+  "Z4U0CZpy": [
+    {
+      "type": 0,
+      "value": "La gouvernance de l'IA n'est pas un rapport que l'on termine. C'est une structure que l'on exploite."
     }
   ],
   "Z6KAKkiM": [
@@ -2559,6 +2667,12 @@
     {
       "type": 0,
       "value": " kg CO₂"
+    }
+  ],
+  "ZAWKyjbP": [
+    {
+      "type": 0,
+      "value": "CHEMIN DE POLITIQUE"
     }
   ],
   "ZBUdize9": [
@@ -2651,6 +2765,12 @@
       "value": "Événements"
     }
   ],
+  "a2j1/IO1": [
+    {
+      "type": 0,
+      "value": "Constituez une piste de preuve vivante, prête pour la prochaine question."
+    }
+  ],
   "a2qiS9V7": [
     {
       "type": 0,
@@ -2673,6 +2793,12 @@
     {
       "type": 0,
       "value": "Source"
+    }
+  ],
+  "aIUUx+CY": [
+    {
+      "type": 0,
+      "value": "UNE FAÇON PLUS CLAIRE DE TENIR LA COMPLEXITÉ."
     }
   ],
   "aMARGUCn": [
@@ -2747,6 +2873,12 @@
       "value": "Utilisateurs concernés"
     }
   ],
+  "bBsDJLSi": [
+    {
+      "type": 0,
+      "value": "MODÈLE"
+    }
+  ],
   "bRZCWjrb": [
     {
       "type": 0,
@@ -2769,6 +2901,12 @@
     {
       "type": 0,
       "value": "Sélectionné"
+    }
+  ],
+  "c4eSUxVM": [
+    {
+      "type": 0,
+      "value": "Aeryth transforme une activité dispersée en un ensemble cohérent : chaque cas d'usage, politique et décision a une place, un responsable et un historique traçable."
     }
   ],
   "cJl1uQrN": [
@@ -2799,6 +2937,12 @@
     {
       "type": 0,
       "value": "IA non approuvées auxquelles vous avez envoyé des données"
+    }
+  ],
+  "ciksDj/z": [
+    {
+      "type": 0,
+      "value": "VOIR LE SYSTÈME"
     }
   ],
   "d+qSRkcN": [
@@ -3045,6 +3189,18 @@
       "value": " ]"
     }
   ],
+  "gMgIi7o4": [
+    {
+      "type": 0,
+      "value": "UNE SOURCE UNIQUE DE VÉRITÉ OPÉRATIONNELLE"
+    }
+  ],
+  "go+xr9nK": [
+    {
+      "type": 0,
+      "value": "SE CONNECTER"
+    }
+  ],
   "h0GONAWa": [
     {
       "type": 0,
@@ -3105,6 +3261,12 @@
     {
       "type": 0,
       "value": "Le passage aux métadonnées uniquement arrête toute nouvelle capture et analyse de contenu. Il ne supprime pas les prompts déjà enregistrés."
+    }
+  ],
+  "heSELXNV": [
+    {
+      "type": 0,
+      "value": "POLITIQUE"
     }
   ],
   "hvH0rZBh": [
@@ -3223,6 +3385,12 @@
       "value": "Supprimer le membre de l’organisation"
     }
   ],
+  "k0/4bCaM": [
+    {
+      "type": 0,
+      "value": "DE LA CLARTÉ POUR CHAQUE DÉCISION D'IA."
+    }
+  ],
   "k3XupLbK": [
     {
       "type": 0,
@@ -3257,6 +3425,12 @@
     {
       "type": 0,
       "value": "Sélectionner"
+    }
+  ],
+  "kZa4Qikj": [
+    {
+      "type": 0,
+      "value": "PREUVE"
     }
   ],
   "kbcfRexH": [
@@ -3337,6 +3511,12 @@
       "value": "CLASSEMENT DES MODÈLES"
     }
   ],
+  "l9VBCj3Y": [
+    {
+      "type": 0,
+      "value": "LA GOUVERNANCE, MISE EN FORME."
+    }
+  ],
   "lBIXRET+": [
     {
       "type": 0,
@@ -3347,6 +3527,12 @@
     {
       "type": 0,
       "value": "Utilisation, coût et efficacité des modèles d’IA dans votre organisation"
+    }
+  ],
+  "lUXe31ce": [
+    {
+      "type": 0,
+      "value": "CRÉÉ EN 2026"
     }
   ],
   "lvEcSJVY": [
@@ -3383,6 +3569,12 @@
     {
       "type": 0,
       "value": "Optimiser les dépenses"
+    }
+  ],
+  "mMZUeFpn": [
+    {
+      "type": 0,
+      "value": "MÉTHODE"
     }
   ],
   "mNTb5jV9": [
@@ -3485,6 +3677,12 @@
     {
       "type": 0,
       "value": "Identifiant de l'organisation"
+    }
+  ],
+  "o/gXjxu/": [
+    {
+      "type": 0,
+      "value": "GOUVERNANCE DE L'IA"
     }
   ],
   "o3fVVccL": [
@@ -3633,6 +3831,12 @@
       "value": "Optimisation et réacheminement"
     }
   ],
+  "pJ4Dk50O": [
+    {
+      "type": 0,
+      "value": "OPÉRER"
+    }
+  ],
   "pONqz8J2": [
     {
       "type": 0,
@@ -3771,6 +3975,12 @@
     {
       "type": 0,
       "value": " marqué comme non approuvé"
+    }
+  ],
+  "rpizMehn": [
+    {
+      "type": 0,
+      "value": "SYSTÈME"
     }
   ],
   "rxgMIomi": [
@@ -4049,6 +4259,12 @@
       "value": "PASSER AU FORFAIT INFÉRIEUR ▸"
     }
   ],
+  "shVrG330": [
+    {
+      "type": 0,
+      "value": "Aeryth rend l'activité IA lisible afin que les équipes puissent avancer rapidement sans laisser la supervision derrière elles."
+    }
+  ],
   "snh6R6Mq": [
     {
       "type": 0,
@@ -4097,6 +4313,12 @@
     {
       "type": 0,
       "value": "Courriel"
+    }
+  ],
+  "tE/pQQeQ": [
+    {
+      "type": 0,
+      "value": "UN SYSTÈME D'EXPLOITATION POUR UNE IA RESPONSABLE"
     }
   ],
   "tFFMkFDB": [
@@ -4297,6 +4519,12 @@
     {
       "type": 0,
       "value": "Non approuvé"
+    }
+  ],
+  "vogKn4s9": [
+    {
+      "type": 0,
+      "value": "LA CARTE OPÉRATIONNELLE"
     }
   ],
   "vxlRYV44": [
@@ -4590,6 +4818,12 @@
       "value": "Niveau"
     }
   ],
+  "y5IuSe1/": [
+    {
+      "type": 0,
+      "value": "AERYTH EN PRATIQUE"
+    }
+  ],
   "yES3fuf+": [
     {
       "type": 0,
@@ -4600,6 +4834,12 @@
     {
       "type": 0,
       "value": "ENREGISTREMENT..."
+    }
+  ],
+  "yQcpuRTa": [
+    {
+      "type": 0,
+      "value": "Rendez votre programme IA défendable sans le ralentir."
     }
   ],
   "ySVd7XKI": [
@@ -4720,6 +4960,12 @@
     {
       "type": 0,
       "value": "Chargement de la politique de traitement…"
+    }
+  ],
+  "zXuZuU92": [
+    {
+      "type": 0,
+      "value": "Suivez les prompts, modèles, personnes et politiques dans un même registre opérationnel."
     }
   ],
   "zizCsai+": [

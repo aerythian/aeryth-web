@@ -12,9 +12,9 @@ type Level = 'organization' | 'workspace' | 'key';
 
 /** Where each level navigates when clicked. */
 const HREF: Record<Level, string> = {
-  organization: '/organization',
-  workspace: '/workspaces',
-  key: '/keys',
+  organization: '/app/organization',
+  workspace: '/app/workspaces',
+  key: '/app/keys',
 };
 
 export function HierarchyBanner({ highlight }: { highlight?: Level }) {

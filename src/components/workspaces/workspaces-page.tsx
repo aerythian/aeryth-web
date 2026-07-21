@@ -23,7 +23,7 @@ export function WorkspacesPage() {
     const ws = await create.mutateAsync(trimmed);
     setName('');
     workspaceService.setCurrentWorkspaceId(ws.id);
-    navigate(`/workspaces/${ws.id}`);
+    navigate(`/app/workspaces/${ws.id}`);
   };
 
   return (
@@ -127,7 +127,7 @@ function WorkspaceRow({ ws, striped }: { ws: Workspace; striped: boolean }) {
   const connected = ws.status === 'connected';
   return (
     <Link
-      to={`/workspaces/${ws.id}`}
+      to={`/app/workspaces/${ws.id}`}
       onClick={() => workspaceService.setCurrentWorkspaceId(ws.id)}
       className="flex items-center gap-4 px-5 py-4 border-b group transition-all hover:bg-[var(--brutalist-grid)]"
       style={{

@@ -30,7 +30,7 @@ export function LoginPage() {
   // Already signed in → skip the form.
   if (authStore.isAuthenticated()) {
     const redirect = searchParams.get('redirect');
-    return <Navigate to={redirect ? decodeURIComponent(redirect) : '/'} replace />;
+    return <Navigate to={redirect ? decodeURIComponent(redirect) : '/app'} replace />;
   }
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {

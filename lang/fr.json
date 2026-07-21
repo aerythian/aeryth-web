@@ -35,6 +35,9 @@
   "+WV+Cmp3": {
     "defaultMessage": "Copier le lien d'invitation"
   },
+  "+XnmKGQ8": {
+    "defaultMessage": "Définissez les contrôles une fois. Placez-les dans le flux. Laissez les preuves s'accumuler au fil du travail."
+  },
   "+eVNKnak": {
     "defaultMessage": "AUCUN TRAFIC FOURNISSEUR"
   },
@@ -58,6 +61,9 @@
   },
   "0O0EyJZX": {
     "defaultMessage": "Rechercher des modèles ou fournisseurs"
+  },
+  "0fMX+Fch": {
+    "defaultMessage": "Conservez la preuve."
   },
   "0gdKTxZh": {
     "defaultMessage": "Note de qualité :"
@@ -173,6 +179,9 @@
   "4mzlmbbR": {
     "defaultMessage": "Rechercher des modèles"
   },
+  "4tkCziFK": {
+    "defaultMessage": "RETOUR EN HAUT"
+  },
   "52qGy6zb": {
     "defaultMessage": "ACTUEL"
   },
@@ -270,6 +279,9 @@
   "8ARLl0Pb": {
     "defaultMessage": "{model} approuvé"
   },
+  "8AlCgLTY": {
+    "defaultMessage": "COMMENCER"
+  },
   "8HEZv+dy": {
     "defaultMessage": "CONSERVATION {days, plural, one {# JOUR} other {# JOURS}}"
   },
@@ -279,11 +291,17 @@
   "8TOrLWAN": {
     "defaultMessage": "DÉTAILS"
   },
+  "8aiFc+2y": {
+    "defaultMessage": "Transformez les intentions de gouvernance en règles visibles là où le travail a lieu."
+  },
   "8dR35h+c": {
     "defaultMessage": "{rate} de violations de politique"
   },
   "8tdbkrVu": {
     "defaultMessage": "Le proxy local transmet le trafic LLM réel. Collez votre clé OpenRouter (sk-or-…) pour que les appels atteignent OpenRouter et que l’utilisation soit attribuée. Laissez le champ vide pour en créer une automatiquement (nécessite OPENROUTER_PROVISIONING_KEY)."
+  },
+  "8u/u6Al1": {
+    "defaultMessage": "DE L'ENTRÉE À LA PREUVE"
   },
   "91lFOn06": {
     "defaultMessage": "Fermer le chat IA"
@@ -366,6 +384,9 @@
   "CEMy0CW2": {
     "defaultMessage": "Appliquer la politique"
   },
+  "CFS8/C4q": {
+    "defaultMessage": "Navigation principale"
+  },
   "CHZYTHUO": {
     "defaultMessage": "MÉTRIQUES CLÉS"
   },
@@ -407,6 +428,9 @@
   },
   "DVb13UpL": {
     "defaultMessage": "Espaces de travail"
+  },
+  "DlOmlMPu": {
+    "defaultMessage": "CRÉER UN COMPTE"
   },
   "DopbQEgn": {
     "defaultMessage": "PAS D'ÉTAPES DÉTAILLÉES DISPONIBLES"
@@ -481,6 +505,9 @@
   "GxNDW/au": {
     "defaultMessage": "DISSOCIER"
   },
+  "H6M8fAuZ": {
+    "defaultMessage": "Afficher ou masquer le menu de navigation"
+  },
   "H9weEDTH": {
     "defaultMessage": "SOMBRE"
   },
@@ -517,8 +544,14 @@
   "I0/nQWA4": {
     "defaultMessage": "RECHERCHE"
   },
+  "I0Gqb5CP": {
+    "defaultMessage": "Carte de gouvernance Aeryth"
+  },
   "I4uQ5uI4": {
     "defaultMessage": "ADMINISTRATEUR"
+  },
+  "I5UtJzAE": {
+    "defaultMessage": "CONSTRUIRE VOTRE REGISTRE"
   },
   "ICVAbHrA": {
     "defaultMessage": "RECHERCHE SÉMANTIQUE"
@@ -715,6 +748,9 @@
   "PnEnpBeI": {
     "defaultMessage": "Utilisation de l’IA et exposition aux outils fantômes par utilisateur"
   },
+  "PoV1vJss": {
+    "defaultMessage": "Définissez la frontière."
+  },
   "PrDaYFQo": {
     "defaultMessage": "Surveiller et analyser l'utilisation de l'IA dans votre organisation"
   },
@@ -773,6 +809,9 @@
   "RgKRJDEw": {
     "defaultMessage": "AUCUN PROMPT CORRESPONDANT · {query}"
   },
+  "Rjxk6Us6": {
+    "defaultMessage": "COMMENCER AVEC AERYTH"
+  },
   "S5PbYebD": {
     "defaultMessage": "Votre premier appel LLM a été reçu. Aery suit désormais votre utilisation."
   },
@@ -781,6 +820,9 @@
   },
   "SFcDIZqn": {
     "defaultMessage": "FILTRER PAR UTILISATEUR..."
+  },
+  "SInlY3Mk": {
+    "defaultMessage": "FR / UE"
   },
   "SJw5IGGC": {
     "defaultMessage": "Coût moyen/1 000 jetons"
@@ -875,6 +917,9 @@
   "UWQNCNKj": {
     "defaultMessage": "Données exposées"
   },
+  "UkH7B17H": {
+    "defaultMessage": "ENTRÉE"
+  },
   "UoOAgMZf": {
     "defaultMessage": "CONNECTER"
   },
@@ -927,6 +972,9 @@
   "X5wtUo9J": {
     "defaultMessage": "ANNULER"
   },
+  "X67thHrt": {
+    "defaultMessage": "Situez chaque décision."
+  },
   "X7TSBHo/": {
     "defaultMessage": "VOS CLÉS"
   },
@@ -972,6 +1020,9 @@
   "Y16TzA08": {
     "defaultMessage": "Dépenses d'IA les plus élevées"
   },
+  "YBQl7f4A": {
+    "defaultMessage": "Accueil Aeryth"
+  },
   "YBaGnhLA": {
     "defaultMessage": "Réponse de l'IA"
   },
@@ -987,9 +1038,15 @@
   "Z+LHoqVq": {
     "defaultMessage": "Empreinte SHA-256"
   },
+  "Z4U0CZpy": {
+    "defaultMessage": "La gouvernance de l'IA n'est pas un rapport que l'on termine. C'est une structure que l'on exploite."
+  },
   "Z6KAKkiM": {
     "defaultMessage": "{events, plural, one {# appel suivi} other {# appels suivis}} · {cost} · {users, plural, one {# utilisateur actif} other {# utilisateurs actifs}} · {co2} kg CO₂",
     "description": "Neutral dashboard activity summary shown in the alert ticker"
+  },
+  "ZAWKyjbP": {
+    "defaultMessage": "CHEMIN DE POLITIQUE"
   },
   "ZBUdize9": {
     "defaultMessage": "Coût total"
@@ -1022,6 +1079,9 @@
   "ZvKSfJ21": {
     "defaultMessage": "Événements"
   },
+  "a2j1/IO1": {
+    "defaultMessage": "Constituez une piste de preuve vivante, prête pour la prochaine question."
+  },
   "a2qiS9V7": {
     "defaultMessage": "ENREGISTRER L’EMPREINTE"
   },
@@ -1033,6 +1093,9 @@
   },
   "aH4De2Y2": {
     "defaultMessage": "Source"
+  },
+  "aIUUx+CY": {
+    "defaultMessage": "UNE FAÇON PLUS CLAIRE DE TENIR LA COMPLEXITÉ."
   },
   "aMARGUCn": {
     "defaultMessage": "CRÉER UN COMPTE"
@@ -1070,6 +1133,9 @@
   "b8GS6Sr7": {
     "defaultMessage": "Utilisateurs concernés"
   },
+  "bBsDJLSi": {
+    "defaultMessage": "MODÈLE"
+  },
   "bRZCWjrb": {
     "defaultMessage": "Utilisateur sans nom"
   },
@@ -1081,6 +1147,9 @@
   },
   "byP6IC/F": {
     "defaultMessage": "Sélectionné"
+  },
+  "c4eSUxVM": {
+    "defaultMessage": "Aeryth transforme une activité dispersée en un ensemble cohérent : chaque cas d'usage, politique et décision a une place, un responsable et un historique traçable."
   },
   "cJl1uQrN": {
     "defaultMessage": "[chiffré — prompt brut purgé ou indisponible]"
@@ -1096,6 +1165,9 @@
   },
   "chvuirKN": {
     "defaultMessage": "IA non approuvées auxquelles vous avez envoyé des données"
+  },
+  "ciksDj/z": {
+    "defaultMessage": "VOIR LE SYSTÈME"
   },
   "d+qSRkcN": {
     "defaultMessage": "+ IA fantôme, attribution par équipe, refacturation"
@@ -1187,6 +1259,12 @@
   "gHprB3+S": {
     "defaultMessage": "VOS ESPACES DE TRAVAIL [ {count} ]"
   },
+  "gMgIi7o4": {
+    "defaultMessage": "UNE SOURCE UNIQUE DE VÉRITÉ OPÉRATIONNELLE"
+  },
+  "go+xr9nK": {
+    "defaultMessage": "SE CONNECTER"
+  },
   "h0GONAWa": {
     "defaultMessage": "Partagez ce lien à usage unique via un canal approuvé. EXPIRE {expires}."
   },
@@ -1208,6 +1286,9 @@
   },
   "hZrAdnV7": {
     "defaultMessage": "Le passage aux métadonnées uniquement arrête toute nouvelle capture et analyse de contenu. Il ne supprime pas les prompts déjà enregistrés."
+  },
+  "heSELXNV": {
+    "defaultMessage": "POLITIQUE"
   },
   "hvH0rZBh": {
     "defaultMessage": "Rechercher des équipes"
@@ -1263,6 +1344,9 @@
   "jyDZD21Q": {
     "defaultMessage": "Supprimer le membre de l’organisation"
   },
+  "k0/4bCaM": {
+    "defaultMessage": "DE LA CLARTÉ POUR CHAQUE DÉCISION D'IA."
+  },
   "k3XupLbK": {
     "defaultMessage": "SE CONNECTER ▸"
   },
@@ -1280,6 +1364,9 @@
   },
   "kQAf2d9u": {
     "defaultMessage": "Sélectionner"
+  },
+  "kZa4Qikj": {
+    "defaultMessage": "PREUVE"
   },
   "kbcfRexH": {
     "defaultMessage": "Politique de traitement mise à jour"
@@ -1299,11 +1386,17 @@
   "l44VAPq4": {
     "defaultMessage": "CLASSEMENT DES MODÈLES"
   },
+  "l9VBCj3Y": {
+    "defaultMessage": "LA GOUVERNANCE, MISE EN FORME."
+  },
   "lBIXRET+": {
     "defaultMessage": "RÉGÉNÉRER"
   },
   "lRidqUI+": {
     "defaultMessage": "Utilisation, coût et efficacité des modèles d’IA dans votre organisation"
+  },
+  "lUXe31ce": {
+    "defaultMessage": "CRÉÉ EN 2026"
   },
   "lvEcSJVY": {
     "defaultMessage": "MEMBRE"
@@ -1322,6 +1415,9 @@
   },
   "mIC8KZ4A": {
     "defaultMessage": "Optimiser les dépenses"
+  },
+  "mMZUeFpn": {
+    "defaultMessage": "MÉTHODE"
   },
   "mNTb5jV9": {
     "defaultMessage": "Identité de l’appareil"
@@ -1374,6 +1470,9 @@
   "nzaeQJyN": {
     "defaultMessage": "Identifiant de l'organisation"
   },
+  "o/gXjxu/": {
+    "defaultMessage": "GOUVERNANCE DE L'IA"
+  },
   "o3fVVccL": {
     "defaultMessage": "VOS ESPACES DE TRAVAIL"
   },
@@ -1418,6 +1517,9 @@
   },
   "p9STIk8K": {
     "defaultMessage": "Optimisation et réacheminement"
+  },
+  "pJ4Dk50O": {
+    "defaultMessage": "OPÉRER"
   },
   "pONqz8J2": {
     "defaultMessage": "Prénom"
@@ -1485,6 +1587,9 @@
   "rmMfczLL": {
     "defaultMessage": "{model} marqué comme non approuvé"
   },
+  "rpizMehn": {
+    "defaultMessage": "SYSTÈME"
+  },
   "rxgMIomi": {
     "defaultMessage": "AUCUNE DESTINATION HORS CANAL"
   },
@@ -1531,6 +1636,9 @@
   "sgOdxMmH": {
     "defaultMessage": "PASSER AU FORFAIT INFÉRIEUR ▸"
   },
+  "shVrG330": {
+    "defaultMessage": "Aeryth rend l'activité IA lisible afin que les équipes puissent avancer rapidement sans laisser la supervision derrière elles."
+  },
   "snh6R6Mq": {
     "defaultMessage": "Étiquette (facultative)"
   },
@@ -1542,6 +1650,9 @@
   },
   "sy+pv5U9": {
     "defaultMessage": "Courriel"
+  },
+  "tE/pQQeQ": {
+    "defaultMessage": "UN SYSTÈME D'EXPLOITATION POUR UNE IA RESPONSABLE"
   },
   "tFFMkFDB": {
     "defaultMessage": "Pause"
@@ -1630,6 +1741,9 @@
   "vfWKA1JY": {
     "defaultMessage": "Non approuvé"
   },
+  "vogKn4s9": {
+    "defaultMessage": "LA CARTE OPÉRATIONNELLE"
+  },
   "vxlRYV44": {
     "defaultMessage": "Politique de traitement des données"
   },
@@ -1708,11 +1822,17 @@
   "y1Qr811P": {
     "defaultMessage": "Niveau"
   },
+  "y5IuSe1/": {
+    "defaultMessage": "AERYTH EN PRATIQUE"
+  },
   "yES3fuf+": {
     "defaultMessage": "Rétention de 7 jours"
   },
   "yJplfLAV": {
     "defaultMessage": "ENREGISTREMENT..."
+  },
+  "yQcpuRTa": {
+    "defaultMessage": "Rendez votre programme IA défendable sans le ralentir."
   },
   "ySVd7XKI": {
     "defaultMessage": "Jetons 10M / mois"
@@ -1758,6 +1878,9 @@
   },
   "zUYyMJoN": {
     "defaultMessage": "Chargement de la politique de traitement…"
+  },
+  "zXuZuU92": {
+    "defaultMessage": "Suivez les prompts, modèles, personnes et politiques dans un même registre opérationnel."
   },
   "zizCsai+": {
     "defaultMessage": "Part des requêtes"

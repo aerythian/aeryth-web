@@ -63,7 +63,7 @@ export function WorkspaceDetailPage() {
           {intl.formatMessage({ defaultMessage: 'WORKSPACE NOT FOUND' })}
         </h1>
         <Link
-          to="/workspaces"
+          to="/app/workspaces"
           className="inline-block mt-4 text-xs font-bold tracking-widest"
           style={{ color: 'var(--brutalist-accent)' }}
         >
@@ -81,7 +81,7 @@ export function WorkspaceDetailPage() {
       {/* BREADCRUMB + HEADER */}
       <div>
         <Link
-          to="/workspaces"
+          to="/app/workspaces"
           className="inline-flex items-center gap-1 text-9px font-bold tracking-widest mb-3"
           style={{ color: 'var(--brutalist-muted)' }}
         >
