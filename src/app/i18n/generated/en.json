@@ -23,6 +23,12 @@
       "value": "NO RISK DATA"
     }
   ],
+  "+CwN9C/Q": [
+    {
+      "type": 0,
+      "value": "System"
+    }
+  ],
   "+FRXklDn": [
     {
       "type": 0,
@@ -98,6 +104,12 @@
       "value": "NO MEMBERS IN THIS TEAM YET"
     }
   ],
+  "/7ckGWsZ": [
+    {
+      "type": 0,
+      "value": "EXPLAIN"
+    }
+  ],
   "/DVi5zUk": [
     {
       "type": 0,
@@ -110,10 +122,22 @@
       "value": "Revoke key"
     }
   ],
+  "/uoiJ6ng": [
+    {
+      "type": 0,
+      "value": "AI GOVERNANCE / EUROPE"
+    }
+  ],
   "/ywwIDTu": [
     {
       "type": 0,
       "value": "DONE"
+    }
+  ],
+  "0F7mRT5X": [
+    {
+      "type": 0,
+      "value": "01 / Map"
     }
   ],
   "0JNxLUg9": [
@@ -185,6 +209,12 @@
       "value": "ASSIGN"
     }
   ],
+  "1Mg62QUC": [
+    {
+      "type": 0,
+      "value": "Policy passed"
+    }
+  ],
   "1ZgrhWrH": [
     {
       "type": 0,
@@ -203,6 +233,12 @@
       "value": "CONNECT DEVICES ▸"
     }
   ],
+  "1g6YUwWa": [
+    {
+      "type": 0,
+      "value": "Aeryth capabilities"
+    }
+  ],
   "1rlBUxWT": [
     {
       "type": 0,
@@ -213,6 +249,12 @@
     {
       "type": 0,
       "value": "DELETE TEAM"
+    }
+  ],
+  "1xewD6oF": [
+    {
+      "type": 0,
+      "value": "BUILT FOR REAL OPERATIONS"
     }
   ],
   "1zNYTmt2": [
@@ -253,6 +295,12 @@
     {
       "type": 0,
       "value": "Off-channel"
+    }
+  ],
+  "2O/ocASQ": [
+    {
+      "type": 0,
+      "value": "Operator review requested"
     }
   ],
   "2QmzhRIB": [
@@ -411,6 +459,12 @@
       "value": "Only the SHA-256 fingerprint is stored. Never paste the raw API key."
     }
   ],
+  "57haWzYK": [
+    {
+      "type": 0,
+      "value": "Human reviews"
+    }
+  ],
   "5SOtTNkC": [
     {
       "type": 2,
@@ -486,6 +540,12 @@
       "value": "NO OFF-CHANNEL TRAFFIC"
     }
   ],
+  "6/4nweRQ": [
+    {
+      "type": 0,
+      "value": "Give operators a clear view of what needs attention now."
+    }
+  ],
   "62WJenlr": [
     {
       "type": 0,
@@ -534,6 +594,12 @@
       "value": "USER ID"
     }
   ],
+  "6g7+6NGI": [
+    {
+      "type": 0,
+      "value": "Evidence"
+    }
+  ],
   "6o7Qcc+Z": [
     {
       "type": 0,
@@ -544,6 +610,12 @@
     {
       "type": 0,
       "value": "Select processing level"
+    }
+  ],
+  "6zPEQVew": [
+    {
+      "type": 0,
+      "value": "Toggle navigation"
     }
   ],
   "753yX5ne": [
@@ -677,6 +749,12 @@
     {
       "type": 0,
       "value": "DETAILS"
+    }
+  ],
+  "8Zk8VmFt": [
+    {
+      "type": 0,
+      "value": "Unresolved decisions"
     }
   ],
   "8dR35h+c": [
@@ -877,6 +955,12 @@
       "value": "Provider policy takes precedence"
     }
   ],
+  "B9MGKPh4": [
+    {
+      "type": 0,
+      "value": "Policy coverage"
+    }
+  ],
   "BE7wFz+U": [
     {
       "type": 0,
@@ -939,6 +1023,12 @@
       "value": "Safe default"
     }
   ],
+  "CDLJ0Wjq": [
+    {
+      "type": 0,
+      "value": "Enterprise"
+    }
+  ],
   "CEMy0CW2": [
     {
       "type": 0,
@@ -949,6 +1039,12 @@
     {
       "type": 0,
       "value": "KEY METRICS"
+    }
+  ],
+  "CLHhwuVk": [
+    {
+      "type": 0,
+      "value": "PEOPLE"
     }
   ],
   "CLK82PjU": [
@@ -1073,6 +1169,12 @@
       "value": "COST"
     }
   ],
+  "EaPm/N0b": [
+    {
+      "type": 0,
+      "value": "Build your control room"
+    }
+  ],
   "Ei2o3EFj": [
     {
       "type": 0,
@@ -1141,6 +1243,12 @@
       "value": "MY MODELS"
     }
   ],
+  "Ft0VqWHJ": [
+    {
+      "type": 0,
+      "value": "Set the line in advance."
+    }
+  ],
   "Fwy9namO": [
     {
       "type": 0,
@@ -1167,6 +1275,12 @@
     {
       "type": 0,
       "value": " (legacy identity)"
+    }
+  ],
+  "G85A58hI": [
+    {
+      "type": 0,
+      "value": "FLOW"
     }
   ],
   "G8P44K04": [
@@ -1209,6 +1323,12 @@
     {
       "type": 0,
       "value": "UNASSIGN"
+    }
+  ],
+  "H33t1POk": [
+    {
+      "type": 0,
+      "value": "Illustrated Aeryth monitoring console"
     }
   ],
   "H9weEDTH": [
@@ -1295,10 +1415,22 @@
       "pluralType": "cardinal"
     }
   ],
+  "HvV/VwHD": [
+    {
+      "type": 0,
+      "value": "Active decision"
+    }
+  ],
   "HvrhbAfJ": [
     {
       "type": 0,
       "value": "Next alert"
+    }
+  ],
+  "HyLhWRVh": [
+    {
+      "type": 0,
+      "value": "Maintain a defensible trail across identities, tools, and model traffic."
     }
   ],
   "Hzi2N9Uu": [
@@ -1453,6 +1585,12 @@
       "value": "Not approved (model/provider)"
     }
   ],
+  "JLmDlacy": [
+    {
+      "type": 0,
+      "value": "Governance"
+    }
+  ],
   "JWsQ80iB": [
     {
       "type": 0,
@@ -1549,6 +1687,12 @@
       "value": "HOW TO FIX →"
     }
   ],
+  "Ll2/+KYh": [
+    {
+      "type": 0,
+      "value": "ORG_482"
+    }
+  ],
   "LnrDSdtG": [
     {
       "type": 0,
@@ -1601,6 +1745,12 @@
     {
       "type": 0,
       "value": "NO SENSITIVE CATEGORIES DETECTED YET"
+    }
+  ],
+  "MTMeKmQz": [
+    {
+      "type": 0,
+      "value": "Primary navigation"
     }
   ],
   "MeZtIPtm": [
@@ -1717,10 +1867,22 @@
       "value": "Ask in natural language — the agent runs SQL and falls back to semantic search"
     }
   ],
+  "OMgHo5zo": [
+    {
+      "type": 0,
+      "value": "Make sensitive data handling visible without slowing the work."
+    }
+  ],
   "ORGv1Q6r": [
     {
       "type": 0,
       "value": "Created"
+    }
+  ],
+  "OkiA3aZa": [
+    {
+      "type": 0,
+      "value": "Aeryth is the operating layer for teams that need AI use to remain observable, governable, and ready to explain."
     }
   ],
   "Omd++FBF": [
@@ -1785,6 +1947,12 @@
       "value": "AI usage and shadow-tool exposure by user"
     }
   ],
+  "Pr0tzVuF": [
+    {
+      "type": 0,
+      "value": "14 linked signals"
+    }
+  ],
   "PrDaYFQo": [
     {
       "type": 0,
@@ -1827,6 +1995,12 @@
       "value": "Avg / User"
     }
   ],
+  "QRpRFVNg": [
+    {
+      "type": 0,
+      "value": "See the events that matter in their real context."
+    }
+  ],
   "QSEwrbnN": [
     {
       "type": 1,
@@ -1841,6 +2015,12 @@
     {
       "type": 0,
       "value": "ACCOUNT"
+    }
+  ],
+  "R2R6agQZ": [
+    {
+      "type": 0,
+      "value": "Not another dashboard of isolated scores. Aeryth connects traffic, policy, people, and decisions into one operational record."
     }
   ],
   "R7PtWsDq": [
@@ -1859,6 +2039,12 @@
     {
       "type": 0,
       "value": "Total events"
+    }
+  ],
+  "R9e4brJj": [
+    {
+      "type": 0,
+      "value": "03 / Watch"
     }
   ],
   "RG/T9GnS": [
@@ -1897,6 +2083,12 @@
       "value": "ENTER A QUERY, OR CLICK A CATEGORY / USER ABOVE"
     }
   ],
+  "Rf778z6H": [
+    {
+      "type": 0,
+      "value": "GOVERNANCE AS A SEQUENCE"
+    }
+  ],
   "RgKRJDEw": [
     {
       "type": 0,
@@ -1905,6 +2097,12 @@
     {
       "type": 1,
       "value": "query"
+    }
+  ],
+  "S4XX4Vc+": [
+    {
+      "type": 0,
+      "value": "Express data, model, and workflow boundaries in policies people can inspect and improve together."
     }
   ],
   "S5PbYebD": [
@@ -1919,6 +2117,12 @@
       "value": "NEW WORKSPACE"
     }
   ],
+  "S6gDnOYn": [
+    {
+      "type": 0,
+      "value": "PII removed before dispatch"
+    }
+  ],
   "SFcDIZqn": [
     {
       "type": 0,
@@ -1929,6 +2133,12 @@
     {
       "type": 0,
       "value": "Average cost/1k tokens"
+    }
+  ],
+  "SNITI+Kn": [
+    {
+      "type": 0,
+      "value": "OBSERVE"
     }
   ],
   "SQJto27U": [
@@ -2173,6 +2383,12 @@
       "value": " ]"
     }
   ],
+  "TsQNuNd4": [
+    {
+      "type": 0,
+      "value": "Turn every intervention into a traceable decision record for operations, compliance, and leadership."
+    }
+  ],
   "Tvsi2sm1": [
     {
       "type": 0,
@@ -2221,10 +2437,22 @@
       "value": "Data Exposed"
     }
   ],
+  "Ui1kSPgB": [
+    {
+      "type": 0,
+      "value": "Aeryth system index"
+    }
+  ],
   "UoOAgMZf": [
     {
       "type": 0,
       "value": "CONNECT"
+    }
+  ],
+  "UqyNCCyg": [
+    {
+      "type": 0,
+      "value": "LIVE"
     }
   ],
   "Uy5OyFPL": [
@@ -2277,6 +2505,12 @@
       "value": "MODELS BY COST"
     }
   ],
+  "VWLyCy98": [
+    {
+      "type": 0,
+      "value": "Privacy operations"
+    }
+  ],
   "VWzAZB/b": [
     {
       "type": 0,
@@ -2311,6 +2545,12 @@
     {
       "type": 0,
       "value": "PROMPT PURPOSE"
+    }
+  ],
+  "WeeSQyJs": [
+    {
+      "type": 0,
+      "value": "MAKE AI OPERABLE"
     }
   ],
   "Wn+J7XGQ": [
@@ -2443,6 +2683,18 @@
     {
       "type": 0,
       "value": "Highest AI spend"
+    }
+  ],
+  "Y4p0tgQ9": [
+    {
+      "type": 0,
+      "value": "Your AI estate should be able to explain itself."
+    }
+  ],
+  "YBQl7f4A": [
+    {
+      "type": 0,
+      "value": "Aeryth home"
     }
   ],
   "YBaGnhLA": [
@@ -2717,6 +2969,12 @@
       "value": "Prompt tokens"
     }
   ],
+  "awhYyZLP": [
+    {
+      "type": 0,
+      "value": "02 / Set"
+    }
+  ],
   "azE9i3Gw": [
     {
       "type": 0,
@@ -2781,6 +3039,12 @@
     {
       "type": 0,
       "value": "[ REGISTER ]"
+    }
+  ],
+  "cRbO2Liw": [
+    {
+      "type": 0,
+      "value": "A live record of what your AI is doing."
     }
   ],
   "cZskeyZ3": [
@@ -2931,6 +3195,12 @@
       "value": "TOP USERS BY COST"
     }
   ],
+  "eGW3fzAW": [
+    {
+      "type": 0,
+      "value": "Give every AI decision a place to answer."
+    }
+  ],
   "eOJ4QUCT": [
     {
       "type": 0,
@@ -3003,6 +3273,12 @@
       "value": "Calls"
     }
   ],
+  "fe8a8yqk": [
+    {
+      "type": 0,
+      "value": "AI GOVERNANCE / ONLINE"
+    }
+  ],
   "fkmMUIhG": [
     {
       "type": 0,
@@ -3043,6 +3319,12 @@
     {
       "type": 0,
       "value": " ]"
+    }
+  ],
+  "gs994yiW": [
+    {
+      "type": 0,
+      "value": "Retention rule applied"
     }
   ],
   "h0GONAWa": [
@@ -3099,6 +3381,20 @@
       "value": "LOGOUT"
     }
   ],
+  "hKmSCoB3": [
+    {
+      "type": 0,
+      "value": "14:2"
+    },
+    {
+      "type": 1,
+      "value": "frame"
+    },
+    {
+      "type": 0,
+      "value": ":08 UTC"
+    }
+  ],
   "hW8gUhPh": [
     {
       "type": 0,
@@ -3153,6 +3449,12 @@
       "value": "MEDIUM"
     }
   ],
+  "iYOXowoL": [
+    {
+      "type": 0,
+      "value": "04 / Account"
+    }
+  ],
   "iijTXyCH": [
     {
       "type": 0,
@@ -3167,6 +3469,12 @@
     {
       "type": 0,
       "value": "100M tokens / month"
+    }
+  ],
+  "irohXKUF": [
+    {
+      "type": 0,
+      "value": "Capture AI activity across models, workspaces, and teams without turning governance into a reporting ritual."
     }
   ],
   "itPgxdbB": [
@@ -3187,10 +3495,22 @@
       "value": "KEY CREATED — COPY IT NOW"
     }
   ],
+  "jG4hsXHM": [
+    {
+      "type": 0,
+      "value": "Know which models, people, and systems can act."
+    }
+  ],
   "jGK2fN96": [
     {
       "type": 0,
       "value": "NO KEYS YET — GENERATE OR ADD ONE ABOVE"
+    }
+  ],
+  "jJVSOaPu": [
+    {
+      "type": 0,
+      "value": "Open decision record"
     }
   ],
   "jSp63jum": [
@@ -3243,6 +3563,12 @@
     {
       "type": 0,
       "value": "SEAT-BASED"
+    }
+  ],
+  "kBKM1DfX": [
+    {
+      "type": 0,
+      "value": "Observe the full path."
     }
   ],
   "kMuaTQiY": [
@@ -3431,6 +3757,12 @@
       "value": "LIGHT"
     }
   ],
+  "n8b/4e46": [
+    {
+      "type": 0,
+      "value": "Keep evidence ready before anyone asks for it."
+    }
+  ],
   "nCDsyyN2": [
     {
       "type": 0,
@@ -3473,6 +3805,18 @@
       "value": "Have an account?"
     }
   ],
+  "ngnlieA0": [
+    {
+      "type": 0,
+      "value": "AERYTH / LIVE OPERATIONS"
+    }
+  ],
+  "njZT7DNu": [
+    {
+      "type": 0,
+      "value": "OPERATIONS"
+    }
+  ],
   "nso3MjkM": [
     {
       "type": 0,
@@ -3489,6 +3833,12 @@
     {
       "type": 0,
       "value": "Organization identifier"
+    }
+  ],
+  "o1vbhoU9": [
+    {
+      "type": 0,
+      "value": "Policy"
     }
   ],
   "o3fVVccL": [
@@ -3541,6 +3891,12 @@
       "value": "REGISTER KEY FINGERPRINT"
     }
   ],
+  "oOF4nknL": [
+    {
+      "type": 0,
+      "value": "A common record for the teams AI brings together."
+    }
+  ],
   "oVylsI9R": [
     {
       "type": 0,
@@ -3557,6 +3913,12 @@
     {
       "type": 0,
       "value": "Your billing account — manage members & teams. Plan & quota are shared across all teams."
+    }
+  ],
+  "odXlk858": [
+    {
+      "type": 0,
+      "value": "Log in"
     }
   ],
   "ohPZaVC3": [
@@ -3587,6 +3949,12 @@
     {
       "type": 0,
       "value": "1B tokens / month"
+    }
+  ],
+  "p4nkIv7b": [
+    {
+      "type": 0,
+      "value": "RULES"
     }
   ],
   "p7AagK1a": [
@@ -3631,10 +3999,22 @@
       "value": "Prompts"
     }
   ],
+  "p8LUECQT": [
+    {
+      "type": 0,
+      "value": "Show your work."
+    }
+  ],
   "p9STIk8K": [
     {
       "type": 0,
       "value": "Optimization & re-routing"
+    }
+  ],
+  "pBFXKra9": [
+    {
+      "type": 0,
+      "value": "Attach operating rules where a decision is made."
     }
   ],
   "pONqz8J2": [
@@ -3673,6 +4053,12 @@
       "value": "Previous alert"
     }
   ],
+  "qJOkeYis": [
+    {
+      "type": 0,
+      "value": "GOVERN"
+    }
+  ],
   "qUJTsTFu": [
     {
       "type": 0,
@@ -3695,6 +4081,12 @@
     {
       "type": 0,
       "value": "AI policy violations, off-channel exposure and data-governance risk"
+    }
+  ],
+  "quo+j+dp": [
+    {
+      "type": 0,
+      "value": "PII/EXTERNAL-04"
     }
   ],
   "qvc9uMBB": [
@@ -3741,6 +4133,12 @@
     {
       "type": 0,
       "value": " cost"
+    }
+  ],
+  "rTfqZol8": [
+    {
+      "type": 0,
+      "value": "SECURITY"
     }
   ],
   "rUUHRRom": [
@@ -4267,6 +4665,12 @@
       "value": "Total Tokens"
     }
   ],
+  "uzWj8b2h": [
+    {
+      "type": 0,
+      "value": "4 events"
+    }
+  ],
   "v6rYjQTi": [
     {
       "type": 0,
@@ -4303,6 +4707,12 @@
       "value": "Unapproved"
     }
   ],
+  "vkHRp5q6": [
+    {
+      "type": 0,
+      "value": "Request access"
+    }
+  ],
   "vxlRYV44": [
     {
       "type": 0,
@@ -4325,6 +4735,18 @@
     {
       "type": 0,
       "value": "64 hexadecimal characters"
+    }
+  ],
+  "w3YFcP1R": [
+    {
+      "type": 0,
+      "value": "Decision stream"
+    }
+  ],
+  "w5GbvXQ3": [
+    {
+      "type": 0,
+      "value": "Control does not begin after the incident."
     }
   ],
   "wQ2ppWtv": [
@@ -4588,6 +5010,12 @@
       "value": "HIGH"
     }
   ],
+  "xxSG19hD": [
+    {
+      "type": 0,
+      "value": "See the system"
+    }
+  ],
   "y1Qr811P": [
     {
       "type": 0,
@@ -4726,6 +5154,12 @@
       "value": "Loading processing policy…"
     }
   ],
+  "zX5hgC42": [
+    {
+      "type": 0,
+      "value": "PRIVACY"
+    }
+  ],
   "zizCsai+": [
     {
       "type": 0,
@@ -4736,6 +5170,12 @@
     {
       "type": 0,
       "value": "30-day retention"
+    }
+  ],
+  "zpUepgKt": [
+    {
+      "type": 0,
+      "value": "THE AERYTH SYSTEM"
     }
   ],
   "zzEFpeHc": [

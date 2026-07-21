@@ -20,17 +20,19 @@ import { OrganizationPage } from '@/components/organization/organization-page';
 import { PricingPage } from '@/components/pricing/pricing-page';
 import { SettingsPage } from '@/components/settings/settings-page';
 import { DevicesPage } from '@/components/devices/devices-page';
+import { LandingPage } from '@/components/landing/landing-page';
 
 /**
  * Route tree:
- *   - public: /login, /register
+ *   - public: /, /login, /register
  *   - authenticated (ProtectedRoute):
  *       · /onboarding — standalone wizard, no shell
  *       · AppLayout shell:
- *           - user-accessible: /, /keys, /profile
+ *           - user-accessible: /app, /app/keys, /app/profile
  *           - privileged-only (RoleRoute): everything else
  */
 export const router = createBrowserRouter([
+  { path: '/', element: <LandingPage /> },
   { path: '/login', element: <LoginPage /> },
   { path: '/register', element: <RegisterPage /> },
   { path: '/accept-invitation', element: <AcceptInvitationPage /> },
@@ -40,6 +42,7 @@ export const router = createBrowserRouter([
       // Standalone (no sidebar/header), e.g. the post-register wizard.
       { path: 'onboarding', element: <OnboardingPage /> },
       {
+        path: 'app',
         element: <AppLayout />,
         children: [
           // Accessible to every authenticated role.

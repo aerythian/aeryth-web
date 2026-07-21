@@ -32,7 +32,7 @@ export function RegisterPage() {
   }, [register.error, intl]);
 
   if (authStore.isAuthenticated()) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/app" replace />;
   }
 
   const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>

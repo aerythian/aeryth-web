@@ -255,7 +255,7 @@ export function OnboardingPage() {
                 {intl.formatMessage({ defaultMessage: 'WAITING FOR YOUR FIRST LLM CALL…' })}
               </div>
               <button
-                onClick={() => navigate('/')}
+                onClick={() => navigate('/app')}
                 className="mt-4 text-9px font-bold tracking-widest"
                 style={{ color: 'var(--brutalist-muted)' }}
               >
@@ -279,7 +279,7 @@ export function OnboardingPage() {
                 <CheckCircle2 className="h-4 w-4" />
                 {intl.formatMessage({ defaultMessage: 'DEVICE CONNECTED — EVENTS FLOWING' })}
               </div>
-              <Button size="lg" onClick={() => navigate('/')}>
+              <Button size="lg" onClick={() => navigate('/app')}>
                 <ArrowRight className="h-4 w-4" />
                 {intl.formatMessage({ defaultMessage: 'GO TO DASHBOARD ▸' })}
               </Button>

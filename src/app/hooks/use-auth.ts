@@ -3,12 +3,12 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { authStore } from '@/app/auth/auth-store';
 import { authApi, type AcceptInvitationData, type LoginCredentials, type RegisterData } from '@/app/api/auth';
 
-/** Resolve the post-auth destination from the ?redirect param (default home). */
+/** Resolve the post-auth destination from the ?redirect param (default app). */
 function useRedirectTarget() {
   const [searchParams] = useSearchParams();
   return () => {
     const redirect = searchParams.get('redirect');
-    return redirect ? decodeURIComponent(redirect) : '/';
+    return redirect ? decodeURIComponent(redirect) : '/app';
   };
 }
 
@@ -47,7 +47,7 @@ export function useAcceptInvitation() {
     mutationFn: (data: AcceptInvitationData) => authApi.acceptInvitation(data),
     onSuccess: (data) => {
       authStore.setUser(data.user);
-      navigate('/', { replace: true });
+      navigate('/app', { replace: true });
     },
   });
 }

@@ -78,7 +78,7 @@ export function Header() {
               <button
                 onClick={() => {
                   setDropdownOpen(false);
-                  navigate('/profile');
+                  navigate('/app/profile');
                 }}
                 className="w-full text-left px-4 py-2 border-b text-xs font-bold tracking-widest hover:bg-[var(--brutalist-accent)] hover:text-[var(--brutalist-bg)] transition-all"
                 style={{

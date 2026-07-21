@@ -23,6 +23,12 @@
       "value": "AUCUNE DONNÉE DE RISQUE"
     }
   ],
+  "+CwN9C/Q": [
+    {
+      "type": 0,
+      "value": "Système"
+    }
+  ],
   "+FRXklDn": [
     {
       "type": 0,
@@ -98,6 +104,12 @@
       "value": "PAS ENCORE DE MEMBRES DE CETTE ÉQUIPE"
     }
   ],
+  "/7ckGWsZ": [
+    {
+      "type": 0,
+      "value": "EXPLIQUER"
+    }
+  ],
   "/DVi5zUk": [
     {
       "type": 0,
@@ -110,10 +122,22 @@
       "value": "Révoquer la clé"
     }
   ],
+  "/uoiJ6ng": [
+    {
+      "type": 0,
+      "value": "GOUVERNANCE DE L’IA / EUROPE"
+    }
+  ],
   "/ywwIDTu": [
     {
       "type": 0,
       "value": "FAIT"
+    }
+  ],
+  "0F7mRT5X": [
+    {
+      "type": 0,
+      "value": "01 / Cartographier"
     }
   ],
   "0JNxLUg9": [
@@ -185,6 +209,12 @@
       "value": "ATTRIBUER"
     }
   ],
+  "1Mg62QUC": [
+    {
+      "type": 0,
+      "value": "Politique validée"
+    }
+  ],
   "1ZgrhWrH": [
     {
       "type": 0,
@@ -203,6 +233,12 @@
       "value": "CONNECTER LES APPAREILS"
     }
   ],
+  "1g6YUwWa": [
+    {
+      "type": 0,
+      "value": "Fonctionnalités d’Aeryth"
+    }
+  ],
   "1rlBUxWT": [
     {
       "type": 0,
@@ -213,6 +249,12 @@
     {
       "type": 0,
       "value": "SUPPRIMER L'ÉQUIPE"
+    }
+  ],
+  "1xewD6oF": [
+    {
+      "type": 0,
+      "value": "CONÇU POUR LES OPÉRATIONS RÉELLES"
     }
   ],
   "1zNYTmt2": [
@@ -253,6 +295,12 @@
     {
       "type": 0,
       "value": "Hors canal"
+    }
+  ],
+  "2O/ocASQ": [
+    {
+      "type": 0,
+      "value": "Revue opérateur demandée"
     }
   ],
   "2QmzhRIB": [
@@ -411,6 +459,12 @@
       "value": "Seule l'empreinte SHA-256 est stockée. Ne collez jamais la clé d'API brute."
     }
   ],
+  "57haWzYK": [
+    {
+      "type": 0,
+      "value": "Revues humaines"
+    }
+  ],
   "5SOtTNkC": [
     {
       "type": 2,
@@ -486,6 +540,12 @@
       "value": "AUCUN TRAFIC HORS CANAL"
     }
   ],
+  "6/4nweRQ": [
+    {
+      "type": 0,
+      "value": "Donnez aux opérateurs une vue claire de ce qui requiert leur attention maintenant."
+    }
+  ],
   "62WJenlr": [
     {
       "type": 0,
@@ -534,6 +594,12 @@
       "value": "IDENTIFIANT UTILISATEUR"
     }
   ],
+  "6g7+6NGI": [
+    {
+      "type": 0,
+      "value": "Éléments de preuve"
+    }
+  ],
   "6o7Qcc+Z": [
     {
       "type": 0,
@@ -544,6 +610,12 @@
     {
       "type": 0,
       "value": "Sélectionner le niveau de traitement"
+    }
+  ],
+  "6zPEQVew": [
+    {
+      "type": 0,
+      "value": "Basculer la navigation"
     }
   ],
   "753yX5ne": [
@@ -677,6 +749,12 @@
     {
       "type": 0,
       "value": "DÉTAILS"
+    }
+  ],
+  "8Zk8VmFt": [
+    {
+      "type": 0,
+      "value": "Décisions non résolues"
     }
   ],
   "8dR35h+c": [
@@ -877,6 +955,12 @@
       "value": "La politique du fournisseur est prioritaire"
     }
   ],
+  "B9MGKPh4": [
+    {
+      "type": 0,
+      "value": "Couverture des politiques"
+    }
+  ],
   "BE7wFz+U": [
     {
       "type": 0,
@@ -939,6 +1023,12 @@
       "value": "Option sûre par défaut"
     }
   ],
+  "CDLJ0Wjq": [
+    {
+      "type": 0,
+      "value": "Entreprise"
+    }
+  ],
   "CEMy0CW2": [
     {
       "type": 0,
@@ -949,6 +1039,12 @@
     {
       "type": 0,
       "value": "MÉTRIQUES CLÉS"
+    }
+  ],
+  "CLHhwuVk": [
+    {
+      "type": 0,
+      "value": "PERSONNES"
     }
   ],
   "CLK82PjU": [
@@ -1073,6 +1169,12 @@
       "value": "COÛT"
     }
   ],
+  "EaPm/N0b": [
+    {
+      "type": 0,
+      "value": "Construire votre salle de contrôle"
+    }
+  ],
   "Ei2o3EFj": [
     {
       "type": 0,
@@ -1141,6 +1243,12 @@
       "value": "MES MODÈLES"
     }
   ],
+  "Ft0VqWHJ": [
+    {
+      "type": 0,
+      "value": "Définissez la ligne à ne pas franchir."
+    }
+  ],
   "Fwy9namO": [
     {
       "type": 0,
@@ -1167,6 +1275,12 @@
     {
       "type": 0,
       "value": " (identité historique)"
+    }
+  ],
+  "G85A58hI": [
+    {
+      "type": 0,
+      "value": "FLUX"
     }
   ],
   "G8P44K04": [
@@ -1209,6 +1323,12 @@
     {
       "type": 0,
       "value": "DISSOCIER"
+    }
+  ],
+  "H33t1POk": [
+    {
+      "type": 0,
+      "value": "Console de supervision Aeryth illustrée"
     }
   ],
   "H9weEDTH": [
@@ -1295,10 +1415,22 @@
       "pluralType": "cardinal"
     }
   ],
+  "HvV/VwHD": [
+    {
+      "type": 0,
+      "value": "Décision active"
+    }
+  ],
   "HvrhbAfJ": [
     {
       "type": 0,
       "value": "Alerte suivante"
+    }
+  ],
+  "HyLhWRVh": [
+    {
+      "type": 0,
+      "value": "Conservez une piste défendable à travers les identités, les outils et le trafic des modèles."
     }
   ],
   "Hzi2N9Uu": [
@@ -1453,6 +1585,12 @@
       "value": "Non approuvé (modèle/fournisseur)"
     }
   ],
+  "JLmDlacy": [
+    {
+      "type": 0,
+      "value": "Gouvernance"
+    }
+  ],
   "JWsQ80iB": [
     {
       "type": 0,
@@ -1549,6 +1687,12 @@
       "value": "COMMENT CORRIGER →"
     }
   ],
+  "Ll2/+KYh": [
+    {
+      "type": 0,
+      "value": "ORG_482"
+    }
+  ],
   "LnrDSdtG": [
     {
       "type": 0,
@@ -1601,6 +1745,12 @@
     {
       "type": 0,
       "value": "AUCUNE CATÉGORIE SENSIBLE ENCORE DÉTECTÉE"
+    }
+  ],
+  "MTMeKmQz": [
+    {
+      "type": 0,
+      "value": "Navigation principale"
     }
   ],
   "MeZtIPtm": [
@@ -1717,10 +1867,22 @@
       "value": "Posez vos questions en langage naturel — l’agent exécute du SQL et utilise la recherche sémantique en solution de repli"
     }
   ],
+  "OMgHo5zo": [
+    {
+      "type": 0,
+      "value": "Rendez visible le traitement des données sensibles sans ralentir le travail."
+    }
+  ],
   "ORGv1Q6r": [
     {
       "type": 0,
       "value": "Créé"
+    }
+  ],
+  "OkiA3aZa": [
+    {
+      "type": 0,
+      "value": "Aeryth est la couche opérationnelle des équipes qui ont besoin d’un usage de l’IA observable, gouvernable et prêt à être expliqué."
     }
   ],
   "Omd++FBF": [
@@ -1785,6 +1947,12 @@
       "value": "Utilisation de l’IA et exposition aux outils fantômes par utilisateur"
     }
   ],
+  "Pr0tzVuF": [
+    {
+      "type": 0,
+      "value": "14 signaux liés"
+    }
+  ],
   "PrDaYFQo": [
     {
       "type": 0,
@@ -1827,6 +1995,12 @@
       "value": "Moy. / utilisateur"
     }
   ],
+  "QRpRFVNg": [
+    {
+      "type": 0,
+      "value": "Voyez les événements importants dans leur contexte réel."
+    }
+  ],
   "QSEwrbnN": [
     {
       "type": 1,
@@ -1841,6 +2015,12 @@
     {
       "type": 0,
       "value": "COMPTE"
+    }
+  ],
+  "R2R6agQZ": [
+    {
+      "type": 0,
+      "value": "Pas un tableau de bord de scores isolés supplémentaire. Aeryth relie trafic, politiques, personnes et décisions dans un dossier opérationnel unique."
     }
   ],
   "R7PtWsDq": [
@@ -1859,6 +2039,12 @@
     {
       "type": 0,
       "value": "Total des événements"
+    }
+  ],
+  "R9e4brJj": [
+    {
+      "type": 0,
+      "value": "03 / Surveiller"
     }
   ],
   "RG/T9GnS": [
@@ -1897,6 +2083,12 @@
       "value": "SAISISSEZ UNE REQUÊTE, OU CLIQUEZ SUR UNE CATÉGORIE / UTILISATEUR CI-DESSUS"
     }
   ],
+  "Rf778z6H": [
+    {
+      "type": 0,
+      "value": "LA GOUVERNANCE COMME SÉQUENCE"
+    }
+  ],
   "RgKRJDEw": [
     {
       "type": 0,
@@ -1905,6 +2097,12 @@
     {
       "type": 1,
       "value": "query"
+    }
+  ],
+  "S4XX4Vc+": [
+    {
+      "type": 0,
+      "value": "Exprimez les limites liées aux données, aux modèles et aux flux de travail dans des politiques que chacun peut examiner et améliorer."
     }
   ],
   "S5PbYebD": [
@@ -1919,6 +2117,12 @@
       "value": "NOUVEL ESPACE DE TRAVAIL"
     }
   ],
+  "S6gDnOYn": [
+    {
+      "type": 0,
+      "value": "DPI supprimées avant transmission"
+    }
+  ],
   "SFcDIZqn": [
     {
       "type": 0,
@@ -1929,6 +2133,12 @@
     {
       "type": 0,
       "value": "Coût moyen/1 000 jetons"
+    }
+  ],
+  "SNITI+Kn": [
+    {
+      "type": 0,
+      "value": "OBSERVER"
     }
   ],
   "SQJto27U": [
@@ -2173,6 +2383,12 @@
       "value": " ]"
     }
   ],
+  "TsQNuNd4": [
+    {
+      "type": 0,
+      "value": "Transformez chaque intervention en décision traçable pour les opérations, la conformité et la direction."
+    }
+  ],
   "Tvsi2sm1": [
     {
       "type": 0,
@@ -2221,10 +2437,22 @@
       "value": "Données exposées"
     }
   ],
+  "Ui1kSPgB": [
+    {
+      "type": 0,
+      "value": "Index du système Aeryth"
+    }
+  ],
   "UoOAgMZf": [
     {
       "type": 0,
       "value": "CONNECTER"
+    }
+  ],
+  "UqyNCCyg": [
+    {
+      "type": 0,
+      "value": "DIRECT"
     }
   ],
   "Uy5OyFPL": [
@@ -2277,6 +2505,12 @@
       "value": "MODÈLES PAR COÛT"
     }
   ],
+  "VWLyCy98": [
+    {
+      "type": 0,
+      "value": "Opérations confidentialité"
+    }
+  ],
   "VWzAZB/b": [
     {
       "type": 0,
@@ -2311,6 +2545,12 @@
     {
       "type": 0,
       "value": "FINALITÉ DES PROMPTS"
+    }
+  ],
+  "WeeSQyJs": [
+    {
+      "type": 0,
+      "value": "RENDEZ L’IA OPÉRABLE"
     }
   ],
   "Wn+J7XGQ": [
@@ -2443,6 +2683,18 @@
     {
       "type": 0,
       "value": "Dépenses d'IA les plus élevées"
+    }
+  ],
+  "Y4p0tgQ9": [
+    {
+      "type": 0,
+      "value": "Votre parc d’IA devrait être en mesure de s’expliquer."
+    }
+  ],
+  "YBQl7f4A": [
+    {
+      "type": 0,
+      "value": "Accueil Aeryth"
     }
   ],
   "YBaGnhLA": [
@@ -2717,6 +2969,12 @@
       "value": "Jetons de prompt"
     }
   ],
+  "awhYyZLP": [
+    {
+      "type": 0,
+      "value": "02 / Définir"
+    }
+  ],
   "azE9i3Gw": [
     {
       "type": 0,
@@ -2781,6 +3039,12 @@
     {
       "type": 0,
       "value": "[ INSCRIPTION ]"
+    }
+  ],
+  "cRbO2Liw": [
+    {
+      "type": 0,
+      "value": "Un dossier vivant de ce que fait votre IA."
     }
   ],
   "cZskeyZ3": [
@@ -2931,6 +3195,12 @@
       "value": "PRINCIPAUX UTILISATEURS PAR COÛT"
     }
   ],
+  "eGW3fzAW": [
+    {
+      "type": 0,
+      "value": "Donnez à chaque décision d’IA un lieu où répondre."
+    }
+  ],
   "eOJ4QUCT": [
     {
       "type": 0,
@@ -3003,6 +3273,12 @@
       "value": "Appels"
     }
   ],
+  "fe8a8yqk": [
+    {
+      "type": 0,
+      "value": "GOUVERNANCE DE L’IA / EN LIGNE"
+    }
+  ],
   "fkmMUIhG": [
     {
       "type": 0,
@@ -3043,6 +3319,12 @@
     {
       "type": 0,
       "value": " ]"
+    }
+  ],
+  "gs994yiW": [
+    {
+      "type": 0,
+      "value": "Règle de conservation appliquée"
     }
   ],
   "h0GONAWa": [
@@ -3093,6 +3375,20 @@
     {
       "type": 0,
       "value": "SE DÉCONNECTER"
+    }
+  ],
+  "hKmSCoB3": [
+    {
+      "type": 0,
+      "value": "14:2"
+    },
+    {
+      "type": 1,
+      "value": "frame"
+    },
+    {
+      "type": 0,
+      "value": ":08 UTC"
     }
   ],
   "hW8gUhPh": [
@@ -3149,6 +3445,12 @@
       "value": "MOYEN"
     }
   ],
+  "iYOXowoL": [
+    {
+      "type": 0,
+      "value": "04 / Rendre compte"
+    }
+  ],
   "iijTXyCH": [
     {
       "type": 0,
@@ -3163,6 +3465,12 @@
     {
       "type": 0,
       "value": "Jetons 100M / mois"
+    }
+  ],
+  "irohXKUF": [
+    {
+      "type": 0,
+      "value": "Capturez l’activité IA à travers les modèles, les espaces de travail et les équipes sans transformer la gouvernance en rituel de reporting."
     }
   ],
   "itPgxdbB": [
@@ -3183,10 +3491,22 @@
       "value": "CLÉ CRÉÉE — COPIEZ-LA MAINTENANT"
     }
   ],
+  "jG4hsXHM": [
+    {
+      "type": 0,
+      "value": "Sachez quels modèles, personnes et systèmes peuvent agir."
+    }
+  ],
   "jGK2fN96": [
     {
       "type": 0,
       "value": "AUCUNE CLÉ — GÉNÉREZ-EN OU AJOUTEZ-EN UNE CI-DESSUS"
+    }
+  ],
+  "jJVSOaPu": [
+    {
+      "type": 0,
+      "value": "Ouvrir le dossier de décision"
     }
   ],
   "jSp63jum": [
@@ -3239,6 +3559,12 @@
     {
       "type": 0,
       "value": "PAR UTILISATEUR"
+    }
+  ],
+  "kBKM1DfX": [
+    {
+      "type": 0,
+      "value": "Observez le parcours complet."
     }
   ],
   "kMuaTQiY": [
@@ -3427,6 +3753,12 @@
       "value": "CLAIR"
     }
   ],
+  "n8b/4e46": [
+    {
+      "type": 0,
+      "value": "Gardez les preuves prêtes avant que quelqu’un ne les demande."
+    }
+  ],
   "nCDsyyN2": [
     {
       "type": 0,
@@ -3469,6 +3801,18 @@
       "value": "Vous avez un compte ?"
     }
   ],
+  "ngnlieA0": [
+    {
+      "type": 0,
+      "value": "AERYTH / OPÉRATIONS EN DIRECT"
+    }
+  ],
+  "njZT7DNu": [
+    {
+      "type": 0,
+      "value": "OPÉRATIONS"
+    }
+  ],
   "nso3MjkM": [
     {
       "type": 0,
@@ -3485,6 +3829,12 @@
     {
       "type": 0,
       "value": "Identifiant de l'organisation"
+    }
+  ],
+  "o1vbhoU9": [
+    {
+      "type": 0,
+      "value": "Politique"
     }
   ],
   "o3fVVccL": [
@@ -3537,6 +3887,12 @@
       "value": "ENREGISTRER UNE EMPREINTE DE CLÉ"
     }
   ],
+  "oOF4nknL": [
+    {
+      "type": 0,
+      "value": "Un dossier commun pour les équipes que l’IA réunit."
+    }
+  ],
   "oVylsI9R": [
     {
       "type": 0,
@@ -3553,6 +3909,12 @@
     {
       "type": 0,
       "value": "Votre compte de facturation — gérez les membres et les équipes. Le forfait et le quota sont partagés entre toutes les équipes."
+    }
+  ],
+  "odXlk858": [
+    {
+      "type": 0,
+      "value": "Se connecter"
     }
   ],
   "ohPZaVC3": [
@@ -3583,6 +3945,12 @@
     {
       "type": 0,
       "value": "1B jetons / mois"
+    }
+  ],
+  "p4nkIv7b": [
+    {
+      "type": 0,
+      "value": "RÈGLES"
     }
   ],
   "p7AagK1a": [
@@ -3627,10 +3995,22 @@
       "value": "Prompts"
     }
   ],
+  "p8LUECQT": [
+    {
+      "type": 0,
+      "value": "Montrez votre travail."
+    }
+  ],
   "p9STIk8K": [
     {
       "type": 0,
       "value": "Optimisation et réacheminement"
+    }
+  ],
+  "pBFXKra9": [
+    {
+      "type": 0,
+      "value": "Attachez des règles opérationnelles là où une décision est prise."
     }
   ],
   "pONqz8J2": [
@@ -3669,6 +4049,12 @@
       "value": "Alerte précédente"
     }
   ],
+  "qJOkeYis": [
+    {
+      "type": 0,
+      "value": "GOUVERNER"
+    }
+  ],
   "qUJTsTFu": [
     {
       "type": 0,
@@ -3691,6 +4077,12 @@
     {
       "type": 0,
       "value": "Violations de politique IA, exposition hors canal et risques liés à la gouvernance des données"
+    }
+  ],
+  "quo+j+dp": [
+    {
+      "type": 0,
+      "value": "DPI/EXTERNE-04"
     }
   ],
   "qvc9uMBB": [
@@ -3737,6 +4129,12 @@
     {
       "type": 1,
       "value": "cost"
+    }
+  ],
+  "rTfqZol8": [
+    {
+      "type": 0,
+      "value": "SÉCURITÉ"
     }
   ],
   "rUUHRRom": [
@@ -4263,6 +4661,12 @@
       "value": "Total des jetons"
     }
   ],
+  "uzWj8b2h": [
+    {
+      "type": 0,
+      "value": "4 événements"
+    }
+  ],
   "v6rYjQTi": [
     {
       "type": 0,
@@ -4299,6 +4703,12 @@
       "value": "Non approuvé"
     }
   ],
+  "vkHRp5q6": [
+    {
+      "type": 0,
+      "value": "Demander l’accès"
+    }
+  ],
   "vxlRYV44": [
     {
       "type": 0,
@@ -4321,6 +4731,18 @@
     {
       "type": 0,
       "value": "64 caractères hexadécimaux"
+    }
+  ],
+  "w3YFcP1R": [
+    {
+      "type": 0,
+      "value": "Flux de décisions"
+    }
+  ],
+  "w5GbvXQ3": [
+    {
+      "type": 0,
+      "value": "Le contrôle ne commence pas après l’incident."
     }
   ],
   "wQ2ppWtv": [
@@ -4584,6 +5006,12 @@
       "value": "ÉLEVÉ"
     }
   ],
+  "xxSG19hD": [
+    {
+      "type": 0,
+      "value": "Voir le système"
+    }
+  ],
   "y1Qr811P": [
     {
       "type": 0,
@@ -4722,6 +5150,12 @@
       "value": "Chargement de la politique de traitement…"
     }
   ],
+  "zX5hgC42": [
+    {
+      "type": 0,
+      "value": "CONFIDENTIALITÉ"
+    }
+  ],
   "zizCsai+": [
     {
       "type": 0,
@@ -4732,6 +5166,12 @@
     {
       "type": 0,
       "value": "Conservation pendant 30 jours"
+    }
+  ],
+  "zpUepgKt": [
+    {
+      "type": 0,
+      "value": "LE SYSTÈME AERYTH"
     }
   ],
   "zzEFpeHc": [
