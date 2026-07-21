@@ -279,7 +279,7 @@ export function UsersPage() {
                         <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>{u.modelCount}</td>
                         <td style={{ textAlign: 'right' }}>
                           {u.shadowCount > 0 ? (
-                            <span className="font-mono font-bold" style={{ color: '#8b5b5b' }}>
+                            <span className="font-mono font-bold" style={{ color: FG }}>
                               ■ {u.shadowCount}
                             </span>
                           ) : (
@@ -410,12 +410,12 @@ function Kpi({
         <span className="text-xs font-bold tracking-widest" style={{ color: MUTED }}>
           {label}
         </span>
-        <Icon className="h-4 w-4" style={{ color: accent ? '#8b5b5b' : ACCENT }} />
+        <Icon className="h-4 w-4" style={{ color: accent ? FG : MUTED }} />
       </div>
       {loading ? (
         <div className="h-7 w-16 animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
       ) : (
-        <div className="text-2xl font-bold font-mono" style={{ color: accent ? '#8b5b5b' : FG }}>
+        <div className="text-2xl font-bold font-mono" style={{ color: FG }}>
           {value}
         </div>
       )}

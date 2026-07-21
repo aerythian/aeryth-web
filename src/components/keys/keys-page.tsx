@@ -24,7 +24,11 @@ function ErrorLine({ message }: { message: string }) {
   return (
     <div
       className="px-3 py-2 text-xs font-bold tracking-widest border-2 flex items-start gap-2"
-      style={{ backgroundColor: 'rgba(139,91,91,0.1)', borderColor: '#8b5b5b', color: '#8b5b5b' }}
+      style={{
+        backgroundColor: 'var(--brutalist-grid)',
+        borderColor: 'var(--brutalist-fg)',
+        color: 'var(--brutalist-fg)',
+      }}
     >
       <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
       <span>{message.toUpperCase()}</span>
@@ -383,7 +387,10 @@ function KeyRow({
         {apiKey.limitUsd ? intl.formatNumber(Number(apiKey.limitUsd), { style: 'currency', currency: 'USD' }) : '—'}
       </td>
       <td style={cellStyle}>
-        <span className="text-9px font-bold tracking-widest" style={{ color: apiKey.disabled ? '#8b5b5b' : '#3d7d4d' }}>
+        <span
+          className="text-9px font-bold tracking-widest"
+          style={{ color: apiKey.disabled ? 'var(--brutalist-fg)' : 'var(--brutalist-muted)' }}
+        >
           ■{' '}
           {apiKey.disabled
             ? intl.formatMessage({ defaultMessage: 'REVOKED' })
@@ -400,7 +407,7 @@ function KeyRow({
             disabled={revoking}
             title={intl.formatMessage({ defaultMessage: 'Revoke key' })}
             className="inline-flex items-center gap-1 px-2 py-1 border text-9px font-bold tracking-widest disabled:opacity-50"
-            style={{ borderColor: '#8b5b5b', color: '#8b5b5b', backgroundColor: 'transparent' }}
+            style={{ borderColor: 'var(--brutalist-fg)', color: 'var(--brutalist-fg)', backgroundColor: 'transparent' }}
           >
             <Trash2 className="h-3 w-3" />
             {intl.formatMessage({ defaultMessage: 'REVOKE' })}

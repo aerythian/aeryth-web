@@ -42,10 +42,14 @@ import { useIntl } from 'react-intl';
 const FG = 'var(--brutalist-fg)';
 const MUTED = 'var(--brutalist-muted)';
 const ACCENT = 'var(--brutalist-accent)';
-const RED = '#8b5b5b';
-const AMBER = '#a87d3d';
-const GREEN = '#3d7d4d';
-const UNKNOWN = '#6f747a';
+const RED = 'var(--brutalist-fg)';
+const AMBER = 'var(--brutalist-fg)';
+const GREEN = 'var(--brutalist-muted)';
+const UNKNOWN = 'var(--brutalist-muted)';
+const CHART_RED = '#8b5b5b';
+const CHART_AMBER = '#a87d3d';
+const CHART_GREEN = '#3d7d4d';
+const CHART_UNKNOWN = '#6f747a';
 const barStyle = { backgroundColor: 'var(--brutalist-grid)', borderColor: 'var(--brutalist-border)' };
 
 const CLASS_COLORS: Record<string, string> = {
@@ -261,12 +265,12 @@ export function RiskPage() {
                 <AreaChart data={rateData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
                   <defs>
                     <linearGradient id="unapprovedRateG" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor={AMBER} stopOpacity={0.55} />
-                      <stop offset="95%" stopColor={AMBER} stopOpacity={0.08} />
+                      <stop offset="5%" stopColor={CHART_AMBER} stopOpacity={0.55} />
+                      <stop offset="95%" stopColor={CHART_AMBER} stopOpacity={0.08} />
                     </linearGradient>
                     <linearGradient id="shadowRateG" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor={RED} stopOpacity={0.65} />
-                      <stop offset="95%" stopColor={RED} stopOpacity={0.12} />
+                      <stop offset="5%" stopColor={CHART_RED} stopOpacity={0.65} />
+                      <stop offset="95%" stopColor={CHART_RED} stopOpacity={0.12} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--brutalist-border)" vertical={false} />
@@ -330,7 +334,7 @@ export function RiskPage() {
                     type="monotone"
                     dataKey="unapprovedRate"
                     stackId="risk"
-                    stroke={AMBER}
+                    stroke={CHART_AMBER}
                     fill="url(#unapprovedRateG)"
                     strokeWidth={2}
                   />
@@ -338,7 +342,7 @@ export function RiskPage() {
                     type="monotone"
                     dataKey="shadowRate"
                     stackId="risk"
-                    stroke={RED}
+                    stroke={CHART_RED}
                     fill="url(#shadowRateG)"
                     strokeWidth={2}
                   />
@@ -346,8 +350,11 @@ export function RiskPage() {
               </ResponsiveContainer>
             )}
             <div className="flex flex-wrap gap-4 mt-3">
-              <Legend color={AMBER} label={intl.formatMessage({ defaultMessage: 'Not approved (model/provider)' })} />
-              <Legend color={RED} label={intl.formatMessage({ defaultMessage: 'Off-channel' })} />
+              <Legend
+                color={CHART_AMBER}
+                label={intl.formatMessage({ defaultMessage: 'Not approved (model/provider)' })}
+              />
+              <Legend color={CHART_RED} label={intl.formatMessage({ defaultMessage: 'Off-channel' })} />
             </div>
           </div>
         </Card>
@@ -478,7 +485,7 @@ export function RiskPage() {
                             <div style={{ color: FG }} className="font-bold">
                               {payload[0].payload.provider}
                             </div>
-                            <div className="font-mono mt-1" style={{ color: GREEN }}>
+                            <div className="font-mono mt-1" style={{ color: CHART_GREEN }}>
                               {intl.formatMessage(
                                 {
                                   defaultMessage:
@@ -487,7 +494,7 @@ export function RiskPage() {
                                 { count: payload[0].payload.approved },
                               )}
                             </div>
-                            <div className="font-mono" style={{ color: AMBER }}>
+                            <div className="font-mono" style={{ color: CHART_AMBER }}>
                               {intl.formatMessage(
                                 {
                                   defaultMessage:
@@ -496,7 +503,7 @@ export function RiskPage() {
                                 { count: payload[0].payload.unapproved },
                               )}
                             </div>
-                            <div className="font-mono" style={{ color: RED }}>
+                            <div className="font-mono" style={{ color: CHART_RED }}>
                               {intl.formatMessage(
                                 {
                                   defaultMessage:
@@ -505,7 +512,7 @@ export function RiskPage() {
                                 { count: payload[0].payload.shadow },
                               )}
                             </div>
-                            <div className="font-mono" style={{ color: UNKNOWN }}>
+                            <div className="font-mono" style={{ color: CHART_UNKNOWN }}>
                               {intl.formatMessage(
                                 {
                                   defaultMessage: '{count, plural, one {# unknown request} other {# unknown requests}}',
@@ -517,20 +524,20 @@ export function RiskPage() {
                         ) : null
                       }
                     />
-                    <Bar dataKey="approved" stackId="s" fill={GREEN} />
-                    <Bar dataKey="unapproved" stackId="s" fill={AMBER} />
-                    <Bar dataKey="shadow" stackId="s" fill={RED} />
-                    <Bar dataKey="unknown" stackId="s" fill={UNKNOWN} />
+                    <Bar dataKey="approved" stackId="s" fill={CHART_GREEN} />
+                    <Bar dataKey="unapproved" stackId="s" fill={CHART_AMBER} />
+                    <Bar dataKey="shadow" stackId="s" fill={CHART_RED} />
+                    <Bar dataKey="unknown" stackId="s" fill={CHART_UNKNOWN} />
                   </BarChart>
                 </ResponsiveContainer>
                 <div className="flex flex-wrap gap-4 mt-3">
-                  <Legend color={GREEN} label={intl.formatMessage({ defaultMessage: 'Approved' })} />
+                  <Legend color={CHART_GREEN} label={intl.formatMessage({ defaultMessage: 'Approved' })} />
                   <Legend
-                    color={AMBER}
+                    color={CHART_AMBER}
                     label={intl.formatMessage({ defaultMessage: 'Not approved (model/provider)' })}
                   />
-                  <Legend color={RED} label={intl.formatMessage({ defaultMessage: 'Off-channel' })} />
-                  <Legend color={UNKNOWN} label={intl.formatMessage({ defaultMessage: 'Unknown' })} />
+                  <Legend color={CHART_RED} label={intl.formatMessage({ defaultMessage: 'Off-channel' })} />
+                  <Legend color={CHART_UNKNOWN} label={intl.formatMessage({ defaultMessage: 'Unknown' })} />
                 </div>
               </>
             )}
@@ -634,7 +641,7 @@ export function RiskPage() {
                     ) : null
                   }
                 />
-                <Bar dataKey="tokensIn" fill={RED} />
+                <Bar dataKey="tokensIn" fill={CHART_RED} />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -763,25 +770,29 @@ function ModelPolicyRow({ model }: { model: RiskModelRow & { currentlyApproved: 
         </span>
       </div>
       <div className="flex h-2 w-full overflow-hidden" style={{ backgroundColor: 'var(--brutalist-border)' }}>
-        {model.approved > 0 && <span style={{ width: `${(model.approved / total) * 100}%`, backgroundColor: GREEN }} />}
-        {model.unapproved > 0 && (
-          <span style={{ width: `${(model.unapproved / total) * 100}%`, backgroundColor: AMBER }} />
+        {model.approved > 0 && (
+          <span style={{ width: `${(model.approved / total) * 100}%`, backgroundColor: CHART_GREEN }} />
         )}
-        {model.shadow > 0 && <span style={{ width: `${(model.shadow / total) * 100}%`, backgroundColor: RED }} />}
-        {model.unknown > 0 && <span style={{ width: `${(model.unknown / total) * 100}%`, backgroundColor: UNKNOWN }} />}
+        {model.unapproved > 0 && (
+          <span style={{ width: `${(model.unapproved / total) * 100}%`, backgroundColor: CHART_AMBER }} />
+        )}
+        {model.shadow > 0 && <span style={{ width: `${(model.shadow / total) * 100}%`, backgroundColor: CHART_RED }} />}
+        {model.unknown > 0 && (
+          <span style={{ width: `${(model.unknown / total) * 100}%`, backgroundColor: CHART_UNKNOWN }} />
+        )}
       </div>
       <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1 font-mono text-[10px]">
-        <span style={{ color: GREEN }}>
+        <span style={{ color: CHART_GREEN }}>
           {intl.formatMessage({ defaultMessage: '{count} approved' }, { count: model.approved })}
         </span>
-        <span style={{ color: AMBER }}>
+        <span style={{ color: CHART_AMBER }}>
           {intl.formatMessage({ defaultMessage: '{count} while model not approved' }, { count: model.unapproved })}
         </span>
-        <span style={{ color: RED }}>
+        <span style={{ color: CHART_RED }}>
           {intl.formatMessage({ defaultMessage: '{count} off-channel' }, { count: model.shadow })}
         </span>
         {model.unknown > 0 && (
-          <span style={{ color: UNKNOWN }}>
+          <span style={{ color: CHART_UNKNOWN }}>
             {intl.formatMessage({ defaultMessage: '{count} unknown' }, { count: model.unknown })}
           </span>
         )}
@@ -835,7 +846,7 @@ function ShadowHostsPanel({ userId, email, totalExposed }: { userId: string; ema
                     )}
                   </div>
                   <div className="mt-1 h-1.5 w-full" style={{ backgroundColor: 'var(--brutalist-border)' }}>
-                    <div className="h-full" style={{ width: `${pct}%`, backgroundColor: RED }} />
+                    <div className="h-full" style={{ width: `${pct}%`, backgroundColor: CHART_RED }} />
                   </div>
                 </div>
                 <div className="text-right shrink-0" style={{ minWidth: '5rem' }}>

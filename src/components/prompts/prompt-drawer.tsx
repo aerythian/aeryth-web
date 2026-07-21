@@ -114,7 +114,7 @@ export function PromptDrawer({ prompt, open, onClose }: PromptDrawerProps) {
                     <Badge variant="outline">{intl.formatNumber(prompt.quality.score)}/100</Badge>
                   </div>
                   <div className="space-y-2">
-                    <h4 className="text-sm font-medium text-green-600 dark:text-green-400">
+                    <h4 className="text-sm font-semibold text-[var(--brutalist-fg)]">
                       {intl.formatMessage({ defaultMessage: 'Strengths:' })}
                     </h4>
                     <ul className="list-disc list-inside space-y-1">
@@ -126,7 +126,7 @@ export function PromptDrawer({ prompt, open, onClose }: PromptDrawerProps) {
                     </ul>
                   </div>
                   <div className="space-y-2">
-                    <h4 className="text-sm font-medium text-orange-600 dark:text-orange-400">
+                    <h4 className="text-sm font-semibold text-[var(--brutalist-fg)]">
                       {intl.formatMessage({ defaultMessage: 'Weaknesses:' })}
                     </h4>
                     <ul className="list-disc list-inside space-y-1">

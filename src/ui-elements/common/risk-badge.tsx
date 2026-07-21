@@ -9,17 +9,17 @@ interface RiskBadgeProps {
 export function RiskBadge({ level, className }: RiskBadgeProps) {
   const intl = useIntl();
   // Light mode colors
-  let bg = 'rgba(61, 125, 77, 0.1)';
+  let bg = 'var(--brutalist-grid)';
   let color = 'var(--brutalist-muted)';
   let border = 'var(--brutalist-border)';
 
   // Dark mode colors will be handled by CSS with [data-theme="dark"]
   if (level === 'medium') {
-    bg = 'rgba(168, 125, 61, 0.1)';
+    bg = 'var(--brutalist-grid)';
     color = 'var(--brutalist-fg)';
     border = 'var(--brutalist-muted)';
   } else if (level === 'high') {
-    bg = 'rgba(139, 91, 91, 0.1)';
+    bg = 'var(--brutalist-grid)';
     color = 'var(--brutalist-fg)';
     border = 'var(--brutalist-fg)';
   }

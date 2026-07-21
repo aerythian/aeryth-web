@@ -23,9 +23,10 @@ import { useIntl, type IntlShape } from 'react-intl';
 const FG = 'var(--brutalist-fg)';
 const MUTED = 'var(--brutalist-muted)';
 const ACCENT = 'var(--brutalist-accent)';
-const RED = '#8b5b5b';
-const GREEN = '#3d7d4d';
-const AMBER = '#a87d3d';
+const RED = 'var(--brutalist-fg)';
+const GREEN = 'var(--brutalist-muted)';
+const AMBER = 'var(--brutalist-fg)';
+const CHART_RED = '#8b5b5b';
 const cardStyle = { backgroundColor: 'var(--brutalist-bg)', borderColor: 'var(--brutalist-border)' };
 const barStyle = { backgroundColor: 'var(--brutalist-grid)', borderColor: 'var(--brutalist-border)' };
 
@@ -195,7 +196,7 @@ export function PromptsPage() {
                   />
                   <Bar
                     dataKey="count"
-                    fill={RED}
+                    fill={CHART_RED}
                     cursor="pointer"
                     onClick={(d) => {
                       const entry = d as unknown as { category?: string; payload?: { category?: string } };

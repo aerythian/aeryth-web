@@ -555,7 +555,7 @@ export function ModelsPage() {
                       <div className="flex items-center gap-2">
                         <span
                           className="inline-block h-3 w-3 shrink-0"
-                          style={{ backgroundColor: providerColor(m.provider) }}
+                          style={{ backgroundColor: 'var(--brutalist-fg)' }}
                         />
                         <span style={{ fontWeight: 600, color: FG }}>{m.model}</span>
                         <span className="tracking-widest" style={{ fontSize: '10px', color: MUTED }}>

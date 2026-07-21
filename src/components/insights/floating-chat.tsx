@@ -138,7 +138,7 @@ export function FloatingChat() {
                       {m.content}
                     </p>
                   ) : m.error ? (
-                    <p className="text-sm" style={{ color: '#8b5b5b' }}>
+                    <p className="text-sm font-semibold" style={{ color: 'var(--brutalist-fg)' }}>
                       {m.content}
                     </p>
                   ) : (

@@ -416,7 +416,7 @@ function ErrorLine({ message }: { message: string }) {
   return (
     <div
       className="m-5 p-3 border-2 flex items-start gap-2 text-xs font-bold tracking-widest"
-      style={{ color: DANGER, borderColor: DANGER, backgroundColor: 'rgba(139,91,91,0.1)' }}
+      style={{ color: DANGER, borderColor: DANGER, backgroundColor: 'var(--brutalist-grid)' }}
     >
       <AlertTriangle className="h-4 w-4 shrink-0" />
       {message.toUpperCase()}
