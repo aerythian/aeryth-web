@@ -25,5 +25,5 @@ COPY docker/40-runtime-config.sh /docker-entrypoint.d/40-runtime-config.sh
 # survive a Windows working tree.
 RUN chmod +x /docker-entrypoint.d/40-runtime-config.sh
 COPY --from=build /app/dist /usr/share/nginx/html
-# 3000 to match SERVICE_FQDN_WEB_3000 in docker-compose.prod.yml.
-EXPOSE 3000
+# Both, matching the listen directives in docker/nginx.conf.
+EXPOSE 80 3000
