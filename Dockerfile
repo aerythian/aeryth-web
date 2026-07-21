@@ -12,24 +12,18 @@ RUN pnpm install --frozen-lockfile
 
 COPY . .
 
-# VITE_* are inlined into the client bundle at build time, so the real hosts must
-# be present HERE (passed as build-args by CI). Setting them on the running
-# container has no effect — the values are already compiled into the JS.
-ARG VITE_API_URL
-ARG VITE_INGEST_HOST=ingest.aeryth.dev
-
-# Fail loudly rather than shipping a broken bundle. src/app/api/endpoints.ts:2
-# guards with `??`, which does NOT catch an empty string: an empty VITE_API_URL
-# compiles to same-origin relative paths that 404 against nginx instead of ever
-# reaching the backend, with no error in the console.
-RUN test -n "$VITE_API_URL" || { echo "ERROR: VITE_API_URL build-arg is required (set the repo variable)" >&2; exit 1; }
-
-ENV VITE_API_URL=$VITE_API_URL
-ENV VITE_INGEST_HOST=$VITE_INGEST_HOST
+# No VITE_* build-args on purpose: the backend URL is a run-time knob, read from
+# /config.js at container start (see docker/40-runtime-config.sh). The image is
+# environment-agnostic — the same artifact ships to every deployment.
 RUN pnpm build
 
 FROM nginx:alpine AS runtime
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+# nginx's entrypoint runs everything in /docker-entrypoint.d before starting.
+COPY docker/40-runtime-config.sh /docker-entrypoint.d/40-runtime-config.sh
+# Set here rather than relying on the checkout's file mode, which does not
+# survive a Windows working tree.
+RUN chmod +x /docker-entrypoint.d/40-runtime-config.sh
 COPY --from=build /app/dist /usr/share/nginx/html
 # 3000 to match SERVICE_FQDN_WEB_3000 in docker-compose.prod.yml.
 EXPOSE 3000

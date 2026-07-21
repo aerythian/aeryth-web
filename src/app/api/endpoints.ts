@@ -1,5 +1,26 @@
 /** Backend base URL + endpoint paths. Single source of truth for all API calls. */
-export const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
+
+/**
+ * Resolved at container start, not at build time: docker/40-runtime-config.sh
+ * rewrites /config.js from $API_URL, so a single image can serve any
+ * environment. VITE_API_URL remains the dev-server path, where no entrypoint
+ * runs, and localhost is the last resort.
+ *
+ * Empty values count as absent. A bare `??` would accept '', which collapses
+ * every call to a same-origin relative path — those 404 against the static
+ * server without ever reaching the backend, and without a console error.
+ */
+function resolveApiBaseUrl(): string {
+  const runtime = window.__AERYTH_CONFIG__?.apiUrl?.trim();
+  if (runtime) return runtime;
+
+  const buildTime = import.meta.env.VITE_API_URL?.trim();
+  if (buildTime) return buildTime;
+
+  return 'http://localhost:3000';
+}
+
+export const API_BASE_URL = resolveApiBaseUrl();
 
 /** Base host the ingestion proxy POSTs events to (rendered in copy-paste install commands). */
 export const INGEST_HOST = import.meta.env.VITE_INGEST_HOST ?? 'ingest.aeryth.dev';
