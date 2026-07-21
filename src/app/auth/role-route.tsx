@@ -12,7 +12,7 @@ export function RoleRoute() {
   const { isUser } = useCurrentUser();
 
   if (isUser && !isAllowedForUser(location.pathname)) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/app" replace />;
   }
 
   return <Outlet />;

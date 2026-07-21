@@ -8,7 +8,7 @@ function useRedirectTarget() {
   const [searchParams] = useSearchParams();
   return () => {
     const redirect = searchParams.get('redirect');
-    return redirect ? decodeURIComponent(redirect) : '/';
+    return redirect ? decodeURIComponent(redirect) : '/app';
   };
 }
 
@@ -47,7 +47,7 @@ export function useAcceptInvitation() {
     mutationFn: (data: AcceptInvitationData) => authApi.acceptInvitation(data),
     onSuccess: (data) => {
       authStore.setUser(data.user);
-      navigate('/', { replace: true });
+      navigate('/app', { replace: true });
     },
   });
 }

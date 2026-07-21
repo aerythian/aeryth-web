@@ -26,7 +26,7 @@ export function AcceptInvitationPage() {
     }
   }, [acceptInvitation.error, intl]);
 
-  if (authStore.isAuthenticated()) return <Navigate to="/" replace />;
+  if (authStore.isAuthenticated()) return <Navigate to="/app" replace />;
 
   const set = (key: keyof typeof form) => (event: React.ChangeEvent<HTMLInputElement>) =>
     setForm((current) => ({ ...current, [key]: event.target.value }));
