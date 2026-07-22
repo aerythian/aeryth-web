@@ -1901,12 +1901,6 @@
       "value": "query"
     }
   ],
-  "S5PbYebD": [
-    {
-      "type": 0,
-      "value": "Your first LLM call landed. Aery is now tracking your usage."
-    }
-  ],
   "S6JiGV9i": [
     {
       "type": 0,
@@ -2225,6 +2219,12 @@
     {
       "type": 0,
       "value": "CONNECT"
+    }
+  ],
+  "Uu9FisLX": [
+    {
+      "type": 0,
+      "value": "Your first LLM call landed. Aeryth is now tracking your usage."
     }
   ],
   "Uy5OyFPL": [

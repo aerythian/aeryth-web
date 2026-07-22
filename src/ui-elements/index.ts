@@ -7,4 +7,4 @@ export { Card } from './components/card';
 export { Badge } from './components/badge';
 export { Metric, MetricSkeleton } from './components/metric';
 export { ToastProvider, useToast, type ToastVariant, type ToastOptions } from './components/toast';
-export { AeryLogo as Logo } from './common/aery-logo';
+export { AerythLogo as Logo } from './common/aeryth-logo';
