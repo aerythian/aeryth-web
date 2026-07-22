@@ -282,9 +282,6 @@
   "8dR35h+c": {
     "defaultMessage": "{rate} policy-violation rate"
   },
-  "8tdbkrVu": {
-    "defaultMessage": "The local proxy forwards real LLM traffic. Paste your OpenRouter key (sk-or-…) so calls reach OpenRouter and usage gets attributed. Leave blank to auto-provision one (needs OPENROUTER_PROVISIONING_KEY)."
-  },
   "91lFOn06": {
     "defaultMessage": "Close AI chat"
   },
@@ -377,9 +374,6 @@
   },
   "CU40mLiC": {
     "defaultMessage": "CONNECT THIS MACHINE"
-  },
-  "Cf2josdK": {
-    "defaultMessage": "OpenRouter key (optional)"
   },
   "CfxVPo9W": {
     "defaultMessage": "The AI governance policy could not be loaded"
@@ -601,9 +595,6 @@
   "LY61lF/v": {
     "defaultMessage": "HOW TO FIX →"
   },
-  "LnrDSdtG": {
-    "defaultMessage": "OR — ONE-OFF TEST CALL THROUGH THE PROXY"
-  },
   "LyRmP3Oa": {
     "defaultMessage": "RESET"
   },
@@ -700,6 +691,12 @@
   "PFzhk7ea": {
     "defaultMessage": "KNOWN DEVICES [ {count} ]"
   },
+  "PMuiOhF9": {
+    "defaultMessage": "Install the relay (cargo install aeryth-proxy), then run this. One command does the rest."
+  },
+  "PSHJSMjN": {
+    "defaultMessage": "One key per machine. It identifies whose usage the relay reports — provider API keys stay on that machine and never come here."
+  },
   "PSqUiyTd": {
     "defaultMessage": "Join Organization"
   },
@@ -778,6 +775,9 @@
   },
   "S6JiGV9i": {
     "defaultMessage": "NEW WORKSPACE"
+  },
+  "S9DFZpP0": {
+    "defaultMessage": "2 — CONNECT THIS MACHINE (CONFIGURES YOUR AI TOOLS AND STARTS THE RELAY)"
   },
   "SFcDIZqn": {
     "defaultMessage": "FILTER BY USER..."
@@ -911,14 +911,14 @@
   "WBYd1Mib": {
     "defaultMessage": "REGISTER DEVICE ▸"
   },
+  "WGGv1cM0": {
+    "defaultMessage": "1 — INSTALL THE RELAY (SKIP IF ALREADY DONE)"
+  },
   "WQyg8j/9": {
     "defaultMessage": "Most used"
   },
   "WYf5fC/4": {
     "defaultMessage": "PROMPT PURPOSE"
-  },
-  "Wn+J7XGQ": {
-    "defaultMessage": "Paste your OpenRouter key so real calls reach OpenRouter. Leave blank to auto-provision (needs OPENROUTER_PROVISIONING_KEY)."
   },
   "X5ckIcLb": {
     "defaultMessage": "Token quota exceeded — {used} of the {plan} plan limit used this month",
@@ -1175,9 +1175,6 @@
   "fkmMUIhG": {
     "defaultMessage": "Personal/professional RAG + kill switch"
   },
-  "fmdyGJ57": {
-    "defaultMessage": "CONNECT THIS MACHINE — ROUTES & IDENTIFIES ALL YOUR LLM TRAFFIC (CLAUDE DESKTOP, CLI…)"
-  },
   "fqc8L6Gn": {
     "defaultMessage": "COULD NOT LOAD PROFILE — {error}"
   },
@@ -1389,9 +1386,6 @@
   "oVylsI9R": {
     "defaultMessage": "▸ DISMISS (I'VE SAVED IT)"
   },
-  "oai+IAvg": {
-    "defaultMessage": "Run this in your terminal. It routes & identifies ALL your LLM traffic (Claude desktop, CLI…)."
-  },
   "oawhIZjg": {
     "defaultMessage": "Your billing account — manage members & teams. Plan & quota are shared across all teams."
   },
@@ -1424,6 +1418,9 @@
   },
   "pX6dc6kY": {
     "defaultMessage": "Shadow AI inventory"
+  },
+  "pZ5ALpjn": {
+    "defaultMessage": "Generate a key for this machine. It identifies whose usage the relay reports, and nothing else."
   },
   "pe7UAejh": {
     "defaultMessage": "Dismiss notification"
@@ -1512,6 +1509,9 @@
   "sPPhndAp": {
     "defaultMessage": "{count, plural, one {# off-channel event} other {# off-channel events}}"
   },
+  "sPs1CoeS": {
+    "defaultMessage": "Nothing to paste. Your provider API keys stay on your machine — the relay forwards them untouched and never sees this key alongside them."
+  },
   "sQ26iSkR": {
     "defaultMessage": "… (truncated)"
   },
@@ -1542,6 +1542,9 @@
   },
   "sy+pv5U9": {
     "defaultMessage": "Email"
+  },
+  "t66WvDWj": {
+    "defaultMessage": "RUN THIS ON THE MACHINE — CONNECTS YOUR AI TOOLS AND STARTS THE RELAY"
   },
   "tFFMkFDB": {
     "defaultMessage": "Pause"
@@ -1695,9 +1698,6 @@
   },
   "xdDXh5zt": {
     "defaultMessage": "{count, plural, one {# client telemetry event} other {# client telemetry events}} · {names}{more, select, yes {…} other {}}"
-  },
-  "xebXaiaM": {
-    "defaultMessage": "Generate an ingestion key. The local proxy uses it to route & attribute your LLM traffic."
   },
   "xifXkpaD": {
     "defaultMessage": "[ ONBOARDING ]"

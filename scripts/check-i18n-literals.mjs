@@ -1,5 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
 const ROOT = new URL('../src/', import.meta.url);
@@ -121,7 +122,9 @@ function inspect(sourceFile, node) {
   ts.forEachChild(node, (child) => inspect(sourceFile, child));
 }
 
-for (const file of await sourceFiles(path.resolve(ROOT.pathname))) {
+// fileURLToPath, not `.pathname`: on Windows the latter yields "/C:/…", which `path.resolve`
+// then turns into "C:\C:\…" and the whole check dies before reading a single file.
+for (const file of await sourceFiles(fileURLToPath(ROOT))) {
   const source = await readFile(file, 'utf8');
   const sourceFile = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   inspect(sourceFile, sourceFile);

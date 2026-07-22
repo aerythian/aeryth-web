@@ -70,8 +70,8 @@ export function useIngestKeys(workspaceId: string) {
 export function useCreateIngestKey(workspaceId: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (input: { label: string; memberId: string | null; openRouterKey?: string | null }) =>
-      workspaceService.createKey(workspaceId, input.label, input.memberId, input.openRouterKey ?? null),
+    mutationFn: (input: { label: string; memberId: string | null }) =>
+      workspaceService.createKey(workspaceId, input.label, input.memberId),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: QK.keys(workspaceId) });
       qc.invalidateQueries({ queryKey: QK.workspaces });

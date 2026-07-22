@@ -689,12 +689,6 @@
       "value": " de violations de politique"
     }
   ],
-  "8tdbkrVu": [
-    {
-      "type": 0,
-      "value": "Le proxy local transmet le trafic LLM réel. Collez votre clé OpenRouter (sk-or-…) pour que les appels atteignent OpenRouter et que l’utilisation soit attribuée. Laissez le champ vide pour en créer une automatiquement (nécessite OPENROUTER_PROVISIONING_KEY)."
-    }
-  ],
   "91lFOn06": [
     {
       "type": 0,
@@ -967,12 +961,6 @@
     {
       "type": 0,
       "value": "CONNECTER CETTE MACHINE"
-    }
-  ],
-  "Cf2josdK": [
-    {
-      "type": 0,
-      "value": "Clé OpenRouter (facultatif)"
     }
   ],
   "CfxVPo9W": [
@@ -1549,12 +1537,6 @@
       "value": "COMMENT CORRIGER →"
     }
   ],
-  "LnrDSdtG": [
-    {
-      "type": 0,
-      "value": "OU — APPEL DE TEST UNIQUE VIA LE PROXY"
-    }
-  ],
   "LyRmP3Oa": [
     {
       "type": 0,
@@ -1755,6 +1737,18 @@
       "value": " ]"
     }
   ],
+  "PMuiOhF9": [
+    {
+      "type": 0,
+      "value": "Installez le relais (cargo install aeryth-proxy), puis lancez ceci. Une seule commande fait le reste."
+    }
+  ],
+  "PSHJSMjN": [
+    {
+      "type": 0,
+      "value": "Une clé par machine. Elle dit à qui appartient la consommation mesurée — les clés API de vos fournisseurs restent sur la machine et ne remontent jamais ici."
+    }
+  ],
   "PSqUiyTd": [
     {
       "type": 0,
@@ -1917,6 +1911,12 @@
     {
       "type": 0,
       "value": "NOUVEL ESPACE DE TRAVAIL"
+    }
+  ],
+  "S9DFZpP0": [
+    {
+      "type": 0,
+      "value": "2 — CONNECTER CETTE MACHINE (CONFIGURE VOS OUTILS IA ET DÉMARRE LE RELAIS)"
     }
   ],
   "SFcDIZqn": [
@@ -2301,6 +2301,12 @@
       "value": "ENREGISTRER L’APPAREIL ▸"
     }
   ],
+  "WGGv1cM0": [
+    {
+      "type": 0,
+      "value": "1 — INSTALLER LE RELAIS (À SAUTER SI DÉJÀ FAIT)"
+    }
+  ],
   "WQyg8j/9": [
     {
       "type": 0,
@@ -2311,12 +2317,6 @@
     {
       "type": 0,
       "value": "FINALITÉ DES PROMPTS"
-    }
-  ],
-  "Wn+J7XGQ": [
-    {
-      "type": 0,
-      "value": "Collez votre clé OpenRouter pour que les appels réels atteignent OpenRouter. Laissez le champ vide pour en créer une automatiquement (nécessite OPENROUTER_PROVISIONING_KEY)."
     }
   ],
   "X5ckIcLb": [
@@ -3009,12 +3009,6 @@
       "value": "RAG personnel/professionnel + bouton d’arrêt d’urgence"
     }
   ],
-  "fmdyGJ57": [
-    {
-      "type": 0,
-      "value": "CONNECTEZ CETTE MACHINE — ACHEMINE ET IDENTIFIE TOUT VOTRE TRAFIC LLM (CLAUDE DESKTOP, CLI…)"
-    }
-  ],
   "fqc8L6Gn": [
     {
       "type": 0,
@@ -3543,12 +3537,6 @@
       "value": "▸ FERMER (JE L’AI ENREGISTRÉE)"
     }
   ],
-  "oai+IAvg": [
-    {
-      "type": 0,
-      "value": "Exécutez cette commande dans votre terminal. Elle achemine et identifie TOUT votre trafic LLM (Claude Desktop, CLI…)."
-    }
-  ],
   "oawhIZjg": [
     {
       "type": 0,
@@ -3643,6 +3631,12 @@
     {
       "type": 0,
       "value": "Inventaire de l’IA fantôme"
+    }
+  ],
+  "pZ5ALpjn": [
+    {
+      "type": 0,
+      "value": "Générez une clé pour cette machine. Elle dit à qui appartient la consommation mesurée, rien de plus."
     }
   ],
   "pe7UAejh": [
@@ -3899,6 +3893,12 @@
       "pluralType": "cardinal"
     }
   ],
+  "sPs1CoeS": [
+    {
+      "type": 0,
+      "value": "Rien à coller. Les clés API de vos fournisseurs restent sur votre machine — le relais les transmet telles quelles et ne les voit jamais à côté de cette clé."
+    }
+  ],
   "sQ26iSkR": [
     {
       "type": 0,
@@ -4097,6 +4097,12 @@
     {
       "type": 0,
       "value": "Courriel"
+    }
+  ],
+  "t66WvDWj": [
+    {
+      "type": 0,
+      "value": "LANCEZ CECI SUR LA MACHINE — CONNECTE VOS OUTILS IA ET DÉMARRE LE RELAIS"
     }
   ],
   "tFFMkFDB": [
@@ -4564,12 +4570,6 @@
           "value": []
         }
       }
-    }
-  ],
-  "xebXaiaM": [
-    {
-      "type": 0,
-      "value": "Générer une clé d'ingestion. Le proxy local l'utilise pour acheminer et attribuer votre trafic LLM."
     }
   ],
   "xifXkpaD": [

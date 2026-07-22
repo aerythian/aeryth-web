@@ -76,7 +76,6 @@ export function OnboardingPage() {
   };
 
   // Step 2 — register device (generate ingestion key)
-  const [openRouterKey, setOpenRouterKey] = useState('');
   const [minted, setMinted] = useState<MintedIngestKey | null>(null);
 
   const registerDevice = async (e: FormEvent) => {
@@ -98,7 +97,6 @@ export function OnboardingPage() {
         workspace.id,
         intl.formatMessage({ defaultMessage: 'This machine' }),
         memberId,
-        openRouterKey.trim() || null,
       );
       setMinted(k);
       setStep(2);
@@ -200,32 +198,16 @@ export function OnboardingPage() {
               title={intl.formatMessage({ defaultMessage: 'REGISTER THIS DEVICE' })}
               subtitle={intl.formatMessage({
                 defaultMessage:
-                  'Generate an ingestion key. The local proxy uses it to route & attribute your LLM traffic.',
+                  'Generate a key for this machine. It identifies whose usage the relay reports, and nothing else.',
               })}
             >
               <form onSubmit={registerDevice} className="space-y-4">
-                <div className="space-y-2">
-                  <label
-                    className="block text-xs font-bold tracking-widest"
-                    style={{ color: 'var(--brutalist-muted)' }}
-                  >
-                    {intl.formatMessage({ defaultMessage: 'OpenRouter key (optional)' })}
-                  </label>
-                  <input
-                    value={openRouterKey}
-                    onChange={(e) => setOpenRouterKey(e.target.value)}
-                    placeholder="sk-or-v1-…"
-                    type="password"
-                    className="w-full px-3 py-2 border-2 focus:outline-none font-mono"
-                    style={field}
-                  />
-                  <p className="text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-                    {intl.formatMessage({
-                      defaultMessage:
-                        'Paste your OpenRouter key so real calls reach OpenRouter. Leave blank to auto-provision (needs OPENROUTER_PROVISIONING_KEY).',
-                    })}
-                  </p>
-                </div>
+                <p className="text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+                  {intl.formatMessage({
+                    defaultMessage:
+                      'Nothing to paste. Your provider API keys stay on your machine — the relay forwards them untouched and never sees this key alongside them.',
+                  })}
+                </p>
                 {error && <ErrorBox msg={error} />}
                 <Button type="submit" size="lg" disabled={busy}>
                   {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Key className="h-4 w-4" />}
@@ -243,7 +225,7 @@ export function OnboardingPage() {
               title={intl.formatMessage({ defaultMessage: 'CONNECT THIS MACHINE' })}
               subtitle={intl.formatMessage({
                 defaultMessage:
-                  'Run this in your terminal. It routes & identifies ALL your LLM traffic (Claude desktop, CLI…).',
+                  'Install the relay (cargo install aeryth-proxy), then run this. One command does the rest.',
               })}
             >
               <ConnectBlock minted={minted} />
@@ -379,7 +361,9 @@ function ErrorBox({ msg }: { msg: string }) {
 function ConnectBlock({ minted }: { minted: MintedIngestKey }) {
   const intl = useIntl();
   const [copied, setCopied] = useState(false);
-  const cmd = `source scripts/proxy-env.sh ${minted.secret}`;
+  // The token carries the ingestion URL and the secret, so this one line is the whole
+  // install: it writes the config, connects the AI tools found, and starts the relay.
+  const cmd = minted.setupCommand;
   const copy = async () => {
     await navigator.clipboard.writeText(cmd);
     setCopied(true);
@@ -391,7 +375,7 @@ function ConnectBlock({ minted }: { minted: MintedIngestKey }) {
         <Terminal className="h-4 w-4" style={{ color: 'var(--brutalist-muted)' }} />
         <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
           {intl.formatMessage({
-            defaultMessage: 'CONNECT THIS MACHINE — ROUTES & IDENTIFIES ALL YOUR LLM TRAFFIC (CLAUDE DESKTOP, CLI…)',
+            defaultMessage: 'RUN THIS ON THE MACHINE — CONNECTS YOUR AI TOOLS AND STARTS THE RELAY',
           })}
         </span>
       </div>
