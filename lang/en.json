@@ -541,6 +541,9 @@
   "IaonliCe": {
     "defaultMessage": "SAVING..."
   },
+  "IcmDMhJM": {
+    "defaultMessage": "Two commands in a terminal on that machine. The second one does the rest by itself."
+  },
   "IqpbaVNJ": {
     "defaultMessage": "{count, plural, one {# RESULT} other {# RESULTS}} FOR {user}"
   },
@@ -690,9 +693,6 @@
   },
   "PFzhk7ea": {
     "defaultMessage": "KNOWN DEVICES [ {count} ]"
-  },
-  "PMuiOhF9": {
-    "defaultMessage": "Install the relay (cargo install aeryth-proxy), then run this. One command does the rest."
   },
   "PSHJSMjN": {
     "defaultMessage": "One key per machine. It identifies whose usage the relay reports — provider API keys stay on that machine and never come here."
@@ -1542,9 +1542,6 @@
   },
   "sy+pv5U9": {
     "defaultMessage": "Email"
-  },
-  "t66WvDWj": {
-    "defaultMessage": "RUN THIS ON THE MACHINE — CONNECTS YOUR AI TOOLS AND STARTS THE RELAY"
   },
   "tFFMkFDB": {
     "defaultMessage": "Pause"

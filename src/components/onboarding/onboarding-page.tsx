@@ -225,7 +225,7 @@ export function OnboardingPage() {
               title={intl.formatMessage({ defaultMessage: 'CONNECT THIS MACHINE' })}
               subtitle={intl.formatMessage({
                 defaultMessage:
-                  'Install the relay (cargo install aeryth-proxy), then run this. One command does the rest.',
+                  'Two commands in a terminal on that machine. The second one does the rest by itself.',
               })}
             >
               <ConnectBlock minted={minted} />
@@ -357,15 +357,12 @@ function ErrorBox({ msg }: { msg: string }) {
   );
 }
 
-/** The clean "CONNECT THIS MACHINE" command block — source scripts/proxy-env.sh <secret>. */
-function ConnectBlock({ minted }: { minted: MintedIngestKey }) {
+/** One labelled, copyable command line. */
+function CommandBlock({ label, command, accent }: { label: string; command: string; accent?: boolean }) {
   const intl = useIntl();
   const [copied, setCopied] = useState(false);
-  // The token carries the ingestion URL and the secret, so this one line is the whole
-  // install: it writes the config, connects the AI tools found, and starts the relay.
-  const cmd = minted.setupCommand;
   const copy = async () => {
-    await navigator.clipboard.writeText(cmd);
+    await navigator.clipboard.writeText(command);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -374,9 +371,7 @@ function ConnectBlock({ minted }: { minted: MintedIngestKey }) {
       <div className="flex items-center gap-2 mb-2">
         <Terminal className="h-4 w-4" style={{ color: 'var(--brutalist-muted)' }} />
         <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-          {intl.formatMessage({
-            defaultMessage: 'RUN THIS ON THE MACHINE — CONNECTS YOUR AI TOOLS AND STARTS THE RELAY',
-          })}
+          {label}
         </span>
       </div>
       <div className="flex items-stretch gap-2">
@@ -384,21 +379,47 @@ function ConnectBlock({ minted }: { minted: MintedIngestKey }) {
           className="flex-1 px-3 py-3 border-2 text-xs font-mono break-all"
           style={{ ...field, color: 'var(--brutalist-fg)', whiteSpace: 'pre-wrap' }}
         >
-          {cmd}
+          {command}
         </code>
         <button
           type="button"
           onClick={copy}
           className="px-4 border-2 text-xs font-bold tracking-widest flex items-center gap-2"
-          style={accentBtn}
+          style={accent ? accentBtn : field}
         >
           {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           {copied ? intl.formatMessage({ defaultMessage: 'COPIED' }) : intl.formatMessage({ defaultMessage: 'COPY' })}
         </button>
       </div>
-      <p className="text-9px tracking-widest mt-2" style={{ color: DANGER }}>
-        {intl.formatMessage({ defaultMessage: '⚠ THE SECRET IS SHOWN ONCE — COPY IT NOW.' })}
-      </p>
+    </div>
+  );
+}
+
+/**
+ * The two commands that connect a machine. Installing the relay comes first and is the same
+ * everywhere; the second line carries the token, which is what actually ties this machine to
+ * the workspace — hence the accent and the warning under it.
+ */
+function ConnectBlock({ minted }: { minted: MintedIngestKey }) {
+  const intl = useIntl();
+  return (
+    <div className="space-y-5">
+      <CommandBlock
+        label={intl.formatMessage({ defaultMessage: '1 — INSTALL THE RELAY (SKIP IF ALREADY DONE)' })}
+        command="cargo install aeryth-proxy"
+      />
+      <div>
+        <CommandBlock
+          label={intl.formatMessage({
+            defaultMessage: '2 — CONNECT THIS MACHINE (CONFIGURES YOUR AI TOOLS AND STARTS THE RELAY)',
+          })}
+          command={minted.setupCommand}
+          accent
+        />
+        <p className="text-9px tracking-widest mt-2" style={{ color: DANGER }}>
+          {intl.formatMessage({ defaultMessage: '⚠ THE SECRET IS SHOWN ONCE — COPY IT NOW.' })}
+        </p>
+      </div>
     </div>
   );
 }
