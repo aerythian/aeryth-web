@@ -81,7 +81,7 @@ export interface MintedIngestKey extends IngestKeyView {
 
 // --- current-workspace selection (UI-only, no backend route) ----------------
 
-const LS_CURRENT_WS = 'aery_current_workspace';
+const LS_CURRENT_WS = 'aeryth_current_workspace';
 
 function currentWorkspaceStorageKey(): string | null {
   const user = authStore.getUser();

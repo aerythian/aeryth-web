@@ -5,7 +5,7 @@ import { TopUsersTable } from '@/components/dashboard/top-users-table';
 import { MyModels } from '@/components/dashboard/my-models';
 import { MyRisk } from '@/components/dashboard/my-risk';
 import { TeamFilterProvider, TeamFilterBar } from '@/components/dashboard/team-filter';
-import { AeryLogo } from '@/ui-elements/common/aery-logo';
+import { AerythLogo } from '@/ui-elements/common/aeryth-logo';
 import { useCurrentUser } from '@/app/auth/use-current-user';
 import { useIntl } from 'react-intl';
 
@@ -31,8 +31,8 @@ function DashboardInner() {
             className="text-5xl md:text-6xl font-bold tracking-tight mb-3 flex items-center gap-4"
             style={{ color: 'var(--brutalist-fg)' }}
           >
-            <AeryLogo size={72} />
-            Aery
+            <AerythLogo size={72} />
+            Aeryth
           </h1>
           <p className="text-lg md:text-xl font-light tracking-wide mb-8" style={{ color: 'var(--brutalist-muted)' }}>
             {isUser

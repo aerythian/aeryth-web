@@ -15,7 +15,7 @@ import {
 import { authStore } from '@/app/auth/auth-store';
 import { analyticsService } from '@/app/api/analytics';
 import { workspaceService, type MintedIngestKey, type Workspace } from '@/app/api/workspace';
-import { AeryLogo } from '@/ui-elements/common/aery-logo';
+import { AerythLogo } from '@/ui-elements/common/aeryth-logo';
 import { Button, Card, Input } from '@/ui-elements';
 import { grid, field, accentBtn, DANGER, OK } from '@/ui-elements/brutalist';
 import { useIntl } from 'react-intl';
@@ -147,9 +147,9 @@ export function OnboardingPage() {
         {/* HEADER */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <AeryLogo size={26} />
+            <AerythLogo size={26} />
             <span className="text-lg font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-              AERY
+              AERYTH
             </span>
           </div>
           <div className="flex items-center gap-3">
@@ -251,7 +251,7 @@ export function OnboardingPage() {
               icon={<CheckCircle2 className="h-5 w-5" style={{ color: OK }} />}
               title={intl.formatMessage({ defaultMessage: "YOU'RE CONNECTED" })}
               subtitle={intl.formatMessage({
-                defaultMessage: 'Your first LLM call landed. Aery is now tracking your usage.',
+                defaultMessage: 'Your first LLM call landed. Aeryth is now tracking your usage.',
               })}
             >
               <div

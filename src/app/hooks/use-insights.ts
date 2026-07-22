@@ -6,7 +6,7 @@ import { useCurrentUser } from '@/app/auth/use-current-user';
 // localStorage for 12h. The query is seeded from cache (no fetch + never stuck on the
 // first load), every fresh result is written back, and Regenerate (refetch) forces a
 // new fetch that overwrites the cache.
-const REC_KEY = 'aery:recommendations';
+const REC_KEY = 'aeryth:recommendations';
 const REC_TTL = 12 * 60 * 60 * 1000; // 12 hours
 
 function readRecCache(key: string | null): { data: RecommendationsResult; ts: number } | null {

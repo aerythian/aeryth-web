@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
-import { AeryLogo } from '@/ui-elements/common/aery-logo';
+import { AerythLogo } from '@/ui-elements/common/aeryth-logo';
 import { useCurrentUser } from '@/app/auth/use-current-user';
 import {
   LayoutDashboard,
@@ -107,7 +107,7 @@ export function Sidebar() {
       >
         <Link
           to="/"
-          title="Aery"
+          title="Aeryth"
           className={`flex items-center gap-2 font-bold text-lg ${collapsed ? 'justify-center w-full' : ''}`}
           style={{
             borderBottom: 'none',
@@ -115,8 +115,8 @@ export function Sidebar() {
             color: 'var(--brutalist-fg)',
           }}
         >
-          <AeryLogo size={collapsed ? 30 : 44} />
-          {!collapsed && <span style={{ color: 'var(--brutalist-fg)' }}>Aery</span>}
+          <AerythLogo size={collapsed ? 30 : 44} />
+          {!collapsed && <span style={{ color: 'var(--brutalist-fg)' }}>Aeryth</span>}
         </Link>
       </div>
 
