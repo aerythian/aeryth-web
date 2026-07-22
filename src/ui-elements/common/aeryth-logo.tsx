@@ -1,23 +1,23 @@
-type AeryLogoProps = {
+type AerythLogoProps = {
   /** Rendered width/height in px. Mark keeps its 200:120 aspect ratio. */
   size?: number;
   className?: string;
 };
 
 /**
- * Aery "eye" brand mark — the almond eye + iris + aperture ticks from the
+ * Aeryth "eye" brand mark — the almond eye + iris + aperture ticks from the
  * pitch deck. Colors follow the brutalist theme:
  *   - eye outline → --brutalist-fg
  *   - iris / pupil / ticks → --brutalist-accent
  */
-export function AeryLogo({ size = 24, className }: AeryLogoProps) {
+export function AerythLogo({ size = 24, className }: AerythLogoProps) {
   return (
     <svg
       viewBox="0 0 200 120"
       width={size}
       height={(size * 120) / 200}
       className={className}
-      aria-label="Aery"
+      aria-label="Aeryth"
       role="img"
     >
       <g fill="none" strokeWidth={6} strokeLinecap="round">

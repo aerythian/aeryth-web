@@ -770,9 +770,6 @@
   "RgKRJDEw": {
     "defaultMessage": "AUCUN PROMPT CORRESPONDANT · {query}"
   },
-  "S5PbYebD": {
-    "defaultMessage": "Votre premier appel LLM a été reçu. Aery suit désormais votre utilisation."
-  },
   "S6JiGV9i": {
     "defaultMessage": "NOUVEL ESPACE DE TRAVAIL"
   },
@@ -877,6 +874,9 @@
   },
   "UoOAgMZf": {
     "defaultMessage": "CONNECTER"
+  },
+  "Uu9FisLX": {
+    "defaultMessage": "Votre premier appel LLM est arrivé. Aeryth suit désormais votre consommation."
   },
   "Uy5OyFPL": {
     "defaultMessage": "Utilisation de l'IA par utilisateur"

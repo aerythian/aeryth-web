@@ -1901,12 +1901,6 @@
       "value": "query"
     }
   ],
-  "S5PbYebD": [
-    {
-      "type": 0,
-      "value": "Votre premier appel LLM a été reçu. Aery suit désormais votre utilisation."
-    }
-  ],
   "S6JiGV9i": [
     {
       "type": 0,
@@ -2225,6 +2219,12 @@
     {
       "type": 0,
       "value": "CONNECTER"
+    }
+  ],
+  "Uu9FisLX": [
+    {
+      "type": 0,
+      "value": "Votre premier appel LLM est arrivé. Aeryth suit désormais votre consommation."
     }
   ],
   "Uy5OyFPL": [

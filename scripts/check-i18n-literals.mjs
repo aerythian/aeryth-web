@@ -19,8 +19,7 @@ const TRANSLATABLE_PROPERTIES = new Set(['label', 'message', 'placeholder', 'tit
 // not translated. Keep this list narrow so newly introduced prose still fails.
 const ALLOWED_LITERALS = new Set([
   'A',
-  'Aery',
-  'AERY',
+  'Aeryth',
   'AERYTH',
   'Anthropic',
   'BYOK',
