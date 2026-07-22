@@ -1365,6 +1365,12 @@
       "value": "SAVING..."
     }
   ],
+  "IcmDMhJM": [
+    {
+      "type": 0,
+      "value": "Two commands in a terminal on that machine. The second one does the rest by itself."
+    }
+  ],
   "IqpbaVNJ": [
     {
       "type": 6,
@@ -1735,12 +1741,6 @@
     {
       "type": 0,
       "value": " ]"
-    }
-  ],
-  "PMuiOhF9": [
-    {
-      "type": 0,
-      "value": "Install the relay (cargo install aeryth-proxy), then run this. One command does the rest."
     }
   ],
   "PSHJSMjN": [
@@ -4101,12 +4101,6 @@
     {
       "type": 0,
       "value": "Email"
-    }
-  ],
-  "t66WvDWj": [
-    {
-      "type": 0,
-      "value": "RUN THIS ON THE MACHINE — CONNECTS YOUR AI TOOLS AND STARTS THE RELAY"
     }
   ],
   "tFFMkFDB": [

@@ -1365,6 +1365,12 @@
       "value": "ENREGISTREMENT..."
     }
   ],
+  "IcmDMhJM": [
+    {
+      "type": 0,
+      "value": "Deux commandes dans un terminal, sur cette machine. La seconde fait le reste toute seule."
+    }
+  ],
   "IqpbaVNJ": [
     {
       "type": 6,
@@ -1735,12 +1741,6 @@
     {
       "type": 0,
       "value": " ]"
-    }
-  ],
-  "PMuiOhF9": [
-    {
-      "type": 0,
-      "value": "Installez le relais (cargo install aeryth-proxy), puis lancez ceci. Une seule commande fait le reste."
     }
   ],
   "PSHJSMjN": [
@@ -4097,12 +4097,6 @@
     {
       "type": 0,
       "value": "Courriel"
-    }
-  ],
-  "t66WvDWj": [
-    {
-      "type": 0,
-      "value": "LANCEZ CECI SUR LA MACHINE — CONNECTE VOS OUTILS IA ET DÉMARRE LE RELAIS"
     }
   ],
   "tFFMkFDB": [

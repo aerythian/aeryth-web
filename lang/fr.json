@@ -541,6 +541,9 @@
   "IaonliCe": {
     "defaultMessage": "ENREGISTREMENT..."
   },
+  "IcmDMhJM": {
+    "defaultMessage": "Deux commandes dans un terminal, sur cette machine. La seconde fait le reste toute seule."
+  },
   "IqpbaVNJ": {
     "defaultMessage": "{count, plural, one {# RÉSULTAT} other {# RÉSULTATS}} POUR {user}"
   },
@@ -690,9 +693,6 @@
   },
   "PFzhk7ea": {
     "defaultMessage": "APPAREILS CONNUS [ {count} ]"
-  },
-  "PMuiOhF9": {
-    "defaultMessage": "Installez le relais (cargo install aeryth-proxy), puis lancez ceci. Une seule commande fait le reste."
   },
   "PSHJSMjN": {
     "defaultMessage": "Une clé par machine. Elle dit à qui appartient la consommation mesurée — les clés API de vos fournisseurs restent sur la machine et ne remontent jamais ici."
@@ -1542,9 +1542,6 @@
   },
   "sy+pv5U9": {
     "defaultMessage": "Courriel"
-  },
-  "t66WvDWj": {
-    "defaultMessage": "LANCEZ CECI SUR LA MACHINE — CONNECTE VOS OUTILS IA ET DÉMARRE LE RELAIS"
   },
   "tFFMkFDB": {
     "defaultMessage": "Pause"
