@@ -67,11 +67,16 @@ export interface IngestKeyView {
   createdAt: string;
 }
 
-/** Created once: carries the cleartext secret + dedicated URL + install command. */
+/**
+ * Created once. `setupToken` encodes the ingestion URL and the secret together — it is the
+ * only thing the user has to carry to their machine, and `setupCommand` is it wrapped in the
+ * command that consumes it. The bare `secret` and `ingestUrl` are exposed for debugging.
+ */
 export interface MintedIngestKey extends IngestKeyView {
   secret: string;
   ingestUrl: string;
-  installCommand: string;
+  setupToken: string;
+  setupCommand: string;
 }
 
 // --- current-workspace selection (UI-only, no backend route) ----------------
@@ -129,12 +134,8 @@ export const workspaceService = {
 
   listKeys: (workspaceId: string) => apiClient.get<IngestKeyView[]>(`${org.workspaces}/${workspaceId}/keys`),
 
-  createKey: (workspaceId: string, label: string, memberId: string | null, openRouterKey: string | null = null) =>
-    apiClient.post<MintedIngestKey>(`${org.workspaces}/${workspaceId}/keys`, {
-      label,
-      memberId,
-      openRouterKey,
-    }),
+  createKey: (workspaceId: string, label: string, memberId: string | null) =>
+    apiClient.post<MintedIngestKey>(`${org.workspaces}/${workspaceId}/keys`, { label, memberId }),
 
   revokeKey: (keyId: string) => apiClient.delete<void>(`${org.ingestKeys}/${keyId}`),
 

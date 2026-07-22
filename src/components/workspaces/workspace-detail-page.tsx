@@ -38,22 +38,16 @@ export function WorkspaceDetailPage() {
 
   const [label, setLabel] = useState('');
   const [memberId, setMemberId] = useState('');
-  const [openRouterKey, setOpenRouterKey] = useState('');
   const [minted, setMinted] = useState<MintedIngestKey | null>(null);
   const [showSecret, setShowSecret] = useState(false);
 
   const handleGenerate = async (e: FormEvent) => {
     e.preventDefault();
-    const k = await createKey.mutateAsync({
-      label: label.trim(),
-      memberId: memberId || null,
-      openRouterKey: openRouterKey.trim() || null,
-    });
+    const k = await createKey.mutateAsync({ label: label.trim(), memberId: memberId || null });
     setMinted(k);
     setShowSecret(false);
     setLabel('');
     setMemberId('');
-    setOpenRouterKey('');
   };
 
   if (!wsLoading && !ws) {
@@ -141,7 +135,7 @@ export function WorkspaceDetailPage() {
           <p className="text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
             {intl.formatMessage({
               defaultMessage:
-                'The local proxy forwards real LLM traffic. Paste your OpenRouter key (sk-or-…) so calls reach OpenRouter and usage gets attributed. Leave blank to auto-provision one (needs OPENROUTER_PROVISIONING_KEY).',
+                'One key per machine. It identifies whose usage the relay reports — provider API keys stay on that machine and never come here.',
             })}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -170,14 +164,6 @@ export function WorkspaceDetailPage() {
               </select>
             </div>
           </div>
-          <Input
-            label={intl.formatMessage({ defaultMessage: 'OpenRouter key (optional)' })}
-            value={openRouterKey}
-            onChange={(e) => setOpenRouterKey(e.target.value)}
-            placeholder="sk-or-v1-…"
-            type="password"
-            className="font-mono"
-          />
           {createKey.isError && (
             <div
               className="px-3 py-2 text-xs font-bold tracking-widest border-2 flex items-start gap-2"
@@ -287,7 +273,7 @@ function MintedKeyPanel({
   const [copiedSecret, setCopiedSecret] = useState(false);
   const [copiedEnv, setCopiedEnv] = useState(false);
 
-  const envCommand = `source scripts/proxy-env.sh ${minted.secret}`;
+  const installCommand = 'cargo install aeryth-proxy';
 
   const copy = async (text: string, which: 'cmd' | 'secret' | 'env') => {
     await navigator.clipboard.writeText(text);
@@ -317,14 +303,12 @@ function MintedKeyPanel({
         </p>
       </div>
 
-      {/* CONNECT ALL TRAFFIC — proxy-env.sh (Claude desktop, CLI, SDK…) */}
+      {/* STEP 1 — install the relay (same on every machine, no secret in it) */}
       <div>
         <div className="flex items-center gap-2 mb-2">
           <Terminal className="h-4 w-4" style={{ color: 'var(--brutalist-muted)' }} />
           <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-            {intl.formatMessage({
-              defaultMessage: 'CONNECT THIS MACHINE — ROUTES & IDENTIFIES ALL YOUR LLM TRAFFIC (CLAUDE DESKTOP, CLI…)',
-            })}
+            {intl.formatMessage({ defaultMessage: '1 — INSTALL THE RELAY (SKIP IF ALREADY DONE)' })}
           </span>
         </div>
         <div className="flex items-stretch gap-2">
@@ -332,28 +316,28 @@ function MintedKeyPanel({
             className="flex-1 px-3 py-3 border-2 text-xs font-mono break-all"
             style={{ ...field, color: 'var(--brutalist-fg)', whiteSpace: 'pre-wrap' }}
           >
-            {envCommand}
+            {installCommand}
           </code>
           <button
             type="button"
-            onClick={() => copy(envCommand, 'env')}
+            onClick={() => copy(installCommand, 'cmd')}
             className="px-4 border-2 text-xs font-bold tracking-widest flex items-center gap-2"
-            style={accentBtn}
+            style={field}
           >
-            {copiedEnv ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {copiedEnv
+            {copiedCmd ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+            {copiedCmd
               ? intl.formatMessage({ defaultMessage: 'COPIED' })
               : intl.formatMessage({ defaultMessage: 'COPY' })}
           </button>
         </div>
       </div>
 
-      {/* INSTALL COMMAND — one-off test call through the proxy */}
+      {/* STEP 2 — the token: config, tool wiring, auto-start and launch, in one line */}
       <div>
         <div className="flex items-center gap-2 mb-2">
           <Terminal className="h-4 w-4" style={{ color: 'var(--brutalist-muted)' }} />
           <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-            {intl.formatMessage({ defaultMessage: 'OR — ONE-OFF TEST CALL THROUGH THE PROXY' })}
+            {intl.formatMessage({ defaultMessage: '2 — CONNECT THIS MACHINE (CONFIGURES YOUR AI TOOLS AND STARTS THE RELAY)' })}
           </span>
         </div>
         <div className="flex items-stretch gap-2">
@@ -361,16 +345,16 @@ function MintedKeyPanel({
             className="flex-1 px-3 py-3 border-2 text-xs font-mono break-all"
             style={{ ...field, color: 'var(--brutalist-fg)', whiteSpace: 'pre-wrap' }}
           >
-            {minted.installCommand}
+            {minted.setupCommand}
           </code>
           <button
             type="button"
-            onClick={() => copy(minted.installCommand, 'cmd')}
+            onClick={() => copy(minted.setupCommand, 'env')}
             className="px-4 border-2 text-xs font-bold tracking-widest flex items-center gap-2"
-            style={field}
+            style={accentBtn}
           >
-            {copiedCmd ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {copiedCmd
+            {copiedEnv ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+            {copiedEnv
               ? intl.formatMessage({ defaultMessage: 'COPIED' })
               : intl.formatMessage({ defaultMessage: 'COPY' })}
           </button>

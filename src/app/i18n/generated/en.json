@@ -689,12 +689,6 @@
       "value": " policy-violation rate"
     }
   ],
-  "8tdbkrVu": [
-    {
-      "type": 0,
-      "value": "The local proxy forwards real LLM traffic. Paste your OpenRouter key (sk-or-…) so calls reach OpenRouter and usage gets attributed. Leave blank to auto-provision one (needs OPENROUTER_PROVISIONING_KEY)."
-    }
-  ],
   "91lFOn06": [
     {
       "type": 0,
@@ -967,12 +961,6 @@
     {
       "type": 0,
       "value": "CONNECT THIS MACHINE"
-    }
-  ],
-  "Cf2josdK": [
-    {
-      "type": 0,
-      "value": "OpenRouter key (optional)"
     }
   ],
   "CfxVPo9W": [
@@ -1549,12 +1537,6 @@
       "value": "HOW TO FIX →"
     }
   ],
-  "LnrDSdtG": [
-    {
-      "type": 0,
-      "value": "OR — ONE-OFF TEST CALL THROUGH THE PROXY"
-    }
-  ],
   "LyRmP3Oa": [
     {
       "type": 0,
@@ -1755,6 +1737,18 @@
       "value": " ]"
     }
   ],
+  "PMuiOhF9": [
+    {
+      "type": 0,
+      "value": "Install the relay (cargo install aeryth-proxy), then run this. One command does the rest."
+    }
+  ],
+  "PSHJSMjN": [
+    {
+      "type": 0,
+      "value": "One key per machine. It identifies whose usage the relay reports — provider API keys stay on that machine and never come here."
+    }
+  ],
   "PSqUiyTd": [
     {
       "type": 0,
@@ -1917,6 +1911,12 @@
     {
       "type": 0,
       "value": "NEW WORKSPACE"
+    }
+  ],
+  "S9DFZpP0": [
+    {
+      "type": 0,
+      "value": "2 — CONNECT THIS MACHINE (CONFIGURES YOUR AI TOOLS AND STARTS THE RELAY)"
     }
   ],
   "SFcDIZqn": [
@@ -2301,6 +2301,12 @@
       "value": "REGISTER DEVICE ▸"
     }
   ],
+  "WGGv1cM0": [
+    {
+      "type": 0,
+      "value": "1 — INSTALL THE RELAY (SKIP IF ALREADY DONE)"
+    }
+  ],
   "WQyg8j/9": [
     {
       "type": 0,
@@ -2311,12 +2317,6 @@
     {
       "type": 0,
       "value": "PROMPT PURPOSE"
-    }
-  ],
-  "Wn+J7XGQ": [
-    {
-      "type": 0,
-      "value": "Paste your OpenRouter key so real calls reach OpenRouter. Leave blank to auto-provision (needs OPENROUTER_PROVISIONING_KEY)."
     }
   ],
   "X5ckIcLb": [
@@ -3009,12 +3009,6 @@
       "value": "Personal/professional RAG + kill switch"
     }
   ],
-  "fmdyGJ57": [
-    {
-      "type": 0,
-      "value": "CONNECT THIS MACHINE — ROUTES & IDENTIFIES ALL YOUR LLM TRAFFIC (CLAUDE DESKTOP, CLI…)"
-    }
-  ],
   "fqc8L6Gn": [
     {
       "type": 0,
@@ -3547,12 +3541,6 @@
       "value": "▸ DISMISS (I'VE SAVED IT)"
     }
   ],
-  "oai+IAvg": [
-    {
-      "type": 0,
-      "value": "Run this in your terminal. It routes & identifies ALL your LLM traffic (Claude desktop, CLI…)."
-    }
-  ],
   "oawhIZjg": [
     {
       "type": 0,
@@ -3647,6 +3635,12 @@
     {
       "type": 0,
       "value": "Shadow AI inventory"
+    }
+  ],
+  "pZ5ALpjn": [
+    {
+      "type": 0,
+      "value": "Generate a key for this machine. It identifies whose usage the relay reports, and nothing else."
     }
   ],
   "pe7UAejh": [
@@ -3903,6 +3897,12 @@
       "pluralType": "cardinal"
     }
   ],
+  "sPs1CoeS": [
+    {
+      "type": 0,
+      "value": "Nothing to paste. Your provider API keys stay on your machine — the relay forwards them untouched and never sees this key alongside them."
+    }
+  ],
   "sQ26iSkR": [
     {
       "type": 0,
@@ -4101,6 +4101,12 @@
     {
       "type": 0,
       "value": "Email"
+    }
+  ],
+  "t66WvDWj": [
+    {
+      "type": 0,
+      "value": "RUN THIS ON THE MACHINE — CONNECTS YOUR AI TOOLS AND STARTS THE RELAY"
     }
   ],
   "tFFMkFDB": [
@@ -4568,12 +4574,6 @@
           "value": []
         }
       }
-    }
-  ],
-  "xebXaiaM": [
-    {
-      "type": 0,
-      "value": "Generate an ingestion key. The local proxy uses it to route & attribute your LLM traffic."
     }
   ],
   "xifXkpaD": [

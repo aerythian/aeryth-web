@@ -282,9 +282,6 @@
   "8dR35h+c": {
     "defaultMessage": "{rate} de violations de politique"
   },
-  "8tdbkrVu": {
-    "defaultMessage": "Le proxy local transmet le trafic LLM réel. Collez votre clé OpenRouter (sk-or-…) pour que les appels atteignent OpenRouter et que l’utilisation soit attribuée. Laissez le champ vide pour en créer une automatiquement (nécessite OPENROUTER_PROVISIONING_KEY)."
-  },
   "91lFOn06": {
     "defaultMessage": "Fermer le chat IA"
   },
@@ -377,9 +374,6 @@
   },
   "CU40mLiC": {
     "defaultMessage": "CONNECTER CETTE MACHINE"
-  },
-  "Cf2josdK": {
-    "defaultMessage": "Clé OpenRouter (facultatif)"
   },
   "CfxVPo9W": {
     "defaultMessage": "Impossible de charger la politique de gouvernance de l’IA"
@@ -601,9 +595,6 @@
   "LY61lF/v": {
     "defaultMessage": "COMMENT CORRIGER →"
   },
-  "LnrDSdtG": {
-    "defaultMessage": "OU — APPEL DE TEST UNIQUE VIA LE PROXY"
-  },
   "LyRmP3Oa": {
     "defaultMessage": "RÉINITIALISER"
   },
@@ -700,6 +691,12 @@
   "PFzhk7ea": {
     "defaultMessage": "APPAREILS CONNUS [ {count} ]"
   },
+  "PMuiOhF9": {
+    "defaultMessage": "Installez le relais (cargo install aeryth-proxy), puis lancez ceci. Une seule commande fait le reste."
+  },
+  "PSHJSMjN": {
+    "defaultMessage": "Une clé par machine. Elle dit à qui appartient la consommation mesurée — les clés API de vos fournisseurs restent sur la machine et ne remontent jamais ici."
+  },
   "PSqUiyTd": {
     "defaultMessage": "Rejoindre l’organisation"
   },
@@ -778,6 +775,9 @@
   },
   "S6JiGV9i": {
     "defaultMessage": "NOUVEL ESPACE DE TRAVAIL"
+  },
+  "S9DFZpP0": {
+    "defaultMessage": "2 — CONNECTER CETTE MACHINE (CONFIGURE VOS OUTILS IA ET DÉMARRE LE RELAIS)"
   },
   "SFcDIZqn": {
     "defaultMessage": "FILTRER PAR UTILISATEUR..."
@@ -911,14 +911,14 @@
   "WBYd1Mib": {
     "defaultMessage": "ENREGISTRER L’APPAREIL ▸"
   },
+  "WGGv1cM0": {
+    "defaultMessage": "1 — INSTALLER LE RELAIS (À SAUTER SI DÉJÀ FAIT)"
+  },
   "WQyg8j/9": {
     "defaultMessage": "Le plus utilisé"
   },
   "WYf5fC/4": {
     "defaultMessage": "FINALITÉ DES PROMPTS"
-  },
-  "Wn+J7XGQ": {
-    "defaultMessage": "Collez votre clé OpenRouter pour que les appels réels atteignent OpenRouter. Laissez le champ vide pour en créer une automatiquement (nécessite OPENROUTER_PROVISIONING_KEY)."
   },
   "X5ckIcLb": {
     "defaultMessage": "Quota de jetons dépassé — {used} de la limite du forfait {plan} utilisée ce mois-ci",
@@ -1175,9 +1175,6 @@
   "fkmMUIhG": {
     "defaultMessage": "RAG personnel/professionnel + bouton d’arrêt d’urgence"
   },
-  "fmdyGJ57": {
-    "defaultMessage": "CONNECTEZ CETTE MACHINE — ACHEMINE ET IDENTIFIE TOUT VOTRE TRAFIC LLM (CLAUDE DESKTOP, CLI…)"
-  },
   "fqc8L6Gn": {
     "defaultMessage": "IMPOSSIBLE DE CHARGER LE PROFIL — {error}"
   },
@@ -1389,9 +1386,6 @@
   "oVylsI9R": {
     "defaultMessage": "▸ FERMER (JE L’AI ENREGISTRÉE)"
   },
-  "oai+IAvg": {
-    "defaultMessage": "Exécutez cette commande dans votre terminal. Elle achemine et identifie TOUT votre trafic LLM (Claude Desktop, CLI…)."
-  },
   "oawhIZjg": {
     "defaultMessage": "Votre compte de facturation — gérez les membres et les équipes. Le forfait et le quota sont partagés entre toutes les équipes."
   },
@@ -1424,6 +1418,9 @@
   },
   "pX6dc6kY": {
     "defaultMessage": "Inventaire de l’IA fantôme"
+  },
+  "pZ5ALpjn": {
+    "defaultMessage": "Générez une clé pour cette machine. Elle dit à qui appartient la consommation mesurée, rien de plus."
   },
   "pe7UAejh": {
     "defaultMessage": "Fermer la notification"
@@ -1512,6 +1509,9 @@
   "sPPhndAp": {
     "defaultMessage": "{count, plural, one {# événement hors canal} other {# événements hors canal}}"
   },
+  "sPs1CoeS": {
+    "defaultMessage": "Rien à coller. Les clés API de vos fournisseurs restent sur votre machine — le relais les transmet telles quelles et ne les voit jamais à côté de cette clé."
+  },
   "sQ26iSkR": {
     "defaultMessage": "… (tronqué)"
   },
@@ -1542,6 +1542,9 @@
   },
   "sy+pv5U9": {
     "defaultMessage": "Courriel"
+  },
+  "t66WvDWj": {
+    "defaultMessage": "LANCEZ CECI SUR LA MACHINE — CONNECTE VOS OUTILS IA ET DÉMARRE LE RELAIS"
   },
   "tFFMkFDB": {
     "defaultMessage": "Pause"
@@ -1695,9 +1698,6 @@
   },
   "xdDXh5zt": {
     "defaultMessage": "{count, plural, one {# événement de télémétrie client} other {# événements de télémétrie client}} · {names}{more, select, yes {…} other {}}"
-  },
-  "xebXaiaM": {
-    "defaultMessage": "Générer une clé d'ingestion. Le proxy local l'utilise pour acheminer et attribuer votre trafic LLM."
   },
   "xifXkpaD": {
     "defaultMessage": "[ CONFIGURATION INITIALE ]"
