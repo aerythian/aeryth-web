@@ -386,12 +386,6 @@
       "style": null
     }
   ],
-  "2xORDsqm": [
-    {
-      "type": 0,
-      "value": "Équipes et membres"
-    }
-  ],
   "2y8vOD+J": [
     {
       "type": 0,
@@ -976,12 +970,6 @@
       "value": "Envoyer une requête en direct"
     }
   ],
-  "9t2h8kPu": [
-    {
-      "type": 0,
-      "value": "Utilisation et dépenses"
-    }
-  ],
   "9uOFF3L8": [
     {
       "type": 0,
@@ -1283,12 +1271,6 @@
     {
       "type": 0,
       "value": "Voyez où les modèles sont utilisés, combien ils coûtent et quels usages examiner."
-    }
-  ],
-  "Devwfm4Z": [
-    {
-      "type": 0,
-      "value": "Examiner les exceptions"
     }
   ],
   "Do30huOD": [
@@ -1833,12 +1815,6 @@
       "value": "Barre latérale"
     }
   ],
-  "JbjXOK3U": [
-    {
-      "type": 0,
-      "value": "Évaluer les usages de l’IA"
-    }
-  ],
   "JitDb3cM": [
     {
       "type": 0,
@@ -2136,12 +2112,6 @@
       "value": "Nom de l'organisation"
     }
   ],
-  "O1kkWNNV": [
-    {
-      "type": 0,
-      "value": "Politiques et préférences"
-    }
-  ],
   "OALb1zRp": [
     {
       "type": 0,
@@ -2188,12 +2158,6 @@
     {
       "type": 0,
       "value": "Supprimer l'équipe"
-    }
-  ],
-  "OohXzciA": [
-    {
-      "type": 0,
-      "value": "Actions rapides"
     }
   ],
   "P6EE/aQ7": [
@@ -2356,12 +2320,6 @@
     {
       "type": 0,
       "value": "Évaluations"
-    }
-  ],
-  "Qb2/zEE/": [
-    {
-      "type": 0,
-      "value": "Clés et appareils"
     }
   ],
   "R7PtWsDq": [
@@ -3523,12 +3481,6 @@
       "value": "+ IA fantôme, attribution par équipe, refacturation"
     }
   ],
-  "d/gg1Qzw": [
-    {
-      "type": 0,
-      "value": "Consulter le routage des modèles"
-    }
-  ],
   "d4+eqV4q": [
     {
       "type": 0,
@@ -4382,12 +4334,6 @@
     {
       "type": 0,
       "value": "Fermer les alertes"
-    }
-  ],
-  "mV+96/3W": [
-    {
-      "type": 0,
-      "value": "Voir les exécutions et journaux"
     }
   ],
   "mWfg5pN9": [

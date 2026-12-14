@@ -173,9 +173,6 @@
   "2sqmVxmE": {
     "defaultMessage": "Code de sortie {code, number}"
   },
-  "2xORDsqm": {
-    "defaultMessage": "Équipes et membres"
-  },
   "2y8vOD+J": {
     "defaultMessage": "Ce secret ne s’affiche qu’une fois et ne peut pas être récupéré ensuite."
   },
@@ -429,9 +426,6 @@
   "9owaxzfS": {
     "defaultMessage": "Envoyer une requête en direct"
   },
-  "9t2h8kPu": {
-    "defaultMessage": "Utilisation et dépenses"
-  },
   "9uOFF3L8": {
     "defaultMessage": "Vue d’ensemble"
   },
@@ -566,9 +560,6 @@
   },
   "DYbhb6KU": {
     "defaultMessage": "Voyez où les modèles sont utilisés, combien ils coûtent et quels usages examiner."
-  },
-  "Devwfm4Z": {
-    "defaultMessage": "Examiner les exceptions"
   },
   "Do30huOD": {
     "defaultMessage": "Sortie du programme"
@@ -787,9 +778,6 @@
   "JZy6joR+": {
     "defaultMessage": "Barre latérale"
   },
-  "JbjXOK3U": {
-    "defaultMessage": "Évaluer les usages de l’IA"
-  },
   "JitDb3cM": {
     "defaultMessage": "Requêtes par flux de travail"
   },
@@ -910,9 +898,6 @@
   "NdO+zhQF": {
     "defaultMessage": "Nom de l'organisation"
   },
-  "O1kkWNNV": {
-    "defaultMessage": "Politiques et préférences"
-  },
   "OALb1zRp": {
     "defaultMessage": "OpenRouter — ordinateur portable"
   },
@@ -936,9 +921,6 @@
   },
   "Omd++FBF": {
     "defaultMessage": "Supprimer l'équipe"
-  },
-  "OohXzciA": {
-    "defaultMessage": "Actions rapides"
   },
   "P6EE/aQ7": {
     "defaultMessage": "Jetons"
@@ -1015,9 +997,6 @@
   },
   "QWHsmzQU": {
     "defaultMessage": "Évaluations"
-  },
-  "Qb2/zEE/": {
-    "defaultMessage": "Clés et appareils"
   },
   "R7PtWsDq": {
     "defaultMessage": "APPROUVÉ ACTUELLEMENT"
@@ -1460,9 +1439,6 @@
   "d+qSRkcN": {
     "defaultMessage": "+ IA fantôme, attribution par équipe, refacturation"
   },
-  "d/gg1Qzw": {
-    "defaultMessage": "Consulter le routage des modèles"
-  },
   "d4+eqV4q": {
     "defaultMessage": "Historique des exécutions"
   },
@@ -1799,9 +1775,6 @@
   },
   "mUIb86VJ": {
     "defaultMessage": "Fermer les alertes"
-  },
-  "mV+96/3W": {
-    "defaultMessage": "Voir les exécutions et journaux"
   },
   "mWfg5pN9": {
     "defaultMessage": "Protéger les flux de travail signalés"
