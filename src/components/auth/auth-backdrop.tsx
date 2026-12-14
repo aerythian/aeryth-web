@@ -1,16 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-/**
- * Auth visuals — split into two pieces so the eye anchors to the CARD, not the
- * viewport:
- *
- *   <AuthBackdrop/>  full-screen z-0 layer behind the card: grid wash + a
- *                    globe-style field of orbiting nodes & data-beam arcs.
- *   <AuthEye/>       the brand eye (almond outline + counter-rotating iris rings
- *                    + scanning pupil), placed absolute above the card.
- *
- * Both honor prefers-reduced-motion and read colors from --brutalist-*.
- */
+/** Theme-aware grid and globe behind the auth card. Respects reduced motion. */
 export function AuthBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -154,82 +144,6 @@ export function AuthBackdrop() {
         ref={canvasRef}
         className="absolute left-1/2 top-1/2 h-[120vmin] w-[120vmin] -translate-x-1/2 -translate-y-1/2"
       />
-    </div>
-  );
-}
-
-/** The animated Aeryth eye. Renders absolute, just above the auth card top. */
-export function AuthEye() {
-  const pupilRef = useRef<SVGCircleElement>(null);
-  const iris1Ref = useRef<SVGGElement>(null);
-  const iris2Ref = useRef<SVGGElement>(null);
-
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0;
-    let et = 0;
-    function eyeFrame() {
-      et += 0.016;
-      const px = 100 + Math.sin(et * 0.7) * 14;
-      const py = 60 + Math.sin(et * 0.45 + 1.2) * 8;
-      pupilRef.current?.setAttribute('cx', String(px));
-      pupilRef.current?.setAttribute('cy', String(py));
-      iris1Ref.current?.setAttribute('transform', `rotate(${(et * 18) % 360} 100 60)`);
-      iris2Ref.current?.setAttribute('transform', `rotate(${(-et * 11) % 360} 100 60)`);
-      if (!reduce) raf = requestAnimationFrame(eyeFrame);
-    }
-    eyeFrame();
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  return (
-    <div className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-3 flex w-[44vmin] max-w-[420px] -translate-x-1/2 justify-center">
-      <div
-        className="absolute left-1/2 top-1/2 h-[36vmin] max-h-[340px] w-[36vmin] max-w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{
-          background: 'radial-gradient(circle, var(--brutalist-accent) 0%, transparent 65%)',
-          opacity: 0.16,
-          filter: 'blur(24px)',
-        }}
-      />
-      <svg viewBox="0 0 200 120" className="relative w-full" aria-hidden="true">
-        <g fill="none" strokeLinecap="round">
-          <path
-            d="M 30 60 Q 100 12 170 60 Q 100 108 30 60 Z"
-            stroke="var(--brutalist-fg)"
-            strokeWidth={3}
-            opacity={0.35}
-          />
-          <g ref={iris1Ref}>
-            <circle
-              cx={100}
-              cy={60}
-              r={30}
-              stroke="var(--brutalist-accent)"
-              strokeWidth={2}
-              strokeDasharray="4 7"
-              opacity={0.7}
-            />
-          </g>
-          <g ref={iris2Ref}>
-            <circle
-              cx={100}
-              cy={60}
-              r={22}
-              stroke="var(--brutalist-accent)"
-              strokeWidth={1.5}
-              strokeDasharray="2 5"
-              opacity={0.5}
-            />
-          </g>
-          <circle cx={100} cy={60} r={14} stroke="var(--brutalist-accent)" strokeWidth={1.5} opacity={0.6} />
-          <line x1={30} y1={60} x2={12} y2={60} stroke="var(--brutalist-accent)" strokeWidth={2} opacity={0.5} />
-          <line x1={170} y1={60} x2={188} y2={60} stroke="var(--brutalist-accent)" strokeWidth={2} opacity={0.5} />
-          <circle ref={pupilRef} cx={100} cy={60} r={6} fill="var(--brutalist-accent)">
-            <animate attributeName="r" values="5;7;5" dur="3s" repeatCount="indefinite" />
-          </circle>
-        </g>
-      </svg>
     </div>
   );
 }

@@ -3,8 +3,8 @@ import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { ApiError } from '@/app/api/client';
 import { authStore } from '@/app/auth/auth-store';
 import { useAcceptInvitation } from '@/app/hooks/use-auth';
-import { Button, Card, Input, Logo, colors, status } from '@/ui-elements';
-import { AuthBackdrop, AuthEye } from './auth-backdrop';
+import { Button, Card, Input, colors, status } from '@/ui-elements';
+import { AuthBackdrop } from './auth-backdrop';
 import { useIntl } from 'react-intl';
 import { LocaleToggle } from '@/app/i18n/locale-toggle';
 
@@ -51,17 +51,13 @@ export function AcceptInvitationPage() {
         <LocaleToggle />
       </div>
       <Card className="relative z-10 w-full max-w-md">
-        <AuthEye />
         <div
           className="flex items-center justify-between px-6 h-16 border-b-2"
           style={{ backgroundColor: colors.grid, borderColor: colors.border }}
         >
-          <div className="flex items-center gap-2">
-            <Logo size={26} />
-            <span className="text-lg font-bold tracking-widest" style={{ color: colors.fg }}>
-              AERYTH
-            </span>
-          </div>
+          <span className="text-lg font-bold tracking-widest" style={{ color: colors.fg }}>
+            AERYTH
+          </span>
           <span className="text-xs font-bold tracking-widest" style={{ color: colors.muted }}>
             {intl.formatMessage({ defaultMessage: '[ INVITATION ]' })}
           </span>

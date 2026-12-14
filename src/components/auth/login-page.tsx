@@ -1,10 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
-import { Button, Card, Input, Logo, colors, status } from '@/ui-elements';
+import { Button, Card, Input, colors, status } from '@/ui-elements';
 import { authStore } from '@/app/auth/auth-store';
 import { ApiError } from '@/app/api/client';
 import { useLogin } from '@/app/hooks/use-auth';
-import { AuthBackdrop, AuthEye } from './auth-backdrop';
+import { AuthBackdrop } from './auth-backdrop';
 import { useIntl } from 'react-intl';
 import { LocaleToggle } from '@/app/i18n/locale-toggle';
 
@@ -49,18 +49,14 @@ export function LoginPage() {
         <LocaleToggle />
       </div>
       <Card className="relative z-10 w-full max-w-md">
-        <AuthEye />
         {/* HEADER BAR */}
         <div
           className="flex items-center justify-between px-6 h-16 border-b-2"
           style={{ backgroundColor: colors.grid, borderColor: colors.border }}
         >
-          <div className="flex items-center gap-2">
-            <Logo size={26} />
-            <span className="text-lg font-bold tracking-widest" style={{ color: colors.fg }}>
-              AERYTH
-            </span>
-          </div>
+          <span className="text-lg font-bold tracking-widest" style={{ color: colors.fg }}>
+            AERYTH
+          </span>
           <span className="text-xs font-bold tracking-widest" style={{ color: colors.muted }}>
             {intl.formatMessage({ defaultMessage: '[ SIGN IN ]' })}
           </span>

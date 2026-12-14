@@ -15,7 +15,6 @@ import {
 import { authStore } from '@/app/auth/auth-store';
 import { analyticsService } from '@/app/api/analytics';
 import { workspaceService, type MintedIngestKey, type Workspace } from '@/app/api/workspace';
-import { AerythLogo } from '@/ui-elements/common/aeryth-logo';
 import { Badge, Button, Card, Input } from '@/ui-elements';
 import { grid, field, accentBtn, DANGER, OK } from '@/ui-elements/brutalist';
 import { useIntl } from 'react-intl';
@@ -160,12 +159,9 @@ export function OnboardingPage() {
       <div className="relative z-10 w-full max-w-2xl space-y-6">
         {/* HEADER */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <AerythLogo size={26} />
-            <span className="text-lg font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-              AERYTH
-            </span>
-          </div>
+          <span className="text-lg font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
+            AERYTH
+          </span>
           <div className="flex items-center gap-3">
             <LocaleToggle />
             {replay && <Badge>{intl.formatMessage({ defaultMessage: 'Demo replay' })}</Badge>}
