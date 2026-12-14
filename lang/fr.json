@@ -35,9 +35,6 @@
   "+MYniAI/": {
     "defaultMessage": "CATÉGORIES SENSIBLES"
   },
-  "+Qb7ZEXi": {
-    "defaultMessage": "PROFIL"
-  },
   "+WV+Cmp3": {
     "defaultMessage": "Copier le lien d'invitation"
   },
@@ -52,6 +49,9 @@
   },
   "+jN5jVxE": {
     "defaultMessage": "PAS ENCORE DE MEMBRES DE CETTE ÉQUIPE"
+  },
+  "+qoE87mU": {
+    "defaultMessage": "Aucune page ne correspond."
   },
   "/30rI3Q2": {
     "defaultMessage": "Impossible de charger les données d’utilisation."
@@ -196,9 +196,6 @@
   },
   "3Mb+Qi2s": {
     "defaultMessage": "ENREGISTRER L’APPAREIL"
-  },
-  "3PCIocPK": {
-    "defaultMessage": "RÉDUIRE"
   },
   "3QGkg9nO": {
     "defaultMessage": "Lancer l’évaluation"
@@ -522,6 +519,9 @@
   "CEMy0CW2": {
     "defaultMessage": "Appliquer la politique"
   },
+  "CFS8/C4q": {
+    "defaultMessage": "Navigation principale"
+  },
   "CLK82PjU": {
     "defaultMessage": "ALLER AU TABLEAU DE BORD"
   },
@@ -784,6 +784,9 @@
   "JYWmqRpw": {
     "defaultMessage": "INVITATION PRÊTE POUR {email}"
   },
+  "JZy6joR+": {
+    "defaultMessage": "Barre latérale"
+  },
   "JbjXOK3U": {
     "defaultMessage": "Évaluer les usages de l’IA"
   },
@@ -1039,6 +1042,9 @@
   },
   "RQqjh2dY": {
     "defaultMessage": "CLÉS D'INGESTION"
+  },
+  "RbBv0rIa": {
+    "defaultMessage": "Rechercher une page…"
   },
   "RdrTBVgc": {
     "defaultMessage": "SAISISSEZ UNE REQUÊTE, OU CLIQUEZ SUR UNE CATÉGORIE / UTILISATEUR CI-DESSUS"
@@ -1647,6 +1653,9 @@
   "ij8ym2zn": {
     "defaultMessage": "Jetons 100M / mois"
   },
+  "iorQ6+Tw": {
+    "defaultMessage": "Rechercher une page"
+  },
   "ir6Kd53c": {
     "defaultMessage": "Aucun utilisateur à ce niveau d’exposition."
   },
@@ -2010,6 +2019,9 @@
   "rxgMIomi": {
     "defaultMessage": "AUCUNE DESTINATION HORS CANAL"
   },
+  "s/Cj5l87": {
+    "defaultMessage": "Paramètres du compte de {name}"
+  },
   "s0QbcPFG": {
     "defaultMessage": "390 jours de rétention"
   },
@@ -2271,6 +2283,9 @@
   },
   "xifXkpaD": {
     "defaultMessage": "[ CONFIGURATION INITIALE ]"
+  },
+  "xmcVZ0BU": {
+    "defaultMessage": "Rechercher"
   },
   "xpZ6NCrF": {
     "defaultMessage": "Les valeurs sont chiffrées et injectées dans ce bac à sable à la prochaine exécution."

@@ -80,12 +80,6 @@
       "value": "SENSITIVE CATEGORIES"
     }
   ],
-  "+Qb7ZEXi": [
-    {
-      "type": 0,
-      "value": "PROFILE"
-    }
-  ],
   "+WV+Cmp3": [
     {
       "type": 0,
@@ -114,6 +108,12 @@
     {
       "type": 0,
       "value": "NO MEMBERS IN THIS TEAM YET"
+    }
+  ],
+  "+qoE87mU": [
+    {
+      "type": 0,
+      "value": "No matching pages."
     }
   ],
   "/30rI3Q2": [
@@ -436,12 +436,6 @@
     {
       "type": 0,
       "value": "REGISTER DEVICE"
-    }
-  ],
-  "3PCIocPK": [
-    {
-      "type": 0,
-      "value": "COLLAPSE"
     }
   ],
   "3QGkg9nO": [
@@ -1195,6 +1189,12 @@
       "value": "Apply policy"
     }
   ],
+  "CFS8/C4q": [
+    {
+      "type": 0,
+      "value": "Main navigation"
+    }
+  ],
   "CLK82PjU": [
     {
       "type": 0,
@@ -1827,6 +1827,12 @@
       "value": "email"
     }
   ],
+  "JZy6joR+": [
+    {
+      "type": 0,
+      "value": "Sidebar"
+    }
+  ],
   "JbjXOK3U": [
     {
       "type": 0,
@@ -2404,6 +2410,12 @@
     {
       "type": 0,
       "value": "INGESTION KEYS"
+    }
+  ],
+  "RbBv0rIa": [
+    {
+      "type": 0,
+      "value": "Search pages…"
     }
   ],
   "RdrTBVgc": [
@@ -4016,6 +4028,12 @@
       "value": "100M tokens / month"
     }
   ],
+  "iorQ6+Tw": [
+    {
+      "type": 0,
+      "value": "Search pages"
+    }
+  ],
   "ir6Kd53c": [
     {
       "type": 0,
@@ -4948,6 +4966,16 @@
       "value": "NO OFF-CHANNEL DESTINATIONS"
     }
   ],
+  "s/Cj5l87": [
+    {
+      "type": 0,
+      "value": "Account settings for "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
   "s0QbcPFG": [
     {
       "type": 0,
@@ -5773,6 +5801,12 @@
     {
       "type": 0,
       "value": "[ ONBOARDING ]"
+    }
+  ],
+  "xmcVZ0BU": [
+    {
+      "type": 0,
+      "value": "Search"
     }
   ],
   "xpZ6NCrF": [

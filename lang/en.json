@@ -35,9 +35,6 @@
   "+MYniAI/": {
     "defaultMessage": "SENSITIVE CATEGORIES"
   },
-  "+Qb7ZEXi": {
-    "defaultMessage": "PROFILE"
-  },
   "+WV+Cmp3": {
     "defaultMessage": "Copy invitation link"
   },
@@ -52,6 +49,9 @@
   },
   "+jN5jVxE": {
     "defaultMessage": "NO MEMBERS IN THIS TEAM YET"
+  },
+  "+qoE87mU": {
+    "defaultMessage": "No matching pages."
   },
   "/30rI3Q2": {
     "defaultMessage": "Could not load usage."
@@ -196,9 +196,6 @@
   },
   "3Mb+Qi2s": {
     "defaultMessage": "REGISTER DEVICE"
-  },
-  "3PCIocPK": {
-    "defaultMessage": "COLLAPSE"
   },
   "3QGkg9nO": {
     "defaultMessage": "Run evaluation"
@@ -522,6 +519,9 @@
   "CEMy0CW2": {
     "defaultMessage": "Apply policy"
   },
+  "CFS8/C4q": {
+    "defaultMessage": "Main navigation"
+  },
   "CLK82PjU": {
     "defaultMessage": "GO TO DASHBOARD ▸"
   },
@@ -784,6 +784,9 @@
   "JYWmqRpw": {
     "defaultMessage": "INVITATION READY FOR {email}"
   },
+  "JZy6joR+": {
+    "defaultMessage": "Sidebar"
+  },
   "JbjXOK3U": {
     "defaultMessage": "Evaluate AI workloads"
   },
@@ -1039,6 +1042,9 @@
   },
   "RQqjh2dY": {
     "defaultMessage": "INGESTION KEYS"
+  },
+  "RbBv0rIa": {
+    "defaultMessage": "Search pages…"
   },
   "RdrTBVgc": {
     "defaultMessage": "ENTER A QUERY, OR CLICK A CATEGORY / USER ABOVE"
@@ -1647,6 +1653,9 @@
   "ij8ym2zn": {
     "defaultMessage": "100M tokens / month"
   },
+  "iorQ6+Tw": {
+    "defaultMessage": "Search pages"
+  },
   "ir6Kd53c": {
     "defaultMessage": "No users at this exposure level."
   },
@@ -2010,6 +2019,9 @@
   "rxgMIomi": {
     "defaultMessage": "NO OFF-CHANNEL DESTINATIONS"
   },
+  "s/Cj5l87": {
+    "defaultMessage": "Account settings for {name}"
+  },
   "s0QbcPFG": {
     "defaultMessage": "390-day retention"
   },
@@ -2271,6 +2283,9 @@
   },
   "xifXkpaD": {
     "defaultMessage": "[ ONBOARDING ]"
+  },
+  "xmcVZ0BU": {
+    "defaultMessage": "Search"
   },
   "xpZ6NCrF": {
     "defaultMessage": "Values are encrypted and injected into this sandbox on the next run."

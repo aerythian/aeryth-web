@@ -80,12 +80,6 @@
       "value": "CATÉGORIES SENSIBLES"
     }
   ],
-  "+Qb7ZEXi": [
-    {
-      "type": 0,
-      "value": "PROFIL"
-    }
-  ],
   "+WV+Cmp3": [
     {
       "type": 0,
@@ -114,6 +108,12 @@
     {
       "type": 0,
       "value": "PAS ENCORE DE MEMBRES DE CETTE ÉQUIPE"
+    }
+  ],
+  "+qoE87mU": [
+    {
+      "type": 0,
+      "value": "Aucune page ne correspond."
     }
   ],
   "/30rI3Q2": [
@@ -436,12 +436,6 @@
     {
       "type": 0,
       "value": "ENREGISTRER L’APPAREIL"
-    }
-  ],
-  "3PCIocPK": [
-    {
-      "type": 0,
-      "value": "RÉDUIRE"
     }
   ],
   "3QGkg9nO": [
@@ -1195,6 +1189,12 @@
       "value": "Appliquer la politique"
     }
   ],
+  "CFS8/C4q": [
+    {
+      "type": 0,
+      "value": "Navigation principale"
+    }
+  ],
   "CLK82PjU": [
     {
       "type": 0,
@@ -1827,6 +1827,12 @@
       "value": "email"
     }
   ],
+  "JZy6joR+": [
+    {
+      "type": 0,
+      "value": "Barre latérale"
+    }
+  ],
   "JbjXOK3U": [
     {
       "type": 0,
@@ -2404,6 +2410,12 @@
     {
       "type": 0,
       "value": "CLÉS D'INGESTION"
+    }
+  ],
+  "RbBv0rIa": [
+    {
+      "type": 0,
+      "value": "Rechercher une page…"
     }
   ],
   "RdrTBVgc": [
@@ -4004,6 +4016,12 @@
       "value": "Jetons 100M / mois"
     }
   ],
+  "iorQ6+Tw": [
+    {
+      "type": 0,
+      "value": "Rechercher une page"
+    }
+  ],
   "ir6Kd53c": [
     {
       "type": 0,
@@ -4932,6 +4950,16 @@
       "value": "AUCUNE DESTINATION HORS CANAL"
     }
   ],
+  "s/Cj5l87": [
+    {
+      "type": 0,
+      "value": "Paramètres du compte de "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
   "s0QbcPFG": [
     {
       "type": 0,
@@ -5757,6 +5785,12 @@
     {
       "type": 0,
       "value": "[ CONFIGURATION INITIALE ]"
+    }
+  ],
+  "xmcVZ0BU": [
+    {
+      "type": 0,
+      "value": "Rechercher"
     }
   ],
   "xpZ6NCrF": [

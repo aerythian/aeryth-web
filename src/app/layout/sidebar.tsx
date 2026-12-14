@@ -1,57 +1,57 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useLocation } from 'react-router-dom';
-import { AerythLogo } from '@/ui-elements/common/aeryth-logo';
-import { useCurrentUser } from '@/app/auth/use-current-user';
-import { isAllowedForUser } from '@/app/auth/access';
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import {
-  LayoutDashboard,
-  Database,
-  ShieldAlert,
-  FolderKanban,
-  Building2,
-  Zap,
-  UserCircle,
-  Boxes,
-  Box,
-  Route,
-  ClipboardCheck,
-  Settings as SettingsIcon,
-  ChevronLeft,
-  ChevronRight,
+  Box, Boxes, Building2, ClipboardCheck, Database, FolderKanban, LayoutDashboard,
+  PanelLeftClose, PanelLeftOpen, Route, Settings, ShieldAlert, UserCircle,
+  type LucideIcon,
 } from 'lucide-react';
 import { useIntl } from 'react-intl';
+import { isAllowedForUser } from '@/app/auth/access';
+import { useCurrentUser } from '@/app/auth/use-current-user';
+import { SidebarAccount } from '@/app/layout/sidebar-account';
+import { SidebarSearch } from '@/app/layout/sidebar-search';
+import { surfaces } from '@/ui-elements/tokens';
 
-type NavItem = { name: string; href: string; icon: React.ComponentType<{ className?: string }> };
+type NavItem = { name: string; href: string; icon: LucideIcon };
 
-function NavLink({ item, pathname, collapsed }: { item: NavItem; pathname: string; collapsed: boolean }) {
-  const isActive =
-    item.href === '/' ? pathname === '/' : pathname === item.href || pathname.startsWith(`${item.href}/`);
-  const Icon = item.icon;
+const row = 'flex min-h-[34px] min-w-0 items-center gap-2.5 rounded-sm border-0 bg-transparent px-2.5 py-1 text-left text-[12px] font-medium tracking-normal text-[var(--brutalist-fg)] normal-case hover:bg-[var(--brutalist-bg)] hover:text-[var(--brutalist-fg)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--brutalist-accent)] group-data-[compact=true]/sidebar:justify-center group-data-[compact=true]/sidebar:px-0 max-sm:justify-center max-sm:px-0';
+const label = 'min-w-0 truncate text-inherit tracking-normal normal-case group-data-[compact=true]/sidebar:hidden max-sm:hidden';
+
+function NavGroup({ title, items, pathname }: { title: string; items: NavItem[]; pathname: string }) {
   return (
-    <Link
-      to={item.href}
-      aria-label={item.name}
-      aria-current={isActive ? 'page' : undefined}
-      title={item.name}
-      style={{
-        backgroundColor: isActive ? 'var(--brutalist-accent)' : 'var(--brutalist-bg)',
-        color: isActive ? 'var(--brutalist-bg)' : 'var(--brutalist-muted)',
-        borderColor: 'var(--brutalist-border)',
-      }}
-      className={`flex items-center ${collapsed ? 'justify-center px-0' : 'gap-3 px-4 max-sm:justify-center max-sm:px-0'} py-3 border-b text-sm font-medium transition-all duration-100 hover:text-[var(--brutalist-fg)] hover:bg-[var(--brutalist-grid)]`}
-    >
-      <Icon className="h-4 w-4 shrink-0" />
-      {!collapsed && <span className="whitespace-nowrap max-sm:hidden">{item.name}</span>}
-    </Link>
+    <section aria-label={title} className="space-y-1">
+      <h2 className="m-0 border-0 px-2.5 pb-1 text-[10px] font-semibold tracking-widest text-[var(--brutalist-fg)] opacity-70 group-data-[compact=true]/sidebar:hidden max-sm:hidden">{title}</h2>
+      <ul className="space-y-0.5">
+        {items.map(({ name, href, icon: Icon }) => {
+          const active = pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
+          return (
+            <li key={href}>
+              <Link
+                to={href}
+                title={name}
+                aria-label={name}
+                aria-current={active ? 'page' : undefined}
+                className={`${row} aria-[current=page]:bg-[color-mix(in_srgb,var(--brutalist-accent)_16%,transparent)] aria-[current=page]:font-bold`}
+              >
+                <Icon size={16} className={active ? 'shrink-0 text-[var(--brutalist-accent)]' : 'shrink-0'} aria-hidden="true" />
+                <span className={label}>{name}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
 export function Sidebar() {
   const intl = useIntl();
   const { pathname } = useLocation();
-  const { isUser } = useCurrentUser();
-  const [collapsed, setCollapsed] = useState(false);
+  const { isPrivileged } = useCurrentUser();
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem('sidebar-collapsed') === '1');
+  const collapseLabel = collapsed
+    ? intl.formatMessage({ defaultMessage: 'Expand sidebar' })
+    : intl.formatMessage({ defaultMessage: 'Collapse sidebar' });
 
   const navigation = [
     { name: intl.formatMessage({ defaultMessage: 'Dashboard' }), href: '/', icon: LayoutDashboard },
@@ -63,114 +63,52 @@ export function Sidebar() {
     { name: intl.formatMessage({ defaultMessage: 'API Gateway' }), href: '/gateway', icon: Route },
     { name: intl.formatMessage({ defaultMessage: 'Resource Management' }), href: '/resources', icon: Boxes },
   ];
-  const orgNavigation = [
+  const accountNavigation = [
     { name: intl.formatMessage({ defaultMessage: 'Profile' }), href: '/profile', icon: UserCircle },
     { name: intl.formatMessage({ defaultMessage: 'Organization' }), href: '/organization', icon: Building2 },
-    { name: intl.formatMessage({ defaultMessage: 'Settings' }), href: '/settings', icon: SettingsIcon },
-    { name: intl.formatMessage({ defaultMessage: 'Pricing' }), href: '/pricing', icon: Zap },
+    { name: intl.formatMessage({ defaultMessage: 'Settings' }), href: '/settings', icon: Settings },
   ];
 
-  const navItems = isUser ? navigation.filter((i) => isAllowedForUser(i.href)) : navigation;
-  const orgItems = isUser ? orgNavigation.filter((i) => isAllowedForUser(i.href)) : orgNavigation;
-
-  // Restore persisted state on mount (client-only, avoids hydration mismatch).
-  useEffect(() => {
-    if (localStorage.getItem('sidebar-collapsed') === '1') setCollapsed(true);
-  }, []);
-
-  const toggle = () =>
-    setCollapsed((c) => {
-      const next = !c;
-      localStorage.setItem('sidebar-collapsed', next ? '1' : '0');
-      return next;
-    });
+  const navItems = navigation.filter(({ href }) => isPrivileged || isAllowedForUser(href));
+  const accountItems = accountNavigation.filter(({ href }) => isPrivileged || isAllowedForUser(href));
 
   return (
-    <div
-      className={`flex shrink-0 flex-col border-r overflow-hidden transition-[width] duration-200 ${collapsed ? 'w-[64px]' : 'w-[240px] max-sm:w-[56px]'}`}
-      style={{
-        backgroundColor: 'var(--brutalist-grid)',
-        borderColor: 'var(--brutalist-border)',
-      }}
+    <aside
+      aria-label={intl.formatMessage({ defaultMessage: 'Sidebar' })}
+      data-compact={collapsed}
+      className={`group/sidebar flex min-h-0 shrink-0 flex-col gap-3 border-r p-2.5 motion-safe:transition-[width] motion-safe:duration-200 max-sm:w-[48px] max-sm:px-1.5 ${collapsed ? 'w-[56px] px-1.5' : 'w-[226px]'}`}
+      style={surfaces.panel}
     >
-      {/* HEADER */}
-      <div
-        className="h-16 flex items-center px-4 border-b max-sm:px-2"
-        style={{
-          backgroundColor: 'var(--brutalist-bg)',
-          borderColor: 'var(--brutalist-border)',
-        }}
-      >
-        <Link
-          to="/"
-          title="Aeryth"
-          className={`flex items-center gap-2 font-bold text-lg max-sm:w-full max-sm:justify-center ${collapsed ? 'justify-center w-full' : ''}`}
-          style={{
-            borderBottom: 'none',
-            backgroundColor: 'transparent',
-            color: 'var(--brutalist-fg)',
-          }}
-        >
-          <AerythLogo size={collapsed ? 30 : 44} />
-          {!collapsed && (
-            <span className="max-sm:hidden" style={{ color: 'var(--brutalist-fg)' }}>
-              Aeryth
-            </span>
-          )}
+      <div className="flex shrink-0 items-center justify-between gap-1 group-data-[compact=true]/sidebar:justify-center max-sm:hidden">
+        <Link to="/" className={`${row} min-h-10 group-data-[compact=true]/sidebar:hidden`}>
+          <span className="text-[14px] font-bold tracking-tight">Aeryth</span>
         </Link>
+        <button
+          type="button"
+          title={collapseLabel}
+          aria-label={collapseLabel}
+          onClick={() => {
+            setCollapsed(!collapsed);
+            localStorage.setItem('sidebar-collapsed', collapsed ? '0' : '1');
+          }}
+          className={`${row} size-[34px] shrink-0 justify-center px-0`}
+        >
+          {collapsed ? <PanelLeftOpen size={16} aria-hidden="true" /> : <PanelLeftClose size={16} aria-hidden="true" />}
+        </button>
       </div>
 
-      {/* NAVIGATION */}
-      <nav className="flex-1 overflow-y-auto" style={{ backgroundColor: 'var(--brutalist-bg)' }}>
-        {navItems.map((item) => (
-          <NavLink key={item.name} item={item} pathname={pathname} collapsed={collapsed} />
-        ))}
+      <div className="shrink-0 space-y-0.5 border-y py-2 max-sm:border-t-0 max-sm:pt-0">
+        <SidebarSearch items={[...navItems, ...accountItems]} rowClassName={row} labelClassName={label} />
+      </div>
 
-        {/* ORG SECTION */}
-        <div
-          className="px-4 py-2 border-y text-9px font-bold tracking-widest text-center max-sm:px-1 max-sm:text-[8px] max-sm:tracking-normal"
-          style={{
-            backgroundColor: 'var(--brutalist-grid)',
-            borderColor: 'var(--brutalist-border)',
-            color: 'var(--brutalist-muted)',
-          }}
-        >
-          {collapsed ? '•••' : intl.formatMessage({ defaultMessage: 'ACCOUNT' })}
-        </div>
-        {orgItems.map((item) => (
-          <NavLink key={item.name} item={item} pathname={pathname} collapsed={collapsed} />
-        ))}
+      <nav aria-label={intl.formatMessage({ defaultMessage: 'Main navigation' })} className="min-h-0 flex-1 space-y-4 overflow-y-auto">
+        <NavGroup title={intl.formatMessage({ defaultMessage: 'Workspace' })} items={navItems} pathname={pathname} />
+        <NavGroup title={intl.formatMessage({ defaultMessage: 'ACCOUNT' })} items={accountItems} pathname={pathname} />
       </nav>
 
-      {/* COLLAPSE TOGGLE */}
-      <button
-        onClick={toggle}
-        title={
-          collapsed
-            ? intl.formatMessage({ defaultMessage: 'Expand sidebar' })
-            : intl.formatMessage({ defaultMessage: 'Collapse sidebar' })
-        }
-        aria-label={
-          collapsed
-            ? intl.formatMessage({ defaultMessage: 'Expand sidebar' })
-            : intl.formatMessage({ defaultMessage: 'Collapse sidebar' })
-        }
-        className="flex items-center justify-center gap-2 p-4 border-t text-9px font-bold tracking-widest transition-colors hover:text-[var(--brutalist-fg)] max-sm:hidden"
-        style={{
-          backgroundColor: 'var(--brutalist-grid)',
-          borderColor: 'var(--brutalist-border)',
-          color: 'var(--brutalist-muted)',
-        }}
-      >
-        {collapsed ? (
-          <ChevronRight className="h-4 w-4 shrink-0" />
-        ) : (
-          <>
-            <ChevronLeft className="h-4 w-4 shrink-0" />
-            <span className="whitespace-nowrap">{intl.formatMessage({ defaultMessage: 'COLLAPSE' })}</span>
-          </>
-        )}
-      </button>
-    </div>
+      <footer className="shrink-0 border-t pt-2">
+        <SidebarAccount rowClassName={row} labelClassName={label} />
+      </footer>
+    </aside>
   );
 }
