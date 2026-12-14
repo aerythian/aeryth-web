@@ -98,6 +98,9 @@
   "12pC0PEK": {
     "defaultMessage": "Primary route"
   },
+  "15OnNWr9": {
+    "defaultMessage": "Talk to Ryth"
+  },
   "1FHEEMgr": {
     "defaultMessage": "Gateway only"
   },
@@ -399,9 +402,6 @@
   "8srWYYsC": {
     "defaultMessage": "{count, number} tokens"
   },
-  "91lFOn06": {
-    "defaultMessage": "Close AI chat"
-  },
   "95stPqCn": {
     "defaultMessage": "Completed"
   },
@@ -601,6 +601,9 @@
     "defaultMessage": "{share} of prompts classified as personal use — review attribution",
     "description": "Compliance alert for prompts classified as personal use"
   },
+  "FLDc9+pg": {
+    "defaultMessage": "Ask about AI usage, spend, and risk."
+  },
   "FNJpNJfO": {
     "defaultMessage": "The models you use, by spend"
   },
@@ -729,9 +732,6 @@
   },
   "ITNut6ip": {
     "defaultMessage": "e.g. Legitimate interests"
-  },
-  "IY/NuqPI": {
-    "defaultMessage": "Aeryth Assistant"
   },
   "IaonliCe": {
     "defaultMessage": "SAVING..."
@@ -933,9 +933,6 @@
   },
   "PLeBPMsE": {
     "defaultMessage": "Choose an image under 6 MB."
-  },
-  "PQ8A3Izh": {
-    "defaultMessage": "New conversation"
   },
   "PSHJSMjN": {
     "defaultMessage": "One key per machine. It identifies whose usage the relay reports — provider API keys stay on that machine and never come here."
@@ -1337,9 +1334,6 @@
   "ZZpSft/e": {
     "defaultMessage": "Unknown provider"
   },
-  "ZehRGHxl": {
-    "defaultMessage": "Organization analytics"
-  },
   "ZkJQGa6e": {
     "defaultMessage": "USER LIMIT REACHED — UPGRADE TO ADD SEATS."
   },
@@ -1396,9 +1390,6 @@
   },
   "b2za+h/e": {
     "defaultMessage": "OWNER"
-  },
-  "b4gG5uu5": {
-    "defaultMessage": "Open AI chat"
   },
   "b8GS6Sr7": {
     "defaultMessage": "Affected users"
@@ -1567,9 +1558,6 @@
   },
   "gnSmwbyc": {
     "defaultMessage": "Environment settings"
-  },
-  "h+MgkoPG": {
-    "defaultMessage": "What would you like to know about your AI usage?"
   },
   "h0GONAWa": {
     "defaultMessage": "Share this one-time link through an approved channel. EXPIRES {expires}."
@@ -1917,9 +1905,6 @@
   "pojFGziP": {
     "defaultMessage": "YOU'RE CONNECTED"
   },
-  "psJgrR4C": {
-    "defaultMessage": "Which teams use AI the most?"
-  },
   "q8FtDLKv": {
     "defaultMessage": "Previous alert"
   },
@@ -2136,9 +2121,6 @@
   },
   "uQogxXsI": {
     "defaultMessage": "NO MODEL TRAFFIC"
-  },
-  "uSLwCgxD": {
-    "defaultMessage": "Personal analytics"
   },
   "uXobmZ/u": {
     "defaultMessage": "MEMBERS - INGESTION KEYS"

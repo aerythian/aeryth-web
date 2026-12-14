@@ -2,7 +2,6 @@ import { KpiCards } from '@/components/dashboard/kpi-cards';
 import { UsageChart } from '@/components/dashboard/usage-chart';
 import { ModelDistribution } from '@/components/dashboard/model-distribution';
 import { ActivityBreakdowns } from '@/components/dashboard/activity-breakdowns';
-import { DashboardAssistant } from '@/components/dashboard/dashboard-assistant';
 import { MyModels } from '@/components/dashboard/my-models';
 import { MyRisk } from '@/components/dashboard/my-risk';
 import { TeamFilterProvider, TeamFilterBar } from '@/components/dashboard/team-filter';
@@ -32,8 +31,6 @@ function DashboardInner() {
           {intl.formatMessage({ defaultMessage: 'Dashboard' })}
         </h1>
       </header>
-
-      <DashboardAssistant isPrivileged={isPrivileged} />
 
       <section aria-labelledby="dashboard-overview" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">

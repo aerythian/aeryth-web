@@ -63,9 +63,9 @@ export function useRecommendations() {
   });
 }
 
-export function useDataChat() {
+export function useDataChat(scope: 'organization' | 'personal' = 'organization') {
   return useMutation({
     mutationFn: ({ question, history }: { question: string; history?: ChatTurn[] }) =>
-      insightsService.chat(question, history ?? []),
+      insightsService.chat(question, history ?? [], scope),
   });
 }

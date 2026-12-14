@@ -40,8 +40,8 @@ export interface ChatResult {
 export const insightsService = {
   getRecommendations: () => apiClient.get<RecommendationsResult>(endpoints.ai.recommendations),
 
-  chat: (question: string, history: ChatTurn[] = []) =>
-    apiClient.post<ChatResult>(endpoints.ai.chat, { question, history }),
+  chat: (question: string, history: ChatTurn[] = [], scope: 'organization' | 'personal' = 'organization') =>
+    apiClient.post<ChatResult>(scope === 'organization' ? endpoints.ai.chat : endpoints.ai.dashboardChat, { question, history }),
 
   async dashboardChat(question: string, history: ChatTurn[], onDelta: (delta: string) => void, signal: AbortSignal) {
     const response = await apiClient.postResponse(endpoints.ai.dashboardChatStream, { question, history }, { signal });

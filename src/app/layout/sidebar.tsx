@@ -10,6 +10,7 @@ import { isAllowedForUser } from '@/app/auth/access';
 import { useCurrentUser } from '@/app/auth/use-current-user';
 import { SidebarAccount } from '@/app/layout/sidebar-account';
 import { SidebarSearch } from '@/app/layout/sidebar-search';
+import { RythChat } from '@/components/insights/ryth-chat';
 import { surfaces } from '@/ui-elements/tokens';
 
 type NavItem = { name: string; href: string; icon: LucideIcon };
@@ -47,7 +48,7 @@ function NavGroup({ title, items, pathname }: { title: string; items: NavItem[];
 export function Sidebar() {
   const intl = useIntl();
   const { pathname } = useLocation();
-  const { isPrivileged } = useCurrentUser();
+  const { isPrivileged, user } = useCurrentUser();
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('sidebar-collapsed') === '1');
   const collapseLabel = collapsed
     ? intl.formatMessage({ defaultMessage: 'Expand sidebar' })
@@ -99,6 +100,7 @@ export function Sidebar() {
 
       <div className="shrink-0 space-y-0.5 border-y py-2 max-sm:border-t-0 max-sm:pt-0">
         <SidebarSearch items={[...navItems, ...accountItems]} rowClassName={row} labelClassName={label} />
+        <RythChat key={user?.id} isPrivileged={isPrivileged} rowClassName={row} labelClassName={label} />
       </div>
 
       <nav aria-label={intl.formatMessage({ defaultMessage: 'Main navigation' })} className="min-h-0 flex-1 space-y-4 overflow-y-auto">

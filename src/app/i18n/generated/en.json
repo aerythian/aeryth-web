@@ -206,6 +206,12 @@
       "value": "Primary route"
     }
   ],
+  "15OnNWr9": [
+    {
+      "type": 0,
+      "value": "Talk to Ryth"
+    }
+  ],
   "1FHEEMgr": [
     {
       "type": 0,
@@ -912,12 +918,6 @@
       "value": " tokens"
     }
   ],
-  "91lFOn06": [
-    {
-      "type": 0,
-      "value": "Close AI chat"
-    }
-  ],
   "95stPqCn": [
     {
       "type": 0,
@@ -1385,6 +1385,12 @@
       "value": " of prompts classified as personal use — review attribution"
     }
   ],
+  "FLDc9+pg": [
+    {
+      "type": 0,
+      "value": "Ask about AI usage, spend, and risk."
+    }
+  ],
   "FNJpNJfO": [
     {
       "type": 0,
@@ -1679,12 +1685,6 @@
     {
       "type": 0,
       "value": "e.g. Legitimate interests"
-    }
-  ],
-  "IY/NuqPI": [
-    {
-      "type": 0,
-      "value": "Aeryth Assistant"
     }
   ],
   "IaonliCe": [
@@ -2190,12 +2190,6 @@
     {
       "type": 0,
       "value": "Choose an image under 6 MB."
-    }
-  ],
-  "PQ8A3Izh": [
-    {
-      "type": 0,
-      "value": "New conversation"
     }
   ],
   "PSHJSMjN": [
@@ -3285,12 +3279,6 @@
       "value": "Unknown provider"
     }
   ],
-  "ZehRGHxl": [
-    {
-      "type": 0,
-      "value": "Organization analytics"
-    }
-  ],
   "ZkJQGa6e": [
     {
       "type": 0,
@@ -3403,12 +3391,6 @@
     {
       "type": 0,
       "value": "OWNER"
-    }
-  ],
-  "b4gG5uu5": [
-    {
-      "type": 0,
-      "value": "Open AI chat"
     }
   ],
   "b8GS6Sr7": [
@@ -3825,12 +3807,6 @@
     {
       "type": 0,
       "value": "Environment settings"
-    }
-  ],
-  "h+MgkoPG": [
-    {
-      "type": 0,
-      "value": "What would you like to know about your AI usage?"
     }
   ],
   "h0GONAWa": [
@@ -4694,12 +4670,6 @@
       "value": "YOU'RE CONNECTED"
     }
   ],
-  "psJgrR4C": [
-    {
-      "type": 0,
-      "value": "Which teams use AI the most?"
-    }
-  ],
   "q8FtDLKv": [
     {
       "type": 0,
@@ -5440,12 +5410,6 @@
     {
       "type": 0,
       "value": "NO MODEL TRAFFIC"
-    }
-  ],
-  "uSLwCgxD": [
-    {
-      "type": 0,
-      "value": "Personal analytics"
     }
   ],
   "uXobmZ/u": [

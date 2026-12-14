@@ -73,6 +73,7 @@ export const endpoints = {
     keys: '/api/ai/keys',
     provisionKey: '/api/ai/keys/provision',
     chat: '/api/ai/insights/chat',
+    dashboardChat: '/api/ai/dashboard/chat',
     dashboardChatStream: '/api/ai/dashboard/chat/stream',
     recommendations: '/api/ai/insights/recommendations',
   },

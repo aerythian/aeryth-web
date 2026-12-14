@@ -206,6 +206,12 @@
       "value": "Routage principal"
     }
   ],
+  "15OnNWr9": [
+    {
+      "type": 0,
+      "value": "Parler à Ryth"
+    }
+  ],
   "1FHEEMgr": [
     {
       "type": 0,
@@ -912,12 +918,6 @@
       "value": " jetons"
     }
   ],
-  "91lFOn06": [
-    {
-      "type": 0,
-      "value": "Fermer le chat IA"
-    }
-  ],
   "95stPqCn": [
     {
       "type": 0,
@@ -1385,6 +1385,12 @@
       "value": " des prompts classés comme usage personnel — vérifiez l’attribution"
     }
   ],
+  "FLDc9+pg": [
+    {
+      "type": 0,
+      "value": "Posez vos questions sur l’utilisation de l’IA, les coûts et les risques."
+    }
+  ],
   "FNJpNJfO": [
     {
       "type": 0,
@@ -1679,12 +1685,6 @@
     {
       "type": 0,
       "value": "p. ex. Intérêts légitimes"
-    }
-  ],
-  "IY/NuqPI": [
-    {
-      "type": 0,
-      "value": "Assistant Aeryth"
     }
   ],
   "IaonliCe": [
@@ -2190,12 +2190,6 @@
     {
       "type": 0,
       "value": "Choisissez une image de moins de 6 Mo."
-    }
-  ],
-  "PQ8A3Izh": [
-    {
-      "type": 0,
-      "value": "Nouvelle conversation"
     }
   ],
   "PSHJSMjN": [
@@ -3277,12 +3271,6 @@
       "value": "Fournisseur inconnu"
     }
   ],
-  "ZehRGHxl": [
-    {
-      "type": 0,
-      "value": "Données de l’organisation"
-    }
-  ],
   "ZkJQGa6e": [
     {
       "type": 0,
@@ -3395,12 +3383,6 @@
     {
       "type": 0,
       "value": "PROPRIÉTAIRE"
-    }
-  ],
-  "b4gG5uu5": [
-    {
-      "type": 0,
-      "value": "Ouvrir le chat IA"
     }
   ],
   "b8GS6Sr7": [
@@ -3817,12 +3799,6 @@
     {
       "type": 0,
       "value": "Paramètres de l’environnement"
-    }
-  ],
-  "h+MgkoPG": [
-    {
-      "type": 0,
-      "value": "Que souhaitez-vous savoir sur votre utilisation de l’IA ?"
     }
   ],
   "h0GONAWa": [
@@ -4678,12 +4654,6 @@
       "value": "VOUS ÊTES CONNECTÉ"
     }
   ],
-  "psJgrR4C": [
-    {
-      "type": 0,
-      "value": "Quelles équipes utilisent le plus l’IA ?"
-    }
-  ],
   "q8FtDLKv": [
     {
       "type": 0,
@@ -5424,12 +5394,6 @@
     {
       "type": 0,
       "value": "AUCUN TRAFIC DE MODÈLE"
-    }
-  ],
-  "uSLwCgxD": [
-    {
-      "type": 0,
-      "value": "Données personnelles"
     }
   ],
   "uXobmZ/u": [

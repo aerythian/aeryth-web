@@ -98,6 +98,9 @@
   "12pC0PEK": {
     "defaultMessage": "Routage principal"
   },
+  "15OnNWr9": {
+    "defaultMessage": "Parler à Ryth"
+  },
   "1FHEEMgr": {
     "defaultMessage": "Passerelle uniquement"
   },
@@ -399,9 +402,6 @@
   "8srWYYsC": {
     "defaultMessage": "{count, number} jetons"
   },
-  "91lFOn06": {
-    "defaultMessage": "Fermer le chat IA"
-  },
   "95stPqCn": {
     "defaultMessage": "Terminé"
   },
@@ -601,6 +601,9 @@
     "defaultMessage": "{share} des prompts classés comme usage personnel — vérifiez l’attribution",
     "description": "Compliance alert for prompts classified as personal use"
   },
+  "FLDc9+pg": {
+    "defaultMessage": "Posez vos questions sur l’utilisation de l’IA, les coûts et les risques."
+  },
   "FNJpNJfO": {
     "defaultMessage": "Les modèles que vous utilisez, par dépense"
   },
@@ -729,9 +732,6 @@
   },
   "ITNut6ip": {
     "defaultMessage": "p. ex. Intérêts légitimes"
-  },
-  "IY/NuqPI": {
-    "defaultMessage": "Assistant Aeryth"
   },
   "IaonliCe": {
     "defaultMessage": "ENREGISTREMENT..."
@@ -933,9 +933,6 @@
   },
   "PLeBPMsE": {
     "defaultMessage": "Choisissez une image de moins de 6 Mo."
-  },
-  "PQ8A3Izh": {
-    "defaultMessage": "Nouvelle conversation"
   },
   "PSHJSMjN": {
     "defaultMessage": "Une clé par machine. Elle dit à qui appartient la consommation mesurée — les clés API de vos fournisseurs restent sur la machine et ne remontent jamais ici."
@@ -1337,9 +1334,6 @@
   "ZZpSft/e": {
     "defaultMessage": "Fournisseur inconnu"
   },
-  "ZehRGHxl": {
-    "defaultMessage": "Données de l’organisation"
-  },
   "ZkJQGa6e": {
     "defaultMessage": "LIMITE D’UTILISATEURS ATTEINTE — CHANGEZ DE FORFAIT POUR AJOUTER DES PLACES."
   },
@@ -1396,9 +1390,6 @@
   },
   "b2za+h/e": {
     "defaultMessage": "PROPRIÉTAIRE"
-  },
-  "b4gG5uu5": {
-    "defaultMessage": "Ouvrir le chat IA"
   },
   "b8GS6Sr7": {
     "defaultMessage": "Utilisateurs concernés"
@@ -1567,9 +1558,6 @@
   },
   "gnSmwbyc": {
     "defaultMessage": "Paramètres de l’environnement"
-  },
-  "h+MgkoPG": {
-    "defaultMessage": "Que souhaitez-vous savoir sur votre utilisation de l’IA ?"
   },
   "h0GONAWa": {
     "defaultMessage": "Partagez ce lien à usage unique via un canal approuvé. EXPIRE {expires}."
@@ -1917,9 +1905,6 @@
   "pojFGziP": {
     "defaultMessage": "VOUS ÊTES CONNECTÉ"
   },
-  "psJgrR4C": {
-    "defaultMessage": "Quelles équipes utilisent le plus l’IA ?"
-  },
   "q8FtDLKv": {
     "defaultMessage": "Alerte précédente"
   },
@@ -2136,9 +2121,6 @@
   },
   "uQogxXsI": {
     "defaultMessage": "AUCUN TRAFIC DE MODÈLE"
-  },
-  "uSLwCgxD": {
-    "defaultMessage": "Données personnelles"
   },
   "uXobmZ/u": {
     "defaultMessage": "MEMBRES - CLÉS D'INGESTION"
