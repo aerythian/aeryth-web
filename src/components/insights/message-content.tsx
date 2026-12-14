@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import {
   Area,
   AreaChart,
@@ -27,6 +28,7 @@ export interface ChartSpec {
   xKey?: string;
   nameKey?: string;
   valueKey?: string;
+  unit?: '%' | '$';
   series?: { key: string; label?: string; color?: string }[];
   data: Record<string, unknown>[];
 }
@@ -68,10 +70,17 @@ function parseSegments(answer: string): Segment[] {
 }
 
 export function ChartView({ spec }: { spec: ChartSpec }) {
+  const chartId = useId();
   const series = spec.series ?? [];
+  const formatValue = (value: number | string) => {
+    if (spec.unit === '%') return `${value}%`;
+    if (spec.unit === '$') return `$${value}`;
+    return String(value);
+  };
   const tooltip = (
     <Tooltip
-      cursor={{ fill: 'var(--brutalist-grid)' }}
+      cursor={spec.type === 'area' ? { stroke: FG, strokeDasharray: '4 4' } : { fill: 'var(--brutalist-grid)' }}
+      formatter={spec.unit ? (value) => formatValue(String(value)) : undefined}
       contentStyle={{ ...barStyle, border: '2px solid var(--brutalist-border)', fontSize: 12, fontFamily: 'monospace' }}
       labelStyle={{ color: FG }}
     />
@@ -83,6 +92,16 @@ export function ChartView({ spec }: { spec: ChartSpec }) {
         <div className="text-xs font-bold tracking-widest mb-3" style={{ color: FG }}>
           {spec.title.toUpperCase()}
         </div>
+      )}
+      {series.length > 1 && spec.type !== 'pie' && (
+        <ul className="mb-3 flex list-none flex-wrap gap-x-5 gap-y-1 p-0 text-xs normal-case tracking-normal" style={{ color: FG }}>
+          {series.map((s, i) => (
+            <li key={s.key} className="flex min-w-0 items-center gap-2">
+              <span aria-hidden="true" className="h-1 w-5 shrink-0" style={{ backgroundColor: s.color ?? CHART_COLORS[i % CHART_COLORS.length] }} />
+              {s.label ?? s.key}
+            </li>
+          ))}
+        </ul>
       )}
       <ResponsiveContainer width="100%" height={260}>
         {spec.type === 'pie' ? (
@@ -112,7 +131,7 @@ export function ChartView({ spec }: { spec: ChartSpec }) {
           <LineChart data={spec.data}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--brutalist-border)" vertical={false} />
             <XAxis dataKey={spec.xKey} stroke={MUTED} fontSize={10} tickLine={false} axisLine={false} />
-            <YAxis stroke={MUTED} fontSize={10} tickLine={false} axisLine={false} />
+            <YAxis stroke={MUTED} fontSize={10} tickFormatter={formatValue} tickLine={false} axisLine={false} />
             {tooltip}
             {series.map((s, i) => (
               <Line
@@ -127,10 +146,21 @@ export function ChartView({ spec }: { spec: ChartSpec }) {
             ))}
           </LineChart>
         ) : spec.type === 'area' ? (
-          <AreaChart data={spec.data}>
+          <AreaChart data={spec.data} margin={{ top: 10, right: 12, bottom: 0, left: 0 }}>
+            <defs>
+              {series.map((s, i) => {
+                const color = s.color ?? CHART_COLORS[i % CHART_COLORS.length];
+                return (
+                  <linearGradient key={s.key} id={`${chartId}-${i}`} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={color} stopOpacity={0.46} />
+                    <stop offset="100%" stopColor={color} stopOpacity={0.04} />
+                  </linearGradient>
+                );
+              })}
+            </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--brutalist-border)" vertical={false} />
-            <XAxis dataKey={spec.xKey} stroke={MUTED} fontSize={10} tickLine={false} axisLine={false} />
-            <YAxis stroke={MUTED} fontSize={10} tickLine={false} axisLine={false} />
+            <XAxis dataKey={spec.xKey} stroke={FG} fontSize={11} minTickGap={30} tickMargin={8} tickLine={false} axisLine={false} />
+            <YAxis stroke={FG} fontSize={11} tickFormatter={formatValue} width={spec.unit === '%' ? 48 : 60} tickLine={false} axisLine={false} />
             {tooltip}
             {series.map((s, i) => (
               <Area
@@ -139,9 +169,11 @@ export function ChartView({ spec }: { spec: ChartSpec }) {
                 dataKey={s.key}
                 name={s.label ?? s.key}
                 stroke={s.color ?? CHART_COLORS[i % CHART_COLORS.length]}
-                fill={s.color ?? CHART_COLORS[i % CHART_COLORS.length]}
-                fillOpacity={0.2}
-                strokeWidth={2}
+                fill={`url(#${chartId}-${i})`}
+                fillOpacity={1}
+                strokeWidth={3}
+                dot={false}
+                activeDot={{ r: 5, stroke: 'var(--brutalist-bg)', strokeWidth: 2 }}
               />
             ))}
           </AreaChart>
@@ -149,7 +181,7 @@ export function ChartView({ spec }: { spec: ChartSpec }) {
           <BarChart data={spec.data}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--brutalist-border)" vertical={false} />
             <XAxis dataKey={spec.xKey} stroke={MUTED} fontSize={10} tickLine={false} axisLine={false} />
-            <YAxis stroke={MUTED} fontSize={10} tickLine={false} axisLine={false} />
+            <YAxis stroke={MUTED} fontSize={10} tickFormatter={formatValue} tickLine={false} axisLine={false} />
             {tooltip}
             {(series.length ? series : [{ key: spec.valueKey ?? 'value' }]).map((s, i) => (
               <Bar
