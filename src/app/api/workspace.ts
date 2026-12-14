@@ -67,16 +67,12 @@ export interface IngestKeyView {
   createdAt: string;
 }
 
-/**
- * Created once. `setupToken` encodes the ingestion URL and the secret together — it is the
- * only thing the user has to carry to their machine, and `setupCommand` is it wrapped in the
- * command that consumes it. The bare `secret` and `ingestUrl` are exposed for debugging.
- */
+/** One-time response containing the secret and its setup command. */
 export interface MintedIngestKey extends IngestKeyView {
   secret: string;
   ingestUrl: string;
-  setupToken: string;
   setupCommand: string;
+  demo?: boolean;
 }
 
 // --- current-workspace selection (UI-only, no backend route) ----------------

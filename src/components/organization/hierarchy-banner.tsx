@@ -14,7 +14,7 @@ type Level = 'organization' | 'workspace' | 'key';
 const HREF: Record<Level, string> = {
   organization: '/organization',
   workspace: '/workspaces',
-  key: '/keys',
+  key: '/resources',
 };
 
 export function HierarchyBanner({ highlight }: { highlight?: Level }) {

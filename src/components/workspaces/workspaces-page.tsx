@@ -1,168 +1,245 @@
-import { FormEvent, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useNavigate } from 'react-router-dom';
+import { useMemo, useState, type FormEvent } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FolderKanban, Plus, ChevronRight, AlertTriangle } from 'lucide-react';
-import { useWorkspaces, useCreateWorkspace } from '@/app/hooks/use-workspace';
-import { workspaceService, type Workspace } from '@/app/api/workspace';
-import { HierarchyBanner } from '@/components/organization/hierarchy-banner';
-import { Card, Input } from '@/ui-elements';
-import { grid, accentBtn, OK } from '@/ui-elements/brutalist';
 import { useIntl } from 'react-intl';
+import { useUsersUsage } from '@/app/hooks/use-analytics';
+import { useMembers, useWorkspaces, useCreateWorkspace } from '@/app/hooks/use-workspace';
+import { workspaceService, type Workspace } from '@/app/api/workspace';
+import { UsersUsagePanel } from '@/components/users/users-page';
+import { Button, Card, Input, colors, surfaces } from '@/ui-elements';
+
+const emptyWorkspaces: Workspace[] = [];
 
 export function WorkspacesPage() {
   const intl = useIntl();
-  const navigate = useNavigate();
-  const { data: workspaces, isLoading } = useWorkspaces();
-  const create = useCreateWorkspace();
-  const [name, setName] = useState('');
-
-  const handleCreate = async (e: FormEvent) => {
-    e.preventDefault();
-    const trimmed = name.trim();
-    if (!trimmed) return;
-    const ws = await create.mutateAsync(trimmed);
-    setName('');
-    workspaceService.setCurrentWorkspaceId(ws.id);
-    navigate(`/workspaces/${ws.id}`);
-  };
+  const workspaces = useWorkspaces();
+  const [params, setParams] = useSearchParams();
+  const usersView = params.get('view') === 'users';
 
   return (
-    <div className="max-w-7xl mx-auto space-y-8">
-      {/* HEADER */}
-      <div>
+    <div className="mx-auto w-full max-w-[1536px] space-y-5">
+      <header>
         <div className="flex items-center gap-3">
-          <FolderKanban className="h-7 w-7" style={{ color: 'var(--brutalist-accent)' }} />
-          <h1 className="text-3xl font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
+          <FolderKanban className="h-7 w-7 shrink-0" style={{ color: colors.accent }} aria-hidden="true" />
+          <h1 className="m-0 border-0 p-0 text-3xl font-bold tracking-tight">
             {intl.formatMessage({ defaultMessage: 'Workspaces' })}
           </h1>
         </div>
-        <p className="text-xs tracking-widest mt-2" style={{ color: 'var(--brutalist-muted)' }}>
-          {intl.formatMessage({ defaultMessage: 'A workspace is an isolated team inside your organization' })}
+        <p className="mt-2 text-sm" style={{ color: colors.muted }}>
+          {intl.formatMessage({ defaultMessage: 'Manage teams and compare AI usage across their members.' })}
         </p>
+      </header>
+
+      <div
+        className="flex flex-wrap gap-2"
+        role="group"
+        aria-label={intl.formatMessage({ defaultMessage: 'Workspace views' })}
+      >
+        <Button
+          type="button"
+          size="sm"
+          aria-pressed={!usersView}
+          variant={usersView ? 'ghost' : 'accent'}
+          onClick={() => setParams({})}
+        >
+          {intl.formatMessage({ defaultMessage: 'Workspaces' })}
+        </Button>
+        <Button
+          type="button"
+          size="sm"
+          aria-pressed={usersView}
+          variant={usersView ? 'accent' : 'ghost'}
+          onClick={() => setParams({ view: 'users' })}
+        >
+          {intl.formatMessage({ defaultMessage: 'Users' })}
+        </Button>
       </div>
 
-      {/* HIERARCHY */}
-      <HierarchyBanner highlight="workspace" />
-
-      {/* CREATE */}
-      <Card>
-        <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
-          <Plus className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />
-          <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-            {intl.formatMessage({ defaultMessage: 'NEW WORKSPACE' })}
-          </h2>
-        </div>
-        <form onSubmit={handleCreate} className="p-5 flex flex-col sm:flex-row gap-3 sm:items-end">
-          <div className="flex-1">
-            <Input
-              label={intl.formatMessage({ defaultMessage: 'Name' })}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              placeholder="acme-prod"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={create.isPending}
-            className="px-6 py-2 text-xs font-bold tracking-widest border-2 flex items-center justify-center gap-2 disabled:opacity-50"
-            style={accentBtn}
-          >
-            <Plus className="h-4 w-4" />
-            {create.isPending
-              ? intl.formatMessage({ defaultMessage: 'CREATING...' })
-              : intl.formatMessage({ defaultMessage: 'CREATE WORKSPACE ▸' })}
-          </button>
-        </form>
-        {create.isError && (
-          <div className="px-5 pb-5">
-            <div
-              className="px-3 py-2 text-xs font-bold tracking-widest border-2 flex items-start gap-2"
-              style={{ backgroundColor: 'rgba(139,91,91,0.1)', borderColor: '#8b5b5b', color: '#8b5b5b' }}
-            >
-              <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
-              <span>{(create.error as Error).message.toUpperCase()}</span>
-            </div>
-          </div>
-        )}
-      </Card>
-
-      {/* LIST */}
-      <Card>
-        <div className="p-5 border-b-2" style={grid}>
-          <h2 className="text-sm font-bold tracking-widest" style={{ color: 'var(--brutalist-fg)' }}>
-            {workspaces
-              ? intl.formatMessage({ defaultMessage: 'YOUR WORKSPACES [ {count} ]' }, { count: workspaces.length })
-              : intl.formatMessage({ defaultMessage: 'YOUR WORKSPACES' })}
-          </h2>
-        </div>
-
-        {isLoading ? (
-          <div className="p-5 space-y-3">
-            {[...Array(3)].map((_, i) => (
-              <div key={i} className="h-16 animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
-            ))}
-          </div>
-        ) : !workspaces || workspaces.length === 0 ? (
-          <div className="p-12 text-center">
-            <FolderKanban className="h-10 w-10 mx-auto mb-4" style={{ color: 'var(--brutalist-border)' }} />
-            <p className="text-xs font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-              {intl.formatMessage({ defaultMessage: 'NO PROJECTS YET — CREATE ONE ABOVE TO START MONITORING' })}
-            </p>
-          </div>
-        ) : (
-          <div>
-            {workspaces.map((ws, idx) => (
-              <WorkspaceRow key={ws.id} ws={ws} striped={idx % 2 === 0} />
-            ))}
-          </div>
-        )}
-      </Card>
+      {usersView ? (
+        <UsersUsagePanel
+          workspaces={workspaces.data ?? emptyWorkspaces}
+          workspaceId={params.get('workspace') ?? ''}
+          onWorkspaceChange={(workspace) => setParams(workspace ? { view: 'users', workspace } : { view: 'users' })}
+        />
+      ) : (
+        <WorkspaceDirectory
+          workspaces={workspaces.data ?? emptyWorkspaces}
+          loading={workspaces.isLoading}
+          failed={workspaces.isError}
+          retry={() => void workspaces.refetch()}
+        />
+      )}
     </div>
   );
 }
 
-function WorkspaceRow({ ws, striped }: { ws: Workspace; striped: boolean }) {
+function WorkspaceDirectory({
+  workspaces,
+  loading,
+  failed,
+  retry,
+}: {
+  workspaces: Workspace[];
+  loading: boolean;
+  failed: boolean;
+  retry: () => void;
+}) {
   const intl = useIntl();
-  const connected = ws.status === 'connected';
+  const navigate = useNavigate();
+  const create = useCreateWorkspace();
+  const [name, setName] = useState('');
+  const { data: members } = useMembers();
+  const { data: users } = useUsersUsage();
+
+  const activity = useMemo(() => {
+    const byId = new Map<string, { people: number; calls: number; spend: number; shadow: number }>();
+    const usageByPerson = new Map((users ?? []).map((user) => [user.userId, user]));
+    for (const member of members ?? []) {
+      if (!member.workspaceId) continue;
+      const row = byId.get(member.workspaceId) ?? { people: 0, calls: 0, spend: 0, shadow: 0 };
+      const usage = usageByPerson.get(member.id);
+      row.people += 1;
+      row.calls += usage?.eventCount ?? 0;
+      row.spend += usage?.costUsd ?? 0;
+      row.shadow += usage?.shadowCount ?? 0;
+      byId.set(member.workspaceId, row);
+    }
+    return byId;
+  }, [members, users]);
+
+  function handleCreate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    create.mutate(trimmed, {
+      onSuccess: (workspace) => {
+        workspaceService.setCurrentWorkspaceId(workspace.id);
+        navigate('/workspaces/' + workspace.id);
+      },
+    });
+  }
+
   return (
-    <Link
-      to={`/workspaces/${ws.id}`}
-      onClick={() => workspaceService.setCurrentWorkspaceId(ws.id)}
-      className="flex items-center gap-4 px-5 py-4 border-b group transition-all hover:bg-[var(--brutalist-grid)]"
-      style={{
-        backgroundColor: striped ? 'var(--brutalist-grid)' : 'var(--brutalist-bg)',
-        borderColor: 'var(--brutalist-border)',
-      }}
-    >
-      <div
-        className="h-10 w-10 border-2 flex items-center justify-center font-bold"
-        style={{ borderColor: 'var(--brutalist-accent)', color: 'var(--brutalist-accent)' }}
+    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,2.15fr)_minmax(0,1fr)]">
+      <Card
+        className="min-w-0"
+        title={intl.formatMessage({ defaultMessage: 'YOUR WORKSPACES [ {count} ]' }, { count: workspaces.length })}
       >
-        ◆
-      </div>
-      <div className="flex-1 min-w-0">
-        <div className="font-bold text-sm truncate" style={{ color: 'var(--brutalist-fg)' }}>
-          {ws.name}
-        </div>
-        <div className="text-9px tracking-widest mt-1 font-mono" style={{ color: 'var(--brutalist-muted)' }}>
-          {intl.formatMessage(
-            {
-              defaultMessage:
-                '{id} · {keys, plural, one {# KEY} other {# KEYS}} · {events, plural, one {# EVENT} other {# EVENTS}}',
-            },
-            { id: ws.id, keys: ws.keyCount, events: ws.eventCount },
+        {loading ? (
+          <div className="h-[200px] animate-pulse p-4" style={surfaces.panel} />
+        ) : failed ? (
+          <div className="space-y-3 p-4">
+            <p role="alert" className="m-0 text-sm">
+              {intl.formatMessage({ defaultMessage: 'Could not load workspaces' })}
+            </p>
+            <Button type="button" size="sm" variant="ghost" onClick={retry}>
+              {intl.formatMessage({ defaultMessage: 'Retry' })}
+            </Button>
+          </div>
+        ) : workspaces.length === 0 ? (
+          <p className="m-0 p-4 text-sm">
+            {intl.formatMessage({ defaultMessage: 'Create a workspace to start monitoring a team.' })}
+          </p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="min-w-[470px] [&_td]:px-3 [&_td]:py-2 [&_th]:px-3 [&_th]:py-2">
+              <thead>
+                <tr>
+                  <th scope="col">{intl.formatMessage({ defaultMessage: 'Workspace' })}</th>
+                  <th scope="col" className="text-right">
+                    {intl.formatMessage({ defaultMessage: 'Members' })}
+                  </th>
+                  <th scope="col" className="text-right">
+                    {intl.formatMessage({ defaultMessage: 'Events' })}
+                  </th>
+                  <th scope="col" className="text-right">
+                    {intl.formatMessage({ defaultMessage: 'Cost' })}
+                  </th>
+                  <th scope="col" className="text-right">
+                    {intl.formatMessage({ defaultMessage: 'Off-channel' })}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {workspaces.map((workspace) => {
+                  const row = activity.get(workspace.id);
+                  return (
+                    <tr key={workspace.id}>
+                      <td>
+                        <Link
+                          to={'/workspaces/' + workspace.id}
+                          onClick={() => workspaceService.setCurrentWorkspaceId(workspace.id)}
+                          className="inline-flex items-center gap-2 font-bold"
+                          style={{ color: colors.fg }}
+                        >
+                          <ChevronRight
+                            className="h-3.5 w-3.5 shrink-0"
+                            style={{ color: colors.accent }}
+                            aria-hidden="true"
+                          />
+                          {workspace.name}
+                        </Link>
+                      </td>
+                      <td className="text-right font-mono">
+                        {members ? (
+                          <Link
+                            to={'/workspaces?view=users&workspace=' + workspace.id}
+                            aria-label={intl.formatMessage(
+                              { defaultMessage: 'View users in {workspace}' },
+                              { workspace: workspace.name },
+                            )}
+                            style={{ color: colors.accent }}
+                          >
+                            {intl.formatNumber(row?.people ?? 0)}
+                          </Link>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
+                      <td className="text-right font-mono">
+                        {users && members ? intl.formatNumber(row?.calls ?? 0) : '—'}
+                      </td>
+                      <td className="text-right font-mono">
+                        {users && members
+                          ? intl.formatNumber(row?.spend ?? 0, { style: 'currency', currency: 'USD' })
+                          : '—'}
+                      </td>
+                      <td className="text-right font-mono">
+                        {users && members ? intl.formatNumber(row?.shadow ?? 0) : '—'}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Card>
+
+      <Card className="min-w-0" title={intl.formatMessage({ defaultMessage: 'NEW WORKSPACE' })}>
+        <form onSubmit={handleCreate} className="space-y-3 p-4">
+          <Input
+            id="workspace-name"
+            label={intl.formatMessage({ defaultMessage: 'Name' })}
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            required
+            placeholder="acme-prod"
+          />
+          {create.isError && (
+            <p role="alert" className="m-0 flex items-start gap-2 break-words text-xs">
+              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {create.error.message}
+            </p>
           )}
-        </div>
-      </div>
-      <div
-        className="flex items-center gap-2 text-9px font-bold tracking-widest"
-        style={{ color: connected ? OK : 'var(--brutalist-muted)' }}
-      ></div>
-      <ChevronRight
-        className="h-5 w-5 transition-transform group-hover:translate-x-1"
-        style={{ color: 'var(--brutalist-muted)' }}
-      />
-    </Link>
+          <Button type="submit" disabled={create.isPending}>
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            {create.isPending
+              ? intl.formatMessage({ defaultMessage: 'CREATING...' })
+              : intl.formatMessage({ defaultMessage: 'CREATE WORKSPACE ▸' })}
+          </Button>
+        </form>
+      </Card>
+    </div>
   );
 }

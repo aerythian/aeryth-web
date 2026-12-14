@@ -7,19 +7,18 @@ import { RegisterPage } from '@/components/auth/register-page';
 import { AcceptInvitationPage } from '@/components/auth/accept-invitation-page';
 import { DashboardPage } from '@/components/dashboard/dashboard-page';
 import { OnboardingPage } from '@/components/onboarding/onboarding-page';
-import { KeysPage } from '@/components/keys/keys-page';
+import { ResourceManagementPage } from '@/components/resources/resource-management-page';
 import { ProfilePage } from '@/components/profile/profile-page';
 import { WorkspacesPage } from '@/components/workspaces/workspaces-page';
 import { WorkspaceDetailPage } from '@/components/workspaces/workspace-detail-page';
-import { UsersPage } from '@/components/users/users-page';
 import { ModelsPage } from '@/components/models/models-page';
-import { PromptsPage } from '@/components/prompts/prompts-page';
 import { RiskPage } from '@/components/risk/risk-page';
-import { InsightsPage } from '@/components/insights/insights-page';
 import { OrganizationPage } from '@/components/organization/organization-page';
 import { PricingPage } from '@/components/pricing/pricing-page';
 import { SettingsPage } from '@/components/settings/settings-page';
-import { DevicesPage } from '@/components/devices/devices-page';
+import { SandboxesPage } from '@/components/sandboxes/sandboxes-page';
+import { GatewayPage } from '@/components/gateway/gateway-page';
+import { EvaluationPage } from '@/components/evals/evaluation-page';
 
 /**
  * Route tree:
@@ -27,7 +26,7 @@ import { DevicesPage } from '@/components/devices/devices-page';
  *   - authenticated (ProtectedRoute):
  *       · /onboarding — standalone wizard, no shell
  *       · AppLayout shell:
- *           - user-accessible: /, /keys, /profile
+ *           - user-accessible: personal pages and their own sandboxes
  *           - privileged-only (RoleRoute): everything else
  */
 export const router = createBrowserRouter([
@@ -44,8 +43,10 @@ export const router = createBrowserRouter([
         children: [
           // Accessible to every authenticated role.
           { index: true, element: <DashboardPage /> },
-          { path: 'keys', element: <KeysPage /> },
+          { path: 'resources', element: <ResourceManagementPage /> },
+          { path: 'keys', element: <Navigate to="/resources" replace /> },
           { path: 'profile', element: <ProfilePage /> },
+          { path: 'sandboxes', element: <SandboxesPage /> },
 
           // Privileged-only (admin / dpo).
           {
@@ -53,15 +54,17 @@ export const router = createBrowserRouter([
             children: [
               { path: 'workspaces', element: <WorkspacesPage /> },
               { path: 'workspaces/:id', element: <WorkspaceDetailPage /> },
-              { path: 'users', element: <UsersPage /> },
+              { path: 'users', element: <Navigate to="/workspaces?view=users" replace /> },
               { path: 'models', element: <ModelsPage /> },
-              { path: 'prompts', element: <PromptsPage /> },
+              { path: 'evals', element: <EvaluationPage /> },
+              { path: 'gateway', element: <GatewayPage /> },
+              { path: 'prompts', element: <Navigate to="/risk?view=prompts" replace /> },
               { path: 'risk', element: <RiskPage /> },
-              { path: 'insights', element: <InsightsPage /> },
+              { path: 'insights', element: <Navigate to="/evals#perspectives" replace /> },
               { path: 'organization', element: <OrganizationPage /> },
               { path: 'pricing', element: <PricingPage /> },
               { path: 'settings', element: <SettingsPage /> },
-              { path: 'devices', element: <DevicesPage /> },
+              { path: 'devices', element: <Navigate to="/resources?view=devices" replace /> },
             ],
           },
         ],

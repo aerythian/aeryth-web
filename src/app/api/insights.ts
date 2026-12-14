@@ -34,6 +34,7 @@ export interface ChatResult {
   answer: string;
   contentSearchEnabled: boolean;
   toolCalls: ToolCall[];
+  source?: 'chatgpt' | 'ai' | 'analytics';
 }
 
 export const insightsService = {
@@ -41,4 +42,35 @@ export const insightsService = {
 
   chat: (question: string, history: ChatTurn[] = []) =>
     apiClient.post<ChatResult>(endpoints.ai.chat, { question, history }),
+
+  async dashboardChat(question: string, history: ChatTurn[], onDelta: (delta: string) => void, signal: AbortSignal) {
+    const response = await apiClient.postResponse(endpoints.ai.dashboardChatStream, { question, history }, { signal });
+    const reader = response.body?.getReader();
+    if (!reader) throw new Error('Assistant stream is unavailable');
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let result: ChatResult | undefined;
+    try {
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() ?? '';
+        for (const line of lines) {
+          const event = JSON.parse(line) as { delta?: string; result?: ChatResult; error?: boolean };
+          if (event.error) throw new Error('The assistant could not reply');
+          if (event.result) result = event.result;
+          if (typeof event.delta === 'string') onDelta(event.delta);
+        }
+      }
+      if (!result) throw new Error('Assistant stream ended before the reply completed');
+      return result;
+    } catch (error) {
+      await reader.cancel().catch(() => {});
+      throw error;
+    } finally {
+      reader.releaseLock();
+    }
+  },
 };

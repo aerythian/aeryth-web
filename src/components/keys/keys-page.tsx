@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { Key, Plus, Copy, Check, Trash2, Sparkles, ShieldCheck, AlertTriangle, Eye, EyeOff } from 'lucide-react';
+import { Plus, Copy, Check, Trash2, Sparkles, ShieldCheck, AlertTriangle, Eye, EyeOff } from 'lucide-react';
 import { useApiKeys, useProvisionKey, useAddKey, useRevokeKey } from '@/app/hooks/use-keys';
 import type { ApiKeyView, ProvisionedKey } from '@/app/api/keys';
 import { Card, Button, Input } from '@/ui-elements';
@@ -32,7 +32,7 @@ function ErrorLine({ message }: { message: string }) {
   );
 }
 
-export function KeysPage() {
+export function ApiKeyManagement() {
   const intl = useIntl();
   const { data: keys, isLoading } = useApiKeys();
   const provision = useProvisionKey();
@@ -88,22 +88,7 @@ export function KeysPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-8">
-      {/* HEADER */}
-      <div>
-        <div className="flex items-center gap-3">
-          <Key className="h-7 w-7" style={{ color: 'var(--brutalist-accent)' }} />
-          <h1 className="text-3xl font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
-            {intl.formatMessage({ defaultMessage: 'API Keys' })}
-          </h1>
-        </div>
-        <p className="text-xs tracking-widest mt-2" style={{ color: 'var(--brutalist-muted)' }}>
-          {intl.formatMessage({
-            defaultMessage: 'Provision managed keys or register your own — bound to your account',
-          })}
-        </p>
-      </div>
-
+    <div className="space-y-5">
       {/* ONE-TIME SECRET REVEAL */}
       {revealed && (
         <Card className="p-6" style={{ borderColor: 'var(--brutalist-accent)' }}>

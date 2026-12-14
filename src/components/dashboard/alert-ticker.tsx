@@ -122,7 +122,7 @@ export function AlertTicker() {
           },
           { share: intl.formatNumber(risk.personalUseShare, { style: 'percent', maximumFractionDigits: 0 }) },
         ),
-        href: '/prompts',
+        href: '/risk?view=prompts',
       });
     }
 
@@ -145,7 +145,7 @@ export function AlertTicker() {
             co2: intl.formatNumber(summary.totalCo2g / 1000, { maximumFractionDigits: 1 }),
           },
         ),
-        href: '/insights',
+        href: '/evals#perspectives',
       });
     }
 

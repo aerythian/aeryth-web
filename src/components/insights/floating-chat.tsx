@@ -56,8 +56,8 @@ export function FloatingChat() {
     );
   };
   const suggestions = [
-    intl.formatMessage({ defaultMessage: 'Top 5 users by total cost' }),
-    intl.formatMessage({ defaultMessage: 'Personal vs. professional prompt split' }),
+    intl.formatMessage({ defaultMessage: 'Which models cost the most?' }),
+    intl.formatMessage({ defaultMessage: 'Which destinations violate policy?' }),
   ];
 
   return (

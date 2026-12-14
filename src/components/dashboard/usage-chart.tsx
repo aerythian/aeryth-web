@@ -2,11 +2,13 @@ import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 import { useAnalyticsTimeseries } from '@/app/hooks/use-analytics';
 import { useTeamFilter } from '@/components/dashboard/team-filter';
 import { useIntl } from 'react-intl';
+import { useDashboardPreferences } from '@/app/preferences/dashboard-preferences';
 
 export function UsageChart() {
   const intl = useIntl();
   const { userIds } = useTeamFilter();
-  const { data: timeseries, isLoading } = useAnalyticsTimeseries(30, userIds);
+  const { days } = useDashboardPreferences();
+  const { data: timeseries, isLoading } = useAnalyticsTimeseries(days, userIds);
 
   const data = (timeseries ?? []).map((point) => ({
     ...point,
@@ -32,7 +34,7 @@ export function UsageChart() {
           {intl.formatMessage({ defaultMessage: 'Usage Trend' })}
         </h3>
         <p className="text-xs tracking-widest mt-1" style={{ color: 'var(--brutalist-muted)' }}>
-          {intl.formatMessage({ defaultMessage: 'Events per day — last 30 days' })}
+          {intl.formatMessage({ defaultMessage: 'Events per day over the last {days, number} days' }, { days })}
         </p>
       </div>
 
@@ -121,6 +123,7 @@ export function UsageChart() {
                 stroke="#9b7fc9"
                 fill="url(#colorEvents)"
                 strokeWidth={2}
+                isAnimationActive={false}
                 dot={false}
                 activeDot={{
                   r: 4,

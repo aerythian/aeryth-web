@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { AlertTriangle, Cpu, KeyRound, MonitorCog, Plus, Save } from 'lucide-react';
+import { AlertTriangle, Cpu, KeyRound, Plus, Save } from 'lucide-react';
 import { useDevices, useKeyIdentities, useUpsertDevice, useUpsertKeyIdentity } from '@/app/hooks/use-devices';
 import { useMembers } from '@/app/hooks/use-workspace';
 import type { DeviceIdentity, KeyIdentity } from '@/app/api/devices';
@@ -8,7 +8,7 @@ import { Card, Input } from '@/ui-elements';
 import { accentBtn, DANGER, field, grid } from '@/ui-elements/brutalist';
 import { useIntl } from 'react-intl';
 
-export function DevicesPage() {
+export function DeviceInventory() {
   const intl = useIntl();
   const { data: devices = [], isLoading: devicesLoading, error: devicesError } = useDevices();
   const { data: keyIdentities = [], isLoading: keysLoading, error: keysError } = useKeyIdentities();
@@ -31,21 +31,7 @@ export function DevicesPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
-      <div className="flex items-center gap-3">
-        <MonitorCog className="h-7 w-7" style={{ color: 'var(--brutalist-accent)' }} />
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight" style={{ color: 'var(--brutalist-fg)' }}>
-            {intl.formatMessage({ defaultMessage: 'Device Identity' })}
-          </h1>
-          <p className="text-xs tracking-widest mt-1" style={{ color: 'var(--brutalist-muted)' }}>
-            {intl.formatMessage({
-              defaultMessage: 'Attribute observed AI traffic to an organization member or managed machine.',
-            })}
-          </p>
-        </div>
-      </div>
-
+    <div className="space-y-5">
       <section className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         <Card>
           <div className="p-5 border-b-2 flex items-center gap-2" style={grid}>
@@ -195,7 +181,7 @@ function DeviceTable({
   if (!devices.length)
     return <EmptyLine message={intl.formatMessage({ defaultMessage: 'NO DEVICES HAVE BEEN REGISTERED' })} />;
   return (
-    <div className="overflow-x-auto">
+    <div className="max-h-[430px] overflow-auto">
       <table className="w-full border-collapse">
         <thead>
           <tr style={{ backgroundColor: 'var(--brutalist-grid)' }}>

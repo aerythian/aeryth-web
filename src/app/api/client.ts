@@ -19,6 +19,7 @@ interface RequestOptions {
    * expired session — skip the clear-and-bounce so the real message surfaces. */
   anonymous?: boolean;
   signal?: AbortSignal;
+  headers?: Record<string, string>;
 }
 
 const CSRF_COOKIE = 'csrf-token';
@@ -57,8 +58,8 @@ async function ensureCsrfToken(signal?: AbortSignal): Promise<string> {
   return issued;
 }
 
-async function request<T>(method: string, path: string, body?: unknown, opts: RequestOptions = {}): Promise<T> {
-  const headers: Record<string, string> = {};
+async function requestResponse(method: string, path: string, body?: unknown, opts: RequestOptions = {}): Promise<Response> {
+  const headers: Record<string, string> = { ...opts.headers };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (UNSAFE_METHODS.has(method) && !opts.anonymous) {
     headers[CSRF_HEADER] = await ensureCsrfToken(opts.signal);
@@ -89,13 +90,18 @@ async function request<T>(method: string, path: string, body?: unknown, opts: Re
     try {
       const data = await res.json();
       // NestJS returns `message` as a string or a string[] (validation errors).
-      message = Array.isArray(data?.message) ? data.message.join(', ') : (data?.message ?? message);
+      message = Array.isArray(data?.message) ? data.message.join(', ') : (data?.message ?? data?.error?.message ?? message);
     } catch {
       // non-JSON error body — keep statusText
     }
     throw new ApiError(res.status, message);
   }
 
+  return res;
+}
+
+async function request<T>(method: string, path: string, body?: unknown, opts?: RequestOptions): Promise<T> {
+  const res = await requestResponse(method, path, body, opts);
   if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
 }
@@ -104,6 +110,8 @@ async function request<T>(method: string, path: string, body?: unknown, opts: Re
 export const apiClient = {
   get: <T>(path: string, opts?: RequestOptions) => request<T>('GET', path, undefined, opts),
   post: <T>(path: string, body?: unknown, opts?: RequestOptions) => request<T>('POST', path, body, opts),
+  postResponse: (path: string, body: unknown, opts?: RequestOptions) => requestResponse('POST', path, body, opts),
+  put: <T>(path: string, body: unknown, opts?: RequestOptions) => request<T>('PUT', path, body, opts),
   patch: <T>(path: string, body?: unknown, opts?: RequestOptions) => request<T>('PATCH', path, body, opts),
   delete: <T>(path: string, opts?: RequestOptions) => request<T>('DELETE', path, undefined, opts),
 };

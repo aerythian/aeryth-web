@@ -8,8 +8,14 @@
   "+576M7yq": {
     "defaultMessage": "Permitted"
   },
+  "+5hG8ivO": {
+    "defaultMessage": "Manage API credentials, device identities, and usage attribution."
+  },
   "+6uXO0JK": {
     "defaultMessage": "NO RISK DATA"
+  },
+  "+CwN9C/Q": {
+    "defaultMessage": "System"
   },
   "+FRXklDn": {
     "defaultMessage": "Web application"
@@ -35,6 +41,9 @@
   "+WV+Cmp3": {
     "defaultMessage": "Copy invitation link"
   },
+  "+a+2ugZ5": {
+    "defaultMessage": "Members"
+  },
   "+eVNKnak": {
     "defaultMessage": "NO PROVIDER TRAFFIC"
   },
@@ -44,20 +53,35 @@
   "+jN5jVxE": {
     "defaultMessage": "NO MEMBERS IN THIS TEAM YET"
   },
+  "/30rI3Q2": {
+    "defaultMessage": "Could not load usage."
+  },
   "/DVi5zUk": {
     "defaultMessage": "Unknown user"
   },
   "/q0o1mpx": {
     "defaultMessage": "Revoke key"
   },
+  "/sOOzOI1": {
+    "defaultMessage": "Usage overview"
+  },
   "/ywwIDTu": {
     "defaultMessage": "DONE"
+  },
+  "0/0liVyH": {
+    "defaultMessage": "Benchmark a lower-cost route"
+  },
+  "061BZtmu": {
+    "defaultMessage": "Models used"
   },
   "0JNxLUg9": {
     "defaultMessage": "Personal prompts"
   },
   "0O0EyJZX": {
     "defaultMessage": "Search models or providers"
+  },
+  "0eblF2lV": {
+    "defaultMessage": "Require EU residency"
   },
   "0gdKTxZh": {
     "defaultMessage": "Quality score:"
@@ -68,11 +92,14 @@
   "0xi8Ofzr": {
     "defaultMessage": "All providers"
   },
-  "0z7L8aIl": {
-    "defaultMessage": "Events per day — last 30 days"
-  },
   "0zs5fnTn": {
     "defaultMessage": "GUEST USER"
+  },
+  "12pC0PEK": {
+    "defaultMessage": "Primary route"
+  },
+  "1FHEEMgr": {
+    "defaultMessage": "Gateway only"
   },
   "1IydDB5Q": {
     "defaultMessage": "MODEL LEADERBOARD [ {count, number} ]"
@@ -83,6 +110,15 @@
   "1KyqS22P": {
     "defaultMessage": "ASSIGN"
   },
+  "1LBny5Mv": {
+    "defaultMessage": "Stopped"
+  },
+  "1QvkvXX+": {
+    "defaultMessage": "Timed out"
+  },
+  "1YrPZOoZ": {
+    "defaultMessage": "Traffic by destination"
+  },
   "1ZgrhWrH": {
     "defaultMessage": "Role"
   },
@@ -91,6 +127,9 @@
   },
   "1et89yxg": {
     "defaultMessage": "CONNECT DEVICES ▸"
+  },
+  "1r5WAvWY": {
+    "defaultMessage": "Simulation"
   },
   "1rlBUxWT": {
     "defaultMessage": "Unexpected error"
@@ -113,6 +152,9 @@
   "2QmzhRIB": {
     "defaultMessage": "CONNECT A MACHINE — GENERATE INGESTION KEY"
   },
+  "2daSQf+k": {
+    "defaultMessage": "Require private inference"
+  },
   "2iL2XFzH": {
     "defaultMessage": "Sensitive"
   },
@@ -125,14 +167,32 @@
   "2n9biMh5": {
     "defaultMessage": "Latency"
   },
+  "2ngTsZ73": {
+    "defaultMessage": "Run timeout"
+  },
+  "2sqmVxmE": {
+    "defaultMessage": "Exit code {code, number}"
+  },
+  "2xORDsqm": {
+    "defaultMessage": "Teams and people"
+  },
   "2y8vOD+J": {
     "defaultMessage": "This secret is shown once and cannot be retrieved again."
   },
   "2zXFkn0L": {
     "defaultMessage": "Off-channel events"
   },
+  "323c8zl8": {
+    "defaultMessage": "Display preferences"
+  },
+  "366Oh+rT": {
+    "defaultMessage": "Risk overview"
+  },
   "371DelXU": {
     "defaultMessage": "{count} tokens"
+  },
+  "3HFv9Qtc": {
+    "defaultMessage": "Open Evals"
   },
   "3Mb+Qi2s": {
     "defaultMessage": "REGISTER DEVICE"
@@ -140,17 +200,32 @@
   "3PCIocPK": {
     "defaultMessage": "COLLAPSE"
   },
+  "3QGkg9nO": {
+    "defaultMessage": "Run evaluation"
+  },
+  "3R7pgviE": {
+    "defaultMessage": "Which models cost the most?"
+  },
   "3U3/HyU8": {
     "defaultMessage": "KEY FINGERPRINTS [ {count} ]"
   },
   "3XvvJ6B9": {
     "defaultMessage": "Play alerts"
   },
+  "3cc4CtJM": {
+    "defaultMessage": "Light"
+  },
   "3hkJs6UT": {
     "defaultMessage": "— select a member —"
   },
+  "3pc4A9iE": {
+    "defaultMessage": "Sandboxes"
+  },
   "3s/StOxQ": {
     "defaultMessage": "COPY"
+  },
+  "47FYwba+": {
+    "defaultMessage": "Cancel"
   },
   "4A2W4rA0": {
     "defaultMessage": "MY SHADOW & UNAPPROVED TOOLS"
@@ -167,11 +242,26 @@
   "4aVHawRW": {
     "defaultMessage": "All evidence is required before content analysis can be activated. Prompts may contain personal or sensitive data."
   },
+  "4boa77Rh": {
+    "defaultMessage": "Remove route"
+  },
+  "4fRjH6TR": {
+    "defaultMessage": "Avoid switching production traffic based on cost alone."
+  },
   "4m3n2HX3": {
     "defaultMessage": "No models match this search"
   },
   "4mzlmbbR": {
     "defaultMessage": "Search models"
+  },
+  "4oMUiKZt": {
+    "defaultMessage": "Routing activity period"
+  },
+  "5+5FtjmW": {
+    "defaultMessage": "Sensitivity · Residency · Availability"
+  },
+  "5+FPMx71": {
+    "defaultMessage": "Create a workspace to start monitoring a team."
   },
   "52qGy6zb": {
     "defaultMessage": "CURRENT"
@@ -181,6 +271,12 @@
   },
   "56y4u7/D": {
     "defaultMessage": "Only the SHA-256 fingerprint is stored. Never paste the raw API key."
+  },
+  "5BaKLjun": {
+    "defaultMessage": "Requests processed"
+  },
+  "5JoYp5QT": {
+    "defaultMessage": "Demo replay"
   },
   "5SOtTNkC": {
     "defaultMessage": "{requests, number} requests · {per1k}/1k · {total} total"
@@ -203,6 +299,12 @@
   "5mq01R7Q": {
     "defaultMessage": "25 users"
   },
+  "5p/XAReY": {
+    "defaultMessage": "No routed requests in this period."
+  },
+  "5q/q4p51": {
+    "defaultMessage": "Manage teams and compare AI usage across their members."
+  },
   "5sg7KCrr": {
     "defaultMessage": "Password"
   },
@@ -212,12 +314,24 @@
   "62WJenlr": {
     "defaultMessage": "RECOMMENDATIONS"
   },
+  "62nsdyMy": {
+    "defaultMessage": "Retry"
+  },
   "63ss+5k/": {
     "defaultMessage": "(reassign)"
+  },
+  "66kGA0Np": {
+    "defaultMessage": "Runtime"
+  },
+  "6DzK3KNl": {
+    "defaultMessage": "Send a sample request"
   },
   "6GOzjCWE": {
     "defaultMessage": "ALL CLEAR",
     "description": "Dashboard alert ticker status"
+  },
+  "6JfDsvqE": {
+    "defaultMessage": "Summarize my AI usage."
   },
   "6Q1FkaiW": {
     "defaultMessage": "395+ day retention"
@@ -234,6 +348,9 @@
   "6YsMP0Va": {
     "defaultMessage": "USER ID"
   },
+  "6bW0a2Bw": {
+    "defaultMessage": "Simulate first LLM call"
+  },
   "6o7Qcc+Z": {
     "defaultMessage": "Total Events"
   },
@@ -242,9 +359,6 @@
   },
   "753yX5ne": {
     "defaultMessage": "Label"
-  },
-  "79QvyZq2": {
-    "defaultMessage": "Your personal AI usage, spend and exposure{firstName, select, none {} other { — {firstName}}}"
   },
   "7D3I/6Si": {
     "defaultMessage": "POLICY VIOLATIONS OVER TIME"
@@ -260,6 +374,12 @@
   },
   "7cHGmuSO": {
     "defaultMessage": "Destinations"
+  },
+  "7fddT1gt": {
+    "defaultMessage": "Resource views"
+  },
+  "7fyWux2c": {
+    "defaultMessage": "No observations for this breakdown."
   },
   "7w840T08": {
     "defaultMessage": "ORGANIZATION"
@@ -282,20 +402,47 @@
   "8dR35h+c": {
     "defaultMessage": "{rate} policy-violation rate"
   },
+  "8srWYYsC": {
+    "defaultMessage": "{count, number} tokens"
+  },
   "91lFOn06": {
     "defaultMessage": "Close AI chat"
+  },
+  "95stPqCn": {
+    "defaultMessage": "Completed"
   },
   "9H7GJla8": {
     "defaultMessage": "{percentage} of total"
   },
+  "9HPtGqlH": {
+    "defaultMessage": "Sandbox environments"
+  },
   "9I42PVsn": {
     "defaultMessage": "Requests per day, top 5 models — last 30 days"
+  },
+  "9UF5WiVs": {
+    "defaultMessage": "Copy your key now. It is shown once."
   },
   "9WRlF4R2": {
     "defaultMessage": "Send"
   },
   "9fm5rXit": {
     "defaultMessage": "NEW TEAM"
+  },
+  "9owaxzfS": {
+    "defaultMessage": "Send a live request"
+  },
+  "9t2h8kPu": {
+    "defaultMessage": "Usage and spend"
+  },
+  "9uOFF3L8": {
+    "defaultMessage": "Overview"
+  },
+  "9zutKz3p": {
+    "defaultMessage": "No runs yet."
+  },
+  "A0Jk5+ch": {
+    "defaultMessage": "Primary, fallback, or block"
   },
   "A43xmVjl": {
     "defaultMessage": "Current organization policy alongside historical usage status"
@@ -315,8 +462,8 @@
   "ADJvFhrU": {
     "defaultMessage": "User limit reached for this plan — upgrade to add more seats"
   },
-  "AUzxnetv": {
-    "defaultMessage": "Attribute observed AI traffic to an organization member or managed machine."
+  "AS+efmDf": {
+    "defaultMessage": "Show alert ticker"
   },
   "AcNP95ZX": {
     "defaultMessage": "Shadow Tools"
@@ -324,14 +471,17 @@
   "AeGJEUQN": {
     "defaultMessage": "REVOKED"
   },
-  "Aizcb4ve": {
-    "defaultMessage": "{id} · {keys, plural, one {# KEY} other {# KEYS}} · {events, plural, one {# EVENT} other {# EVENTS}}"
-  },
   "AtLII9Mu": {
     "defaultMessage": "Theme: {theme} — click to change"
   },
   "AvvsNKk0": {
     "defaultMessage": "Provider policy takes precedence"
+  },
+  "B4K4foqo": {
+    "defaultMessage": "Stop sandbox"
+  },
+  "B8cyoGS9": {
+    "defaultMessage": "{count, number} min"
   },
   "BE7wFz+U": {
     "defaultMessage": "COULD NOT GENERATE RECOMMENDATIONS · CHECK THE AI SERVICE"
@@ -342,6 +492,9 @@
   "BMFsBm/t": {
     "defaultMessage": "ACROSS ALL TEAMS"
   },
+  "BMajEK30": {
+    "defaultMessage": "Sandbox name"
+  },
   "BP+63jjB": {
     "defaultMessage": "Total cost"
   },
@@ -351,8 +504,14 @@
   "BaJz0Jjv": {
     "defaultMessage": "NO WORKSPACE"
   },
+  "BeBCMfk4": {
+    "defaultMessage": "Workloads"
+  },
   "C4WfoP/J": {
     "defaultMessage": "DIRECTORY [ {count} ]"
+  },
+  "C6F3c2lL": {
+    "defaultMessage": "{model} had the highest observed spend at {cost}."
   },
   "CCMSAreI": {
     "defaultMessage": "No models are registered in the shared catalog"
@@ -363,9 +522,6 @@
   "CEMy0CW2": {
     "defaultMessage": "Apply policy"
   },
-  "CHZYTHUO": {
-    "defaultMessage": "KEY METRICS"
-  },
   "CLK82PjU": {
     "defaultMessage": "GO TO DASHBOARD ▸"
   },
@@ -374,6 +530,9 @@
   },
   "CU40mLiC": {
     "defaultMessage": "CONNECT THIS MACHINE"
+  },
+  "CYElb1k2": {
+    "defaultMessage": "The evaluation could not be loaded. Run it again to retry."
   },
   "CfxVPo9W": {
     "defaultMessage": "The AI governance policy could not be loaded"
@@ -399,8 +558,20 @@
   "DFLx3/LF": {
     "defaultMessage": "RAW PAYLOAD"
   },
+  "DJvfdnQX": {
+    "defaultMessage": "The sample CLI request reached the end of onboarding."
+  },
   "DVb13UpL": {
     "defaultMessage": "Workspaces"
+  },
+  "DYbhb6KU": {
+    "defaultMessage": "See where models are used, what they cost, and which usage needs review."
+  },
+  "Devwfm4Z": {
+    "defaultMessage": "Review policy exceptions"
+  },
+  "Do30huOD": {
+    "defaultMessage": "Run output"
   },
   "DopbQEgn": {
     "defaultMessage": "NO DETAILED STEPS AVAILABLE"
@@ -410,6 +581,15 @@
   },
   "EFq1DAde": {
     "defaultMessage": "COST"
+  },
+  "EWw0aMrW": {
+    "defaultMessage": "Enable fallback"
+  },
+  "Ebn4gnG9": {
+    "defaultMessage": "Open Risk Center"
+  },
+  "EgCzJw5f": {
+    "defaultMessage": "Configured"
   },
   "Ei2o3EFj": {
     "defaultMessage": "NONE YET"
@@ -448,8 +628,14 @@
   "FznojEJv": {
     "defaultMessage": "NO DEVICES HAVE BEEN REGISTERED"
   },
+  "G1L6Xl8Y": {
+    "defaultMessage": "Workspace views"
+  },
   "G4NxLE1V": {
     "defaultMessage": "Content analysis"
+  },
+  "G6ly1Xbg": {
+    "defaultMessage": "Gateway model alias"
   },
   "G7RSmI76": {
     "defaultMessage": "{id} (legacy identity)"
@@ -471,6 +657,12 @@
   },
   "GbwBFwkm": {
     "defaultMessage": "Controls for data collection, compliance and AI governance."
+  },
+  "Gki8jYKh": {
+    "defaultMessage": "Network disabled"
+  },
+  "GoRRWrNJ": {
+    "defaultMessage": "Loading usage…"
   },
   "GxNDW/au": {
     "defaultMessage": "UNASSIGN"
@@ -502,6 +694,12 @@
   "HhJ8RP7q": {
     "defaultMessage": "{count, plural, one {# event} other {# events}}"
   },
+  "HhPZ0+ky": {
+    "defaultMessage": "Filter by exposure level"
+  },
+  "HvIWyRKH": {
+    "defaultMessage": "Avoid sending work data directly to unmanaged destinations."
+  },
   "HvrhbAfJ": {
     "defaultMessage": "Next alert"
   },
@@ -519,6 +717,9 @@
   },
   "IDkAK6SL": {
     "defaultMessage": "{count} while model not approved"
+  },
+  "IGUwLw/+": {
+    "defaultMessage": "Usage evaluation"
   },
   "IIwcRtyi": {
     "defaultMessage": "Create machine member associations. Route & attribute traffic."
@@ -538,6 +739,9 @@
   "ITNut6ip": {
     "defaultMessage": "e.g. Legitimate interests"
   },
+  "IY/NuqPI": {
+    "defaultMessage": "Aeryth Assistant"
+  },
   "IaonliCe": {
     "defaultMessage": "SAVING..."
   },
@@ -553,14 +757,17 @@
   "J3ca41Hq": {
     "defaultMessage": "Play"
   },
+  "J5s7K8Sv": {
+    "defaultMessage": "No program output."
+  },
   "J8ilCCG1": {
     "defaultMessage": "Data types flagged by the AI assessor · click a bar to search"
   },
-  "J9PyBiNO": {
-    "defaultMessage": "A workspace is an isolated team inside your organization"
-  },
   "JC5OjXTt": {
     "defaultMessage": "BRING YOUR OWN KEY"
+  },
+  "JEgVUqzn": {
+    "defaultMessage": "Environments"
   },
   "JHLPbuTa": {
     "defaultMessage": "Not approved (model/provider)"
@@ -577,17 +784,35 @@
   "JYWmqRpw": {
     "defaultMessage": "INVITATION READY FOR {email}"
   },
+  "JbjXOK3U": {
+    "defaultMessage": "Evaluate AI workloads"
+  },
+  "JitDb3cM": {
+    "defaultMessage": "Requests by workflow"
+  },
+  "K0+OhrnX": {
+    "defaultMessage": "Review prompt flags"
+  },
   "K56Dims7": {
     "defaultMessage": "Organization"
   },
+  "KCgZoNUn": {
+    "defaultMessage": "Events per day over the last {days, number} days"
+  },
   "KCu1rk//": {
     "defaultMessage": "Risk Center"
+  },
+  "KFwmRdLU": {
+    "defaultMessage": "Models to show"
   },
   "KZ31ik7C": {
     "defaultMessage": "Users by personal and sensitive prompt volume · click a user to view their prompts"
   },
   "KgDoGs0S": {
     "defaultMessage": "{count, plural, one {# approved request} other {# approved requests}}"
+  },
+  "KjAHO4TZ": {
+    "defaultMessage": "Other models ({count, number})"
   },
   "LNMwVXLu": {
     "defaultMessage": "Access Terminal"
@@ -597,6 +822,12 @@
   },
   "LY61lF/v": {
     "defaultMessage": "HOW TO FIX →"
+  },
+  "Lo7oKn9W": {
+    "defaultMessage": "Analyzing usage…"
+  },
+  "Ls3nlqT9": {
+    "defaultMessage": "{scope} · Last {days, number} days · Observed usage metadata"
   },
   "LyRmP3Oa": {
     "defaultMessage": "RESET"
@@ -610,6 +841,9 @@
   "MDqzpzBM": {
     "defaultMessage": "SUCCESS"
   },
+  "MFC5hTWu": {
+    "defaultMessage": "No usage was observed in this scope. Try a longer lookback or another workspace."
+  },
   "MJ2jZQxQ": {
     "defaultMessage": "Total"
   },
@@ -622,6 +856,15 @@
   "MS/YqUgC": {
     "defaultMessage": "NO SENSITIVE CATEGORIES DETECTED YET"
   },
+  "MVehgXp2": {
+    "defaultMessage": "No gateway routes available"
+  },
+  "MaTOXo95": {
+    "defaultMessage": "New sandbox"
+  },
+  "MdP3GX/H": {
+    "defaultMessage": "Workload code"
+  },
   "MeZtIPtm": {
     "defaultMessage": "Laptop — Alice"
   },
@@ -630,6 +873,9 @@
   },
   "MetGNSod": {
     "defaultMessage": "Shadow Users"
+  },
+  "MqmMYcr9": {
+    "defaultMessage": "Replay CLI onboarding"
   },
   "N+0EUazO": {
     "defaultMessage": "— Unattributed (machine) —"
@@ -655,8 +901,14 @@
   "NIwpI5rX": {
     "defaultMessage": "Create your account to get started"
   },
+  "NXiHLtRA": {
+    "defaultMessage": "Which destinations violate policy?"
+  },
   "NdO+zhQF": {
     "defaultMessage": "Organization name"
+  },
+  "O1kkWNNV": {
+    "defaultMessage": "Policies and preferences"
   },
   "OALb1zRp": {
     "defaultMessage": "OpenRouter — laptop"
@@ -666,9 +918,6 @@
   },
   "OCfXOxjp": {
     "defaultMessage": "WAITING FOR YOUR FIRST LLM CALL…"
-  },
-  "OE+CAUqP": {
-    "defaultMessage": "Personal vs. professional prompt split"
   },
   "OEeIi4p+": {
     "defaultMessage": "AI Insights"
@@ -685,6 +934,9 @@
   "Omd++FBF": {
     "defaultMessage": "Delete team"
   },
+  "OohXzciA": {
+    "defaultMessage": "Quick actions"
+  },
   "P6EE/aQ7": {
     "defaultMessage": "Tokens"
   },
@@ -693,6 +945,12 @@
   },
   "PFzhk7ea": {
     "defaultMessage": "KNOWN DEVICES [ {count} ]"
+  },
+  "PLeBPMsE": {
+    "defaultMessage": "Choose an image under 6 MB."
+  },
+  "PQ8A3Izh": {
+    "defaultMessage": "New conversation"
   },
   "PSHJSMjN": {
     "defaultMessage": "One key per machine. It identifies whose usage the relay reports — provider API keys stay on that machine and never come here."
@@ -703,8 +961,17 @@
   "PTLR5F6M": {
     "defaultMessage": "Could not register this device"
   },
+  "PabeM+x9": {
+    "defaultMessage": "Image (optional)"
+  },
+  "Pe0ogRZh": {
+    "defaultMessage": "Theme"
+  },
   "PeK7H091": {
     "defaultMessage": "Unable to accept invitation"
+  },
+  "PfRJ+/So": {
+    "defaultMessage": "Starting"
   },
   "PiPw1Nxw": {
     "defaultMessage": "AI governance catalog"
@@ -712,8 +979,11 @@
   "PnEnpBeI": {
     "defaultMessage": "AI usage and shadow-tool exposure by user"
   },
-  "PrDaYFQo": {
-    "defaultMessage": "Monitor and analyze AI usage across your organization"
+  "PoX2HNO9": {
+    "defaultMessage": "Send request"
+  },
+  "Pvl/0LLk": {
+    "defaultMessage": "Network access"
   },
   "PxwXcieC": {
     "defaultMessage": "ALERTS",
@@ -739,6 +1009,12 @@
   },
   "QVodoyfi": {
     "defaultMessage": "ACCOUNT"
+  },
+  "QWHsmzQU": {
+    "defaultMessage": "Evals"
+  },
+  "Qb2/zEE/": {
+    "defaultMessage": "Keys and devices"
   },
   "R7PtWsDq": {
     "defaultMessage": "APPROVED NOW"
@@ -782,8 +1058,14 @@
   "SJw5IGGC": {
     "defaultMessage": "Average cost/1k tokens"
   },
+  "SMUunOHh": {
+    "defaultMessage": "Review off-policy destinations"
+  },
   "SQJto27U": {
     "defaultMessage": "Sign in"
+  },
+  "SV2t3L+E": {
+    "defaultMessage": "Risk views"
   },
   "SaYYW73w": {
     "defaultMessage": "CURRENT PLAN"
@@ -797,8 +1079,14 @@
   "Sjo1P44F": {
     "defaultMessage": "Custom"
   },
+  "Sp5kR9r9": {
+    "defaultMessage": "Sandbox secrets"
+  },
   "SvYJZtmu": {
     "defaultMessage": "Hide key"
+  },
+  "SwAWWwpU": {
+    "defaultMessage": "{count, number} models"
   },
   "T2jLnW7S": {
     "defaultMessage": "Weaknesses:"
@@ -808,6 +1096,9 @@
   },
   "T3bhiHRd": {
     "defaultMessage": "Loading AI governance policy…"
+  },
+  "T4VxQNSB": {
+    "defaultMessage": "Loading…"
   },
   "T74kIaj8": {
     "defaultMessage": "Tokens at risk"
@@ -824,14 +1115,14 @@
   "TMkrUBg8": {
     "defaultMessage": "Cover a team"
   },
-  "TN+Wl7XD": {
-    "defaultMessage": "Provision managed keys or register your own — bound to your account"
-  },
   "TNW3b/Mq": {
     "defaultMessage": "NO MEMBERS YET"
   },
   "TPRHeO9Q": {
     "defaultMessage": "REGISTER THIS DEVICE"
+  },
+  "TQNwZgm8": {
+    "defaultMessage": "Key required"
   },
   "TR4tcr7W": {
     "defaultMessage": "Search captured prompts"
@@ -842,14 +1133,14 @@
   "Thfn0OfJ": {
     "defaultMessage": "Policy violations"
   },
-  "TmezQ1ka": {
-    "defaultMessage": "NO PROJECTS YET — CREATE ONE ABOVE TO START MONITORING"
-  },
   "Tn2p0tad": {
     "defaultMessage": "LEADERBOARD [ {count} ]"
   },
   "Tvsi2sm1": {
     "defaultMessage": "SEND"
+  },
+  "U+/VLng/": {
+    "defaultMessage": "Live routing activity"
   },
   "U1mN3WOD": {
     "defaultMessage": "USERS"
@@ -860,11 +1151,17 @@
   "U6qGuOVs": {
     "defaultMessage": "Position"
   },
+  "U7FPS5BL": {
+    "defaultMessage": "Compare models"
+  },
   "UAEDvEse": {
     "defaultMessage": "Prompt details"
   },
   "UAnxTqRP": {
     "defaultMessage": "Free shows consumption. Paid unlocks optimization & governance. Quota lives on the account."
+  },
+  "UC1YWma8": {
+    "defaultMessage": "Save secret"
   },
   "UJiyvMZw": {
     "defaultMessage": "Model policy was not updated"
@@ -872,8 +1169,20 @@
   "UWQNCNKj": {
     "defaultMessage": "Data Exposed"
   },
+  "UiDeMx9C": {
+    "defaultMessage": "Variable name"
+  },
+  "UiJlO2Lm": {
+    "defaultMessage": "Maximum output tokens"
+  },
   "UoOAgMZf": {
     "defaultMessage": "CONNECT"
+  },
+  "UoyxlJ7d": {
+    "defaultMessage": "Showing {shown, number} of {total, number} models"
+  },
+  "Uq9V/4vM": {
+    "defaultMessage": "Secret value"
   },
   "Uu9FisLX": {
     "defaultMessage": "Your first LLM call landed. Aeryth is now tracking your usage."
@@ -890,11 +1199,17 @@
   "V8ILb9cv": {
     "defaultMessage": "Seat-based users"
   },
+  "VG76sLVS": {
+    "defaultMessage": "Key label"
+  },
+  "VJAjgxpD": {
+    "defaultMessage": "People routed"
+  },
   "VMCN1XZb": {
     "defaultMessage": "YOUR KEYS [ {count} ]"
   },
-  "VP5+CR4w": {
-    "defaultMessage": "Rank"
+  "VQ6ncKOK": {
+    "defaultMessage": "Unattributed"
   },
   "VRtqJWH9": {
     "defaultMessage": "MODELS BY COST"
@@ -905,6 +1220,15 @@
   "VX5cM89C": {
     "defaultMessage": "MANAGED"
   },
+  "Vc2woJWl": {
+    "defaultMessage": "Routing policy"
+  },
+  "VoVE92y1": {
+    "defaultMessage": "Work domains"
+  },
+  "Vz+q09B5": {
+    "defaultMessage": "Connection preview complete"
+  },
   "W9sN0XW4": {
     "defaultMessage": "Govern the whole fleet"
   },
@@ -914,11 +1238,23 @@
   "WGGv1cM0": {
     "defaultMessage": "1 — INSTALL THE RELAY (SKIP IF ALREADY DONE)"
   },
+  "WLm1P71+": {
+    "defaultMessage": "EU region"
+  },
   "WQyg8j/9": {
     "defaultMessage": "Most used"
   },
   "WYf5fC/4": {
     "defaultMessage": "PROMPT PURPOSE"
+  },
+  "WYnHyZvR": {
+    "defaultMessage": "Usage breakdown"
+  },
+  "WkrNSkAx": {
+    "defaultMessage": "English"
+  },
+  "Wtrn5H5F": {
+    "defaultMessage": "Save route"
   },
   "X5ckIcLb": {
     "defaultMessage": "Token quota exceeded — {used} of the {plan} plan limit used this month",
@@ -929,9 +1265,6 @@
   },
   "X7TSBHo/": {
     "defaultMessage": "YOUR KEYS"
-  },
-  "X9/eJQ5C": {
-    "defaultMessage": "Top 10"
   },
   "XCEUoPGP": {
     "defaultMessage": "CREATE YOUR FIRST WORKSPACE"
@@ -945,8 +1278,8 @@
   "XS2F25vS": {
     "defaultMessage": "SEARCHING…"
   },
-  "XVGhEdIM": {
-    "defaultMessage": "Semantic investigation of captured AI prompts · DPO / audit access"
+  "XTFxDsjv": {
+    "defaultMessage": "Model destination"
   },
   "XclNwtZV": {
     "defaultMessage": "— no team —"
@@ -962,6 +1295,9 @@
   },
   "Xq4WgS1D": {
     "defaultMessage": "OFF-CHANNEL REVIEW QUEUE"
+  },
+  "XqAm/YDo": {
+    "defaultMessage": "{count} policy exceptions went to {domain}."
   },
   "XqHKCcRf": {
     "defaultMessage": "My Activity"
@@ -980,6 +1316,9 @@
   },
   "YH6meO2l": {
     "defaultMessage": "Limit"
+  },
+  "YXNCwyjV": {
+    "defaultMessage": "Sample token for this replay."
   },
   "YdL4YotR": {
     "defaultMessage": "REQUESTS"
@@ -1007,14 +1346,23 @@
   "ZTZBr/f1": {
     "defaultMessage": "{count, plural, one {# request} other {# requests}}"
   },
+  "ZTk8Dqd7": {
+    "defaultMessage": "Dashboard usage period"
+  },
   "ZZpSft/e": {
     "defaultMessage": "Unknown provider"
+  },
+  "ZehRGHxl": {
+    "defaultMessage": "Organization analytics"
   },
   "ZkJQGa6e": {
     "defaultMessage": "USER LIMIT REACHED — UPGRADE TO ADD SEATS."
   },
   "ZmAPbnL8": {
     "defaultMessage": "One proxy behind the VPN"
+  },
+  "ZmlNQ3tl": {
+    "defaultMessage": "Activity"
   },
   "Zsov++cM": {
     "defaultMessage": "[ SIGN IN ]"
@@ -1037,8 +1385,14 @@
   "aMARGUCn": {
     "defaultMessage": "CREATE ACCOUNT ▸"
   },
+  "aPKetmuv": {
+    "defaultMessage": "Observed spend"
+  },
   "aV7LjDZm": {
     "defaultMessage": "AI-generated from aggregated usage, risk, and classification metrics"
+  },
+  "aed5rzIN": {
+    "defaultMessage": "Replay the first-run workspace and CLI setup with sample credentials."
   },
   "aenLjYfu": {
     "defaultMessage": "Cost per 1k tokens vs. request volume — bubble size represents total cost"
@@ -1049,14 +1403,8 @@
   "afsdv6Wk": {
     "defaultMessage": "HOW IT FITS TOGETHER"
   },
-  "ai4PgQEW": {
-    "defaultMessage": "MY METRICS"
-  },
   "anqBsT5+": {
     "defaultMessage": "Prompt tokens"
-  },
-  "azE9i3Gw": {
-    "defaultMessage": "Organization scope"
   },
   "b0mc1yWP": {
     "defaultMessage": "See your consumption"
@@ -1082,6 +1430,9 @@
   "byP6IC/F": {
     "defaultMessage": "Selected"
   },
+  "c/KktLIm": {
+    "defaultMessage": "Resources"
+  },
   "cJl1uQrN": {
     "defaultMessage": "[encrypted — raw prompt purged or unavailable]"
   },
@@ -1094,11 +1445,20 @@
   "cbkoQwoj": {
     "defaultMessage": "TOKENS / MONTH"
   },
+  "cgEsLoVD": {
+    "defaultMessage": "Model ranking chart"
+  },
   "chvuirKN": {
     "defaultMessage": "Unsanctioned AI you've sent data to"
   },
   "d+qSRkcN": {
     "defaultMessage": "+ Shadow AI, team attribution, chargeback"
+  },
+  "d/gg1Qzw": {
+    "defaultMessage": "Inspect model routing"
+  },
+  "d4+eqV4q": {
+    "defaultMessage": "Run history"
   },
   "d4s4X9Ky": {
     "defaultMessage": "CREATING..."
@@ -1114,6 +1474,9 @@
   },
   "dbbeEewP": {
     "defaultMessage": "SCOPED TO USER"
+  },
+  "dcC3b27j": {
+    "defaultMessage": "Fallback model"
   },
   "deEeEIe6": {
     "defaultMessage": "Register"
@@ -1136,6 +1499,9 @@
   "e/IFmw7g": {
     "defaultMessage": "TOP USERS BY COST"
   },
+  "eI9lDmU6": {
+    "defaultMessage": "Gateway access keys"
+  },
   "eOJ4QUCT": {
     "defaultMessage": "Collapse sidebar"
   },
@@ -1145,14 +1511,23 @@
   "eTNqnIl7": {
     "defaultMessage": "Personal vs. professional vs. ambiguous prompt split"
   },
+  "eWhbXvuL": {
+    "defaultMessage": "API Gateway"
+  },
   "eXcD4SNv": {
     "defaultMessage": "Department"
+  },
+  "edLkdcU1": {
+    "defaultMessage": "{count} requests from {workload} had medium or high sensitivity flags."
   },
   "ef3MBS21": {
     "defaultMessage": "Active Users"
   },
   "ekXoodDs": {
     "defaultMessage": "Unlimited"
+  },
+  "ezPVocK5": {
+    "defaultMessage": "Perspectives"
   },
   "f+ltMhxd": {
     "defaultMessage": "Not yet recorded"
@@ -1178,11 +1553,41 @@
   "fqc8L6Gn": {
     "defaultMessage": "COULD NOT LOAD PROFILE — {error}"
   },
+  "gC1o1tRd": {
+    "defaultMessage": "All workspaces"
+  },
   "gFQfCnKX": {
     "defaultMessage": "Register an existing provider key. Stored encrypted, never shown again."
   },
   "gHprB3+S": {
     "defaultMessage": "YOUR WORKSPACES [ {count} ]"
+  },
+  "gJWyTgLf": {
+    "defaultMessage": "Create gateway key"
+  },
+  "gKfsDLx+": {
+    "defaultMessage": "Run isolated environments with scoped secrets and gateway-only egress."
+  },
+  "gRs/1m9w": {
+    "defaultMessage": "Gateway endpoint"
+  },
+  "gXqaP+9H": {
+    "defaultMessage": "View users in {workspace}"
+  },
+  "gYe0IhvU": {
+    "defaultMessage": "Run a workload"
+  },
+  "gYlJdaSt": {
+    "defaultMessage": "Run sandbox"
+  },
+  "gkWeciM/": {
+    "defaultMessage": "Run the command through the local demo proxy or simulate a request below."
+  },
+  "gnSmwbyc": {
+    "defaultMessage": "Environment settings"
+  },
+  "h+MgkoPG": {
+    "defaultMessage": "What would you like to know about your AI usage?"
   },
   "h0GONAWa": {
     "defaultMessage": "Share this one-time link through an approved channel. EXPIRES {expires}."
@@ -1206,6 +1611,12 @@
   "hZrAdnV7": {
     "defaultMessage": "Switching to metadata only stops new content capture and analysis. It does not delete prompts already stored."
   },
+  "hhKIu80Q": {
+    "defaultMessage": "{latency, number} ms"
+  },
+  "hlSJbuPc": {
+    "defaultMessage": "Could not load workspaces"
+  },
   "hvH0rZBh": {
     "defaultMessage": "Search teams"
   },
@@ -1227,14 +1638,23 @@
   "iOkBDUO/": {
     "defaultMessage": "MEDIUM"
   },
+  "iWKE8shL": {
+    "defaultMessage": "Prompt"
+  },
   "iijTXyCH": {
     "defaultMessage": "REF {reference}"
   },
   "ij8ym2zn": {
     "defaultMessage": "100M tokens / month"
   },
+  "ir6Kd53c": {
+    "defaultMessage": "No users at this exposure level."
+  },
   "itPgxdbB": {
     "defaultMessage": "Profile"
+  },
+  "iuYiiQK4": {
+    "defaultMessage": "Global region"
   },
   "j08stLqI": {
     "defaultMessage": "GENERATE KEY ▸"
@@ -1257,17 +1677,26 @@
   "joj/m0j+": {
     "defaultMessage": "NO MODEL USAGE YET"
   },
+  "jqdQ8rYv": {
+    "defaultMessage": "The sandbox runner is not configured on this server."
+  },
   "jyDZD21Q": {
     "defaultMessage": "Delete member from org"
   },
   "k3XupLbK": {
     "defaultMessage": "SIGN IN ▸"
   },
+  "k66qwsw/": {
+    "defaultMessage": "Avoid public fallbacks for sensitive requests."
+  },
   "k78sHDrQ": {
     "defaultMessage": "Strengths:"
   },
   "k9i1CT6v": {
     "defaultMessage": "SEAT-BASED"
+  },
+  "kGgl2mhC": {
+    "defaultMessage": "Last {days, number} days"
   },
   "kMuaTQiY": {
     "defaultMessage": "EMAIL"
@@ -1290,8 +1719,23 @@
   "kp0hTgEZ": {
     "defaultMessage": "{count, plural, one {# RESULT} other {# RESULTS}} FOR “{query}”"
   },
+  "kpdwBIE+": {
+    "defaultMessage": "Keep monitoring usage. There is insufficient evidence for a routing or spend recommendation in this scope."
+  },
+  "kqICJqEY": {
+    "defaultMessage": "Fallback connector"
+  },
+  "kuD8JT3l": {
+    "defaultMessage": "Recent gateway requests"
+  },
+  "kunH0T37": {
+    "defaultMessage": "Load gateway example"
+  },
   "kwyXVbZr": {
     "defaultMessage": "1 user"
+  },
+  "l1GROfia": {
+    "defaultMessage": "Policy check"
   },
   "l44VAPq4": {
     "defaultMessage": "MODEL LEADERBOARD"
@@ -1299,11 +1743,26 @@
   "lBIXRET+": {
     "defaultMessage": "REGENERATE"
   },
+  "lE62uicd": {
+    "defaultMessage": "{level} · {count, number}"
+  },
+  "lIpV4QhW": {
+    "defaultMessage": "Save a model route to send a request."
+  },
+  "lQvfLjWz": {
+    "defaultMessage": "{cpu, number} vCPU · {memory, number} GiB"
+  },
   "lRidqUI+": {
     "defaultMessage": "AI model usage, cost, and efficiency across your organization"
   },
+  "leZ6av/n": {
+    "defaultMessage": "Policy exceptions"
+  },
   "lvEcSJVY": {
     "defaultMessage": "MEMBER"
+  },
+  "m6B/z7Dg": {
+    "defaultMessage": "Reading usage and policy observations…"
   },
   "mDMXdVzW": {
     "defaultMessage": "Authenticate to monitor AI usage"
@@ -1320,8 +1779,11 @@
   "mIC8KZ4A": {
     "defaultMessage": "Optimize spend"
   },
-  "mNTb5jV9": {
-    "defaultMessage": "Device Identity"
+  "mIQgqF/X": {
+    "defaultMessage": "Inference connectors"
+  },
+  "mLhWUQnt": {
+    "defaultMessage": "Lookback period"
   },
   "mQ/ySNYO": {
     "defaultMessage": "SEARCH FAILED"
@@ -1329,8 +1791,17 @@
   "mUIb86VJ": {
     "defaultMessage": "Dismiss alerts"
   },
+  "mV+96/3W": {
+    "defaultMessage": "View runs and logs"
+  },
+  "mWfg5pN9": {
+    "defaultMessage": "Protect flagged workflows"
+  },
   "mZYKRjwX": {
     "defaultMessage": "Last policy change"
+  },
+  "muqizbQ3": {
+    "defaultMessage": "Save settings"
   },
   "mvTXDhZC": {
     "defaultMessage": "ADD KEY ▸"
@@ -1344,6 +1815,9 @@
   "nCDsyyN2": {
     "defaultMessage": "GENERATE OPENROUTER KEY"
   },
+  "nDyaq/M7": {
+    "defaultMessage": "Running"
+  },
   "nEN/iPc2": {
     "defaultMessage": "Cost, tokens, models, CO2"
   },
@@ -1353,14 +1827,23 @@
   "nFZ2qeNP": {
     "defaultMessage": "Mints a managed OpenRouter key, tracked against your usage."
   },
+  "nNmCyhQT": {
+    "defaultMessage": "Filter users by workspace"
+  },
   "nP4tBLvG": {
     "defaultMessage": "MEMBERS"
   },
   "nbU7fKNN": {
     "defaultMessage": "(no team)"
   },
+  "ncBKMhQT": {
+    "defaultMessage": "Fallback route"
+  },
   "ngfHStxn": {
     "defaultMessage": "Have an account?"
+  },
+  "njAU72yE": {
+    "defaultMessage": "French"
   },
   "nso3MjkM": {
     "defaultMessage": "Scope"
@@ -1371,8 +1854,11 @@
   "nzaeQJyN": {
     "defaultMessage": "Organization identifier"
   },
-  "o3fVVccL": {
-    "defaultMessage": "YOUR WORKSPACES"
+  "o/2c4/8z": {
+    "defaultMessage": "All models"
+  },
+  "o/eATZFy": {
+    "defaultMessage": "Sample request received"
   },
   "o8pHw3oo": {
     "defaultMessage": "AUTO"
@@ -1383,14 +1869,26 @@
   "oFhfttHB": {
     "defaultMessage": "REGISTER KEY FINGERPRINT"
   },
+  "oJhJCzg8": {
+    "defaultMessage": "Remove secret {name}"
+  },
+  "oRnJ3UDo": {
+    "defaultMessage": "Route model requests through one endpoint and enforce data policy before sending them."
+  },
   "oVylsI9R": {
     "defaultMessage": "▸ DISMISS (I'VE SAVED IT)"
+  },
+  "oYaLk4eG": {
+    "defaultMessage": "Resource Management"
   },
   "oawhIZjg": {
     "defaultMessage": "Your billing account — manage members & teams. Plan & quota are shared across all teams."
   },
   "ohPZaVC3": {
     "defaultMessage": "DPIA reference"
+  },
+  "oho4LShn": {
+    "defaultMessage": "Evaluating…"
   },
   "okFRL1l/": {
     "defaultMessage": "CO₂"
@@ -1404,14 +1902,17 @@
   "p/ZDMnWj": {
     "defaultMessage": "1B tokens / month"
   },
+  "p4J1JY+1": {
+    "defaultMessage": "Redact sensitive fields and require a private model route."
+  },
   "p7AagK1a": {
     "defaultMessage": "{count, plural, one {# member} other {# members}} and all ingestion keys of this team will be deleted."
   },
-  "p7buKPIF": {
-    "defaultMessage": "Prompts"
-  },
   "p9STIk8K": {
     "defaultMessage": "Optimization & re-routing"
+  },
+  "pFQsIbhd": {
+    "defaultMessage": "Global capture"
   },
   "pONqz8J2": {
     "defaultMessage": "First name"
@@ -1422,6 +1923,9 @@
   "pZ5ALpjn": {
     "defaultMessage": "Generate a key for this machine. It identifies whose usage the relay reports, and nothing else."
   },
+  "pc1MiDsc": {
+    "defaultMessage": "Sandbox views"
+  },
   "pe7UAejh": {
     "defaultMessage": "Dismiss notification"
   },
@@ -1431,8 +1935,14 @@
   "pojFGziP": {
     "defaultMessage": "YOU'RE CONNECTED"
   },
+  "psJgrR4C": {
+    "defaultMessage": "Which teams use AI the most?"
+  },
   "q8FtDLKv": {
     "defaultMessage": "Previous alert"
+  },
+  "qF6t97M0": {
+    "defaultMessage": "Requests over time"
   },
   "qUJTsTFu": {
     "defaultMessage": "Blocked"
@@ -1448,6 +1958,9 @@
   },
   "qvc9uMBB": {
     "defaultMessage": "This cannot be undone."
+  },
+  "r307gUEg": {
+    "defaultMessage": "Observed requests to consumer AI hosts outside approved channels"
   },
   "r8/S+8h4": {
     "defaultMessage": "Professional"
@@ -1467,11 +1980,17 @@
   "rOH+aeHQ": {
     "defaultMessage": "{cost} cost"
   },
+  "rOZptgrt": {
+    "defaultMessage": "Workspace"
+  },
   "rUUHRRom": {
     "defaultMessage": "Close team search"
   },
   "rZ2b8b7G": {
     "defaultMessage": "NO SHADOW AI DETECTED"
+  },
+  "rbWNGxeo": {
+    "defaultMessage": "Stop this sandbox to change its settings."
   },
   "rbrahOGM": {
     "defaultMessage": "Close"
@@ -1481,6 +2000,12 @@
   },
   "rmMfczLL": {
     "defaultMessage": "{model} marked unapproved"
+  },
+  "rnWr+lcg": {
+    "defaultMessage": "Open API Gateway"
+  },
+  "ro7E+TXY": {
+    "defaultMessage": "{requests, plural, one {# request} other {# requests}} · {users, plural, one {# user} other {# users}}"
   },
   "rxgMIomi": {
     "defaultMessage": "NO OFF-CHANNEL DESTINATIONS"
@@ -1503,6 +2028,9 @@
   "sMqfc3wx": {
     "defaultMessage": "The processing policy could not be loaded"
   },
+  "sNY4nxDm": {
+    "defaultMessage": "Idle"
+  },
   "sO/bObmC": {
     "defaultMessage": "{cost} · {events, plural, one {# event} other {# events}}"
   },
@@ -1514,6 +2042,9 @@
   },
   "sQ26iSkR": {
     "defaultMessage": "… (truncated)"
+  },
+  "sRPPBuvn": {
+    "defaultMessage": "Sending request…"
   },
   "sUjV9BAH": {
     "defaultMessage": "Shadow AI — {events, plural, one {# unauthorized call} other {# unauthorized calls}} from {hosts, plural, one {# host} other {# hosts}} ({share} of traffic · {cost})",
@@ -1540,14 +2071,23 @@
   "sua5Tn0Q": {
     "defaultMessage": "SEARCH..."
   },
+  "svg9UboZ": {
+    "defaultMessage": "CPU limit"
+  },
   "sy+pv5U9": {
     "defaultMessage": "Email"
   },
   "tFFMkFDB": {
     "defaultMessage": "Pause"
   },
+  "tOdNiYuu": {
+    "defaultMessage": "Dark"
+  },
   "tSB3WOgm": {
     "defaultMessage": "Requests by AI model"
+  },
+  "tX7g45ZD": {
+    "defaultMessage": "Destination domains"
   },
   "taMPSDkC": {
     "defaultMessage": "OPENROUTER KEY (USED IN THE CALL ABOVE)"
@@ -1563,6 +2103,9 @@
   },
   "tl5nKoer": {
     "defaultMessage": "ERROR"
+  },
+  "tnRDuUFR": {
+    "defaultMessage": "Revoke"
   },
   "toLeZ2fI": {
     "defaultMessage": "(populated by full-mode LLM assessment)"
@@ -1582,8 +2125,14 @@
   "tzMNF3jW": {
     "defaultMessage": "Status"
   },
+  "tzgLdWfS": {
+    "defaultMessage": "Create sandbox"
+  },
   "u4jNiOKs": {
     "defaultMessage": "Shadow"
+  },
+  "u4nYxmsz": {
+    "defaultMessage": "No activity in this period."
   },
   "u8WyQvtQ": {
     "defaultMessage": "{count, plural, one {# request not approved by the organization} other {# requests not approved by the organization}}"
@@ -1594,14 +2143,17 @@
   "uIhqB7rM": {
     "defaultMessage": "A workspace isolates one project / team. You can add more later."
   },
-  "uJxggYBn": {
-    "defaultMessage": "Prompt tokens sent to consumer AI hosts outside approved channels"
+  "uNK3Cz+X": {
+    "defaultMessage": "Primary model"
   },
   "uPDgthpq": {
     "defaultMessage": "Hostname"
   },
   "uQogxXsI": {
     "defaultMessage": "NO MODEL TRAFFIC"
+  },
+  "uSLwCgxD": {
+    "defaultMessage": "Personal analytics"
   },
   "uXobmZ/u": {
     "defaultMessage": "MEMBERS - INGESTION KEYS"
@@ -1611,6 +2163,9 @@
   },
   "unaAvzGV": {
     "defaultMessage": "Total Tokens"
+  },
+  "usFICY6Y": {
+    "defaultMessage": "Primary connector"
   },
   "v6rYjQTi": {
     "defaultMessage": "Risk"
@@ -1624,11 +2179,23 @@
   "vRnQ1Xky": {
     "defaultMessage": "Ask anything about your AI usage…"
   },
+  "vWd5HI+i": {
+    "defaultMessage": "Model alias"
+  },
+  "vXCeIi67": {
+    "defaultMessage": "Failed"
+  },
   "vaO9MNS3": {
     "defaultMessage": "NO KEY FINGERPRINTS HAVE BEEN REGISTERED"
   },
   "vfWKA1JY": {
     "defaultMessage": "Unapproved"
+  },
+  "viXE3205": {
+    "defaultMessage": "Private"
+  },
+  "voKWx8Kw": {
+    "defaultMessage": "Waiting for program output…"
   },
   "vxlRYV44": {
     "defaultMessage": "Data processing policy"
@@ -1641,6 +2208,9 @@
   },
   "w0wcZpfv": {
     "defaultMessage": "64 hexadecimal characters"
+  },
+  "wEQDC6Wv": {
+    "defaultMessage": "Edit"
   },
   "wQ2ppWtv": {
     "defaultMessage": "Alerts + CSV export"
@@ -1660,20 +2230,26 @@
   "x36YcxpO": {
     "defaultMessage": "This machine"
   },
+  "x5TGc8C9": {
+    "defaultMessage": "Move this traffic to an approved model through the gateway."
+  },
   "x8anj70f": {
     "defaultMessage": "{provider} marked unapproved"
   },
   "x97DxfCO": {
     "defaultMessage": "Save device mapping"
   },
-  "xK7rmdSj": {
-    "defaultMessage": "Insights"
-  },
   "xMon+sVV": {
     "defaultMessage": "e.g. DPIA-2026-001"
   },
   "xNpP2ZEu": {
     "defaultMessage": "PROFILE UPDATED"
+  },
+  "xPGrVTAI": {
+    "defaultMessage": "Memory limit"
+  },
+  "xT9Z06+L": {
+    "defaultMessage": "Policy exceptions by destination"
   },
   "xVbdiAIZ": {
     "defaultMessage": "Monthly limit USD (optional)"
@@ -1687,9 +2263,6 @@
   "xaj9Ba6Q": {
     "defaultMessage": "Provider"
   },
-  "xcRZAZbp": {
-    "defaultMessage": "{tokens} tokens · {requests, plural, one {# request} other {# requests}} · {users, plural, one {# user} other {# users}}"
-  },
   "xd7a+z3R": {
     "defaultMessage": "Delete team \"{name}\"?"
   },
@@ -1699,11 +2272,20 @@
   "xifXkpaD": {
     "defaultMessage": "[ ONBOARDING ]"
   },
+  "xpZ6NCrF": {
+    "defaultMessage": "Values are encrypted and injected into this sandbox on the next run."
+  },
   "xsfBZ42F": {
     "defaultMessage": "HIGH"
   },
   "y1Qr811P": {
     "defaultMessage": "Level"
+  },
+  "y1Z3orIe": {
+    "defaultMessage": "Language"
+  },
+  "yE3HwErt": {
+    "defaultMessage": "Manage the API keys linked to your account."
   },
   "yES3fuf+": {
     "defaultMessage": "7-day retention"
@@ -1711,11 +2293,17 @@
   "yJplfLAV": {
     "defaultMessage": "REGISTERING..."
   },
+  "yMqRCWZT": {
+    "defaultMessage": "Could not read the image."
+  },
   "ySVd7XKI": {
     "defaultMessage": "10M tokens / month"
   },
   "yTG/Ucr+": {
     "defaultMessage": "Structured payload"
+  },
+  "yVPYIHRa": {
+    "defaultMessage": "Hosted"
   },
   "ybSgNIKh": {
     "defaultMessage": "Historical event status at ingestion time — policy changes do not rewrite history"
@@ -1747,20 +2335,38 @@
   "z+7iizLe": {
     "defaultMessage": "UPGRADE ▸"
   },
+  "z2s9DdAY": {
+    "defaultMessage": "Preferences apply to this browser."
+  },
+  "z8Isf8d8": {
+    "defaultMessage": "Create a sandbox to run your first workload."
+  },
   "zINlaoBl": {
     "defaultMessage": "Owner"
   },
   "zMoQXVOX": {
     "defaultMessage": "{count, plural, one {# call} other {# calls}}"
   },
+  "zQvVDJ+j": {
+    "defaultMessage": "All"
+  },
+  "zSfHhbLw": {
+    "defaultMessage": "CLI onboarding"
+  },
   "zUYyMJoN": {
     "defaultMessage": "Loading processing policy…"
+  },
+  "zVZCrIQO": {
+    "defaultMessage": "Test a lower-cost model against this workload’s quality and latency targets."
   },
   "zizCsai+": {
     "defaultMessage": "Share of requests"
   },
   "zpJ4h/Xl": {
     "defaultMessage": "30-day retention"
+  },
+  "zviau/xj": {
+    "defaultMessage": "Prompt investigation"
   },
   "zzEFpeHc": {
     "defaultMessage": "Invitations are pending until accepted. Accepted members start with no team."

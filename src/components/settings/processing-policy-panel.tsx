@@ -95,7 +95,7 @@ export function ProcessingPolicyPanel() {
         <StatusCell label={intl.formatMessage({ defaultMessage: 'Saved policy' })} value={savedMode} accent />
         <StatusCell
           label={intl.formatMessage({ defaultMessage: 'Scope' })}
-          value={intl.formatMessage({ defaultMessage: 'Organization' })}
+          value={intl.formatMessage({ defaultMessage: 'Global capture' })}
         />
         <StatusCell
           label={intl.formatMessage({ defaultMessage: 'Organization content policy' })}
@@ -107,7 +107,7 @@ export function ProcessingPolicyPanel() {
         />
       </dl>
 
-      <div className="space-y-8 p-5 sm:p-6">
+      <div className="space-y-4 p-4">
         <fieldset>
           <legend className="mb-3 text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
             {intl.formatMessage({ defaultMessage: 'Select processing level' })}
@@ -281,7 +281,7 @@ function ModeOption({
 
   return (
     <label
-      className="relative grid min-h-44 cursor-pointer grid-cols-[auto_1fr] gap-x-4 gap-y-3 border-2 p-4"
+      className="relative grid min-h-36 cursor-pointer grid-cols-[auto_1fr] gap-x-3 gap-y-2 border-2 p-3"
       style={{
         background: checked ? 'var(--brutalist-grid)' : 'var(--brutalist-bg)',
         borderColor: checked ? 'var(--brutalist-accent)' : 'var(--brutalist-border)',
@@ -299,7 +299,7 @@ function ModeOption({
           </span>
         </span>
         <span
-          className="mt-4 block text-9px leading-relaxed tracking-widest"
+          className="mt-2 block text-9px leading-relaxed tracking-widest"
           style={{ color: 'var(--brutalist-muted)' }}
         >
           {description}

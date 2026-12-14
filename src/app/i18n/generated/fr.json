@@ -17,10 +17,22 @@
       "value": "Autorisée"
     }
   ],
+  "+5hG8ivO": [
+    {
+      "type": 0,
+      "value": "Gérez les identifiants API, les appareils et l’attribution des usages."
+    }
+  ],
   "+6uXO0JK": [
     {
       "type": 0,
       "value": "AUCUNE DONNÉE DE RISQUE"
+    }
+  ],
+  "+CwN9C/Q": [
+    {
+      "type": 0,
+      "value": "Système"
     }
   ],
   "+FRXklDn": [
@@ -80,6 +92,12 @@
       "value": "Copier le lien d'invitation"
     }
   ],
+  "+a+2ugZ5": [
+    {
+      "type": 0,
+      "value": "Membres"
+    }
+  ],
   "+eVNKnak": [
     {
       "type": 0,
@@ -98,6 +116,12 @@
       "value": "PAS ENCORE DE MEMBRES DE CETTE ÉQUIPE"
     }
   ],
+  "/30rI3Q2": [
+    {
+      "type": 0,
+      "value": "Impossible de charger les données d’utilisation."
+    }
+  ],
   "/DVi5zUk": [
     {
       "type": 0,
@@ -110,10 +134,28 @@
       "value": "Révoquer la clé"
     }
   ],
+  "/sOOzOI1": [
+    {
+      "type": 0,
+      "value": "Vue d’ensemble de l’utilisation"
+    }
+  ],
   "/ywwIDTu": [
     {
       "type": 0,
       "value": "FAIT"
+    }
+  ],
+  "0/0liVyH": [
+    {
+      "type": 0,
+      "value": "Tester une option moins coûteuse"
+    }
+  ],
+  "061BZtmu": [
+    {
+      "type": 0,
+      "value": "Modèles utilisés"
     }
   ],
   "0JNxLUg9": [
@@ -126,6 +168,12 @@
     {
       "type": 0,
       "value": "Rechercher des modèles ou fournisseurs"
+    }
+  ],
+  "0eblF2lV": [
+    {
+      "type": 0,
+      "value": "Exiger la résidence des données dans l’UE"
     }
   ],
   "0gdKTxZh": [
@@ -146,16 +194,22 @@
       "value": "Tous les fournisseurs"
     }
   ],
-  "0z7L8aIl": [
-    {
-      "type": 0,
-      "value": "Événements par jour — 30 derniers jours"
-    }
-  ],
   "0zs5fnTn": [
     {
       "type": 0,
       "value": "UTILISATEUR INVITÉ"
+    }
+  ],
+  "12pC0PEK": [
+    {
+      "type": 0,
+      "value": "Routage principal"
+    }
+  ],
+  "1FHEEMgr": [
+    {
+      "type": 0,
+      "value": "Passerelle uniquement"
     }
   ],
   "1IydDB5Q": [
@@ -185,6 +239,24 @@
       "value": "ATTRIBUER"
     }
   ],
+  "1LBny5Mv": [
+    {
+      "type": 0,
+      "value": "Arrêté"
+    }
+  ],
+  "1QvkvXX+": [
+    {
+      "type": 0,
+      "value": "Délai dépassé"
+    }
+  ],
+  "1YrPZOoZ": [
+    {
+      "type": 0,
+      "value": "Trafic par destination"
+    }
+  ],
   "1ZgrhWrH": [
     {
       "type": 0,
@@ -201,6 +273,12 @@
     {
       "type": 0,
       "value": "CONNECTER LES APPAREILS"
+    }
+  ],
+  "1r5WAvWY": [
+    {
+      "type": 0,
+      "value": "Simulation"
     }
   ],
   "1rlBUxWT": [
@@ -261,6 +339,12 @@
       "value": "CONNECTER UNE MACHINE — GÉNÉRER LA CLÉ D'INGESTION"
     }
   ],
+  "2daSQf+k": [
+    {
+      "type": 0,
+      "value": "Exiger une inférence privée"
+    }
+  ],
   "2iL2XFzH": [
     {
       "type": 0,
@@ -285,6 +369,29 @@
       "value": "Latence"
     }
   ],
+  "2ngTsZ73": [
+    {
+      "type": 0,
+      "value": "Durée maximale d’exécution"
+    }
+  ],
+  "2sqmVxmE": [
+    {
+      "type": 0,
+      "value": "Code de sortie "
+    },
+    {
+      "type": 2,
+      "value": "code",
+      "style": null
+    }
+  ],
+  "2xORDsqm": [
+    {
+      "type": 0,
+      "value": "Équipes et membres"
+    }
+  ],
   "2y8vOD+J": [
     {
       "type": 0,
@@ -297,6 +404,18 @@
       "value": "Événements hors canal"
     }
   ],
+  "323c8zl8": [
+    {
+      "type": 0,
+      "value": "Préférences d’affichage"
+    }
+  ],
+  "366Oh+rT": [
+    {
+      "type": 0,
+      "value": "Vue d’ensemble des risques"
+    }
+  ],
   "371DelXU": [
     {
       "type": 1,
@@ -305,6 +424,12 @@
     {
       "type": 0,
       "value": " jetons"
+    }
+  ],
+  "3HFv9Qtc": [
+    {
+      "type": 0,
+      "value": "Ouvrir les évaluations"
     }
   ],
   "3Mb+Qi2s": [
@@ -317,6 +442,18 @@
     {
       "type": 0,
       "value": "RÉDUIRE"
+    }
+  ],
+  "3QGkg9nO": [
+    {
+      "type": 0,
+      "value": "Lancer l’évaluation"
+    }
+  ],
+  "3R7pgviE": [
+    {
+      "type": 0,
+      "value": "Quels modèles coûtent le plus ?"
     }
   ],
   "3U3/HyU8": [
@@ -339,16 +476,34 @@
       "value": "Lire les alertes"
     }
   ],
+  "3cc4CtJM": [
+    {
+      "type": 0,
+      "value": "Clair"
+    }
+  ],
   "3hkJs6UT": [
     {
       "type": 0,
       "value": "— sélectionner un membre —"
     }
   ],
+  "3pc4A9iE": [
+    {
+      "type": 0,
+      "value": "Bacs à sable"
+    }
+  ],
   "3s/StOxQ": [
     {
       "type": 0,
       "value": "COPIER"
+    }
+  ],
+  "47FYwba+": [
+    {
+      "type": 0,
+      "value": "Annuler"
     }
   ],
   "4A2W4rA0": [
@@ -381,6 +536,18 @@
       "value": "Toutes les preuves sont requises avant d’activer l’analyse du contenu. Les prompts peuvent contenir des données personnelles ou sensibles."
     }
   ],
+  "4boa77Rh": [
+    {
+      "type": 0,
+      "value": "Supprimer la route"
+    }
+  ],
+  "4fRjH6TR": [
+    {
+      "type": 0,
+      "value": "Évitez de rediriger le trafic de production sur le seul critère du coût."
+    }
+  ],
   "4m3n2HX3": [
     {
       "type": 0,
@@ -391,6 +558,24 @@
     {
       "type": 0,
       "value": "Rechercher des modèles"
+    }
+  ],
+  "4oMUiKZt": [
+    {
+      "type": 0,
+      "value": "Période d’activité de routage"
+    }
+  ],
+  "5+5FtjmW": [
+    {
+      "type": 0,
+      "value": "Sensibilité · Résidence · Disponibilité"
+    }
+  ],
+  "5+FPMx71": [
+    {
+      "type": 0,
+      "value": "Créez un espace de travail pour commencer à suivre une équipe."
     }
   ],
   "52qGy6zb": [
@@ -409,6 +594,18 @@
     {
       "type": 0,
       "value": "Seule l'empreinte SHA-256 est stockée. Ne collez jamais la clé d'API brute."
+    }
+  ],
+  "5BaKLjun": [
+    {
+      "type": 0,
+      "value": "Requêtes traitées"
+    }
+  ],
+  "5JoYp5QT": [
+    {
+      "type": 0,
+      "value": "Rejeu de démo"
     }
   ],
   "5SOtTNkC": [
@@ -474,6 +671,18 @@
       "value": "25 utilisateurs"
     }
   ],
+  "5p/XAReY": [
+    {
+      "type": 0,
+      "value": "Aucune requête routée sur cette période."
+    }
+  ],
+  "5q/q4p51": [
+    {
+      "type": 0,
+      "value": "Gérez les équipes et comparez les usages de l’IA de leurs membres."
+    }
+  ],
   "5sg7KCrr": [
     {
       "type": 0,
@@ -492,16 +701,40 @@
       "value": "RECOMMANDATIONS"
     }
   ],
+  "62nsdyMy": [
+    {
+      "type": 0,
+      "value": "Réessayer"
+    }
+  ],
   "63ss+5k/": [
     {
       "type": 0,
       "value": "(réaffectation)"
     }
   ],
+  "66kGA0Np": [
+    {
+      "type": 0,
+      "value": "Environnement d’exécution"
+    }
+  ],
+  "6DzK3KNl": [
+    {
+      "type": 0,
+      "value": "Envoyer une requête de test"
+    }
+  ],
   "6GOzjCWE": [
     {
       "type": 0,
       "value": "TOUT VA BIEN"
+    }
+  ],
+  "6JfDsvqE": [
+    {
+      "type": 0,
+      "value": "Résumez mon utilisation de l’IA."
     }
   ],
   "6Q1FkaiW": [
@@ -534,6 +767,12 @@
       "value": "IDENTIFIANT UTILISATEUR"
     }
   ],
+  "6bW0a2Bw": [
+    {
+      "type": 0,
+      "value": "Simuler le premier appel au modèle"
+    }
+  ],
   "6o7Qcc+Z": [
     {
       "type": 0,
@@ -550,33 +789,6 @@
     {
       "type": 0,
       "value": "Étiquette"
-    }
-  ],
-  "79QvyZq2": [
-    {
-      "type": 0,
-      "value": "Votre utilisation personnelle de l’IA, vos dépenses et votre exposition"
-    },
-    {
-      "type": 5,
-      "value": "firstName",
-      "options": {
-        "none": {
-          "value": []
-        },
-        "other": {
-          "value": [
-            {
-              "type": 0,
-              "value": " — "
-            },
-            {
-              "type": 1,
-              "value": "firstName"
-            }
-          ]
-        }
-      }
     }
   ],
   "7D3I/6Si": [
@@ -607,6 +819,18 @@
     {
       "type": 0,
       "value": "Destinations"
+    }
+  ],
+  "7fddT1gt": [
+    {
+      "type": 0,
+      "value": "Vues des ressources"
+    }
+  ],
+  "7fyWux2c": [
+    {
+      "type": 0,
+      "value": "Aucune observation pour cette ventilation."
     }
   ],
   "7w840T08": [
@@ -689,10 +913,27 @@
       "value": " de violations de politique"
     }
   ],
+  "8srWYYsC": [
+    {
+      "type": 2,
+      "value": "count",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " jetons"
+    }
+  ],
   "91lFOn06": [
     {
       "type": 0,
       "value": "Fermer le chat IA"
+    }
+  ],
+  "95stPqCn": [
+    {
+      "type": 0,
+      "value": "Terminé"
     }
   ],
   "9H7GJla8": [
@@ -705,10 +946,22 @@
       "value": " du total"
     }
   ],
+  "9HPtGqlH": [
+    {
+      "type": 0,
+      "value": "Environnements isolés"
+    }
+  ],
   "9I42PVsn": [
     {
       "type": 0,
       "value": "Requêtes par jour, 5 principaux modèles — 30 derniers jours"
+    }
+  ],
+  "9UF5WiVs": [
+    {
+      "type": 0,
+      "value": "Copiez la clé maintenant. Elle n’est affichée qu’une fois."
     }
   ],
   "9WRlF4R2": [
@@ -721,6 +974,36 @@
     {
       "type": 0,
       "value": "NOUVELLE ÉQUIPE"
+    }
+  ],
+  "9owaxzfS": [
+    {
+      "type": 0,
+      "value": "Envoyer une requête en direct"
+    }
+  ],
+  "9t2h8kPu": [
+    {
+      "type": 0,
+      "value": "Utilisation et dépenses"
+    }
+  ],
+  "9uOFF3L8": [
+    {
+      "type": 0,
+      "value": "Vue d’ensemble"
+    }
+  ],
+  "9zutKz3p": [
+    {
+      "type": 0,
+      "value": "Aucune exécution pour le moment."
+    }
+  ],
+  "A0Jk5+ch": [
+    {
+      "type": 0,
+      "value": "Modèle principal, modèle de secours ou blocage"
     }
   ],
   "A43xmVjl": [
@@ -759,10 +1042,10 @@
       "value": "Limite d’utilisateurs atteinte pour ce forfait — changez de forfait pour ajouter des places"
     }
   ],
-  "AUzxnetv": [
+  "AS+efmDf": [
     {
       "type": 0,
-      "value": "Attribuez le trafic IA observé à un membre de l’organisation ou à une machine gérée."
+      "value": "Afficher le bandeau d’alertes"
     }
   ],
   "AcNP95ZX": [
@@ -775,80 +1058,6 @@
     {
       "type": 0,
       "value": "RÉVOQUÉ"
-    }
-  ],
-  "Aizcb4ve": [
-    {
-      "type": 1,
-      "value": "id"
-    },
-    {
-      "type": 0,
-      "value": " · "
-    },
-    {
-      "type": 6,
-      "value": "keys",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " CLÉ"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " CLÉS"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    },
-    {
-      "type": 0,
-      "value": " · "
-    },
-    {
-      "type": 6,
-      "value": "events",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " ÉVÉNEMENT"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " ÉVÉNEMENTS"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
     }
   ],
   "AtLII9Mu": [
@@ -871,6 +1080,23 @@
       "value": "La politique du fournisseur est prioritaire"
     }
   ],
+  "B4K4foqo": [
+    {
+      "type": 0,
+      "value": "Arrêter le bac à sable"
+    }
+  ],
+  "B8cyoGS9": [
+    {
+      "type": 2,
+      "value": "count",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " min"
+    }
+  ],
   "BE7wFz+U": [
     {
       "type": 0,
@@ -887,6 +1113,12 @@
     {
       "type": 0,
       "value": "DANS TOUTES LES ÉQUIPES"
+    }
+  ],
+  "BMajEK30": [
+    {
+      "type": 0,
+      "value": "Nom du bac à sable"
     }
   ],
   "BP+63jjB": [
@@ -907,6 +1139,12 @@
       "value": "AUCUN ESPACE DE TRAVAIL"
     }
   ],
+  "BeBCMfk4": [
+    {
+      "type": 0,
+      "value": "Charges de travail"
+    }
+  ],
   "C4WfoP/J": [
     {
       "type": 0,
@@ -919,6 +1157,24 @@
     {
       "type": 0,
       "value": " ]"
+    }
+  ],
+  "C6F3c2lL": [
+    {
+      "type": 1,
+      "value": "model"
+    },
+    {
+      "type": 0,
+      "value": " affiche la dépense observée la plus élevée, à "
+    },
+    {
+      "type": 1,
+      "value": "cost"
+    },
+    {
+      "type": 0,
+      "value": "."
     }
   ],
   "CCMSAreI": [
@@ -939,12 +1195,6 @@
       "value": "Appliquer la politique"
     }
   ],
-  "CHZYTHUO": [
-    {
-      "type": 0,
-      "value": "MÉTRIQUES CLÉS"
-    }
-  ],
   "CLK82PjU": [
     {
       "type": 0,
@@ -961,6 +1211,12 @@
     {
       "type": 0,
       "value": "CONNECTER CETTE MACHINE"
+    }
+  ],
+  "CYElb1k2": [
+    {
+      "type": 0,
+      "value": "Impossible de charger l’évaluation. Relancez-la pour réessayer."
     }
   ],
   "CfxVPo9W": [
@@ -1011,10 +1267,34 @@
       "value": "CONTENU BRUT"
     }
   ],
+  "DJvfdnQX": [
+    {
+      "type": 0,
+      "value": "La requête CLI de démonstration a terminé le parcours de configuration."
+    }
+  ],
   "DVb13UpL": [
     {
       "type": 0,
       "value": "Espaces de travail"
+    }
+  ],
+  "DYbhb6KU": [
+    {
+      "type": 0,
+      "value": "Voyez où les modèles sont utilisés, combien ils coûtent et quels usages examiner."
+    }
+  ],
+  "Devwfm4Z": [
+    {
+      "type": 0,
+      "value": "Examiner les exceptions"
+    }
+  ],
+  "Do30huOD": [
+    {
+      "type": 0,
+      "value": "Sortie du programme"
     }
   ],
   "DopbQEgn": [
@@ -1059,6 +1339,24 @@
     {
       "type": 0,
       "value": "COÛT"
+    }
+  ],
+  "EWw0aMrW": [
+    {
+      "type": 0,
+      "value": "Activer le repli"
+    }
+  ],
+  "Ebn4gnG9": [
+    {
+      "type": 0,
+      "value": "Ouvrir le centre des risques"
+    }
+  ],
+  "EgCzJw5f": [
+    {
+      "type": 0,
+      "value": "Configuré"
     }
   ],
   "Ei2o3EFj": [
@@ -1141,10 +1439,22 @@
       "value": "AUCUN APPAREIL ENREGISTRÉ"
     }
   ],
+  "G1L6Xl8Y": [
+    {
+      "type": 0,
+      "value": "Vues des espaces de travail"
+    }
+  ],
   "G4NxLE1V": [
     {
       "type": 0,
       "value": "Analyse du contenu"
+    }
+  ],
+  "G6ly1Xbg": [
+    {
+      "type": 0,
+      "value": "Alias du modèle de la passerelle"
     }
   ],
   "G7RSmI76": [
@@ -1191,6 +1501,18 @@
     {
       "type": 0,
       "value": "Contrôles pour la collecte des données, la conformité et la gouvernance de l’IA."
+    }
+  ],
+  "Gki8jYKh": [
+    {
+      "type": 0,
+      "value": "Réseau désactivé"
+    }
+  ],
+  "GoRRWrNJ": [
+    {
+      "type": 0,
+      "value": "Chargement des données d’utilisation…"
     }
   ],
   "GxNDW/au": [
@@ -1283,6 +1605,18 @@
       "pluralType": "cardinal"
     }
   ],
+  "HhPZ0+ky": [
+    {
+      "type": 0,
+      "value": "Filtrer par niveau d’exposition"
+    }
+  ],
+  "HvIWyRKH": [
+    {
+      "type": 0,
+      "value": "Évitez d’envoyer les données de travail directement vers des destinations non gérées."
+    }
+  ],
   "HvrhbAfJ": [
     {
       "type": 0,
@@ -1323,6 +1657,12 @@
       "value": " lorsque le modèle n’était pas approuvé"
     }
   ],
+  "IGUwLw/+": [
+    {
+      "type": 0,
+      "value": "Évaluation des usages"
+    }
+  ],
   "IIwcRtyi": [
     {
       "type": 0,
@@ -1357,6 +1697,12 @@
     {
       "type": 0,
       "value": "p. ex. Intérêts légitimes"
+    }
+  ],
+  "IY/NuqPI": [
+    {
+      "type": 0,
+      "value": "Assistant Aeryth"
     }
   ],
   "IaonliCe": [
@@ -1423,22 +1769,28 @@
       "value": "Lire"
     }
   ],
+  "J5s7K8Sv": [
+    {
+      "type": 0,
+      "value": "Aucune sortie du programme."
+    }
+  ],
   "J8ilCCG1": [
     {
       "type": 0,
       "value": "Types de données signalés par l’analyse IA · cliquez sur une barre pour rechercher"
     }
   ],
-  "J9PyBiNO": [
-    {
-      "type": 0,
-      "value": "Un espace de travail est une équipe isolée au sein de votre organisation"
-    }
-  ],
   "JC5OjXTt": [
     {
       "type": 0,
       "value": "UTILISER VOTRE PROPRE CLÉ"
+    }
+  ],
+  "JEgVUqzn": [
+    {
+      "type": 0,
+      "value": "Environnements"
     }
   ],
   "JHLPbuTa": [
@@ -1475,16 +1827,55 @@
       "value": "email"
     }
   ],
+  "JbjXOK3U": [
+    {
+      "type": 0,
+      "value": "Évaluer les usages de l’IA"
+    }
+  ],
+  "JitDb3cM": [
+    {
+      "type": 0,
+      "value": "Requêtes par flux de travail"
+    }
+  ],
+  "K0+OhrnX": [
+    {
+      "type": 0,
+      "value": "Examiner les signalements sur les prompts"
+    }
+  ],
   "K56Dims7": [
     {
       "type": 0,
       "value": "Organisation"
     }
   ],
+  "KCgZoNUn": [
+    {
+      "type": 0,
+      "value": "Événements par jour sur les "
+    },
+    {
+      "type": 2,
+      "value": "days",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " derniers jours"
+    }
+  ],
   "KCu1rk//": [
     {
       "type": 0,
       "value": "Centre des risques"
+    }
+  ],
+  "KFwmRdLU": [
+    {
+      "type": 0,
+      "value": "Modèles à afficher"
     }
   ],
   "KZ31ik7C": [
@@ -1525,6 +1916,21 @@
       "pluralType": "cardinal"
     }
   ],
+  "KjAHO4TZ": [
+    {
+      "type": 0,
+      "value": "Autres modèles ("
+    },
+    {
+      "type": 2,
+      "value": "count",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
   "LNMwVXLu": [
     {
       "type": 0,
@@ -1541,6 +1947,31 @@
     {
       "type": 0,
       "value": "COMMENT CORRIGER →"
+    }
+  ],
+  "Lo7oKn9W": [
+    {
+      "type": 0,
+      "value": "Analyse de l’utilisation…"
+    }
+  ],
+  "Ls3nlqT9": [
+    {
+      "type": 1,
+      "value": "scope"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 2,
+      "value": "days",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " derniers jours · Métadonnées d’usage observées"
     }
   ],
   "LyRmP3Oa": [
@@ -1567,6 +1998,12 @@
       "value": "SUCCÈS"
     }
   ],
+  "MFC5hTWu": [
+    {
+      "type": 0,
+      "value": "Aucun usage observé dans ce périmètre. Essayez une période plus longue ou un autre espace de travail."
+    }
+  ],
   "MJ2jZQxQ": [
     {
       "type": 0,
@@ -1591,6 +2028,24 @@
       "value": "AUCUNE CATÉGORIE SENSIBLE ENCORE DÉTECTÉE"
     }
   ],
+  "MVehgXp2": [
+    {
+      "type": 0,
+      "value": "Aucune route disponible"
+    }
+  ],
+  "MaTOXo95": [
+    {
+      "type": 0,
+      "value": "Nouveau bac à sable"
+    }
+  ],
+  "MdP3GX/H": [
+    {
+      "type": 0,
+      "value": "Code du programme"
+    }
+  ],
   "MeZtIPtm": [
     {
       "type": 0,
@@ -1607,6 +2062,12 @@
     {
       "type": 0,
       "value": "Utilisateurs fantômes"
+    }
+  ],
+  "MqmMYcr9": [
+    {
+      "type": 0,
+      "value": "Rejouer la configuration du CLI"
     }
   ],
   "N+0EUazO": [
@@ -1657,10 +2118,22 @@
       "value": "Créez votre compte pour commencer"
     }
   ],
+  "NXiHLtRA": [
+    {
+      "type": 0,
+      "value": "Quelles destinations enfreignent la politique ?"
+    }
+  ],
   "NdO+zhQF": [
     {
       "type": 0,
       "value": "Nom de l'organisation"
+    }
+  ],
+  "O1kkWNNV": [
+    {
+      "type": 0,
+      "value": "Politiques et préférences"
     }
   ],
   "OALb1zRp": [
@@ -1679,12 +2152,6 @@
     {
       "type": 0,
       "value": "EN ATTENTE DE VOTRE PREMIER APPEL LLM…"
-    }
-  ],
-  "OE+CAUqP": [
-    {
-      "type": 0,
-      "value": "Répartition des prompts personnels et professionnels"
     }
   ],
   "OEeIi4p+": [
@@ -1717,6 +2184,12 @@
       "value": "Supprimer l'équipe"
     }
   ],
+  "OohXzciA": [
+    {
+      "type": 0,
+      "value": "Actions rapides"
+    }
+  ],
   "P6EE/aQ7": [
     {
       "type": 0,
@@ -1743,6 +2216,18 @@
       "value": " ]"
     }
   ],
+  "PLeBPMsE": [
+    {
+      "type": 0,
+      "value": "Choisissez une image de moins de 6 Mo."
+    }
+  ],
+  "PQ8A3Izh": [
+    {
+      "type": 0,
+      "value": "Nouvelle conversation"
+    }
+  ],
   "PSHJSMjN": [
     {
       "type": 0,
@@ -1761,10 +2246,28 @@
       "value": "Impossible d’enregistrer cet appareil"
     }
   ],
+  "PabeM+x9": [
+    {
+      "type": 0,
+      "value": "Image (facultative)"
+    }
+  ],
+  "Pe0ogRZh": [
+    {
+      "type": 0,
+      "value": "Thème"
+    }
+  ],
   "PeK7H091": [
     {
       "type": 0,
       "value": "Impossible d'accepter l'invitation"
+    }
+  ],
+  "PfRJ+/So": [
+    {
+      "type": 0,
+      "value": "Démarrage"
     }
   ],
   "PiPw1Nxw": [
@@ -1779,10 +2282,16 @@
       "value": "Utilisation de l’IA et exposition aux outils fantômes par utilisateur"
     }
   ],
-  "PrDaYFQo": [
+  "PoX2HNO9": [
     {
       "type": 0,
-      "value": "Surveiller et analyser l'utilisation de l'IA dans votre organisation"
+      "value": "Envoyer la requête"
+    }
+  ],
+  "Pvl/0LLk": [
+    {
+      "type": 0,
+      "value": "Accès réseau"
     }
   ],
   "PxwXcieC": [
@@ -1835,6 +2344,18 @@
     {
       "type": 0,
       "value": "COMPTE"
+    }
+  ],
+  "QWHsmzQU": [
+    {
+      "type": 0,
+      "value": "Évaluations"
+    }
+  ],
+  "Qb2/zEE/": [
+    {
+      "type": 0,
+      "value": "Clés et appareils"
     }
   ],
   "R7PtWsDq": [
@@ -1925,10 +2446,22 @@
       "value": "Coût moyen/1 000 jetons"
     }
   ],
+  "SMUunOHh": [
+    {
+      "type": 0,
+      "value": "Examiner les destinations hors politique"
+    }
+  ],
   "SQJto27U": [
     {
       "type": 0,
       "value": "Se connecter"
+    }
+  ],
+  "SV2t3L+E": [
+    {
+      "type": 0,
+      "value": "Vues des risques"
     }
   ],
   "SaYYW73w": [
@@ -2057,10 +2590,27 @@
       "value": "Personnalisé"
     }
   ],
+  "Sp5kR9r9": [
+    {
+      "type": 0,
+      "value": "Secrets du bac à sable"
+    }
+  ],
   "SvYJZtmu": [
     {
       "type": 0,
       "value": "Masquer la clé"
+    }
+  ],
+  "SwAWWwpU": [
+    {
+      "type": 2,
+      "value": "count",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " modèles"
     }
   ],
   "T2jLnW7S": [
@@ -2079,6 +2629,12 @@
     {
       "type": 0,
       "value": "Chargement de la politique de gouvernance de l’IA…"
+    }
+  ],
+  "T4VxQNSB": [
+    {
+      "type": 0,
+      "value": "Chargement…"
     }
   ],
   "T74kIaj8": [
@@ -2111,12 +2667,6 @@
       "value": "Couvre une équipe"
     }
   ],
-  "TN+Wl7XD": [
-    {
-      "type": 0,
-      "value": "Créez des clés gérées ou enregistrez les vôtres — associées à votre compte"
-    }
-  ],
   "TNW3b/Mq": [
     {
       "type": 0,
@@ -2127,6 +2677,12 @@
     {
       "type": 0,
       "value": "ENREGISTRER CET APPAREIL"
+    }
+  ],
+  "TQNwZgm8": [
+    {
+      "type": 0,
+      "value": "Clé requise"
     }
   ],
   "TR4tcr7W": [
@@ -2145,12 +2701,6 @@
     {
       "type": 0,
       "value": "Violations de politique"
-    }
-  ],
-  "TmezQ1ka": [
-    {
-      "type": 0,
-      "value": "AUCUN PROJET — CRÉEZ-EN UN CI-DESSUS POUR COMMENCER LE SUIVI"
     }
   ],
   "Tn2p0tad": [
@@ -2173,6 +2723,12 @@
       "value": "ENVOYER"
     }
   ],
+  "U+/VLng/": [
+    {
+      "type": 0,
+      "value": "Activité de routage en direct"
+    }
+  ],
   "U1mN3WOD": [
     {
       "type": 0,
@@ -2191,6 +2747,12 @@
       "value": "Fonction"
     }
   ],
+  "U7FPS5BL": [
+    {
+      "type": 0,
+      "value": "Comparer les modèles"
+    }
+  ],
   "UAEDvEse": [
     {
       "type": 0,
@@ -2201,6 +2763,12 @@
     {
       "type": 0,
       "value": "L’offre gratuite affiche la consommation. Les offres payantes débloquent l’optimisation et la gouvernance. Le quota est rattaché au compte."
+    }
+  ],
+  "UC1YWma8": [
+    {
+      "type": 0,
+      "value": "Enregistrer le secret"
     }
   ],
   "UJiyvMZw": [
@@ -2215,10 +2783,44 @@
       "value": "Données exposées"
     }
   ],
+  "UiDeMx9C": [
+    {
+      "type": 0,
+      "value": "Nom de la variable"
+    }
+  ],
+  "UiJlO2Lm": [
+    {
+      "type": 0,
+      "value": "Nombre maximal de jetons en sortie"
+    }
+  ],
   "UoOAgMZf": [
     {
       "type": 0,
       "value": "CONNECTER"
+    }
+  ],
+  "UoyxlJ7d": [
+    {
+      "type": 2,
+      "value": "shown",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " modèles affichés sur "
+    },
+    {
+      "type": 2,
+      "value": "total",
+      "style": null
+    }
+  ],
+  "Uq9V/4vM": [
+    {
+      "type": 0,
+      "value": "Valeur du secret"
     }
   ],
   "Uu9FisLX": [
@@ -2251,6 +2853,18 @@
       "value": "Utilisateurs facturés par place"
     }
   ],
+  "VG76sLVS": [
+    {
+      "type": 0,
+      "value": "Libellé de la clé"
+    }
+  ],
+  "VJAjgxpD": [
+    {
+      "type": 0,
+      "value": "Personnes acheminées"
+    }
+  ],
   "VMCN1XZb": [
     {
       "type": 0,
@@ -2265,10 +2879,10 @@
       "value": " ]"
     }
   ],
-  "VP5+CR4w": [
+  "VQ6ncKOK": [
     {
       "type": 0,
-      "value": "Classement"
+      "value": "Non attribué"
     }
   ],
   "VRtqJWH9": [
@@ -2289,6 +2903,24 @@
       "value": "GÉRÉ"
     }
   ],
+  "Vc2woJWl": [
+    {
+      "type": 0,
+      "value": "Politique de routage"
+    }
+  ],
+  "VoVE92y1": [
+    {
+      "type": 0,
+      "value": "Domaines métier"
+    }
+  ],
+  "Vz+q09B5": [
+    {
+      "type": 0,
+      "value": "Aperçu de connexion terminé"
+    }
+  ],
   "W9sN0XW4": [
     {
       "type": 0,
@@ -2307,6 +2939,12 @@
       "value": "1 — INSTALLER LE RELAIS (À SAUTER SI DÉJÀ FAIT)"
     }
   ],
+  "WLm1P71+": [
+    {
+      "type": 0,
+      "value": "Région UE"
+    }
+  ],
   "WQyg8j/9": [
     {
       "type": 0,
@@ -2317,6 +2955,24 @@
     {
       "type": 0,
       "value": "FINALITÉ DES PROMPTS"
+    }
+  ],
+  "WYnHyZvR": [
+    {
+      "type": 0,
+      "value": "Répartition des usages"
+    }
+  ],
+  "WkrNSkAx": [
+    {
+      "type": 0,
+      "value": "Anglais"
+    }
+  ],
+  "Wtrn5H5F": [
+    {
+      "type": 0,
+      "value": "Enregistrer la route"
     }
   ],
   "X5ckIcLb": [
@@ -2353,12 +3009,6 @@
       "value": "VOS CLÉS"
     }
   ],
-  "X9/eJQ5C": [
-    {
-      "type": 0,
-      "value": "Top 10"
-    }
-  ],
   "XCEUoPGP": [
     {
       "type": 0,
@@ -2383,10 +3033,10 @@
       "value": "RECHERCHE…"
     }
   ],
-  "XVGhEdIM": [
+  "XTFxDsjv": [
     {
       "type": 0,
-      "value": "Analyse sémantique des prompts IA capturés · accès DPO / audit"
+      "value": "Destination du modèle"
     }
   ],
   "XclNwtZV": [
@@ -2421,6 +3071,24 @@
     {
       "type": 0,
       "value": "FILE DE REVUE HORS CANAL"
+    }
+  ],
+  "XqAm/YDo": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " exceptions à la politique concernaient "
+    },
+    {
+      "type": 1,
+      "value": "domain"
+    },
+    {
+      "type": 0,
+      "value": "."
     }
   ],
   "XqHKCcRf": [
@@ -2461,6 +3129,12 @@
     {
       "type": 0,
       "value": "Limite"
+    }
+  ],
+  "YXNCwyjV": [
+    {
+      "type": 0,
+      "value": "Jeton d’exemple pour ce rejeu."
     }
   ],
   "YdL4YotR": [
@@ -2621,10 +3295,22 @@
       "pluralType": "cardinal"
     }
   ],
+  "ZTk8Dqd7": [
+    {
+      "type": 0,
+      "value": "Période du tableau de bord"
+    }
+  ],
   "ZZpSft/e": [
     {
       "type": 0,
       "value": "Fournisseur inconnu"
+    }
+  ],
+  "ZehRGHxl": [
+    {
+      "type": 0,
+      "value": "Données de l’organisation"
     }
   ],
   "ZkJQGa6e": [
@@ -2637,6 +3323,12 @@
     {
       "type": 0,
       "value": "Un proxy derrière le VPN"
+    }
+  ],
+  "ZmlNQ3tl": [
+    {
+      "type": 0,
+      "value": "Activité"
     }
   ],
   "Zsov++cM": [
@@ -2681,10 +3373,22 @@
       "value": "CRÉER UN COMPTE"
     }
   ],
+  "aPKetmuv": [
+    {
+      "type": 0,
+      "value": "Dépenses observées"
+    }
+  ],
   "aV7LjDZm": [
     {
       "type": 0,
       "value": "Généré par l’IA à partir d’indicateurs agrégés d’utilisation, de risque et de classification"
+    }
+  ],
+  "aed5rzIN": [
+    {
+      "type": 0,
+      "value": "Rejouez la configuration initiale de l’espace de travail et du CLI avec des identifiants d’exemple."
     }
   ],
   "aenLjYfu": [
@@ -2705,22 +3409,10 @@
       "value": "FONCTIONNEMENT"
     }
   ],
-  "ai4PgQEW": [
-    {
-      "type": 0,
-      "value": "MES INDICATEURS"
-    }
-  ],
   "anqBsT5+": [
     {
       "type": 0,
       "value": "Jetons de prompt"
-    }
-  ],
-  "azE9i3Gw": [
-    {
-      "type": 0,
-      "value": "Périmètre de l’organisation"
     }
   ],
   "b0mc1yWP": [
@@ -2771,6 +3463,12 @@
       "value": "Sélectionné"
     }
   ],
+  "c/KktLIm": [
+    {
+      "type": 0,
+      "value": "Ressources"
+    }
+  ],
   "cJl1uQrN": [
     {
       "type": 0,
@@ -2795,6 +3493,12 @@
       "value": "JETONS / MOIS"
     }
   ],
+  "cgEsLoVD": [
+    {
+      "type": 0,
+      "value": "Graphique du classement des modèles"
+    }
+  ],
   "chvuirKN": [
     {
       "type": 0,
@@ -2805,6 +3509,18 @@
     {
       "type": 0,
       "value": "+ IA fantôme, attribution par équipe, refacturation"
+    }
+  ],
+  "d/gg1Qzw": [
+    {
+      "type": 0,
+      "value": "Consulter le routage des modèles"
+    }
+  ],
+  "d4+eqV4q": [
+    {
+      "type": 0,
+      "value": "Historique des exécutions"
     }
   ],
   "d4s4X9Ky": [
@@ -2861,6 +3577,12 @@
     {
       "type": 0,
       "value": "LIMITÉ À L’UTILISATEUR"
+    }
+  ],
+  "dcC3b27j": [
+    {
+      "type": 0,
+      "value": "Modèle de secours"
     }
   ],
   "deEeEIe6": [
@@ -2931,6 +3653,12 @@
       "value": "PRINCIPAUX UTILISATEURS PAR COÛT"
     }
   ],
+  "eI9lDmU6": [
+    {
+      "type": 0,
+      "value": "Clés d’accès à la passerelle"
+    }
+  ],
   "eOJ4QUCT": [
     {
       "type": 0,
@@ -2949,10 +3677,34 @@
       "value": "Répartition des prompts personnels, professionnels et ambigus"
     }
   ],
+  "eWhbXvuL": [
+    {
+      "type": 0,
+      "value": "Passerelle API"
+    }
+  ],
   "eXcD4SNv": [
     {
       "type": 0,
       "value": "Département"
+    }
+  ],
+  "edLkdcU1": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " requêtes de "
+    },
+    {
+      "type": 1,
+      "value": "workload"
+    },
+    {
+      "type": 0,
+      "value": " portaient un signalement de sensibilité moyenne ou élevée."
     }
   ],
   "ef3MBS21": [
@@ -2965,6 +3717,12 @@
     {
       "type": 0,
       "value": "Illimité"
+    }
+  ],
+  "ezPVocK5": [
+    {
+      "type": 0,
+      "value": "Perspectives"
     }
   ],
   "f+ltMhxd": [
@@ -3019,6 +3777,12 @@
       "value": "error"
     }
   ],
+  "gC1o1tRd": [
+    {
+      "type": 0,
+      "value": "Tous les espaces de travail"
+    }
+  ],
   "gFQfCnKX": [
     {
       "type": 0,
@@ -3037,6 +3801,64 @@
     {
       "type": 0,
       "value": " ]"
+    }
+  ],
+  "gJWyTgLf": [
+    {
+      "type": 0,
+      "value": "Créer une clé de passerelle"
+    }
+  ],
+  "gKfsDLx+": [
+    {
+      "type": 0,
+      "value": "Exécutez des environnements isolés avec leurs propres secrets et des connexions sortantes limitées à la passerelle."
+    }
+  ],
+  "gRs/1m9w": [
+    {
+      "type": 0,
+      "value": "Point d’entrée de la passerelle"
+    }
+  ],
+  "gXqaP+9H": [
+    {
+      "type": 0,
+      "value": "Voir les utilisateurs de "
+    },
+    {
+      "type": 1,
+      "value": "workspace"
+    }
+  ],
+  "gYe0IhvU": [
+    {
+      "type": 0,
+      "value": "Exécuter un programme"
+    }
+  ],
+  "gYlJdaSt": [
+    {
+      "type": 0,
+      "value": "Démarrer le bac à sable"
+    }
+  ],
+  "gkWeciM/": [
+    {
+      "type": 0,
+      "value": "Exécutez la commande via le proxy de démo local ou simulez une requête ci-dessous."
+    }
+  ],
+  "gnSmwbyc": [
+    {
+      "type": 0,
+      "value": "Paramètres de l’environnement"
+    }
+  ],
+  "h+MgkoPG": [
+    {
+      "type": 0,
+      "value": "Que souhaitez-vous savoir sur votre utilisation de l’IA ?"
     }
   ],
   "h0GONAWa": [
@@ -3101,6 +3923,23 @@
       "value": "Le passage aux métadonnées uniquement arrête toute nouvelle capture et analyse de contenu. Il ne supprime pas les prompts déjà enregistrés."
     }
   ],
+  "hhKIu80Q": [
+    {
+      "type": 2,
+      "value": "latency",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " ms"
+    }
+  ],
+  "hlSJbuPc": [
+    {
+      "type": 0,
+      "value": "Impossible de charger les espaces de travail"
+    }
+  ],
   "hvH0rZBh": [
     {
       "type": 0,
@@ -3143,6 +3982,12 @@
       "value": "MOYEN"
     }
   ],
+  "iWKE8shL": [
+    {
+      "type": 0,
+      "value": "Prompt"
+    }
+  ],
   "iijTXyCH": [
     {
       "type": 0,
@@ -3159,10 +4004,22 @@
       "value": "Jetons 100M / mois"
     }
   ],
+  "ir6Kd53c": [
+    {
+      "type": 0,
+      "value": "Aucun utilisateur à ce niveau d’exposition."
+    }
+  ],
   "itPgxdbB": [
     {
       "type": 0,
       "value": "Profil"
+    }
+  ],
+  "iuYiiQK4": [
+    {
+      "type": 0,
+      "value": "Région mondiale"
     }
   ],
   "j08stLqI": [
@@ -3211,6 +4068,12 @@
       "value": "PAS ENCORE D'UTILISATION DU MODÈLE"
     }
   ],
+  "jqdQ8rYv": [
+    {
+      "type": 0,
+      "value": "Le moteur d’exécution des bacs à sable est absent de ce serveur."
+    }
+  ],
   "jyDZD21Q": [
     {
       "type": 0,
@@ -3223,6 +4086,12 @@
       "value": "SE CONNECTER ▸"
     }
   ],
+  "k66qwsw/": [
+    {
+      "type": 0,
+      "value": "Évitez les modèles de secours publics pour les requêtes sensibles."
+    }
+  ],
   "k78sHDrQ": [
     {
       "type": 0,
@@ -3233,6 +4102,17 @@
     {
       "type": 0,
       "value": "PAR UTILISATEUR"
+    }
+  ],
+  "kGgl2mhC": [
+    {
+      "type": 2,
+      "value": "days",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " derniers jours"
     }
   ],
   "kMuaTQiY": [
@@ -3319,10 +4199,40 @@
       "value": " »"
     }
   ],
+  "kpdwBIE+": [
+    {
+      "type": 0,
+      "value": "Continuez à surveiller les usages. Les données de ce périmètre ne permettent pas de recommander un changement de routage ou de dépenses."
+    }
+  ],
+  "kqICJqEY": [
+    {
+      "type": 0,
+      "value": "Connecteur de repli"
+    }
+  ],
+  "kuD8JT3l": [
+    {
+      "type": 0,
+      "value": "Requêtes récentes de la passerelle"
+    }
+  ],
+  "kunH0T37": [
+    {
+      "type": 0,
+      "value": "Charger un exemple de passerelle"
+    }
+  ],
   "kwyXVbZr": [
     {
       "type": 0,
       "value": "1 utilisateur"
+    }
+  ],
+  "l1GROfia": [
+    {
+      "type": 0,
+      "value": "Contrôle de la politique"
     }
   ],
   "l44VAPq4": [
@@ -3337,16 +4247,69 @@
       "value": "RÉGÉNÉRER"
     }
   ],
+  "lE62uicd": [
+    {
+      "type": 1,
+      "value": "level"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 2,
+      "value": "count",
+      "style": null
+    }
+  ],
+  "lIpV4QhW": [
+    {
+      "type": 0,
+      "value": "Enregistrez une route de modèle pour envoyer une requête."
+    }
+  ],
+  "lQvfLjWz": [
+    {
+      "type": 2,
+      "value": "cpu",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " vCPU · "
+    },
+    {
+      "type": 2,
+      "value": "memory",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " Gio"
+    }
+  ],
   "lRidqUI+": [
     {
       "type": 0,
       "value": "Utilisation, coût et efficacité des modèles d’IA dans votre organisation"
     }
   ],
+  "leZ6av/n": [
+    {
+      "type": 0,
+      "value": "Exceptions à la politique"
+    }
+  ],
   "lvEcSJVY": [
     {
       "type": 0,
       "value": "MEMBRE"
+    }
+  ],
+  "m6B/z7Dg": [
+    {
+      "type": 0,
+      "value": "Lecture des usages et des observations de politique…"
     }
   ],
   "mDMXdVzW": [
@@ -3379,10 +4342,16 @@
       "value": "Optimiser les dépenses"
     }
   ],
-  "mNTb5jV9": [
+  "mIQgqF/X": [
     {
       "type": 0,
-      "value": "Identité de l’appareil"
+      "value": "Connecteurs d’inférence"
+    }
+  ],
+  "mLhWUQnt": [
+    {
+      "type": 0,
+      "value": "Période analysée"
     }
   ],
   "mQ/ySNYO": [
@@ -3397,10 +4366,28 @@
       "value": "Fermer les alertes"
     }
   ],
+  "mV+96/3W": [
+    {
+      "type": 0,
+      "value": "Voir les exécutions et journaux"
+    }
+  ],
+  "mWfg5pN9": [
+    {
+      "type": 0,
+      "value": "Protéger les flux de travail signalés"
+    }
+  ],
   "mZYKRjwX": [
     {
       "type": 0,
       "value": "Dernière modification de la politique"
+    }
+  ],
+  "muqizbQ3": [
+    {
+      "type": 0,
+      "value": "Enregistrer les paramètres"
     }
   ],
   "mvTXDhZC": [
@@ -3427,6 +4414,12 @@
       "value": "GÉNÉRER LA CLÉ OPENROUTER"
     }
   ],
+  "nDyaq/M7": [
+    {
+      "type": 0,
+      "value": "En cours"
+    }
+  ],
   "nEN/iPc2": [
     {
       "type": 0,
@@ -3445,6 +4438,12 @@
       "value": "Crée une clé OpenRouter gérée, suivie dans votre consommation."
     }
   ],
+  "nNmCyhQT": [
+    {
+      "type": 0,
+      "value": "Filtrer les utilisateurs par espace de travail"
+    }
+  ],
   "nP4tBLvG": [
     {
       "type": 0,
@@ -3457,10 +4456,22 @@
       "value": "(aucune équipe)"
     }
   ],
+  "ncBKMhQT": [
+    {
+      "type": 0,
+      "value": "Routage de secours"
+    }
+  ],
   "ngfHStxn": [
     {
       "type": 0,
       "value": "Vous avez un compte ?"
+    }
+  ],
+  "njAU72yE": [
+    {
+      "type": 0,
+      "value": "Français"
     }
   ],
   "nso3MjkM": [
@@ -3481,10 +4492,16 @@
       "value": "Identifiant de l'organisation"
     }
   ],
-  "o3fVVccL": [
+  "o/2c4/8z": [
     {
       "type": 0,
-      "value": "VOS ESPACES DE TRAVAIL"
+      "value": "Tous les modèles"
+    }
+  ],
+  "o/eATZFy": [
+    {
+      "type": 0,
+      "value": "Requête d’exemple reçue"
     }
   ],
   "o8pHw3oo": [
@@ -3531,10 +4548,32 @@
       "value": "ENREGISTRER UNE EMPREINTE DE CLÉ"
     }
   ],
+  "oJhJCzg8": [
+    {
+      "type": 0,
+      "value": "Supprimer le secret "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "oRnJ3UDo": [
+    {
+      "type": 0,
+      "value": "Acheminez les requêtes via un point d’entrée unique et appliquez la politique de données avant leur envoi."
+    }
+  ],
   "oVylsI9R": [
     {
       "type": 0,
       "value": "▸ FERMER (JE L’AI ENREGISTRÉE)"
+    }
+  ],
+  "oYaLk4eG": [
+    {
+      "type": 0,
+      "value": "Gestion des ressources"
     }
   ],
   "oawhIZjg": [
@@ -3547,6 +4586,12 @@
     {
       "type": 0,
       "value": "Référence AIPD"
+    }
+  ],
+  "oho4LShn": [
+    {
+      "type": 0,
+      "value": "Évaluation en cours…"
     }
   ],
   "okFRL1l/": [
@@ -3571,6 +4616,12 @@
     {
       "type": 0,
       "value": "1B jetons / mois"
+    }
+  ],
+  "p4J1JY+1": [
+    {
+      "type": 0,
+      "value": "Masquez les champs sensibles et exigez un routage vers un modèle privé."
     }
   ],
   "p7AagK1a": [
@@ -3609,16 +4660,16 @@
       "value": " et toutes les clés d’ingestion de cette équipe seront supprimés."
     }
   ],
-  "p7buKPIF": [
-    {
-      "type": 0,
-      "value": "Prompts"
-    }
-  ],
   "p9STIk8K": [
     {
       "type": 0,
       "value": "Optimisation et réacheminement"
+    }
+  ],
+  "pFQsIbhd": [
+    {
+      "type": 0,
+      "value": "Capture globale"
     }
   ],
   "pONqz8J2": [
@@ -3639,6 +4690,12 @@
       "value": "Générez une clé pour cette machine. Elle dit à qui appartient la consommation mesurée, rien de plus."
     }
   ],
+  "pc1MiDsc": [
+    {
+      "type": 0,
+      "value": "Vues du bac à sable"
+    }
+  ],
   "pe7UAejh": [
     {
       "type": 0,
@@ -3657,10 +4714,22 @@
       "value": "VOUS ÊTES CONNECTÉ"
     }
   ],
+  "psJgrR4C": [
+    {
+      "type": 0,
+      "value": "Quelles équipes utilisent le plus l’IA ?"
+    }
+  ],
   "q8FtDLKv": [
     {
       "type": 0,
       "value": "Alerte précédente"
+    }
+  ],
+  "qF6t97M0": [
+    {
+      "type": 0,
+      "value": "Requêtes au fil du temps"
     }
   ],
   "qUJTsTFu": [
@@ -3691,6 +4760,12 @@
     {
       "type": 0,
       "value": "Cela ne peut pas être annulé."
+    }
+  ],
+  "r307gUEg": [
+    {
+      "type": 0,
+      "value": "Requêtes observées vers des hôtes d’IA grand public hors des canaux approuvés"
     }
   ],
   "r8/S+8h4": [
@@ -3733,6 +4808,12 @@
       "value": "cost"
     }
   ],
+  "rOZptgrt": [
+    {
+      "type": 0,
+      "value": "Espace de travail"
+    }
+  ],
   "rUUHRRom": [
     {
       "type": 0,
@@ -3743,6 +4824,12 @@
     {
       "type": 0,
       "value": "AUCUNE IA FANTÔME DÉTECTÉE"
+    }
+  ],
+  "rbWNGxeo": [
+    {
+      "type": 0,
+      "value": "Arrêtez ce bac à sable pour modifier ses paramètres."
     }
   ],
   "rbrahOGM": [
@@ -3765,6 +4852,78 @@
     {
       "type": 0,
       "value": " marqué comme non approuvé"
+    }
+  ],
+  "rnWr+lcg": [
+    {
+      "type": 0,
+      "value": "Ouvrir la passerelle API"
+    }
+  ],
+  "ro7E+TXY": [
+    {
+      "type": 6,
+      "value": "requests",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requête"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requêtes"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 6,
+      "value": "users",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " utilisateur"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " utilisateurs"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "rxgMIomi": [
@@ -3819,6 +4978,12 @@
     {
       "type": 0,
       "value": "La politique de traitement n’a pas pu être chargée"
+    }
+  ],
+  "sNY4nxDm": [
+    {
+      "type": 0,
+      "value": "Inactif"
     }
   ],
   "sO/bObmC": [
@@ -3903,6 +5068,12 @@
     {
       "type": 0,
       "value": "… (tronqué)"
+    }
+  ],
+  "sRPPBuvn": [
+    {
+      "type": 0,
+      "value": "Envoi de la requête…"
     }
   ],
   "sUjV9BAH": [
@@ -4093,6 +5264,12 @@
       "value": "RECHERCHER..."
     }
   ],
+  "svg9UboZ": [
+    {
+      "type": 0,
+      "value": "Limite de processeur"
+    }
+  ],
   "sy+pv5U9": [
     {
       "type": 0,
@@ -4105,10 +5282,22 @@
       "value": "Pause"
     }
   ],
+  "tOdNiYuu": [
+    {
+      "type": 0,
+      "value": "Sombre"
+    }
+  ],
   "tSB3WOgm": [
     {
       "type": 0,
       "value": "Requêtes par modèle d’IA"
+    }
+  ],
+  "tX7g45ZD": [
+    {
+      "type": 0,
+      "value": "Domaines de destination"
     }
   ],
   "taMPSDkC": [
@@ -4139,6 +5328,12 @@
     {
       "type": 0,
       "value": "ERREUR"
+    }
+  ],
+  "tnRDuUFR": [
+    {
+      "type": 0,
+      "value": "Révoquer"
     }
   ],
   "toLeZ2fI": [
@@ -4177,10 +5372,22 @@
       "value": "État"
     }
   ],
+  "tzgLdWfS": [
+    {
+      "type": 0,
+      "value": "Créer le bac à sable"
+    }
+  ],
   "u4jNiOKs": [
     {
       "type": 0,
       "value": "Fantôme"
+    }
+  ],
+  "u4nYxmsz": [
+    {
+      "type": 0,
+      "value": "Aucune activité sur cette période."
     }
   ],
   "u8WyQvtQ": [
@@ -4227,10 +5434,10 @@
       "value": "Un espace de travail isole un projet/équipe. Vous pouvez ajouter plus tard."
     }
   ],
-  "uJxggYBn": [
+  "uNK3Cz+X": [
     {
       "type": 0,
-      "value": "Jetons de prompt envoyés à des hôtes d’IA grand public hors des canaux approuvés"
+      "value": "Modèle principal"
     }
   ],
   "uPDgthpq": [
@@ -4243,6 +5450,12 @@
     {
       "type": 0,
       "value": "AUCUN TRAFIC DE MODÈLE"
+    }
+  ],
+  "uSLwCgxD": [
+    {
+      "type": 0,
+      "value": "Données personnelles"
     }
   ],
   "uXobmZ/u": [
@@ -4261,6 +5474,12 @@
     {
       "type": 0,
       "value": "Total des jetons"
+    }
+  ],
+  "usFICY6Y": [
+    {
+      "type": 0,
+      "value": "Connecteur principal"
     }
   ],
   "v6rYjQTi": [
@@ -4287,6 +5506,18 @@
       "value": "Posez toutes vos questions sur votre utilisation de l’IA…"
     }
   ],
+  "vWd5HI+i": [
+    {
+      "type": 0,
+      "value": "Alias du modèle"
+    }
+  ],
+  "vXCeIi67": [
+    {
+      "type": 0,
+      "value": "Échec"
+    }
+  ],
   "vaO9MNS3": [
     {
       "type": 0,
@@ -4297,6 +5528,18 @@
     {
       "type": 0,
       "value": "Non approuvé"
+    }
+  ],
+  "viXE3205": [
+    {
+      "type": 0,
+      "value": "Privé"
+    }
+  ],
+  "voKWx8Kw": [
+    {
+      "type": 0,
+      "value": "En attente de la sortie du programme…"
     }
   ],
   "vxlRYV44": [
@@ -4321,6 +5564,12 @@
     {
       "type": 0,
       "value": "64 caractères hexadécimaux"
+    }
+  ],
+  "wEQDC6Wv": [
+    {
+      "type": 0,
+      "value": "Modifier"
     }
   ],
   "wQ2ppWtv": [
@@ -4359,6 +5608,12 @@
       "value": "Cette machine"
     }
   ],
+  "x5TGc8C9": [
+    {
+      "type": 0,
+      "value": "Acheminez ce trafic vers un modèle approuvé via la passerelle."
+    }
+  ],
   "x8anj70f": [
     {
       "type": 1,
@@ -4375,12 +5630,6 @@
       "value": "Enregistrer l’association de l’appareil"
     }
   ],
-  "xK7rmdSj": [
-    {
-      "type": 0,
-      "value": "Perspectives"
-    }
-  ],
   "xMon+sVV": [
     {
       "type": 0,
@@ -4391,6 +5640,18 @@
     {
       "type": 0,
       "value": "PROFIL ACTUALISÉ"
+    }
+  ],
+  "xPGrVTAI": [
+    {
+      "type": 0,
+      "value": "Limite de mémoire"
+    }
+  ],
+  "xT9Z06+L": [
+    {
+      "type": 0,
+      "value": "Exceptions aux politiques par destination"
     }
   ],
   "xVbdiAIZ": [
@@ -4419,80 +5680,6 @@
     {
       "type": 0,
       "value": "Fournisseur"
-    }
-  ],
-  "xcRZAZbp": [
-    {
-      "type": 1,
-      "value": "tokens"
-    },
-    {
-      "type": 0,
-      "value": " jetons · "
-    },
-    {
-      "type": 6,
-      "value": "requests",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " requête"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " requêtes"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    },
-    {
-      "type": 0,
-      "value": " · "
-    },
-    {
-      "type": 6,
-      "value": "users",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " utilisateur"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " utilisateurs"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
     }
   ],
   "xd7a+z3R": [
@@ -4572,6 +5759,12 @@
       "value": "[ CONFIGURATION INITIALE ]"
     }
   ],
+  "xpZ6NCrF": [
+    {
+      "type": 0,
+      "value": "Les valeurs sont chiffrées et injectées dans ce bac à sable à la prochaine exécution."
+    }
+  ],
   "xsfBZ42F": [
     {
       "type": 0,
@@ -4582,6 +5775,18 @@
     {
       "type": 0,
       "value": "Niveau"
+    }
+  ],
+  "y1Z3orIe": [
+    {
+      "type": 0,
+      "value": "Langue"
+    }
+  ],
+  "yE3HwErt": [
+    {
+      "type": 0,
+      "value": "Gérez les clés API liées à votre compte."
     }
   ],
   "yES3fuf+": [
@@ -4596,6 +5801,12 @@
       "value": "ENREGISTREMENT..."
     }
   ],
+  "yMqRCWZT": [
+    {
+      "type": 0,
+      "value": "Impossible de lire l’image."
+    }
+  ],
   "ySVd7XKI": [
     {
       "type": 0,
@@ -4606,6 +5817,12 @@
     {
       "type": 0,
       "value": "Contenu structuré"
+    }
+  ],
+  "yVPYIHRa": [
+    {
+      "type": 0,
+      "value": "Hébergé"
     }
   ],
   "ybSgNIKh": [
@@ -4672,6 +5889,18 @@
       "value": "CHANGER DE FORFAIT ▸"
     }
   ],
+  "z2s9DdAY": [
+    {
+      "type": 0,
+      "value": "Les préférences s’appliquent à ce navigateur."
+    }
+  ],
+  "z8Isf8d8": [
+    {
+      "type": 0,
+      "value": "Créez un bac à sable pour exécuter votre premier programme."
+    }
+  ],
   "zINlaoBl": [
     {
       "type": 0,
@@ -4710,10 +5939,28 @@
       "pluralType": "cardinal"
     }
   ],
+  "zQvVDJ+j": [
+    {
+      "type": 0,
+      "value": "Tous"
+    }
+  ],
+  "zSfHhbLw": [
+    {
+      "type": 0,
+      "value": "Configuration du CLI"
+    }
+  ],
   "zUYyMJoN": [
     {
       "type": 0,
       "value": "Chargement de la politique de traitement…"
+    }
+  ],
+  "zVZCrIQO": [
+    {
+      "type": 0,
+      "value": "Testez un modèle moins coûteux selon les objectifs de qualité et de latence de cette charge de travail."
     }
   ],
   "zizCsai+": [
@@ -4726,6 +5973,12 @@
     {
       "type": 0,
       "value": "Conservation pendant 30 jours"
+    }
+  ],
+  "zviau/xj": [
+    {
+      "type": 0,
+      "value": "Analyse des prompts"
     }
   ],
   "zzEFpeHc": [

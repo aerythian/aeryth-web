@@ -26,6 +26,8 @@ export const API_BASE_URL = resolveApiBaseUrl();
 export const INGEST_HOST = import.meta.env.VITE_INGEST_HOST ?? 'ingest.aeryth.dev';
 
 export const endpoints = {
+  gateway: '/api/gateway',
+  sandboxes: '/api/sandboxes',
   auth: {
     register: '/api/auth/register',
     acceptInvitation: '/api/auth/accept-invitation',
@@ -40,6 +42,7 @@ export const endpoints = {
     toolStatus: '/api/analytics/tool-status',
     models: '/api/analytics/models',
     modelsTimeseries: '/api/analytics/models/timeseries',
+    evaluation: '/api/analytics/evaluation',
     riskSummary: '/api/analytics/risk/summary',
     riskShadowHosts: '/api/analytics/risk/shadow-hosts',
     riskShadowUsers: '/api/analytics/risk/shadow-users',
@@ -70,6 +73,7 @@ export const endpoints = {
     keys: '/api/ai/keys',
     provisionKey: '/api/ai/keys/provision',
     chat: '/api/ai/insights/chat',
+    dashboardChatStream: '/api/ai/dashboard/chat/stream',
     recommendations: '/api/ai/insights/recommendations',
   },
   org: {

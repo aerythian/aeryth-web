@@ -8,8 +8,14 @@
   "+576M7yq": {
     "defaultMessage": "Autorisée"
   },
+  "+5hG8ivO": {
+    "defaultMessage": "Gérez les identifiants API, les appareils et l’attribution des usages."
+  },
   "+6uXO0JK": {
     "defaultMessage": "AUCUNE DONNÉE DE RISQUE"
+  },
+  "+CwN9C/Q": {
+    "defaultMessage": "Système"
   },
   "+FRXklDn": {
     "defaultMessage": "Application web"
@@ -35,6 +41,9 @@
   "+WV+Cmp3": {
     "defaultMessage": "Copier le lien d'invitation"
   },
+  "+a+2ugZ5": {
+    "defaultMessage": "Membres"
+  },
   "+eVNKnak": {
     "defaultMessage": "AUCUN TRAFIC FOURNISSEUR"
   },
@@ -44,20 +53,35 @@
   "+jN5jVxE": {
     "defaultMessage": "PAS ENCORE DE MEMBRES DE CETTE ÉQUIPE"
   },
+  "/30rI3Q2": {
+    "defaultMessage": "Impossible de charger les données d’utilisation."
+  },
   "/DVi5zUk": {
     "defaultMessage": "Utilisateur inconnu"
   },
   "/q0o1mpx": {
     "defaultMessage": "Révoquer la clé"
   },
+  "/sOOzOI1": {
+    "defaultMessage": "Vue d’ensemble de l’utilisation"
+  },
   "/ywwIDTu": {
     "defaultMessage": "FAIT"
+  },
+  "0/0liVyH": {
+    "defaultMessage": "Tester une option moins coûteuse"
+  },
+  "061BZtmu": {
+    "defaultMessage": "Modèles utilisés"
   },
   "0JNxLUg9": {
     "defaultMessage": "Prompts personnels"
   },
   "0O0EyJZX": {
     "defaultMessage": "Rechercher des modèles ou fournisseurs"
+  },
+  "0eblF2lV": {
+    "defaultMessage": "Exiger la résidence des données dans l’UE"
   },
   "0gdKTxZh": {
     "defaultMessage": "Note de qualité :"
@@ -68,11 +92,14 @@
   "0xi8Ofzr": {
     "defaultMessage": "Tous les fournisseurs"
   },
-  "0z7L8aIl": {
-    "defaultMessage": "Événements par jour — 30 derniers jours"
-  },
   "0zs5fnTn": {
     "defaultMessage": "UTILISATEUR INVITÉ"
+  },
+  "12pC0PEK": {
+    "defaultMessage": "Routage principal"
+  },
+  "1FHEEMgr": {
+    "defaultMessage": "Passerelle uniquement"
   },
   "1IydDB5Q": {
     "defaultMessage": "CLASSEMENT DES MODÈLES [ {count, number} ]"
@@ -83,6 +110,15 @@
   "1KyqS22P": {
     "defaultMessage": "ATTRIBUER"
   },
+  "1LBny5Mv": {
+    "defaultMessage": "Arrêté"
+  },
+  "1QvkvXX+": {
+    "defaultMessage": "Délai dépassé"
+  },
+  "1YrPZOoZ": {
+    "defaultMessage": "Trafic par destination"
+  },
   "1ZgrhWrH": {
     "defaultMessage": "Rôle"
   },
@@ -91,6 +127,9 @@
   },
   "1et89yxg": {
     "defaultMessage": "CONNECTER LES APPAREILS"
+  },
+  "1r5WAvWY": {
+    "defaultMessage": "Simulation"
   },
   "1rlBUxWT": {
     "defaultMessage": "Erreur inattendue"
@@ -113,6 +152,9 @@
   "2QmzhRIB": {
     "defaultMessage": "CONNECTER UNE MACHINE — GÉNÉRER LA CLÉ D'INGESTION"
   },
+  "2daSQf+k": {
+    "defaultMessage": "Exiger une inférence privée"
+  },
   "2iL2XFzH": {
     "defaultMessage": "Sensible"
   },
@@ -125,14 +167,32 @@
   "2n9biMh5": {
     "defaultMessage": "Latence"
   },
+  "2ngTsZ73": {
+    "defaultMessage": "Durée maximale d’exécution"
+  },
+  "2sqmVxmE": {
+    "defaultMessage": "Code de sortie {code, number}"
+  },
+  "2xORDsqm": {
+    "defaultMessage": "Équipes et membres"
+  },
   "2y8vOD+J": {
     "defaultMessage": "Ce secret ne s’affiche qu’une fois et ne peut pas être récupéré ensuite."
   },
   "2zXFkn0L": {
     "defaultMessage": "Événements hors canal"
   },
+  "323c8zl8": {
+    "defaultMessage": "Préférences d’affichage"
+  },
+  "366Oh+rT": {
+    "defaultMessage": "Vue d’ensemble des risques"
+  },
   "371DelXU": {
     "defaultMessage": "{count} jetons"
+  },
+  "3HFv9Qtc": {
+    "defaultMessage": "Ouvrir les évaluations"
   },
   "3Mb+Qi2s": {
     "defaultMessage": "ENREGISTRER L’APPAREIL"
@@ -140,17 +200,32 @@
   "3PCIocPK": {
     "defaultMessage": "RÉDUIRE"
   },
+  "3QGkg9nO": {
+    "defaultMessage": "Lancer l’évaluation"
+  },
+  "3R7pgviE": {
+    "defaultMessage": "Quels modèles coûtent le plus ?"
+  },
   "3U3/HyU8": {
     "defaultMessage": "EMPREINTES DE CLÉS [ {count} ]"
   },
   "3XvvJ6B9": {
     "defaultMessage": "Lire les alertes"
   },
+  "3cc4CtJM": {
+    "defaultMessage": "Clair"
+  },
   "3hkJs6UT": {
     "defaultMessage": "— sélectionner un membre —"
   },
+  "3pc4A9iE": {
+    "defaultMessage": "Bacs à sable"
+  },
   "3s/StOxQ": {
     "defaultMessage": "COPIER"
+  },
+  "47FYwba+": {
+    "defaultMessage": "Annuler"
   },
   "4A2W4rA0": {
     "defaultMessage": "MES OUTILS FANTÔMES ET NON APPROUVÉS"
@@ -167,11 +242,26 @@
   "4aVHawRW": {
     "defaultMessage": "Toutes les preuves sont requises avant d’activer l’analyse du contenu. Les prompts peuvent contenir des données personnelles ou sensibles."
   },
+  "4boa77Rh": {
+    "defaultMessage": "Supprimer la route"
+  },
+  "4fRjH6TR": {
+    "defaultMessage": "Évitez de rediriger le trafic de production sur le seul critère du coût."
+  },
   "4m3n2HX3": {
     "defaultMessage": "Aucun modèle ne correspond à cette recherche"
   },
   "4mzlmbbR": {
     "defaultMessage": "Rechercher des modèles"
+  },
+  "4oMUiKZt": {
+    "defaultMessage": "Période d’activité de routage"
+  },
+  "5+5FtjmW": {
+    "defaultMessage": "Sensibilité · Résidence · Disponibilité"
+  },
+  "5+FPMx71": {
+    "defaultMessage": "Créez un espace de travail pour commencer à suivre une équipe."
   },
   "52qGy6zb": {
     "defaultMessage": "ACTUEL"
@@ -181,6 +271,12 @@
   },
   "56y4u7/D": {
     "defaultMessage": "Seule l'empreinte SHA-256 est stockée. Ne collez jamais la clé d'API brute."
+  },
+  "5BaKLjun": {
+    "defaultMessage": "Requêtes traitées"
+  },
+  "5JoYp5QT": {
+    "defaultMessage": "Rejeu de démo"
   },
   "5SOtTNkC": {
     "defaultMessage": "{requests, number} requêtes · {per1k}/1 000 · {total} au total"
@@ -203,6 +299,12 @@
   "5mq01R7Q": {
     "defaultMessage": "25 utilisateurs"
   },
+  "5p/XAReY": {
+    "defaultMessage": "Aucune requête routée sur cette période."
+  },
+  "5q/q4p51": {
+    "defaultMessage": "Gérez les équipes et comparez les usages de l’IA de leurs membres."
+  },
   "5sg7KCrr": {
     "defaultMessage": "Mot de passe"
   },
@@ -212,12 +314,24 @@
   "62WJenlr": {
     "defaultMessage": "RECOMMANDATIONS"
   },
+  "62nsdyMy": {
+    "defaultMessage": "Réessayer"
+  },
   "63ss+5k/": {
     "defaultMessage": "(réaffectation)"
+  },
+  "66kGA0Np": {
+    "defaultMessage": "Environnement d’exécution"
+  },
+  "6DzK3KNl": {
+    "defaultMessage": "Envoyer une requête de test"
   },
   "6GOzjCWE": {
     "defaultMessage": "TOUT VA BIEN",
     "description": "Dashboard alert ticker status"
+  },
+  "6JfDsvqE": {
+    "defaultMessage": "Résumez mon utilisation de l’IA."
   },
   "6Q1FkaiW": {
     "defaultMessage": "395 jours de rétention"
@@ -234,6 +348,9 @@
   "6YsMP0Va": {
     "defaultMessage": "IDENTIFIANT UTILISATEUR"
   },
+  "6bW0a2Bw": {
+    "defaultMessage": "Simuler le premier appel au modèle"
+  },
   "6o7Qcc+Z": {
     "defaultMessage": "Total des événements"
   },
@@ -242,9 +359,6 @@
   },
   "753yX5ne": {
     "defaultMessage": "Étiquette"
-  },
-  "79QvyZq2": {
-    "defaultMessage": "Votre utilisation personnelle de l’IA, vos dépenses et votre exposition{firstName, select, none {} other { — {firstName}}}"
   },
   "7D3I/6Si": {
     "defaultMessage": "VIOLATIONS DE POLITIQUE DANS LE TEMPS"
@@ -260,6 +374,12 @@
   },
   "7cHGmuSO": {
     "defaultMessage": "Destinations"
+  },
+  "7fddT1gt": {
+    "defaultMessage": "Vues des ressources"
+  },
+  "7fyWux2c": {
+    "defaultMessage": "Aucune observation pour cette ventilation."
   },
   "7w840T08": {
     "defaultMessage": "ORGANISATION"
@@ -282,20 +402,47 @@
   "8dR35h+c": {
     "defaultMessage": "{rate} de violations de politique"
   },
+  "8srWYYsC": {
+    "defaultMessage": "{count, number} jetons"
+  },
   "91lFOn06": {
     "defaultMessage": "Fermer le chat IA"
+  },
+  "95stPqCn": {
+    "defaultMessage": "Terminé"
   },
   "9H7GJla8": {
     "defaultMessage": "{percentage} du total"
   },
+  "9HPtGqlH": {
+    "defaultMessage": "Environnements isolés"
+  },
   "9I42PVsn": {
     "defaultMessage": "Requêtes par jour, 5 principaux modèles — 30 derniers jours"
+  },
+  "9UF5WiVs": {
+    "defaultMessage": "Copiez la clé maintenant. Elle n’est affichée qu’une fois."
   },
   "9WRlF4R2": {
     "defaultMessage": "Envoyer"
   },
   "9fm5rXit": {
     "defaultMessage": "NOUVELLE ÉQUIPE"
+  },
+  "9owaxzfS": {
+    "defaultMessage": "Envoyer une requête en direct"
+  },
+  "9t2h8kPu": {
+    "defaultMessage": "Utilisation et dépenses"
+  },
+  "9uOFF3L8": {
+    "defaultMessage": "Vue d’ensemble"
+  },
+  "9zutKz3p": {
+    "defaultMessage": "Aucune exécution pour le moment."
+  },
+  "A0Jk5+ch": {
+    "defaultMessage": "Modèle principal, modèle de secours ou blocage"
   },
   "A43xmVjl": {
     "defaultMessage": "Politique actuelle de l’organisation et statut historique d’utilisation"
@@ -315,8 +462,8 @@
   "ADJvFhrU": {
     "defaultMessage": "Limite d’utilisateurs atteinte pour ce forfait — changez de forfait pour ajouter des places"
   },
-  "AUzxnetv": {
-    "defaultMessage": "Attribuez le trafic IA observé à un membre de l’organisation ou à une machine gérée."
+  "AS+efmDf": {
+    "defaultMessage": "Afficher le bandeau d’alertes"
   },
   "AcNP95ZX": {
     "defaultMessage": "Outils fantômes"
@@ -324,14 +471,17 @@
   "AeGJEUQN": {
     "defaultMessage": "RÉVOQUÉ"
   },
-  "Aizcb4ve": {
-    "defaultMessage": "{id} · {keys, plural, one {# CLÉ} other {# CLÉS}} · {events, plural, one {# ÉVÉNEMENT} other {# ÉVÉNEMENTS}}"
-  },
   "AtLII9Mu": {
     "defaultMessage": "Thème : {theme} — cliquez pour changer"
   },
   "AvvsNKk0": {
     "defaultMessage": "La politique du fournisseur est prioritaire"
+  },
+  "B4K4foqo": {
+    "defaultMessage": "Arrêter le bac à sable"
+  },
+  "B8cyoGS9": {
+    "defaultMessage": "{count, number} min"
   },
   "BE7wFz+U": {
     "defaultMessage": "IMPOSSIBLE DE GÉNÉRER LES RECOMMANDATIONS · VÉRIFIEZ LE SERVICE D’IA"
@@ -342,6 +492,9 @@
   "BMFsBm/t": {
     "defaultMessage": "DANS TOUTES LES ÉQUIPES"
   },
+  "BMajEK30": {
+    "defaultMessage": "Nom du bac à sable"
+  },
   "BP+63jjB": {
     "defaultMessage": "Coût total"
   },
@@ -351,8 +504,14 @@
   "BaJz0Jjv": {
     "defaultMessage": "AUCUN ESPACE DE TRAVAIL"
   },
+  "BeBCMfk4": {
+    "defaultMessage": "Charges de travail"
+  },
   "C4WfoP/J": {
     "defaultMessage": "ANNUAIRE [ {count} ]"
+  },
+  "C6F3c2lL": {
+    "defaultMessage": "{model} affiche la dépense observée la plus élevée, à {cost}."
   },
   "CCMSAreI": {
     "defaultMessage": "Aucun modèle n’est enregistré dans le catalogue partagé"
@@ -363,9 +522,6 @@
   "CEMy0CW2": {
     "defaultMessage": "Appliquer la politique"
   },
-  "CHZYTHUO": {
-    "defaultMessage": "MÉTRIQUES CLÉS"
-  },
   "CLK82PjU": {
     "defaultMessage": "ALLER AU TABLEAU DE BORD"
   },
@@ -374,6 +530,9 @@
   },
   "CU40mLiC": {
     "defaultMessage": "CONNECTER CETTE MACHINE"
+  },
+  "CYElb1k2": {
+    "defaultMessage": "Impossible de charger l’évaluation. Relancez-la pour réessayer."
   },
   "CfxVPo9W": {
     "defaultMessage": "Impossible de charger la politique de gouvernance de l’IA"
@@ -399,8 +558,20 @@
   "DFLx3/LF": {
     "defaultMessage": "CONTENU BRUT"
   },
+  "DJvfdnQX": {
+    "defaultMessage": "La requête CLI de démonstration a terminé le parcours de configuration."
+  },
   "DVb13UpL": {
     "defaultMessage": "Espaces de travail"
+  },
+  "DYbhb6KU": {
+    "defaultMessage": "Voyez où les modèles sont utilisés, combien ils coûtent et quels usages examiner."
+  },
+  "Devwfm4Z": {
+    "defaultMessage": "Examiner les exceptions"
+  },
+  "Do30huOD": {
+    "defaultMessage": "Sortie du programme"
   },
   "DopbQEgn": {
     "defaultMessage": "PAS D'ÉTAPES DÉTAILLÉES DISPONIBLES"
@@ -410,6 +581,15 @@
   },
   "EFq1DAde": {
     "defaultMessage": "COÛT"
+  },
+  "EWw0aMrW": {
+    "defaultMessage": "Activer le repli"
+  },
+  "Ebn4gnG9": {
+    "defaultMessage": "Ouvrir le centre des risques"
+  },
+  "EgCzJw5f": {
+    "defaultMessage": "Configuré"
   },
   "Ei2o3EFj": {
     "defaultMessage": "AUCUNE POUR L'INSTANT"
@@ -448,8 +628,14 @@
   "FznojEJv": {
     "defaultMessage": "AUCUN APPAREIL ENREGISTRÉ"
   },
+  "G1L6Xl8Y": {
+    "defaultMessage": "Vues des espaces de travail"
+  },
   "G4NxLE1V": {
     "defaultMessage": "Analyse du contenu"
+  },
+  "G6ly1Xbg": {
+    "defaultMessage": "Alias du modèle de la passerelle"
   },
   "G7RSmI76": {
     "defaultMessage": "{id} (identité historique)"
@@ -471,6 +657,12 @@
   },
   "GbwBFwkm": {
     "defaultMessage": "Contrôles pour la collecte des données, la conformité et la gouvernance de l’IA."
+  },
+  "Gki8jYKh": {
+    "defaultMessage": "Réseau désactivé"
+  },
+  "GoRRWrNJ": {
+    "defaultMessage": "Chargement des données d’utilisation…"
   },
   "GxNDW/au": {
     "defaultMessage": "DISSOCIER"
@@ -502,6 +694,12 @@
   "HhJ8RP7q": {
     "defaultMessage": "{count, plural, one {# événement} other {# événements}}"
   },
+  "HhPZ0+ky": {
+    "defaultMessage": "Filtrer par niveau d’exposition"
+  },
+  "HvIWyRKH": {
+    "defaultMessage": "Évitez d’envoyer les données de travail directement vers des destinations non gérées."
+  },
   "HvrhbAfJ": {
     "defaultMessage": "Alerte suivante"
   },
@@ -519,6 +717,9 @@
   },
   "IDkAK6SL": {
     "defaultMessage": "{count} lorsque le modèle n’était pas approuvé"
+  },
+  "IGUwLw/+": {
+    "defaultMessage": "Évaluation des usages"
   },
   "IIwcRtyi": {
     "defaultMessage": "Associez les machines aux membres pour acheminer et attribuer le trafic."
@@ -538,6 +739,9 @@
   "ITNut6ip": {
     "defaultMessage": "p. ex. Intérêts légitimes"
   },
+  "IY/NuqPI": {
+    "defaultMessage": "Assistant Aeryth"
+  },
   "IaonliCe": {
     "defaultMessage": "ENREGISTREMENT..."
   },
@@ -553,14 +757,17 @@
   "J3ca41Hq": {
     "defaultMessage": "Lire"
   },
+  "J5s7K8Sv": {
+    "defaultMessage": "Aucune sortie du programme."
+  },
   "J8ilCCG1": {
     "defaultMessage": "Types de données signalés par l’analyse IA · cliquez sur une barre pour rechercher"
   },
-  "J9PyBiNO": {
-    "defaultMessage": "Un espace de travail est une équipe isolée au sein de votre organisation"
-  },
   "JC5OjXTt": {
     "defaultMessage": "UTILISER VOTRE PROPRE CLÉ"
+  },
+  "JEgVUqzn": {
+    "defaultMessage": "Environnements"
   },
   "JHLPbuTa": {
     "defaultMessage": "Non approuvé (modèle/fournisseur)"
@@ -577,17 +784,35 @@
   "JYWmqRpw": {
     "defaultMessage": "INVITATION PRÊTE POUR {email}"
   },
+  "JbjXOK3U": {
+    "defaultMessage": "Évaluer les usages de l’IA"
+  },
+  "JitDb3cM": {
+    "defaultMessage": "Requêtes par flux de travail"
+  },
+  "K0+OhrnX": {
+    "defaultMessage": "Examiner les signalements sur les prompts"
+  },
   "K56Dims7": {
     "defaultMessage": "Organisation"
   },
+  "KCgZoNUn": {
+    "defaultMessage": "Événements par jour sur les {days, number} derniers jours"
+  },
   "KCu1rk//": {
     "defaultMessage": "Centre des risques"
+  },
+  "KFwmRdLU": {
+    "defaultMessage": "Modèles à afficher"
   },
   "KZ31ik7C": {
     "defaultMessage": "Utilisateurs par volume de prompts personnels et sensibles · cliquez sur un utilisateur pour afficher ses prompts"
   },
   "KgDoGs0S": {
     "defaultMessage": "{count, plural, one {# requête approuvée} other {# requêtes approuvées}}"
+  },
+  "KjAHO4TZ": {
+    "defaultMessage": "Autres modèles ({count, number})"
   },
   "LNMwVXLu": {
     "defaultMessage": "Terminal d'accès"
@@ -597,6 +822,12 @@
   },
   "LY61lF/v": {
     "defaultMessage": "COMMENT CORRIGER →"
+  },
+  "Lo7oKn9W": {
+    "defaultMessage": "Analyse de l’utilisation…"
+  },
+  "Ls3nlqT9": {
+    "defaultMessage": "{scope} · {days, number} derniers jours · Métadonnées d’usage observées"
   },
   "LyRmP3Oa": {
     "defaultMessage": "RÉINITIALISER"
@@ -610,6 +841,9 @@
   "MDqzpzBM": {
     "defaultMessage": "SUCCÈS"
   },
+  "MFC5hTWu": {
+    "defaultMessage": "Aucun usage observé dans ce périmètre. Essayez une période plus longue ou un autre espace de travail."
+  },
   "MJ2jZQxQ": {
     "defaultMessage": "Total"
   },
@@ -622,6 +856,15 @@
   "MS/YqUgC": {
     "defaultMessage": "AUCUNE CATÉGORIE SENSIBLE ENCORE DÉTECTÉE"
   },
+  "MVehgXp2": {
+    "defaultMessage": "Aucune route disponible"
+  },
+  "MaTOXo95": {
+    "defaultMessage": "Nouveau bac à sable"
+  },
+  "MdP3GX/H": {
+    "defaultMessage": "Code du programme"
+  },
   "MeZtIPtm": {
     "defaultMessage": "Ordinateur portable — Alice"
   },
@@ -630,6 +873,9 @@
   },
   "MetGNSod": {
     "defaultMessage": "Utilisateurs fantômes"
+  },
+  "MqmMYcr9": {
+    "defaultMessage": "Rejouer la configuration du CLI"
   },
   "N+0EUazO": {
     "defaultMessage": "— Non attribué (machine) —"
@@ -655,8 +901,14 @@
   "NIwpI5rX": {
     "defaultMessage": "Créez votre compte pour commencer"
   },
+  "NXiHLtRA": {
+    "defaultMessage": "Quelles destinations enfreignent la politique ?"
+  },
   "NdO+zhQF": {
     "defaultMessage": "Nom de l'organisation"
+  },
+  "O1kkWNNV": {
+    "defaultMessage": "Politiques et préférences"
   },
   "OALb1zRp": {
     "defaultMessage": "OpenRouter — ordinateur portable"
@@ -666,9 +918,6 @@
   },
   "OCfXOxjp": {
     "defaultMessage": "EN ATTENTE DE VOTRE PREMIER APPEL LLM…"
-  },
-  "OE+CAUqP": {
-    "defaultMessage": "Répartition des prompts personnels et professionnels"
   },
   "OEeIi4p+": {
     "defaultMessage": "Analyses IA"
@@ -685,6 +934,9 @@
   "Omd++FBF": {
     "defaultMessage": "Supprimer l'équipe"
   },
+  "OohXzciA": {
+    "defaultMessage": "Actions rapides"
+  },
   "P6EE/aQ7": {
     "defaultMessage": "Jetons"
   },
@@ -693,6 +945,12 @@
   },
   "PFzhk7ea": {
     "defaultMessage": "APPAREILS CONNUS [ {count} ]"
+  },
+  "PLeBPMsE": {
+    "defaultMessage": "Choisissez une image de moins de 6 Mo."
+  },
+  "PQ8A3Izh": {
+    "defaultMessage": "Nouvelle conversation"
   },
   "PSHJSMjN": {
     "defaultMessage": "Une clé par machine. Elle dit à qui appartient la consommation mesurée — les clés API de vos fournisseurs restent sur la machine et ne remontent jamais ici."
@@ -703,8 +961,17 @@
   "PTLR5F6M": {
     "defaultMessage": "Impossible d’enregistrer cet appareil"
   },
+  "PabeM+x9": {
+    "defaultMessage": "Image (facultative)"
+  },
+  "Pe0ogRZh": {
+    "defaultMessage": "Thème"
+  },
   "PeK7H091": {
     "defaultMessage": "Impossible d'accepter l'invitation"
+  },
+  "PfRJ+/So": {
+    "defaultMessage": "Démarrage"
   },
   "PiPw1Nxw": {
     "defaultMessage": "Catalogue de gouvernance de l’IA"
@@ -712,8 +979,11 @@
   "PnEnpBeI": {
     "defaultMessage": "Utilisation de l’IA et exposition aux outils fantômes par utilisateur"
   },
-  "PrDaYFQo": {
-    "defaultMessage": "Surveiller et analyser l'utilisation de l'IA dans votre organisation"
+  "PoX2HNO9": {
+    "defaultMessage": "Envoyer la requête"
+  },
+  "Pvl/0LLk": {
+    "defaultMessage": "Accès réseau"
   },
   "PxwXcieC": {
     "defaultMessage": "ALERTES",
@@ -739,6 +1009,12 @@
   },
   "QVodoyfi": {
     "defaultMessage": "COMPTE"
+  },
+  "QWHsmzQU": {
+    "defaultMessage": "Évaluations"
+  },
+  "Qb2/zEE/": {
+    "defaultMessage": "Clés et appareils"
   },
   "R7PtWsDq": {
     "defaultMessage": "APPROUVÉ ACTUELLEMENT"
@@ -782,8 +1058,14 @@
   "SJw5IGGC": {
     "defaultMessage": "Coût moyen/1 000 jetons"
   },
+  "SMUunOHh": {
+    "defaultMessage": "Examiner les destinations hors politique"
+  },
   "SQJto27U": {
     "defaultMessage": "Se connecter"
+  },
+  "SV2t3L+E": {
+    "defaultMessage": "Vues des risques"
   },
   "SaYYW73w": {
     "defaultMessage": "FORFAIT ACTUEL"
@@ -797,8 +1079,14 @@
   "Sjo1P44F": {
     "defaultMessage": "Personnalisé"
   },
+  "Sp5kR9r9": {
+    "defaultMessage": "Secrets du bac à sable"
+  },
   "SvYJZtmu": {
     "defaultMessage": "Masquer la clé"
+  },
+  "SwAWWwpU": {
+    "defaultMessage": "{count, number} modèles"
   },
   "T2jLnW7S": {
     "defaultMessage": "Faiblesses :"
@@ -808,6 +1096,9 @@
   },
   "T3bhiHRd": {
     "defaultMessage": "Chargement de la politique de gouvernance de l’IA…"
+  },
+  "T4VxQNSB": {
+    "defaultMessage": "Chargement…"
   },
   "T74kIaj8": {
     "defaultMessage": "Jetons à risque"
@@ -824,14 +1115,14 @@
   "TMkrUBg8": {
     "defaultMessage": "Couvre une équipe"
   },
-  "TN+Wl7XD": {
-    "defaultMessage": "Créez des clés gérées ou enregistrez les vôtres — associées à votre compte"
-  },
   "TNW3b/Mq": {
     "defaultMessage": "PAS ENCORE DE MEMBRES"
   },
   "TPRHeO9Q": {
     "defaultMessage": "ENREGISTRER CET APPAREIL"
+  },
+  "TQNwZgm8": {
+    "defaultMessage": "Clé requise"
   },
   "TR4tcr7W": {
     "defaultMessage": "Rechercher dans les prompts capturés"
@@ -842,14 +1133,14 @@
   "Thfn0OfJ": {
     "defaultMessage": "Violations de politique"
   },
-  "TmezQ1ka": {
-    "defaultMessage": "AUCUN PROJET — CRÉEZ-EN UN CI-DESSUS POUR COMMENCER LE SUIVI"
-  },
   "Tn2p0tad": {
     "defaultMessage": "CLASSEMENT [ {count} ]"
   },
   "Tvsi2sm1": {
     "defaultMessage": "ENVOYER"
+  },
+  "U+/VLng/": {
+    "defaultMessage": "Activité de routage en direct"
   },
   "U1mN3WOD": {
     "defaultMessage": "UTILISATEURS"
@@ -860,11 +1151,17 @@
   "U6qGuOVs": {
     "defaultMessage": "Fonction"
   },
+  "U7FPS5BL": {
+    "defaultMessage": "Comparer les modèles"
+  },
   "UAEDvEse": {
     "defaultMessage": "Détails du prompt"
   },
   "UAnxTqRP": {
     "defaultMessage": "L’offre gratuite affiche la consommation. Les offres payantes débloquent l’optimisation et la gouvernance. Le quota est rattaché au compte."
+  },
+  "UC1YWma8": {
+    "defaultMessage": "Enregistrer le secret"
   },
   "UJiyvMZw": {
     "defaultMessage": "La politique du modèle n’a pas été mise à jour"
@@ -872,8 +1169,20 @@
   "UWQNCNKj": {
     "defaultMessage": "Données exposées"
   },
+  "UiDeMx9C": {
+    "defaultMessage": "Nom de la variable"
+  },
+  "UiJlO2Lm": {
+    "defaultMessage": "Nombre maximal de jetons en sortie"
+  },
   "UoOAgMZf": {
     "defaultMessage": "CONNECTER"
+  },
+  "UoyxlJ7d": {
+    "defaultMessage": "{shown, number} modèles affichés sur {total, number}"
+  },
+  "Uq9V/4vM": {
+    "defaultMessage": "Valeur du secret"
   },
   "Uu9FisLX": {
     "defaultMessage": "Votre premier appel LLM est arrivé. Aeryth suit désormais votre consommation."
@@ -890,11 +1199,17 @@
   "V8ILb9cv": {
     "defaultMessage": "Utilisateurs facturés par place"
   },
+  "VG76sLVS": {
+    "defaultMessage": "Libellé de la clé"
+  },
+  "VJAjgxpD": {
+    "defaultMessage": "Personnes acheminées"
+  },
   "VMCN1XZb": {
     "defaultMessage": "VOS CLÉS [ {count} ]"
   },
-  "VP5+CR4w": {
-    "defaultMessage": "Classement"
+  "VQ6ncKOK": {
+    "defaultMessage": "Non attribué"
   },
   "VRtqJWH9": {
     "defaultMessage": "MODÈLES PAR COÛT"
@@ -905,6 +1220,15 @@
   "VX5cM89C": {
     "defaultMessage": "GÉRÉ"
   },
+  "Vc2woJWl": {
+    "defaultMessage": "Politique de routage"
+  },
+  "VoVE92y1": {
+    "defaultMessage": "Domaines métier"
+  },
+  "Vz+q09B5": {
+    "defaultMessage": "Aperçu de connexion terminé"
+  },
   "W9sN0XW4": {
     "defaultMessage": "Gouverner l’ensemble du parc"
   },
@@ -914,11 +1238,23 @@
   "WGGv1cM0": {
     "defaultMessage": "1 — INSTALLER LE RELAIS (À SAUTER SI DÉJÀ FAIT)"
   },
+  "WLm1P71+": {
+    "defaultMessage": "Région UE"
+  },
   "WQyg8j/9": {
     "defaultMessage": "Le plus utilisé"
   },
   "WYf5fC/4": {
     "defaultMessage": "FINALITÉ DES PROMPTS"
+  },
+  "WYnHyZvR": {
+    "defaultMessage": "Répartition des usages"
+  },
+  "WkrNSkAx": {
+    "defaultMessage": "Anglais"
+  },
+  "Wtrn5H5F": {
+    "defaultMessage": "Enregistrer la route"
   },
   "X5ckIcLb": {
     "defaultMessage": "Quota de jetons dépassé — {used} de la limite du forfait {plan} utilisée ce mois-ci",
@@ -929,9 +1265,6 @@
   },
   "X7TSBHo/": {
     "defaultMessage": "VOS CLÉS"
-  },
-  "X9/eJQ5C": {
-    "defaultMessage": "Top 10"
   },
   "XCEUoPGP": {
     "defaultMessage": "CRÉER VOTRE PREMIER ESPACE DE TRAVAIL"
@@ -945,8 +1278,8 @@
   "XS2F25vS": {
     "defaultMessage": "RECHERCHE…"
   },
-  "XVGhEdIM": {
-    "defaultMessage": "Analyse sémantique des prompts IA capturés · accès DPO / audit"
+  "XTFxDsjv": {
+    "defaultMessage": "Destination du modèle"
   },
   "XclNwtZV": {
     "defaultMessage": "— aucune équipe"
@@ -962,6 +1295,9 @@
   },
   "Xq4WgS1D": {
     "defaultMessage": "FILE DE REVUE HORS CANAL"
+  },
+  "XqAm/YDo": {
+    "defaultMessage": "{count} exceptions à la politique concernaient {domain}."
   },
   "XqHKCcRf": {
     "defaultMessage": "Mon activité"
@@ -980,6 +1316,9 @@
   },
   "YH6meO2l": {
     "defaultMessage": "Limite"
+  },
+  "YXNCwyjV": {
+    "defaultMessage": "Jeton d’exemple pour ce rejeu."
   },
   "YdL4YotR": {
     "defaultMessage": "REQUÊTES"
@@ -1007,14 +1346,23 @@
   "ZTZBr/f1": {
     "defaultMessage": "{count, plural, one {# requête} other {# requêtes}}"
   },
+  "ZTk8Dqd7": {
+    "defaultMessage": "Période du tableau de bord"
+  },
   "ZZpSft/e": {
     "defaultMessage": "Fournisseur inconnu"
+  },
+  "ZehRGHxl": {
+    "defaultMessage": "Données de l’organisation"
   },
   "ZkJQGa6e": {
     "defaultMessage": "LIMITE D’UTILISATEURS ATTEINTE — CHANGEZ DE FORFAIT POUR AJOUTER DES PLACES."
   },
   "ZmAPbnL8": {
     "defaultMessage": "Un proxy derrière le VPN"
+  },
+  "ZmlNQ3tl": {
+    "defaultMessage": "Activité"
   },
   "Zsov++cM": {
     "defaultMessage": "[SE CONNECTER]"
@@ -1037,8 +1385,14 @@
   "aMARGUCn": {
     "defaultMessage": "CRÉER UN COMPTE"
   },
+  "aPKetmuv": {
+    "defaultMessage": "Dépenses observées"
+  },
   "aV7LjDZm": {
     "defaultMessage": "Généré par l’IA à partir d’indicateurs agrégés d’utilisation, de risque et de classification"
+  },
+  "aed5rzIN": {
+    "defaultMessage": "Rejouez la configuration initiale de l’espace de travail et du CLI avec des identifiants d’exemple."
   },
   "aenLjYfu": {
     "defaultMessage": "Coût pour 1 000 jetons selon le volume de requêtes — la taille de la bulle représente le coût total"
@@ -1049,14 +1403,8 @@
   "afsdv6Wk": {
     "defaultMessage": "FONCTIONNEMENT"
   },
-  "ai4PgQEW": {
-    "defaultMessage": "MES INDICATEURS"
-  },
   "anqBsT5+": {
     "defaultMessage": "Jetons de prompt"
-  },
-  "azE9i3Gw": {
-    "defaultMessage": "Périmètre de l’organisation"
   },
   "b0mc1yWP": {
     "defaultMessage": "Voir votre consommation"
@@ -1082,6 +1430,9 @@
   "byP6IC/F": {
     "defaultMessage": "Sélectionné"
   },
+  "c/KktLIm": {
+    "defaultMessage": "Ressources"
+  },
   "cJl1uQrN": {
     "defaultMessage": "[chiffré — prompt brut purgé ou indisponible]"
   },
@@ -1094,11 +1445,20 @@
   "cbkoQwoj": {
     "defaultMessage": "JETONS / MOIS"
   },
+  "cgEsLoVD": {
+    "defaultMessage": "Graphique du classement des modèles"
+  },
   "chvuirKN": {
     "defaultMessage": "IA non approuvées auxquelles vous avez envoyé des données"
   },
   "d+qSRkcN": {
     "defaultMessage": "+ IA fantôme, attribution par équipe, refacturation"
+  },
+  "d/gg1Qzw": {
+    "defaultMessage": "Consulter le routage des modèles"
+  },
+  "d4+eqV4q": {
+    "defaultMessage": "Historique des exécutions"
   },
   "d4s4X9Ky": {
     "defaultMessage": "CRÉATION..."
@@ -1114,6 +1474,9 @@
   },
   "dbbeEewP": {
     "defaultMessage": "LIMITÉ À L’UTILISATEUR"
+  },
+  "dcC3b27j": {
+    "defaultMessage": "Modèle de secours"
   },
   "deEeEIe6": {
     "defaultMessage": "S’inscrire"
@@ -1136,6 +1499,9 @@
   "e/IFmw7g": {
     "defaultMessage": "PRINCIPAUX UTILISATEURS PAR COÛT"
   },
+  "eI9lDmU6": {
+    "defaultMessage": "Clés d’accès à la passerelle"
+  },
   "eOJ4QUCT": {
     "defaultMessage": "Réduire la barre latérale"
   },
@@ -1145,14 +1511,23 @@
   "eTNqnIl7": {
     "defaultMessage": "Répartition des prompts personnels, professionnels et ambigus"
   },
+  "eWhbXvuL": {
+    "defaultMessage": "Passerelle API"
+  },
   "eXcD4SNv": {
     "defaultMessage": "Département"
+  },
+  "edLkdcU1": {
+    "defaultMessage": "{count} requêtes de {workload} portaient un signalement de sensibilité moyenne ou élevée."
   },
   "ef3MBS21": {
     "defaultMessage": "Utilisateurs actifs"
   },
   "ekXoodDs": {
     "defaultMessage": "Illimité"
+  },
+  "ezPVocK5": {
+    "defaultMessage": "Perspectives"
   },
   "f+ltMhxd": {
     "defaultMessage": "Pas encore enregistré"
@@ -1178,11 +1553,41 @@
   "fqc8L6Gn": {
     "defaultMessage": "IMPOSSIBLE DE CHARGER LE PROFIL — {error}"
   },
+  "gC1o1tRd": {
+    "defaultMessage": "Tous les espaces de travail"
+  },
   "gFQfCnKX": {
     "defaultMessage": "Enregistrez une clé de fournisseur existante. Elle est chiffrée et ne sera plus jamais affichée."
   },
   "gHprB3+S": {
     "defaultMessage": "VOS ESPACES DE TRAVAIL [ {count} ]"
+  },
+  "gJWyTgLf": {
+    "defaultMessage": "Créer une clé de passerelle"
+  },
+  "gKfsDLx+": {
+    "defaultMessage": "Exécutez des environnements isolés avec leurs propres secrets et des connexions sortantes limitées à la passerelle."
+  },
+  "gRs/1m9w": {
+    "defaultMessage": "Point d’entrée de la passerelle"
+  },
+  "gXqaP+9H": {
+    "defaultMessage": "Voir les utilisateurs de {workspace}"
+  },
+  "gYe0IhvU": {
+    "defaultMessage": "Exécuter un programme"
+  },
+  "gYlJdaSt": {
+    "defaultMessage": "Démarrer le bac à sable"
+  },
+  "gkWeciM/": {
+    "defaultMessage": "Exécutez la commande via le proxy de démo local ou simulez une requête ci-dessous."
+  },
+  "gnSmwbyc": {
+    "defaultMessage": "Paramètres de l’environnement"
+  },
+  "h+MgkoPG": {
+    "defaultMessage": "Que souhaitez-vous savoir sur votre utilisation de l’IA ?"
   },
   "h0GONAWa": {
     "defaultMessage": "Partagez ce lien à usage unique via un canal approuvé. EXPIRE {expires}."
@@ -1206,6 +1611,12 @@
   "hZrAdnV7": {
     "defaultMessage": "Le passage aux métadonnées uniquement arrête toute nouvelle capture et analyse de contenu. Il ne supprime pas les prompts déjà enregistrés."
   },
+  "hhKIu80Q": {
+    "defaultMessage": "{latency, number} ms"
+  },
+  "hlSJbuPc": {
+    "defaultMessage": "Impossible de charger les espaces de travail"
+  },
   "hvH0rZBh": {
     "defaultMessage": "Rechercher des équipes"
   },
@@ -1227,14 +1638,23 @@
   "iOkBDUO/": {
     "defaultMessage": "MOYEN"
   },
+  "iWKE8shL": {
+    "defaultMessage": "Prompt"
+  },
   "iijTXyCH": {
     "defaultMessage": "RÉF. {reference}"
   },
   "ij8ym2zn": {
     "defaultMessage": "Jetons 100M / mois"
   },
+  "ir6Kd53c": {
+    "defaultMessage": "Aucun utilisateur à ce niveau d’exposition."
+  },
   "itPgxdbB": {
     "defaultMessage": "Profil"
+  },
+  "iuYiiQK4": {
+    "defaultMessage": "Région mondiale"
   },
   "j08stLqI": {
     "defaultMessage": "GÉNÉRER LA CLÉ"
@@ -1257,17 +1677,26 @@
   "joj/m0j+": {
     "defaultMessage": "PAS ENCORE D'UTILISATION DU MODÈLE"
   },
+  "jqdQ8rYv": {
+    "defaultMessage": "Le moteur d’exécution des bacs à sable est absent de ce serveur."
+  },
   "jyDZD21Q": {
     "defaultMessage": "Supprimer le membre de l’organisation"
   },
   "k3XupLbK": {
     "defaultMessage": "SE CONNECTER ▸"
   },
+  "k66qwsw/": {
+    "defaultMessage": "Évitez les modèles de secours publics pour les requêtes sensibles."
+  },
   "k78sHDrQ": {
     "defaultMessage": "Points forts:"
   },
   "k9i1CT6v": {
     "defaultMessage": "PAR UTILISATEUR"
+  },
+  "kGgl2mhC": {
+    "defaultMessage": "{days, number} derniers jours"
   },
   "kMuaTQiY": {
     "defaultMessage": "COURRIEL"
@@ -1290,8 +1719,23 @@
   "kp0hTgEZ": {
     "defaultMessage": "{count, plural, one {# RÉSULTAT} other {# RÉSULTATS}} POUR « {query} »"
   },
+  "kpdwBIE+": {
+    "defaultMessage": "Continuez à surveiller les usages. Les données de ce périmètre ne permettent pas de recommander un changement de routage ou de dépenses."
+  },
+  "kqICJqEY": {
+    "defaultMessage": "Connecteur de repli"
+  },
+  "kuD8JT3l": {
+    "defaultMessage": "Requêtes récentes de la passerelle"
+  },
+  "kunH0T37": {
+    "defaultMessage": "Charger un exemple de passerelle"
+  },
   "kwyXVbZr": {
     "defaultMessage": "1 utilisateur"
+  },
+  "l1GROfia": {
+    "defaultMessage": "Contrôle de la politique"
   },
   "l44VAPq4": {
     "defaultMessage": "CLASSEMENT DES MODÈLES"
@@ -1299,11 +1743,26 @@
   "lBIXRET+": {
     "defaultMessage": "RÉGÉNÉRER"
   },
+  "lE62uicd": {
+    "defaultMessage": "{level} · {count, number}"
+  },
+  "lIpV4QhW": {
+    "defaultMessage": "Enregistrez une route de modèle pour envoyer une requête."
+  },
+  "lQvfLjWz": {
+    "defaultMessage": "{cpu, number} vCPU · {memory, number} Gio"
+  },
   "lRidqUI+": {
     "defaultMessage": "Utilisation, coût et efficacité des modèles d’IA dans votre organisation"
   },
+  "leZ6av/n": {
+    "defaultMessage": "Exceptions à la politique"
+  },
   "lvEcSJVY": {
     "defaultMessage": "MEMBRE"
+  },
+  "m6B/z7Dg": {
+    "defaultMessage": "Lecture des usages et des observations de politique…"
   },
   "mDMXdVzW": {
     "defaultMessage": "Authentifiez-vous pour surveiller l’utilisation de l’IA"
@@ -1320,8 +1779,11 @@
   "mIC8KZ4A": {
     "defaultMessage": "Optimiser les dépenses"
   },
-  "mNTb5jV9": {
-    "defaultMessage": "Identité de l’appareil"
+  "mIQgqF/X": {
+    "defaultMessage": "Connecteurs d’inférence"
+  },
+  "mLhWUQnt": {
+    "defaultMessage": "Période analysée"
   },
   "mQ/ySNYO": {
     "defaultMessage": "LA RECHERCHE A ÉCHOUÉ"
@@ -1329,8 +1791,17 @@
   "mUIb86VJ": {
     "defaultMessage": "Fermer les alertes"
   },
+  "mV+96/3W": {
+    "defaultMessage": "Voir les exécutions et journaux"
+  },
+  "mWfg5pN9": {
+    "defaultMessage": "Protéger les flux de travail signalés"
+  },
   "mZYKRjwX": {
     "defaultMessage": "Dernière modification de la politique"
+  },
+  "muqizbQ3": {
+    "defaultMessage": "Enregistrer les paramètres"
   },
   "mvTXDhZC": {
     "defaultMessage": "AJOUTER UNE CLÉ ▸"
@@ -1344,6 +1815,9 @@
   "nCDsyyN2": {
     "defaultMessage": "GÉNÉRER LA CLÉ OPENROUTER"
   },
+  "nDyaq/M7": {
+    "defaultMessage": "En cours"
+  },
   "nEN/iPc2": {
     "defaultMessage": "Coût, jetons, modèles, CO2"
   },
@@ -1353,14 +1827,23 @@
   "nFZ2qeNP": {
     "defaultMessage": "Crée une clé OpenRouter gérée, suivie dans votre consommation."
   },
+  "nNmCyhQT": {
+    "defaultMessage": "Filtrer les utilisateurs par espace de travail"
+  },
   "nP4tBLvG": {
     "defaultMessage": "MEMBRES"
   },
   "nbU7fKNN": {
     "defaultMessage": "(aucune équipe)"
   },
+  "ncBKMhQT": {
+    "defaultMessage": "Routage de secours"
+  },
   "ngfHStxn": {
     "defaultMessage": "Vous avez un compte ?"
+  },
+  "njAU72yE": {
+    "defaultMessage": "Français"
   },
   "nso3MjkM": {
     "defaultMessage": "Périmètre"
@@ -1371,8 +1854,11 @@
   "nzaeQJyN": {
     "defaultMessage": "Identifiant de l'organisation"
   },
-  "o3fVVccL": {
-    "defaultMessage": "VOS ESPACES DE TRAVAIL"
+  "o/2c4/8z": {
+    "defaultMessage": "Tous les modèles"
+  },
+  "o/eATZFy": {
+    "defaultMessage": "Requête d’exemple reçue"
   },
   "o8pHw3oo": {
     "defaultMessage": "AUTO"
@@ -1383,14 +1869,26 @@
   "oFhfttHB": {
     "defaultMessage": "ENREGISTRER UNE EMPREINTE DE CLÉ"
   },
+  "oJhJCzg8": {
+    "defaultMessage": "Supprimer le secret {name}"
+  },
+  "oRnJ3UDo": {
+    "defaultMessage": "Acheminez les requêtes via un point d’entrée unique et appliquez la politique de données avant leur envoi."
+  },
   "oVylsI9R": {
     "defaultMessage": "▸ FERMER (JE L’AI ENREGISTRÉE)"
+  },
+  "oYaLk4eG": {
+    "defaultMessage": "Gestion des ressources"
   },
   "oawhIZjg": {
     "defaultMessage": "Votre compte de facturation — gérez les membres et les équipes. Le forfait et le quota sont partagés entre toutes les équipes."
   },
   "ohPZaVC3": {
     "defaultMessage": "Référence AIPD"
+  },
+  "oho4LShn": {
+    "defaultMessage": "Évaluation en cours…"
   },
   "okFRL1l/": {
     "defaultMessage": "CO2"
@@ -1404,14 +1902,17 @@
   "p/ZDMnWj": {
     "defaultMessage": "1B jetons / mois"
   },
+  "p4J1JY+1": {
+    "defaultMessage": "Masquez les champs sensibles et exigez un routage vers un modèle privé."
+  },
   "p7AagK1a": {
     "defaultMessage": "{count, plural, one {# membre} other {# membres}} et toutes les clés d’ingestion de cette équipe seront supprimés."
   },
-  "p7buKPIF": {
-    "defaultMessage": "Prompts"
-  },
   "p9STIk8K": {
     "defaultMessage": "Optimisation et réacheminement"
+  },
+  "pFQsIbhd": {
+    "defaultMessage": "Capture globale"
   },
   "pONqz8J2": {
     "defaultMessage": "Prénom"
@@ -1422,6 +1923,9 @@
   "pZ5ALpjn": {
     "defaultMessage": "Générez une clé pour cette machine. Elle dit à qui appartient la consommation mesurée, rien de plus."
   },
+  "pc1MiDsc": {
+    "defaultMessage": "Vues du bac à sable"
+  },
   "pe7UAejh": {
     "defaultMessage": "Fermer la notification"
   },
@@ -1431,8 +1935,14 @@
   "pojFGziP": {
     "defaultMessage": "VOUS ÊTES CONNECTÉ"
   },
+  "psJgrR4C": {
+    "defaultMessage": "Quelles équipes utilisent le plus l’IA ?"
+  },
   "q8FtDLKv": {
     "defaultMessage": "Alerte précédente"
+  },
+  "qF6t97M0": {
+    "defaultMessage": "Requêtes au fil du temps"
   },
   "qUJTsTFu": {
     "defaultMessage": "Bloquée"
@@ -1448,6 +1958,9 @@
   },
   "qvc9uMBB": {
     "defaultMessage": "Cela ne peut pas être annulé."
+  },
+  "r307gUEg": {
+    "defaultMessage": "Requêtes observées vers des hôtes d’IA grand public hors des canaux approuvés"
   },
   "r8/S+8h4": {
     "defaultMessage": "Professionnel"
@@ -1467,11 +1980,17 @@
   "rOH+aeHQ": {
     "defaultMessage": "Coût : {cost}"
   },
+  "rOZptgrt": {
+    "defaultMessage": "Espace de travail"
+  },
   "rUUHRRom": {
     "defaultMessage": "Fermer la recherche d’équipes"
   },
   "rZ2b8b7G": {
     "defaultMessage": "AUCUNE IA FANTÔME DÉTECTÉE"
+  },
+  "rbWNGxeo": {
+    "defaultMessage": "Arrêtez ce bac à sable pour modifier ses paramètres."
   },
   "rbrahOGM": {
     "defaultMessage": "Fermer"
@@ -1481,6 +2000,12 @@
   },
   "rmMfczLL": {
     "defaultMessage": "{model} marqué comme non approuvé"
+  },
+  "rnWr+lcg": {
+    "defaultMessage": "Ouvrir la passerelle API"
+  },
+  "ro7E+TXY": {
+    "defaultMessage": "{requests, plural, one {# requête} other {# requêtes}} · {users, plural, one {# utilisateur} other {# utilisateurs}}"
   },
   "rxgMIomi": {
     "defaultMessage": "AUCUNE DESTINATION HORS CANAL"
@@ -1503,6 +2028,9 @@
   "sMqfc3wx": {
     "defaultMessage": "La politique de traitement n’a pas pu être chargée"
   },
+  "sNY4nxDm": {
+    "defaultMessage": "Inactif"
+  },
   "sO/bObmC": {
     "defaultMessage": "{cost} · {events, plural, one {# événement} other {# événements}}"
   },
@@ -1514,6 +2042,9 @@
   },
   "sQ26iSkR": {
     "defaultMessage": "… (tronqué)"
+  },
+  "sRPPBuvn": {
+    "defaultMessage": "Envoi de la requête…"
   },
   "sUjV9BAH": {
     "defaultMessage": "IA fantôme — {events, plural, one {# appel non autorisé} other {# appels non autorisés}} depuis {hosts, plural, one {# hôte} other {# hôtes}} ({share} du trafic · {cost})",
@@ -1540,14 +2071,23 @@
   "sua5Tn0Q": {
     "defaultMessage": "RECHERCHER..."
   },
+  "svg9UboZ": {
+    "defaultMessage": "Limite de processeur"
+  },
   "sy+pv5U9": {
     "defaultMessage": "Courriel"
   },
   "tFFMkFDB": {
     "defaultMessage": "Pause"
   },
+  "tOdNiYuu": {
+    "defaultMessage": "Sombre"
+  },
   "tSB3WOgm": {
     "defaultMessage": "Requêtes par modèle d’IA"
+  },
+  "tX7g45ZD": {
+    "defaultMessage": "Domaines de destination"
   },
   "taMPSDkC": {
     "defaultMessage": "CLÉ OPENROUTER (UTILISÉE DANS L'APPEL CI-DESSUS)"
@@ -1563,6 +2103,9 @@
   },
   "tl5nKoer": {
     "defaultMessage": "ERREUR"
+  },
+  "tnRDuUFR": {
+    "defaultMessage": "Révoquer"
   },
   "toLeZ2fI": {
     "defaultMessage": "(renseigné par l’analyse LLM en mode complet)"
@@ -1582,8 +2125,14 @@
   "tzMNF3jW": {
     "defaultMessage": "État"
   },
+  "tzgLdWfS": {
+    "defaultMessage": "Créer le bac à sable"
+  },
   "u4jNiOKs": {
     "defaultMessage": "Fantôme"
+  },
+  "u4nYxmsz": {
+    "defaultMessage": "Aucune activité sur cette période."
   },
   "u8WyQvtQ": {
     "defaultMessage": "{count, plural, one {# requête non approuvée par l’organisation} other {# requêtes non approuvées par l’organisation}}"
@@ -1594,14 +2143,17 @@
   "uIhqB7rM": {
     "defaultMessage": "Un espace de travail isole un projet/équipe. Vous pouvez ajouter plus tard."
   },
-  "uJxggYBn": {
-    "defaultMessage": "Jetons de prompt envoyés à des hôtes d’IA grand public hors des canaux approuvés"
+  "uNK3Cz+X": {
+    "defaultMessage": "Modèle principal"
   },
   "uPDgthpq": {
     "defaultMessage": "Nom de l'hôte"
   },
   "uQogxXsI": {
     "defaultMessage": "AUCUN TRAFIC DE MODÈLE"
+  },
+  "uSLwCgxD": {
+    "defaultMessage": "Données personnelles"
   },
   "uXobmZ/u": {
     "defaultMessage": "MEMBRES - CLÉS D'INGESTION"
@@ -1611,6 +2163,9 @@
   },
   "unaAvzGV": {
     "defaultMessage": "Total des jetons"
+  },
+  "usFICY6Y": {
+    "defaultMessage": "Connecteur principal"
   },
   "v6rYjQTi": {
     "defaultMessage": "Risque"
@@ -1624,11 +2179,23 @@
   "vRnQ1Xky": {
     "defaultMessage": "Posez toutes vos questions sur votre utilisation de l’IA…"
   },
+  "vWd5HI+i": {
+    "defaultMessage": "Alias du modèle"
+  },
+  "vXCeIi67": {
+    "defaultMessage": "Échec"
+  },
   "vaO9MNS3": {
     "defaultMessage": "AUCUNE EMPREINTE DE CLÉ ENREGISTRÉE"
   },
   "vfWKA1JY": {
     "defaultMessage": "Non approuvé"
+  },
+  "viXE3205": {
+    "defaultMessage": "Privé"
+  },
+  "voKWx8Kw": {
+    "defaultMessage": "En attente de la sortie du programme…"
   },
   "vxlRYV44": {
     "defaultMessage": "Politique de traitement des données"
@@ -1641,6 +2208,9 @@
   },
   "w0wcZpfv": {
     "defaultMessage": "64 caractères hexadécimaux"
+  },
+  "wEQDC6Wv": {
+    "defaultMessage": "Modifier"
   },
   "wQ2ppWtv": {
     "defaultMessage": "Alertes + exportation CSV"
@@ -1660,20 +2230,26 @@
   "x36YcxpO": {
     "defaultMessage": "Cette machine"
   },
+  "x5TGc8C9": {
+    "defaultMessage": "Acheminez ce trafic vers un modèle approuvé via la passerelle."
+  },
   "x8anj70f": {
     "defaultMessage": "{provider} marqué comme non approuvé"
   },
   "x97DxfCO": {
     "defaultMessage": "Enregistrer l’association de l’appareil"
   },
-  "xK7rmdSj": {
-    "defaultMessage": "Perspectives"
-  },
   "xMon+sVV": {
     "defaultMessage": "p. ex. AIPD-2026-001"
   },
   "xNpP2ZEu": {
     "defaultMessage": "PROFIL ACTUALISÉ"
+  },
+  "xPGrVTAI": {
+    "defaultMessage": "Limite de mémoire"
+  },
+  "xT9Z06+L": {
+    "defaultMessage": "Exceptions aux politiques par destination"
   },
   "xVbdiAIZ": {
     "defaultMessage": "Limite mensuelle USD (facultatif)"
@@ -1687,9 +2263,6 @@
   "xaj9Ba6Q": {
     "defaultMessage": "Fournisseur"
   },
-  "xcRZAZbp": {
-    "defaultMessage": "{tokens} jetons · {requests, plural, one {# requête} other {# requêtes}} · {users, plural, one {# utilisateur} other {# utilisateurs}}"
-  },
   "xd7a+z3R": {
     "defaultMessage": "Supprimer l’équipe « {name} » ?"
   },
@@ -1699,11 +2272,20 @@
   "xifXkpaD": {
     "defaultMessage": "[ CONFIGURATION INITIALE ]"
   },
+  "xpZ6NCrF": {
+    "defaultMessage": "Les valeurs sont chiffrées et injectées dans ce bac à sable à la prochaine exécution."
+  },
   "xsfBZ42F": {
     "defaultMessage": "ÉLEVÉ"
   },
   "y1Qr811P": {
     "defaultMessage": "Niveau"
+  },
+  "y1Z3orIe": {
+    "defaultMessage": "Langue"
+  },
+  "yE3HwErt": {
+    "defaultMessage": "Gérez les clés API liées à votre compte."
   },
   "yES3fuf+": {
     "defaultMessage": "Rétention de 7 jours"
@@ -1711,11 +2293,17 @@
   "yJplfLAV": {
     "defaultMessage": "ENREGISTREMENT..."
   },
+  "yMqRCWZT": {
+    "defaultMessage": "Impossible de lire l’image."
+  },
   "ySVd7XKI": {
     "defaultMessage": "Jetons 10M / mois"
   },
   "yTG/Ucr+": {
     "defaultMessage": "Contenu structuré"
+  },
+  "yVPYIHRa": {
+    "defaultMessage": "Hébergé"
   },
   "ybSgNIKh": {
     "defaultMessage": "Statut historique des événements lors de l’ingestion — les changements de politique ne réécrivent pas l’historique"
@@ -1747,20 +2335,38 @@
   "z+7iizLe": {
     "defaultMessage": "CHANGER DE FORFAIT ▸"
   },
+  "z2s9DdAY": {
+    "defaultMessage": "Les préférences s’appliquent à ce navigateur."
+  },
+  "z8Isf8d8": {
+    "defaultMessage": "Créez un bac à sable pour exécuter votre premier programme."
+  },
   "zINlaoBl": {
     "defaultMessage": "Propriétaire"
   },
   "zMoQXVOX": {
     "defaultMessage": "{count, plural, one {# appel} other {# appels}}"
   },
+  "zQvVDJ+j": {
+    "defaultMessage": "Tous"
+  },
+  "zSfHhbLw": {
+    "defaultMessage": "Configuration du CLI"
+  },
   "zUYyMJoN": {
     "defaultMessage": "Chargement de la politique de traitement…"
+  },
+  "zVZCrIQO": {
+    "defaultMessage": "Testez un modèle moins coûteux selon les objectifs de qualité et de latence de cette charge de travail."
   },
   "zizCsai+": {
     "defaultMessage": "Part des requêtes"
   },
   "zpJ4h/Xl": {
     "defaultMessage": "Conservation pendant 30 jours"
+  },
+  "zviau/xj": {
+    "defaultMessage": "Analyse des prompts"
   },
   "zzEFpeHc": {
     "defaultMessage": "Les invitations sont en attente d'acceptation. Les membres acceptés commencent sans équipe."

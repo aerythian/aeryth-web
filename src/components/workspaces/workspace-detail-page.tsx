@@ -303,41 +303,43 @@ function MintedKeyPanel({
         </p>
       </div>
 
-      {/* STEP 1 — install the relay (same on every machine, no secret in it) */}
-      <div>
-        <div className="flex items-center gap-2 mb-2">
-          <Terminal className="h-4 w-4" style={{ color: 'var(--brutalist-muted)' }} />
-          <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-            {intl.formatMessage({ defaultMessage: '1 — INSTALL THE RELAY (SKIP IF ALREADY DONE)' })}
-          </span>
+      {!minted.demo && (
+        <div>
+          <div className="flex items-center gap-2 mb-2">
+            <Terminal className="h-4 w-4" style={{ color: 'var(--brutalist-muted)' }} />
+            <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+              {intl.formatMessage({ defaultMessage: '1 — INSTALL THE RELAY (SKIP IF ALREADY DONE)' })}
+            </span>
+          </div>
+          <div className="flex items-stretch gap-2">
+            <code
+              className="flex-1 px-3 py-3 border-2 text-xs font-mono break-all"
+              style={{ ...field, color: 'var(--brutalist-fg)', whiteSpace: 'pre-wrap' }}
+            >
+              {installCommand}
+            </code>
+            <button
+              type="button"
+              onClick={() => copy(installCommand, 'cmd')}
+              className="px-4 border-2 text-xs font-bold tracking-widest flex items-center gap-2"
+              style={field}
+            >
+              {copiedCmd ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+              {copiedCmd
+                ? intl.formatMessage({ defaultMessage: 'COPIED' })
+                : intl.formatMessage({ defaultMessage: 'COPY' })}
+            </button>
+          </div>
         </div>
-        <div className="flex items-stretch gap-2">
-          <code
-            className="flex-1 px-3 py-3 border-2 text-xs font-mono break-all"
-            style={{ ...field, color: 'var(--brutalist-fg)', whiteSpace: 'pre-wrap' }}
-          >
-            {installCommand}
-          </code>
-          <button
-            type="button"
-            onClick={() => copy(installCommand, 'cmd')}
-            className="px-4 border-2 text-xs font-bold tracking-widest flex items-center gap-2"
-            style={field}
-          >
-            {copiedCmd ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            {copiedCmd
-              ? intl.formatMessage({ defaultMessage: 'COPIED' })
-              : intl.formatMessage({ defaultMessage: 'COPY' })}
-          </button>
-        </div>
-      </div>
+      )}
 
-      {/* STEP 2 — the token: config, tool wiring, auto-start and launch, in one line */}
       <div>
         <div className="flex items-center gap-2 mb-2">
           <Terminal className="h-4 w-4" style={{ color: 'var(--brutalist-muted)' }} />
           <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-            {intl.formatMessage({ defaultMessage: '2 — CONNECT THIS MACHINE (CONFIGURES YOUR AI TOOLS AND STARTS THE RELAY)' })}
+            {minted.demo
+              ? intl.formatMessage({ defaultMessage: 'Send a sample request' })
+              : intl.formatMessage({ defaultMessage: '2 — CONNECT THIS MACHINE (CONFIGURES YOUR AI TOOLS AND STARTS THE RELAY)' })}
           </span>
         </div>
         <div className="flex items-stretch gap-2">

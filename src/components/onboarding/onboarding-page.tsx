@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   Check,
@@ -16,16 +16,19 @@ import { authStore } from '@/app/auth/auth-store';
 import { analyticsService } from '@/app/api/analytics';
 import { workspaceService, type MintedIngestKey, type Workspace } from '@/app/api/workspace';
 import { AerythLogo } from '@/ui-elements/common/aeryth-logo';
-import { Button, Card, Input } from '@/ui-elements';
+import { Badge, Button, Card, Input } from '@/ui-elements';
 import { grid, field, accentBtn, DANGER, OK } from '@/ui-elements/brutalist';
 import { useIntl } from 'react-intl';
 import { LocaleToggle } from '@/app/i18n/locale-toggle';
 
 type Step = 0 | 1 | 2 | 3;
+const sampleSetupCommand = 'echo "aeryth_demo-preview" | aeryth setup';
 
 export function OnboardingPage() {
   const intl = useIntl();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const replay = params.get('replay') === '1';
   const [step, setStep] = useState<Step>(0);
 
   // Auth gate — onboarding is for a logged-in user.
@@ -44,6 +47,7 @@ export function OnboardingPage() {
   useEffect(() => {
     const u = authStore.getUser();
     if (u?.email) setWsName(`${u.email.split('@')[0]}-workspace`);
+    if (replay) return;
     void workspaceService
       .listWorkspaces()
       .then((ws) => {
@@ -53,12 +57,16 @@ export function OnboardingPage() {
         }
       })
       .catch(() => {});
-  }, []);
+  }, [replay]);
 
   const createWorkspace = async (e: FormEvent) => {
     e.preventDefault();
     const name = wsName.trim();
     if (!name) return;
+    if (replay) {
+      setStep(1);
+      return;
+    }
     setBusy(true);
     setError('');
     try {
@@ -77,9 +85,15 @@ export function OnboardingPage() {
 
   // Step 2 — register device (generate ingestion key)
   const [minted, setMinted] = useState<MintedIngestKey | null>(null);
+  const demoKey = minted?.demo === true;
+  const previewConnection = replay || demoKey;
 
   const registerDevice = async (e: FormEvent) => {
     e.preventDefault();
+    if (replay) {
+      setStep(2);
+      return;
+    }
     if (!workspace) return;
     setBusy(true);
     setError('');
@@ -114,9 +128,9 @@ export function OnboardingPage() {
   // events attribute via the bound key/IP to the org, and the owner member is not
   // assigned to a workspace (member.workspaceId IS NULL), so the per-workspace
   // eventCount stays 0. The account-level eventCount is the right "first call landed"
-  // signal. We baseline at entry so only NEW events flip the state.
+  // signal. Preview connections skip polling so seeded traffic cannot advance the wizard.
   useEffect(() => {
-    if (step !== 2) return;
+    if (step !== 2 || previewConnection) return;
     let alive = true;
     const tick = async () => {
       try {
@@ -136,7 +150,7 @@ export function OnboardingPage() {
       alive = false;
       clearInterval(id);
     };
-  }, [step]);
+  }, [step, previewConnection]);
 
   return (
     <div
@@ -154,6 +168,8 @@ export function OnboardingPage() {
           </div>
           <div className="flex items-center gap-3">
             <LocaleToggle />
+            {replay && <Badge>{intl.formatMessage({ defaultMessage: 'Demo replay' })}</Badge>}
+            {demoKey && <Badge>{intl.formatMessage({ defaultMessage: 'Simulation' })}</Badge>}
             <span className="text-9px font-bold tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
               {intl.formatMessage({ defaultMessage: '[ ONBOARDING ]' })}
             </span>
@@ -175,6 +191,7 @@ export function OnboardingPage() {
             >
               <form onSubmit={createWorkspace} className="space-y-4">
                 <Input
+                  id="onboarding-workspace"
                   label={intl.formatMessage({ defaultMessage: 'Workspace name' })}
                   value={wsName}
                   onChange={(e) => setWsName(e.target.value)}
@@ -219,23 +236,38 @@ export function OnboardingPage() {
             </StepShell>
           )}
 
-          {step === 2 && minted && (
+          {step === 2 && (replay || minted) && (
             <StepShell
               icon={<ShieldCheck className="h-5 w-5" style={{ color: 'var(--brutalist-accent)' }} />}
               title={intl.formatMessage({ defaultMessage: 'CONNECT THIS MACHINE' })}
-              subtitle={intl.formatMessage({
-                defaultMessage:
-                  'Two commands in a terminal on that machine. The second one does the rest by itself.',
-              })}
+              subtitle={demoKey
+                ? intl.formatMessage({ defaultMessage: 'Run the command through the local demo proxy or simulate a request below.' })
+                : intl.formatMessage({
+                    defaultMessage: 'Two commands in a terminal on that machine. The second one does the rest by itself.',
+                  })}
             >
-              <ConnectBlock minted={minted} />
-              <div
-                className="mt-5 flex items-center gap-2 text-9px font-bold tracking-widest"
-                style={{ color: 'var(--brutalist-muted)' }}
-              >
-                <Loader2 className="h-3.5 w-3.5 animate-spin" style={{ color: 'var(--brutalist-accent)' }} />
-                {intl.formatMessage({ defaultMessage: 'WAITING FOR YOUR FIRST LLM CALL…' })}
-              </div>
+              {demoKey ? (
+                <CommandBlock
+                  label={intl.formatMessage({ defaultMessage: 'Send a sample request' })}
+                  command={minted.setupCommand}
+                  accent
+                />
+              ) : (
+                <ConnectBlock command={replay ? sampleSetupCommand : (minted?.setupCommand ?? '')} replay={replay} />
+              )}
+              {previewConnection ? (
+                <Button type="button" className="mt-5" onClick={() => setStep(3)}>
+                  {intl.formatMessage({ defaultMessage: 'Simulate first LLM call' })}
+                </Button>
+              ) : (
+                <div
+                  className="mt-5 flex items-center gap-2 text-9px font-bold tracking-widest"
+                  style={{ color: 'var(--brutalist-muted)' }}
+                >
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" style={{ color: 'var(--brutalist-accent)' }} />
+                  {intl.formatMessage({ defaultMessage: 'WAITING FOR YOUR FIRST LLM CALL…' })}
+                </div>
+              )}
               <button
                 onClick={() => navigate('/')}
                 className="mt-4 text-9px font-bold tracking-widest"
@@ -249,17 +281,27 @@ export function OnboardingPage() {
           {step === 3 && (
             <StepShell
               icon={<CheckCircle2 className="h-5 w-5" style={{ color: OK }} />}
-              title={intl.formatMessage({ defaultMessage: "YOU'RE CONNECTED" })}
-              subtitle={intl.formatMessage({
-                defaultMessage: 'Your first LLM call landed. Aeryth is now tracking your usage.',
-              })}
+              title={
+                previewConnection
+                  ? intl.formatMessage({ defaultMessage: 'Connection preview complete' })
+                  : intl.formatMessage({ defaultMessage: "YOU'RE CONNECTED" })
+              }
+              subtitle={
+                previewConnection
+                  ? intl.formatMessage({ defaultMessage: 'The sample CLI request reached the end of onboarding.' })
+                  : intl.formatMessage({
+                      defaultMessage: 'Your first LLM call landed. Aeryth is now tracking your usage.',
+                    })
+              }
             >
               <div
                 className="flex items-center gap-2 px-3 py-3 border-2 text-xs font-bold tracking-widest mb-4"
                 style={{ borderColor: OK, color: OK, backgroundColor: 'var(--brutalist-bg)' }}
               >
                 <CheckCircle2 className="h-4 w-4" />
-                {intl.formatMessage({ defaultMessage: 'DEVICE CONNECTED — EVENTS FLOWING' })}
+                {previewConnection
+                  ? intl.formatMessage({ defaultMessage: 'Sample request received' })
+                  : intl.formatMessage({ defaultMessage: 'DEVICE CONNECTED — EVENTS FLOWING' })}
               </div>
               <Button size="lg" onClick={() => navigate('/')}>
                 <ArrowRight className="h-4 w-4" />
@@ -400,7 +442,7 @@ function CommandBlock({ label, command, accent }: { label: string; command: stri
  * everywhere; the second line carries the token, which is what actually ties this machine to
  * the workspace — hence the accent and the warning under it.
  */
-function ConnectBlock({ minted }: { minted: MintedIngestKey }) {
+function ConnectBlock({ command, replay }: { command: string; replay: boolean }) {
   const intl = useIntl();
   return (
     <div className="space-y-5">
@@ -413,11 +455,13 @@ function ConnectBlock({ minted }: { minted: MintedIngestKey }) {
           label={intl.formatMessage({
             defaultMessage: '2 — CONNECT THIS MACHINE (CONFIGURES YOUR AI TOOLS AND STARTS THE RELAY)',
           })}
-          command={minted.setupCommand}
+          command={command}
           accent
         />
         <p className="text-9px tracking-widest mt-2" style={{ color: DANGER }}>
-          {intl.formatMessage({ defaultMessage: '⚠ THE SECRET IS SHOWN ONCE — COPY IT NOW.' })}
+          {replay
+            ? intl.formatMessage({ defaultMessage: 'Sample token for this replay.' })
+            : intl.formatMessage({ defaultMessage: '⚠ THE SECRET IS SHOWN ONCE — COPY IT NOW.' })}
         </p>
       </div>
     </div>

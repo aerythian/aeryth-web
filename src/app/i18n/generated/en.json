@@ -17,10 +17,22 @@
       "value": "Permitted"
     }
   ],
+  "+5hG8ivO": [
+    {
+      "type": 0,
+      "value": "Manage API credentials, device identities, and usage attribution."
+    }
+  ],
   "+6uXO0JK": [
     {
       "type": 0,
       "value": "NO RISK DATA"
+    }
+  ],
+  "+CwN9C/Q": [
+    {
+      "type": 0,
+      "value": "System"
     }
   ],
   "+FRXklDn": [
@@ -80,6 +92,12 @@
       "value": "Copy invitation link"
     }
   ],
+  "+a+2ugZ5": [
+    {
+      "type": 0,
+      "value": "Members"
+    }
+  ],
   "+eVNKnak": [
     {
       "type": 0,
@@ -98,6 +116,12 @@
       "value": "NO MEMBERS IN THIS TEAM YET"
     }
   ],
+  "/30rI3Q2": [
+    {
+      "type": 0,
+      "value": "Could not load usage."
+    }
+  ],
   "/DVi5zUk": [
     {
       "type": 0,
@@ -110,10 +134,28 @@
       "value": "Revoke key"
     }
   ],
+  "/sOOzOI1": [
+    {
+      "type": 0,
+      "value": "Usage overview"
+    }
+  ],
   "/ywwIDTu": [
     {
       "type": 0,
       "value": "DONE"
+    }
+  ],
+  "0/0liVyH": [
+    {
+      "type": 0,
+      "value": "Benchmark a lower-cost route"
+    }
+  ],
+  "061BZtmu": [
+    {
+      "type": 0,
+      "value": "Models used"
     }
   ],
   "0JNxLUg9": [
@@ -126,6 +168,12 @@
     {
       "type": 0,
       "value": "Search models or providers"
+    }
+  ],
+  "0eblF2lV": [
+    {
+      "type": 0,
+      "value": "Require EU residency"
     }
   ],
   "0gdKTxZh": [
@@ -146,16 +194,22 @@
       "value": "All providers"
     }
   ],
-  "0z7L8aIl": [
-    {
-      "type": 0,
-      "value": "Events per day — last 30 days"
-    }
-  ],
   "0zs5fnTn": [
     {
       "type": 0,
       "value": "GUEST USER"
+    }
+  ],
+  "12pC0PEK": [
+    {
+      "type": 0,
+      "value": "Primary route"
+    }
+  ],
+  "1FHEEMgr": [
+    {
+      "type": 0,
+      "value": "Gateway only"
     }
   ],
   "1IydDB5Q": [
@@ -185,6 +239,24 @@
       "value": "ASSIGN"
     }
   ],
+  "1LBny5Mv": [
+    {
+      "type": 0,
+      "value": "Stopped"
+    }
+  ],
+  "1QvkvXX+": [
+    {
+      "type": 0,
+      "value": "Timed out"
+    }
+  ],
+  "1YrPZOoZ": [
+    {
+      "type": 0,
+      "value": "Traffic by destination"
+    }
+  ],
   "1ZgrhWrH": [
     {
       "type": 0,
@@ -201,6 +273,12 @@
     {
       "type": 0,
       "value": "CONNECT DEVICES ▸"
+    }
+  ],
+  "1r5WAvWY": [
+    {
+      "type": 0,
+      "value": "Simulation"
     }
   ],
   "1rlBUxWT": [
@@ -261,6 +339,12 @@
       "value": "CONNECT A MACHINE — GENERATE INGESTION KEY"
     }
   ],
+  "2daSQf+k": [
+    {
+      "type": 0,
+      "value": "Require private inference"
+    }
+  ],
   "2iL2XFzH": [
     {
       "type": 0,
@@ -285,6 +369,29 @@
       "value": "Latency"
     }
   ],
+  "2ngTsZ73": [
+    {
+      "type": 0,
+      "value": "Run timeout"
+    }
+  ],
+  "2sqmVxmE": [
+    {
+      "type": 0,
+      "value": "Exit code "
+    },
+    {
+      "type": 2,
+      "value": "code",
+      "style": null
+    }
+  ],
+  "2xORDsqm": [
+    {
+      "type": 0,
+      "value": "Teams and people"
+    }
+  ],
   "2y8vOD+J": [
     {
       "type": 0,
@@ -297,6 +404,18 @@
       "value": "Off-channel events"
     }
   ],
+  "323c8zl8": [
+    {
+      "type": 0,
+      "value": "Display preferences"
+    }
+  ],
+  "366Oh+rT": [
+    {
+      "type": 0,
+      "value": "Risk overview"
+    }
+  ],
   "371DelXU": [
     {
       "type": 1,
@@ -305,6 +424,12 @@
     {
       "type": 0,
       "value": " tokens"
+    }
+  ],
+  "3HFv9Qtc": [
+    {
+      "type": 0,
+      "value": "Open Evals"
     }
   ],
   "3Mb+Qi2s": [
@@ -317,6 +442,18 @@
     {
       "type": 0,
       "value": "COLLAPSE"
+    }
+  ],
+  "3QGkg9nO": [
+    {
+      "type": 0,
+      "value": "Run evaluation"
+    }
+  ],
+  "3R7pgviE": [
+    {
+      "type": 0,
+      "value": "Which models cost the most?"
     }
   ],
   "3U3/HyU8": [
@@ -339,16 +476,34 @@
       "value": "Play alerts"
     }
   ],
+  "3cc4CtJM": [
+    {
+      "type": 0,
+      "value": "Light"
+    }
+  ],
   "3hkJs6UT": [
     {
       "type": 0,
       "value": "— select a member —"
     }
   ],
+  "3pc4A9iE": [
+    {
+      "type": 0,
+      "value": "Sandboxes"
+    }
+  ],
   "3s/StOxQ": [
     {
       "type": 0,
       "value": "COPY"
+    }
+  ],
+  "47FYwba+": [
+    {
+      "type": 0,
+      "value": "Cancel"
     }
   ],
   "4A2W4rA0": [
@@ -381,6 +536,18 @@
       "value": "All evidence is required before content analysis can be activated. Prompts may contain personal or sensitive data."
     }
   ],
+  "4boa77Rh": [
+    {
+      "type": 0,
+      "value": "Remove route"
+    }
+  ],
+  "4fRjH6TR": [
+    {
+      "type": 0,
+      "value": "Avoid switching production traffic based on cost alone."
+    }
+  ],
   "4m3n2HX3": [
     {
       "type": 0,
@@ -391,6 +558,24 @@
     {
       "type": 0,
       "value": "Search models"
+    }
+  ],
+  "4oMUiKZt": [
+    {
+      "type": 0,
+      "value": "Routing activity period"
+    }
+  ],
+  "5+5FtjmW": [
+    {
+      "type": 0,
+      "value": "Sensitivity · Residency · Availability"
+    }
+  ],
+  "5+FPMx71": [
+    {
+      "type": 0,
+      "value": "Create a workspace to start monitoring a team."
     }
   ],
   "52qGy6zb": [
@@ -409,6 +594,18 @@
     {
       "type": 0,
       "value": "Only the SHA-256 fingerprint is stored. Never paste the raw API key."
+    }
+  ],
+  "5BaKLjun": [
+    {
+      "type": 0,
+      "value": "Requests processed"
+    }
+  ],
+  "5JoYp5QT": [
+    {
+      "type": 0,
+      "value": "Demo replay"
     }
   ],
   "5SOtTNkC": [
@@ -474,6 +671,18 @@
       "value": "25 users"
     }
   ],
+  "5p/XAReY": [
+    {
+      "type": 0,
+      "value": "No routed requests in this period."
+    }
+  ],
+  "5q/q4p51": [
+    {
+      "type": 0,
+      "value": "Manage teams and compare AI usage across their members."
+    }
+  ],
   "5sg7KCrr": [
     {
       "type": 0,
@@ -492,16 +701,40 @@
       "value": "RECOMMENDATIONS"
     }
   ],
+  "62nsdyMy": [
+    {
+      "type": 0,
+      "value": "Retry"
+    }
+  ],
   "63ss+5k/": [
     {
       "type": 0,
       "value": "(reassign)"
     }
   ],
+  "66kGA0Np": [
+    {
+      "type": 0,
+      "value": "Runtime"
+    }
+  ],
+  "6DzK3KNl": [
+    {
+      "type": 0,
+      "value": "Send a sample request"
+    }
+  ],
   "6GOzjCWE": [
     {
       "type": 0,
       "value": "ALL CLEAR"
+    }
+  ],
+  "6JfDsvqE": [
+    {
+      "type": 0,
+      "value": "Summarize my AI usage."
     }
   ],
   "6Q1FkaiW": [
@@ -534,6 +767,12 @@
       "value": "USER ID"
     }
   ],
+  "6bW0a2Bw": [
+    {
+      "type": 0,
+      "value": "Simulate first LLM call"
+    }
+  ],
   "6o7Qcc+Z": [
     {
       "type": 0,
@@ -550,33 +789,6 @@
     {
       "type": 0,
       "value": "Label"
-    }
-  ],
-  "79QvyZq2": [
-    {
-      "type": 0,
-      "value": "Your personal AI usage, spend and exposure"
-    },
-    {
-      "type": 5,
-      "value": "firstName",
-      "options": {
-        "none": {
-          "value": []
-        },
-        "other": {
-          "value": [
-            {
-              "type": 0,
-              "value": " — "
-            },
-            {
-              "type": 1,
-              "value": "firstName"
-            }
-          ]
-        }
-      }
     }
   ],
   "7D3I/6Si": [
@@ -607,6 +819,18 @@
     {
       "type": 0,
       "value": "Destinations"
+    }
+  ],
+  "7fddT1gt": [
+    {
+      "type": 0,
+      "value": "Resource views"
+    }
+  ],
+  "7fyWux2c": [
+    {
+      "type": 0,
+      "value": "No observations for this breakdown."
     }
   ],
   "7w840T08": [
@@ -689,10 +913,27 @@
       "value": " policy-violation rate"
     }
   ],
+  "8srWYYsC": [
+    {
+      "type": 2,
+      "value": "count",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " tokens"
+    }
+  ],
   "91lFOn06": [
     {
       "type": 0,
       "value": "Close AI chat"
+    }
+  ],
+  "95stPqCn": [
+    {
+      "type": 0,
+      "value": "Completed"
     }
   ],
   "9H7GJla8": [
@@ -705,10 +946,22 @@
       "value": " of total"
     }
   ],
+  "9HPtGqlH": [
+    {
+      "type": 0,
+      "value": "Sandbox environments"
+    }
+  ],
   "9I42PVsn": [
     {
       "type": 0,
       "value": "Requests per day, top 5 models — last 30 days"
+    }
+  ],
+  "9UF5WiVs": [
+    {
+      "type": 0,
+      "value": "Copy your key now. It is shown once."
     }
   ],
   "9WRlF4R2": [
@@ -721,6 +974,36 @@
     {
       "type": 0,
       "value": "NEW TEAM"
+    }
+  ],
+  "9owaxzfS": [
+    {
+      "type": 0,
+      "value": "Send a live request"
+    }
+  ],
+  "9t2h8kPu": [
+    {
+      "type": 0,
+      "value": "Usage and spend"
+    }
+  ],
+  "9uOFF3L8": [
+    {
+      "type": 0,
+      "value": "Overview"
+    }
+  ],
+  "9zutKz3p": [
+    {
+      "type": 0,
+      "value": "No runs yet."
+    }
+  ],
+  "A0Jk5+ch": [
+    {
+      "type": 0,
+      "value": "Primary, fallback, or block"
     }
   ],
   "A43xmVjl": [
@@ -759,10 +1042,10 @@
       "value": "User limit reached for this plan — upgrade to add more seats"
     }
   ],
-  "AUzxnetv": [
+  "AS+efmDf": [
     {
       "type": 0,
-      "value": "Attribute observed AI traffic to an organization member or managed machine."
+      "value": "Show alert ticker"
     }
   ],
   "AcNP95ZX": [
@@ -775,80 +1058,6 @@
     {
       "type": 0,
       "value": "REVOKED"
-    }
-  ],
-  "Aizcb4ve": [
-    {
-      "type": 1,
-      "value": "id"
-    },
-    {
-      "type": 0,
-      "value": " · "
-    },
-    {
-      "type": 6,
-      "value": "keys",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " KEY"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " KEYS"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    },
-    {
-      "type": 0,
-      "value": " · "
-    },
-    {
-      "type": 6,
-      "value": "events",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " EVENT"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " EVENTS"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
     }
   ],
   "AtLII9Mu": [
@@ -871,6 +1080,23 @@
       "value": "Provider policy takes precedence"
     }
   ],
+  "B4K4foqo": [
+    {
+      "type": 0,
+      "value": "Stop sandbox"
+    }
+  ],
+  "B8cyoGS9": [
+    {
+      "type": 2,
+      "value": "count",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " min"
+    }
+  ],
   "BE7wFz+U": [
     {
       "type": 0,
@@ -887,6 +1113,12 @@
     {
       "type": 0,
       "value": "ACROSS ALL TEAMS"
+    }
+  ],
+  "BMajEK30": [
+    {
+      "type": 0,
+      "value": "Sandbox name"
     }
   ],
   "BP+63jjB": [
@@ -907,6 +1139,12 @@
       "value": "NO WORKSPACE"
     }
   ],
+  "BeBCMfk4": [
+    {
+      "type": 0,
+      "value": "Workloads"
+    }
+  ],
   "C4WfoP/J": [
     {
       "type": 0,
@@ -919,6 +1157,24 @@
     {
       "type": 0,
       "value": " ]"
+    }
+  ],
+  "C6F3c2lL": [
+    {
+      "type": 1,
+      "value": "model"
+    },
+    {
+      "type": 0,
+      "value": " had the highest observed spend at "
+    },
+    {
+      "type": 1,
+      "value": "cost"
+    },
+    {
+      "type": 0,
+      "value": "."
     }
   ],
   "CCMSAreI": [
@@ -939,12 +1195,6 @@
       "value": "Apply policy"
     }
   ],
-  "CHZYTHUO": [
-    {
-      "type": 0,
-      "value": "KEY METRICS"
-    }
-  ],
   "CLK82PjU": [
     {
       "type": 0,
@@ -961,6 +1211,12 @@
     {
       "type": 0,
       "value": "CONNECT THIS MACHINE"
+    }
+  ],
+  "CYElb1k2": [
+    {
+      "type": 0,
+      "value": "The evaluation could not be loaded. Run it again to retry."
     }
   ],
   "CfxVPo9W": [
@@ -1011,10 +1267,34 @@
       "value": "RAW PAYLOAD"
     }
   ],
+  "DJvfdnQX": [
+    {
+      "type": 0,
+      "value": "The sample CLI request reached the end of onboarding."
+    }
+  ],
   "DVb13UpL": [
     {
       "type": 0,
       "value": "Workspaces"
+    }
+  ],
+  "DYbhb6KU": [
+    {
+      "type": 0,
+      "value": "See where models are used, what they cost, and which usage needs review."
+    }
+  ],
+  "Devwfm4Z": [
+    {
+      "type": 0,
+      "value": "Review policy exceptions"
+    }
+  ],
+  "Do30huOD": [
+    {
+      "type": 0,
+      "value": "Run output"
     }
   ],
   "DopbQEgn": [
@@ -1059,6 +1339,24 @@
     {
       "type": 0,
       "value": "COST"
+    }
+  ],
+  "EWw0aMrW": [
+    {
+      "type": 0,
+      "value": "Enable fallback"
+    }
+  ],
+  "Ebn4gnG9": [
+    {
+      "type": 0,
+      "value": "Open Risk Center"
+    }
+  ],
+  "EgCzJw5f": [
+    {
+      "type": 0,
+      "value": "Configured"
     }
   ],
   "Ei2o3EFj": [
@@ -1141,10 +1439,22 @@
       "value": "NO DEVICES HAVE BEEN REGISTERED"
     }
   ],
+  "G1L6Xl8Y": [
+    {
+      "type": 0,
+      "value": "Workspace views"
+    }
+  ],
   "G4NxLE1V": [
     {
       "type": 0,
       "value": "Content analysis"
+    }
+  ],
+  "G6ly1Xbg": [
+    {
+      "type": 0,
+      "value": "Gateway model alias"
     }
   ],
   "G7RSmI76": [
@@ -1191,6 +1501,18 @@
     {
       "type": 0,
       "value": "Controls for data collection, compliance and AI governance."
+    }
+  ],
+  "Gki8jYKh": [
+    {
+      "type": 0,
+      "value": "Network disabled"
+    }
+  ],
+  "GoRRWrNJ": [
+    {
+      "type": 0,
+      "value": "Loading usage…"
     }
   ],
   "GxNDW/au": [
@@ -1283,6 +1605,18 @@
       "pluralType": "cardinal"
     }
   ],
+  "HhPZ0+ky": [
+    {
+      "type": 0,
+      "value": "Filter by exposure level"
+    }
+  ],
+  "HvIWyRKH": [
+    {
+      "type": 0,
+      "value": "Avoid sending work data directly to unmanaged destinations."
+    }
+  ],
   "HvrhbAfJ": [
     {
       "type": 0,
@@ -1323,6 +1657,12 @@
       "value": " while model not approved"
     }
   ],
+  "IGUwLw/+": [
+    {
+      "type": 0,
+      "value": "Usage evaluation"
+    }
+  ],
   "IIwcRtyi": [
     {
       "type": 0,
@@ -1357,6 +1697,12 @@
     {
       "type": 0,
       "value": "e.g. Legitimate interests"
+    }
+  ],
+  "IY/NuqPI": [
+    {
+      "type": 0,
+      "value": "Aeryth Assistant"
     }
   ],
   "IaonliCe": [
@@ -1423,22 +1769,28 @@
       "value": "Play"
     }
   ],
+  "J5s7K8Sv": [
+    {
+      "type": 0,
+      "value": "No program output."
+    }
+  ],
   "J8ilCCG1": [
     {
       "type": 0,
       "value": "Data types flagged by the AI assessor · click a bar to search"
     }
   ],
-  "J9PyBiNO": [
-    {
-      "type": 0,
-      "value": "A workspace is an isolated team inside your organization"
-    }
-  ],
   "JC5OjXTt": [
     {
       "type": 0,
       "value": "BRING YOUR OWN KEY"
+    }
+  ],
+  "JEgVUqzn": [
+    {
+      "type": 0,
+      "value": "Environments"
     }
   ],
   "JHLPbuTa": [
@@ -1475,16 +1827,55 @@
       "value": "email"
     }
   ],
+  "JbjXOK3U": [
+    {
+      "type": 0,
+      "value": "Evaluate AI workloads"
+    }
+  ],
+  "JitDb3cM": [
+    {
+      "type": 0,
+      "value": "Requests by workflow"
+    }
+  ],
+  "K0+OhrnX": [
+    {
+      "type": 0,
+      "value": "Review prompt flags"
+    }
+  ],
   "K56Dims7": [
     {
       "type": 0,
       "value": "Organization"
     }
   ],
+  "KCgZoNUn": [
+    {
+      "type": 0,
+      "value": "Events per day over the last "
+    },
+    {
+      "type": 2,
+      "value": "days",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " days"
+    }
+  ],
   "KCu1rk//": [
     {
       "type": 0,
       "value": "Risk Center"
+    }
+  ],
+  "KFwmRdLU": [
+    {
+      "type": 0,
+      "value": "Models to show"
     }
   ],
   "KZ31ik7C": [
@@ -1525,6 +1916,21 @@
       "pluralType": "cardinal"
     }
   ],
+  "KjAHO4TZ": [
+    {
+      "type": 0,
+      "value": "Other models ("
+    },
+    {
+      "type": 2,
+      "value": "count",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
   "LNMwVXLu": [
     {
       "type": 0,
@@ -1541,6 +1947,31 @@
     {
       "type": 0,
       "value": "HOW TO FIX →"
+    }
+  ],
+  "Lo7oKn9W": [
+    {
+      "type": 0,
+      "value": "Analyzing usage…"
+    }
+  ],
+  "Ls3nlqT9": [
+    {
+      "type": 1,
+      "value": "scope"
+    },
+    {
+      "type": 0,
+      "value": " · Last "
+    },
+    {
+      "type": 2,
+      "value": "days",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " days · Observed usage metadata"
     }
   ],
   "LyRmP3Oa": [
@@ -1567,6 +1998,12 @@
       "value": "SUCCESS"
     }
   ],
+  "MFC5hTWu": [
+    {
+      "type": 0,
+      "value": "No usage was observed in this scope. Try a longer lookback or another workspace."
+    }
+  ],
   "MJ2jZQxQ": [
     {
       "type": 0,
@@ -1591,6 +2028,24 @@
       "value": "NO SENSITIVE CATEGORIES DETECTED YET"
     }
   ],
+  "MVehgXp2": [
+    {
+      "type": 0,
+      "value": "No gateway routes available"
+    }
+  ],
+  "MaTOXo95": [
+    {
+      "type": 0,
+      "value": "New sandbox"
+    }
+  ],
+  "MdP3GX/H": [
+    {
+      "type": 0,
+      "value": "Workload code"
+    }
+  ],
   "MeZtIPtm": [
     {
       "type": 0,
@@ -1607,6 +2062,12 @@
     {
       "type": 0,
       "value": "Shadow Users"
+    }
+  ],
+  "MqmMYcr9": [
+    {
+      "type": 0,
+      "value": "Replay CLI onboarding"
     }
   ],
   "N+0EUazO": [
@@ -1657,10 +2118,22 @@
       "value": "Create your account to get started"
     }
   ],
+  "NXiHLtRA": [
+    {
+      "type": 0,
+      "value": "Which destinations violate policy?"
+    }
+  ],
   "NdO+zhQF": [
     {
       "type": 0,
       "value": "Organization name"
+    }
+  ],
+  "O1kkWNNV": [
+    {
+      "type": 0,
+      "value": "Policies and preferences"
     }
   ],
   "OALb1zRp": [
@@ -1679,12 +2152,6 @@
     {
       "type": 0,
       "value": "WAITING FOR YOUR FIRST LLM CALL…"
-    }
-  ],
-  "OE+CAUqP": [
-    {
-      "type": 0,
-      "value": "Personal vs. professional prompt split"
     }
   ],
   "OEeIi4p+": [
@@ -1717,6 +2184,12 @@
       "value": "Delete team"
     }
   ],
+  "OohXzciA": [
+    {
+      "type": 0,
+      "value": "Quick actions"
+    }
+  ],
   "P6EE/aQ7": [
     {
       "type": 0,
@@ -1743,6 +2216,18 @@
       "value": " ]"
     }
   ],
+  "PLeBPMsE": [
+    {
+      "type": 0,
+      "value": "Choose an image under 6 MB."
+    }
+  ],
+  "PQ8A3Izh": [
+    {
+      "type": 0,
+      "value": "New conversation"
+    }
+  ],
   "PSHJSMjN": [
     {
       "type": 0,
@@ -1761,10 +2246,28 @@
       "value": "Could not register this device"
     }
   ],
+  "PabeM+x9": [
+    {
+      "type": 0,
+      "value": "Image (optional)"
+    }
+  ],
+  "Pe0ogRZh": [
+    {
+      "type": 0,
+      "value": "Theme"
+    }
+  ],
   "PeK7H091": [
     {
       "type": 0,
       "value": "Unable to accept invitation"
+    }
+  ],
+  "PfRJ+/So": [
+    {
+      "type": 0,
+      "value": "Starting"
     }
   ],
   "PiPw1Nxw": [
@@ -1779,10 +2282,16 @@
       "value": "AI usage and shadow-tool exposure by user"
     }
   ],
-  "PrDaYFQo": [
+  "PoX2HNO9": [
     {
       "type": 0,
-      "value": "Monitor and analyze AI usage across your organization"
+      "value": "Send request"
+    }
+  ],
+  "Pvl/0LLk": [
+    {
+      "type": 0,
+      "value": "Network access"
     }
   ],
   "PxwXcieC": [
@@ -1835,6 +2344,18 @@
     {
       "type": 0,
       "value": "ACCOUNT"
+    }
+  ],
+  "QWHsmzQU": [
+    {
+      "type": 0,
+      "value": "Evals"
+    }
+  ],
+  "Qb2/zEE/": [
+    {
+      "type": 0,
+      "value": "Keys and devices"
     }
   ],
   "R7PtWsDq": [
@@ -1925,10 +2446,22 @@
       "value": "Average cost/1k tokens"
     }
   ],
+  "SMUunOHh": [
+    {
+      "type": 0,
+      "value": "Review off-policy destinations"
+    }
+  ],
   "SQJto27U": [
     {
       "type": 0,
       "value": "Sign in"
+    }
+  ],
+  "SV2t3L+E": [
+    {
+      "type": 0,
+      "value": "Risk views"
     }
   ],
   "SaYYW73w": [
@@ -2057,10 +2590,27 @@
       "value": "Custom"
     }
   ],
+  "Sp5kR9r9": [
+    {
+      "type": 0,
+      "value": "Sandbox secrets"
+    }
+  ],
   "SvYJZtmu": [
     {
       "type": 0,
       "value": "Hide key"
+    }
+  ],
+  "SwAWWwpU": [
+    {
+      "type": 2,
+      "value": "count",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " models"
     }
   ],
   "T2jLnW7S": [
@@ -2079,6 +2629,12 @@
     {
       "type": 0,
       "value": "Loading AI governance policy…"
+    }
+  ],
+  "T4VxQNSB": [
+    {
+      "type": 0,
+      "value": "Loading…"
     }
   ],
   "T74kIaj8": [
@@ -2111,12 +2667,6 @@
       "value": "Cover a team"
     }
   ],
-  "TN+Wl7XD": [
-    {
-      "type": 0,
-      "value": "Provision managed keys or register your own — bound to your account"
-    }
-  ],
   "TNW3b/Mq": [
     {
       "type": 0,
@@ -2127,6 +2677,12 @@
     {
       "type": 0,
       "value": "REGISTER THIS DEVICE"
+    }
+  ],
+  "TQNwZgm8": [
+    {
+      "type": 0,
+      "value": "Key required"
     }
   ],
   "TR4tcr7W": [
@@ -2145,12 +2701,6 @@
     {
       "type": 0,
       "value": "Policy violations"
-    }
-  ],
-  "TmezQ1ka": [
-    {
-      "type": 0,
-      "value": "NO PROJECTS YET — CREATE ONE ABOVE TO START MONITORING"
     }
   ],
   "Tn2p0tad": [
@@ -2173,6 +2723,12 @@
       "value": "SEND"
     }
   ],
+  "U+/VLng/": [
+    {
+      "type": 0,
+      "value": "Live routing activity"
+    }
+  ],
   "U1mN3WOD": [
     {
       "type": 0,
@@ -2191,6 +2747,12 @@
       "value": "Position"
     }
   ],
+  "U7FPS5BL": [
+    {
+      "type": 0,
+      "value": "Compare models"
+    }
+  ],
   "UAEDvEse": [
     {
       "type": 0,
@@ -2201,6 +2763,12 @@
     {
       "type": 0,
       "value": "Free shows consumption. Paid unlocks optimization & governance. Quota lives on the account."
+    }
+  ],
+  "UC1YWma8": [
+    {
+      "type": 0,
+      "value": "Save secret"
     }
   ],
   "UJiyvMZw": [
@@ -2215,10 +2783,52 @@
       "value": "Data Exposed"
     }
   ],
+  "UiDeMx9C": [
+    {
+      "type": 0,
+      "value": "Variable name"
+    }
+  ],
+  "UiJlO2Lm": [
+    {
+      "type": 0,
+      "value": "Maximum output tokens"
+    }
+  ],
   "UoOAgMZf": [
     {
       "type": 0,
       "value": "CONNECT"
+    }
+  ],
+  "UoyxlJ7d": [
+    {
+      "type": 0,
+      "value": "Showing "
+    },
+    {
+      "type": 2,
+      "value": "shown",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " of "
+    },
+    {
+      "type": 2,
+      "value": "total",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " models"
+    }
+  ],
+  "Uq9V/4vM": [
+    {
+      "type": 0,
+      "value": "Secret value"
     }
   ],
   "Uu9FisLX": [
@@ -2251,6 +2861,18 @@
       "value": "Seat-based users"
     }
   ],
+  "VG76sLVS": [
+    {
+      "type": 0,
+      "value": "Key label"
+    }
+  ],
+  "VJAjgxpD": [
+    {
+      "type": 0,
+      "value": "People routed"
+    }
+  ],
   "VMCN1XZb": [
     {
       "type": 0,
@@ -2265,10 +2887,10 @@
       "value": " ]"
     }
   ],
-  "VP5+CR4w": [
+  "VQ6ncKOK": [
     {
       "type": 0,
-      "value": "Rank"
+      "value": "Unattributed"
     }
   ],
   "VRtqJWH9": [
@@ -2289,6 +2911,24 @@
       "value": "MANAGED"
     }
   ],
+  "Vc2woJWl": [
+    {
+      "type": 0,
+      "value": "Routing policy"
+    }
+  ],
+  "VoVE92y1": [
+    {
+      "type": 0,
+      "value": "Work domains"
+    }
+  ],
+  "Vz+q09B5": [
+    {
+      "type": 0,
+      "value": "Connection preview complete"
+    }
+  ],
   "W9sN0XW4": [
     {
       "type": 0,
@@ -2307,6 +2947,12 @@
       "value": "1 — INSTALL THE RELAY (SKIP IF ALREADY DONE)"
     }
   ],
+  "WLm1P71+": [
+    {
+      "type": 0,
+      "value": "EU region"
+    }
+  ],
   "WQyg8j/9": [
     {
       "type": 0,
@@ -2317,6 +2963,24 @@
     {
       "type": 0,
       "value": "PROMPT PURPOSE"
+    }
+  ],
+  "WYnHyZvR": [
+    {
+      "type": 0,
+      "value": "Usage breakdown"
+    }
+  ],
+  "WkrNSkAx": [
+    {
+      "type": 0,
+      "value": "English"
+    }
+  ],
+  "Wtrn5H5F": [
+    {
+      "type": 0,
+      "value": "Save route"
     }
   ],
   "X5ckIcLb": [
@@ -2353,12 +3017,6 @@
       "value": "YOUR KEYS"
     }
   ],
-  "X9/eJQ5C": [
-    {
-      "type": 0,
-      "value": "Top 10"
-    }
-  ],
   "XCEUoPGP": [
     {
       "type": 0,
@@ -2383,10 +3041,10 @@
       "value": "SEARCHING…"
     }
   ],
-  "XVGhEdIM": [
+  "XTFxDsjv": [
     {
       "type": 0,
-      "value": "Semantic investigation of captured AI prompts · DPO / audit access"
+      "value": "Model destination"
     }
   ],
   "XclNwtZV": [
@@ -2421,6 +3079,24 @@
     {
       "type": 0,
       "value": "OFF-CHANNEL REVIEW QUEUE"
+    }
+  ],
+  "XqAm/YDo": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " policy exceptions went to "
+    },
+    {
+      "type": 1,
+      "value": "domain"
+    },
+    {
+      "type": 0,
+      "value": "."
     }
   ],
   "XqHKCcRf": [
@@ -2461,6 +3137,12 @@
     {
       "type": 0,
       "value": "Limit"
+    }
+  ],
+  "YXNCwyjV": [
+    {
+      "type": 0,
+      "value": "Sample token for this replay."
     }
   ],
   "YdL4YotR": [
@@ -2621,10 +3303,22 @@
       "pluralType": "cardinal"
     }
   ],
+  "ZTk8Dqd7": [
+    {
+      "type": 0,
+      "value": "Dashboard usage period"
+    }
+  ],
   "ZZpSft/e": [
     {
       "type": 0,
       "value": "Unknown provider"
+    }
+  ],
+  "ZehRGHxl": [
+    {
+      "type": 0,
+      "value": "Organization analytics"
     }
   ],
   "ZkJQGa6e": [
@@ -2637,6 +3331,12 @@
     {
       "type": 0,
       "value": "One proxy behind the VPN"
+    }
+  ],
+  "ZmlNQ3tl": [
+    {
+      "type": 0,
+      "value": "Activity"
     }
   ],
   "Zsov++cM": [
@@ -2681,10 +3381,22 @@
       "value": "CREATE ACCOUNT ▸"
     }
   ],
+  "aPKetmuv": [
+    {
+      "type": 0,
+      "value": "Observed spend"
+    }
+  ],
   "aV7LjDZm": [
     {
       "type": 0,
       "value": "AI-generated from aggregated usage, risk, and classification metrics"
+    }
+  ],
+  "aed5rzIN": [
+    {
+      "type": 0,
+      "value": "Replay the first-run workspace and CLI setup with sample credentials."
     }
   ],
   "aenLjYfu": [
@@ -2705,22 +3417,10 @@
       "value": "HOW IT FITS TOGETHER"
     }
   ],
-  "ai4PgQEW": [
-    {
-      "type": 0,
-      "value": "MY METRICS"
-    }
-  ],
   "anqBsT5+": [
     {
       "type": 0,
       "value": "Prompt tokens"
-    }
-  ],
-  "azE9i3Gw": [
-    {
-      "type": 0,
-      "value": "Organization scope"
     }
   ],
   "b0mc1yWP": [
@@ -2771,6 +3471,12 @@
       "value": "Selected"
     }
   ],
+  "c/KktLIm": [
+    {
+      "type": 0,
+      "value": "Resources"
+    }
+  ],
   "cJl1uQrN": [
     {
       "type": 0,
@@ -2795,6 +3501,12 @@
       "value": "TOKENS / MONTH"
     }
   ],
+  "cgEsLoVD": [
+    {
+      "type": 0,
+      "value": "Model ranking chart"
+    }
+  ],
   "chvuirKN": [
     {
       "type": 0,
@@ -2805,6 +3517,18 @@
     {
       "type": 0,
       "value": "+ Shadow AI, team attribution, chargeback"
+    }
+  ],
+  "d/gg1Qzw": [
+    {
+      "type": 0,
+      "value": "Inspect model routing"
+    }
+  ],
+  "d4+eqV4q": [
+    {
+      "type": 0,
+      "value": "Run history"
     }
   ],
   "d4s4X9Ky": [
@@ -2861,6 +3585,12 @@
     {
       "type": 0,
       "value": "SCOPED TO USER"
+    }
+  ],
+  "dcC3b27j": [
+    {
+      "type": 0,
+      "value": "Fallback model"
     }
   ],
   "deEeEIe6": [
@@ -2931,6 +3661,12 @@
       "value": "TOP USERS BY COST"
     }
   ],
+  "eI9lDmU6": [
+    {
+      "type": 0,
+      "value": "Gateway access keys"
+    }
+  ],
   "eOJ4QUCT": [
     {
       "type": 0,
@@ -2949,10 +3685,34 @@
       "value": "Personal vs. professional vs. ambiguous prompt split"
     }
   ],
+  "eWhbXvuL": [
+    {
+      "type": 0,
+      "value": "API Gateway"
+    }
+  ],
   "eXcD4SNv": [
     {
       "type": 0,
       "value": "Department"
+    }
+  ],
+  "edLkdcU1": [
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": " requests from "
+    },
+    {
+      "type": 1,
+      "value": "workload"
+    },
+    {
+      "type": 0,
+      "value": " had medium or high sensitivity flags."
     }
   ],
   "ef3MBS21": [
@@ -2965,6 +3725,12 @@
     {
       "type": 0,
       "value": "Unlimited"
+    }
+  ],
+  "ezPVocK5": [
+    {
+      "type": 0,
+      "value": "Perspectives"
     }
   ],
   "f+ltMhxd": [
@@ -3019,6 +3785,12 @@
       "value": "error"
     }
   ],
+  "gC1o1tRd": [
+    {
+      "type": 0,
+      "value": "All workspaces"
+    }
+  ],
   "gFQfCnKX": [
     {
       "type": 0,
@@ -3037,6 +3809,64 @@
     {
       "type": 0,
       "value": " ]"
+    }
+  ],
+  "gJWyTgLf": [
+    {
+      "type": 0,
+      "value": "Create gateway key"
+    }
+  ],
+  "gKfsDLx+": [
+    {
+      "type": 0,
+      "value": "Run isolated environments with scoped secrets and gateway-only egress."
+    }
+  ],
+  "gRs/1m9w": [
+    {
+      "type": 0,
+      "value": "Gateway endpoint"
+    }
+  ],
+  "gXqaP+9H": [
+    {
+      "type": 0,
+      "value": "View users in "
+    },
+    {
+      "type": 1,
+      "value": "workspace"
+    }
+  ],
+  "gYe0IhvU": [
+    {
+      "type": 0,
+      "value": "Run a workload"
+    }
+  ],
+  "gYlJdaSt": [
+    {
+      "type": 0,
+      "value": "Run sandbox"
+    }
+  ],
+  "gkWeciM/": [
+    {
+      "type": 0,
+      "value": "Run the command through the local demo proxy or simulate a request below."
+    }
+  ],
+  "gnSmwbyc": [
+    {
+      "type": 0,
+      "value": "Environment settings"
+    }
+  ],
+  "h+MgkoPG": [
+    {
+      "type": 0,
+      "value": "What would you like to know about your AI usage?"
     }
   ],
   "h0GONAWa": [
@@ -3105,6 +3935,23 @@
       "value": "Switching to metadata only stops new content capture and analysis. It does not delete prompts already stored."
     }
   ],
+  "hhKIu80Q": [
+    {
+      "type": 2,
+      "value": "latency",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " ms"
+    }
+  ],
+  "hlSJbuPc": [
+    {
+      "type": 0,
+      "value": "Could not load workspaces"
+    }
+  ],
   "hvH0rZBh": [
     {
       "type": 0,
@@ -3147,6 +3994,12 @@
       "value": "MEDIUM"
     }
   ],
+  "iWKE8shL": [
+    {
+      "type": 0,
+      "value": "Prompt"
+    }
+  ],
   "iijTXyCH": [
     {
       "type": 0,
@@ -3163,10 +4016,22 @@
       "value": "100M tokens / month"
     }
   ],
+  "ir6Kd53c": [
+    {
+      "type": 0,
+      "value": "No users at this exposure level."
+    }
+  ],
   "itPgxdbB": [
     {
       "type": 0,
       "value": "Profile"
+    }
+  ],
+  "iuYiiQK4": [
+    {
+      "type": 0,
+      "value": "Global region"
     }
   ],
   "j08stLqI": [
@@ -3215,6 +4080,12 @@
       "value": "NO MODEL USAGE YET"
     }
   ],
+  "jqdQ8rYv": [
+    {
+      "type": 0,
+      "value": "The sandbox runner is not configured on this server."
+    }
+  ],
   "jyDZD21Q": [
     {
       "type": 0,
@@ -3227,6 +4098,12 @@
       "value": "SIGN IN ▸"
     }
   ],
+  "k66qwsw/": [
+    {
+      "type": 0,
+      "value": "Avoid public fallbacks for sensitive requests."
+    }
+  ],
   "k78sHDrQ": [
     {
       "type": 0,
@@ -3237,6 +4114,21 @@
     {
       "type": 0,
       "value": "SEAT-BASED"
+    }
+  ],
+  "kGgl2mhC": [
+    {
+      "type": 0,
+      "value": "Last "
+    },
+    {
+      "type": 2,
+      "value": "days",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " days"
     }
   ],
   "kMuaTQiY": [
@@ -3323,10 +4215,40 @@
       "value": "”"
     }
   ],
+  "kpdwBIE+": [
+    {
+      "type": 0,
+      "value": "Keep monitoring usage. There is insufficient evidence for a routing or spend recommendation in this scope."
+    }
+  ],
+  "kqICJqEY": [
+    {
+      "type": 0,
+      "value": "Fallback connector"
+    }
+  ],
+  "kuD8JT3l": [
+    {
+      "type": 0,
+      "value": "Recent gateway requests"
+    }
+  ],
+  "kunH0T37": [
+    {
+      "type": 0,
+      "value": "Load gateway example"
+    }
+  ],
   "kwyXVbZr": [
     {
       "type": 0,
       "value": "1 user"
+    }
+  ],
+  "l1GROfia": [
+    {
+      "type": 0,
+      "value": "Policy check"
     }
   ],
   "l44VAPq4": [
@@ -3341,16 +4263,69 @@
       "value": "REGENERATE"
     }
   ],
+  "lE62uicd": [
+    {
+      "type": 1,
+      "value": "level"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 2,
+      "value": "count",
+      "style": null
+    }
+  ],
+  "lIpV4QhW": [
+    {
+      "type": 0,
+      "value": "Save a model route to send a request."
+    }
+  ],
+  "lQvfLjWz": [
+    {
+      "type": 2,
+      "value": "cpu",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " vCPU · "
+    },
+    {
+      "type": 2,
+      "value": "memory",
+      "style": null
+    },
+    {
+      "type": 0,
+      "value": " GiB"
+    }
+  ],
   "lRidqUI+": [
     {
       "type": 0,
       "value": "AI model usage, cost, and efficiency across your organization"
     }
   ],
+  "leZ6av/n": [
+    {
+      "type": 0,
+      "value": "Policy exceptions"
+    }
+  ],
   "lvEcSJVY": [
     {
       "type": 0,
       "value": "MEMBER"
+    }
+  ],
+  "m6B/z7Dg": [
+    {
+      "type": 0,
+      "value": "Reading usage and policy observations…"
     }
   ],
   "mDMXdVzW": [
@@ -3383,10 +4358,16 @@
       "value": "Optimize spend"
     }
   ],
-  "mNTb5jV9": [
+  "mIQgqF/X": [
     {
       "type": 0,
-      "value": "Device Identity"
+      "value": "Inference connectors"
+    }
+  ],
+  "mLhWUQnt": [
+    {
+      "type": 0,
+      "value": "Lookback period"
     }
   ],
   "mQ/ySNYO": [
@@ -3401,10 +4382,28 @@
       "value": "Dismiss alerts"
     }
   ],
+  "mV+96/3W": [
+    {
+      "type": 0,
+      "value": "View runs and logs"
+    }
+  ],
+  "mWfg5pN9": [
+    {
+      "type": 0,
+      "value": "Protect flagged workflows"
+    }
+  ],
   "mZYKRjwX": [
     {
       "type": 0,
       "value": "Last policy change"
+    }
+  ],
+  "muqizbQ3": [
+    {
+      "type": 0,
+      "value": "Save settings"
     }
   ],
   "mvTXDhZC": [
@@ -3431,6 +4430,12 @@
       "value": "GENERATE OPENROUTER KEY"
     }
   ],
+  "nDyaq/M7": [
+    {
+      "type": 0,
+      "value": "Running"
+    }
+  ],
   "nEN/iPc2": [
     {
       "type": 0,
@@ -3449,6 +4454,12 @@
       "value": "Mints a managed OpenRouter key, tracked against your usage."
     }
   ],
+  "nNmCyhQT": [
+    {
+      "type": 0,
+      "value": "Filter users by workspace"
+    }
+  ],
   "nP4tBLvG": [
     {
       "type": 0,
@@ -3461,10 +4472,22 @@
       "value": "(no team)"
     }
   ],
+  "ncBKMhQT": [
+    {
+      "type": 0,
+      "value": "Fallback route"
+    }
+  ],
   "ngfHStxn": [
     {
       "type": 0,
       "value": "Have an account?"
+    }
+  ],
+  "njAU72yE": [
+    {
+      "type": 0,
+      "value": "French"
     }
   ],
   "nso3MjkM": [
@@ -3485,10 +4508,16 @@
       "value": "Organization identifier"
     }
   ],
-  "o3fVVccL": [
+  "o/2c4/8z": [
     {
       "type": 0,
-      "value": "YOUR WORKSPACES"
+      "value": "All models"
+    }
+  ],
+  "o/eATZFy": [
+    {
+      "type": 0,
+      "value": "Sample request received"
     }
   ],
   "o8pHw3oo": [
@@ -3535,10 +4564,32 @@
       "value": "REGISTER KEY FINGERPRINT"
     }
   ],
+  "oJhJCzg8": [
+    {
+      "type": 0,
+      "value": "Remove secret "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ],
+  "oRnJ3UDo": [
+    {
+      "type": 0,
+      "value": "Route model requests through one endpoint and enforce data policy before sending them."
+    }
+  ],
   "oVylsI9R": [
     {
       "type": 0,
       "value": "▸ DISMISS (I'VE SAVED IT)"
+    }
+  ],
+  "oYaLk4eG": [
+    {
+      "type": 0,
+      "value": "Resource Management"
     }
   ],
   "oawhIZjg": [
@@ -3551,6 +4602,12 @@
     {
       "type": 0,
       "value": "DPIA reference"
+    }
+  ],
+  "oho4LShn": [
+    {
+      "type": 0,
+      "value": "Evaluating…"
     }
   ],
   "okFRL1l/": [
@@ -3575,6 +4632,12 @@
     {
       "type": 0,
       "value": "1B tokens / month"
+    }
+  ],
+  "p4J1JY+1": [
+    {
+      "type": 0,
+      "value": "Redact sensitive fields and require a private model route."
     }
   ],
   "p7AagK1a": [
@@ -3613,16 +4676,16 @@
       "value": " and all ingestion keys of this team will be deleted."
     }
   ],
-  "p7buKPIF": [
-    {
-      "type": 0,
-      "value": "Prompts"
-    }
-  ],
   "p9STIk8K": [
     {
       "type": 0,
       "value": "Optimization & re-routing"
+    }
+  ],
+  "pFQsIbhd": [
+    {
+      "type": 0,
+      "value": "Global capture"
     }
   ],
   "pONqz8J2": [
@@ -3643,6 +4706,12 @@
       "value": "Generate a key for this machine. It identifies whose usage the relay reports, and nothing else."
     }
   ],
+  "pc1MiDsc": [
+    {
+      "type": 0,
+      "value": "Sandbox views"
+    }
+  ],
   "pe7UAejh": [
     {
       "type": 0,
@@ -3661,10 +4730,22 @@
       "value": "YOU'RE CONNECTED"
     }
   ],
+  "psJgrR4C": [
+    {
+      "type": 0,
+      "value": "Which teams use AI the most?"
+    }
+  ],
   "q8FtDLKv": [
     {
       "type": 0,
       "value": "Previous alert"
+    }
+  ],
+  "qF6t97M0": [
+    {
+      "type": 0,
+      "value": "Requests over time"
     }
   ],
   "qUJTsTFu": [
@@ -3695,6 +4776,12 @@
     {
       "type": 0,
       "value": "This cannot be undone."
+    }
+  ],
+  "r307gUEg": [
+    {
+      "type": 0,
+      "value": "Observed requests to consumer AI hosts outside approved channels"
     }
   ],
   "r8/S+8h4": [
@@ -3737,6 +4824,12 @@
       "value": " cost"
     }
   ],
+  "rOZptgrt": [
+    {
+      "type": 0,
+      "value": "Workspace"
+    }
+  ],
   "rUUHRRom": [
     {
       "type": 0,
@@ -3747,6 +4840,12 @@
     {
       "type": 0,
       "value": "NO SHADOW AI DETECTED"
+    }
+  ],
+  "rbWNGxeo": [
+    {
+      "type": 0,
+      "value": "Stop this sandbox to change its settings."
     }
   ],
   "rbrahOGM": [
@@ -3769,6 +4868,78 @@
     {
       "type": 0,
       "value": " marked unapproved"
+    }
+  ],
+  "rnWr+lcg": [
+    {
+      "type": 0,
+      "value": "Open API Gateway"
+    }
+  ],
+  "ro7E+TXY": [
+    {
+      "type": 6,
+      "value": "requests",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " request"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " requests"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    },
+    {
+      "type": 0,
+      "value": " · "
+    },
+    {
+      "type": 6,
+      "value": "users",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " user"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " users"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
     }
   ],
   "rxgMIomi": [
@@ -3823,6 +4994,12 @@
     {
       "type": 0,
       "value": "The processing policy could not be loaded"
+    }
+  ],
+  "sNY4nxDm": [
+    {
+      "type": 0,
+      "value": "Idle"
     }
   ],
   "sO/bObmC": [
@@ -3907,6 +5084,12 @@
     {
       "type": 0,
       "value": "… (truncated)"
+    }
+  ],
+  "sRPPBuvn": [
+    {
+      "type": 0,
+      "value": "Sending request…"
     }
   ],
   "sUjV9BAH": [
@@ -4097,6 +5280,12 @@
       "value": "SEARCH..."
     }
   ],
+  "svg9UboZ": [
+    {
+      "type": 0,
+      "value": "CPU limit"
+    }
+  ],
   "sy+pv5U9": [
     {
       "type": 0,
@@ -4109,10 +5298,22 @@
       "value": "Pause"
     }
   ],
+  "tOdNiYuu": [
+    {
+      "type": 0,
+      "value": "Dark"
+    }
+  ],
   "tSB3WOgm": [
     {
       "type": 0,
       "value": "Requests by AI model"
+    }
+  ],
+  "tX7g45ZD": [
+    {
+      "type": 0,
+      "value": "Destination domains"
     }
   ],
   "taMPSDkC": [
@@ -4143,6 +5344,12 @@
     {
       "type": 0,
       "value": "ERROR"
+    }
+  ],
+  "tnRDuUFR": [
+    {
+      "type": 0,
+      "value": "Revoke"
     }
   ],
   "toLeZ2fI": [
@@ -4181,10 +5388,22 @@
       "value": "Status"
     }
   ],
+  "tzgLdWfS": [
+    {
+      "type": 0,
+      "value": "Create sandbox"
+    }
+  ],
   "u4jNiOKs": [
     {
       "type": 0,
       "value": "Shadow"
+    }
+  ],
+  "u4nYxmsz": [
+    {
+      "type": 0,
+      "value": "No activity in this period."
     }
   ],
   "u8WyQvtQ": [
@@ -4231,10 +5450,10 @@
       "value": "A workspace isolates one project / team. You can add more later."
     }
   ],
-  "uJxggYBn": [
+  "uNK3Cz+X": [
     {
       "type": 0,
-      "value": "Prompt tokens sent to consumer AI hosts outside approved channels"
+      "value": "Primary model"
     }
   ],
   "uPDgthpq": [
@@ -4247,6 +5466,12 @@
     {
       "type": 0,
       "value": "NO MODEL TRAFFIC"
+    }
+  ],
+  "uSLwCgxD": [
+    {
+      "type": 0,
+      "value": "Personal analytics"
     }
   ],
   "uXobmZ/u": [
@@ -4265,6 +5490,12 @@
     {
       "type": 0,
       "value": "Total Tokens"
+    }
+  ],
+  "usFICY6Y": [
+    {
+      "type": 0,
+      "value": "Primary connector"
     }
   ],
   "v6rYjQTi": [
@@ -4291,6 +5522,18 @@
       "value": "Ask anything about your AI usage…"
     }
   ],
+  "vWd5HI+i": [
+    {
+      "type": 0,
+      "value": "Model alias"
+    }
+  ],
+  "vXCeIi67": [
+    {
+      "type": 0,
+      "value": "Failed"
+    }
+  ],
   "vaO9MNS3": [
     {
       "type": 0,
@@ -4301,6 +5544,18 @@
     {
       "type": 0,
       "value": "Unapproved"
+    }
+  ],
+  "viXE3205": [
+    {
+      "type": 0,
+      "value": "Private"
+    }
+  ],
+  "voKWx8Kw": [
+    {
+      "type": 0,
+      "value": "Waiting for program output…"
     }
   ],
   "vxlRYV44": [
@@ -4325,6 +5580,12 @@
     {
       "type": 0,
       "value": "64 hexadecimal characters"
+    }
+  ],
+  "wEQDC6Wv": [
+    {
+      "type": 0,
+      "value": "Edit"
     }
   ],
   "wQ2ppWtv": [
@@ -4363,6 +5624,12 @@
       "value": "This machine"
     }
   ],
+  "x5TGc8C9": [
+    {
+      "type": 0,
+      "value": "Move this traffic to an approved model through the gateway."
+    }
+  ],
   "x8anj70f": [
     {
       "type": 1,
@@ -4379,12 +5646,6 @@
       "value": "Save device mapping"
     }
   ],
-  "xK7rmdSj": [
-    {
-      "type": 0,
-      "value": "Insights"
-    }
-  ],
   "xMon+sVV": [
     {
       "type": 0,
@@ -4395,6 +5656,18 @@
     {
       "type": 0,
       "value": "PROFILE UPDATED"
+    }
+  ],
+  "xPGrVTAI": [
+    {
+      "type": 0,
+      "value": "Memory limit"
+    }
+  ],
+  "xT9Z06+L": [
+    {
+      "type": 0,
+      "value": "Policy exceptions by destination"
     }
   ],
   "xVbdiAIZ": [
@@ -4423,80 +5696,6 @@
     {
       "type": 0,
       "value": "Provider"
-    }
-  ],
-  "xcRZAZbp": [
-    {
-      "type": 1,
-      "value": "tokens"
-    },
-    {
-      "type": 0,
-      "value": " tokens · "
-    },
-    {
-      "type": 6,
-      "value": "requests",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " request"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " requests"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
-    },
-    {
-      "type": 0,
-      "value": " · "
-    },
-    {
-      "type": 6,
-      "value": "users",
-      "options": {
-        "one": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " user"
-            }
-          ]
-        },
-        "other": {
-          "value": [
-            {
-              "type": 7
-            },
-            {
-              "type": 0,
-              "value": " users"
-            }
-          ]
-        }
-      },
-      "offset": 0,
-      "pluralType": "cardinal"
     }
   ],
   "xd7a+z3R": [
@@ -4576,6 +5775,12 @@
       "value": "[ ONBOARDING ]"
     }
   ],
+  "xpZ6NCrF": [
+    {
+      "type": 0,
+      "value": "Values are encrypted and injected into this sandbox on the next run."
+    }
+  ],
   "xsfBZ42F": [
     {
       "type": 0,
@@ -4586,6 +5791,18 @@
     {
       "type": 0,
       "value": "Level"
+    }
+  ],
+  "y1Z3orIe": [
+    {
+      "type": 0,
+      "value": "Language"
+    }
+  ],
+  "yE3HwErt": [
+    {
+      "type": 0,
+      "value": "Manage the API keys linked to your account."
     }
   ],
   "yES3fuf+": [
@@ -4600,6 +5817,12 @@
       "value": "REGISTERING..."
     }
   ],
+  "yMqRCWZT": [
+    {
+      "type": 0,
+      "value": "Could not read the image."
+    }
+  ],
   "ySVd7XKI": [
     {
       "type": 0,
@@ -4610,6 +5833,12 @@
     {
       "type": 0,
       "value": "Structured payload"
+    }
+  ],
+  "yVPYIHRa": [
+    {
+      "type": 0,
+      "value": "Hosted"
     }
   ],
   "ybSgNIKh": [
@@ -4676,6 +5905,18 @@
       "value": "UPGRADE ▸"
     }
   ],
+  "z2s9DdAY": [
+    {
+      "type": 0,
+      "value": "Preferences apply to this browser."
+    }
+  ],
+  "z8Isf8d8": [
+    {
+      "type": 0,
+      "value": "Create a sandbox to run your first workload."
+    }
+  ],
   "zINlaoBl": [
     {
       "type": 0,
@@ -4714,10 +5955,28 @@
       "pluralType": "cardinal"
     }
   ],
+  "zQvVDJ+j": [
+    {
+      "type": 0,
+      "value": "All"
+    }
+  ],
+  "zSfHhbLw": [
+    {
+      "type": 0,
+      "value": "CLI onboarding"
+    }
+  ],
   "zUYyMJoN": [
     {
       "type": 0,
       "value": "Loading processing policy…"
+    }
+  ],
+  "zVZCrIQO": [
+    {
+      "type": 0,
+      "value": "Test a lower-cost model against this workload’s quality and latency targets."
     }
   ],
   "zizCsai+": [
@@ -4730,6 +5989,12 @@
     {
       "type": 0,
       "value": "30-day retention"
+    }
+  ],
+  "zviau/xj": [
+    {
+      "type": 0,
+      "value": "Prompt investigation"
     }
   ],
   "zzEFpeHc": [

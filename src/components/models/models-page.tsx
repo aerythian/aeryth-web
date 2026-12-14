@@ -34,6 +34,12 @@ const PROVIDER_COLORS: Record<string, string> = {
   google: '#5b8def',
   mistral: '#9b7fc9',
   deepseek: '#ec6f9b',
+  'azure-openai': '#318c75',
+  'amazon-bedrock': '#bb8b35',
+  'alibaba-qwen': '#298c99',
+  'moonshot-kimi': '#7581bd',
+  nvidia: '#819248',
+  meta: '#5979bd',
 };
 const providerColor = (p: string | null) => (p && PROVIDER_COLORS[p]) || ACCENT;
 const costPer1k = (m: ModelUsageRow) => (m.tokens > 0 ? m.costUsd / (m.tokens / 1000) : 0);
@@ -48,6 +54,7 @@ export function ModelsPage() {
   const { data: trend } = useModelsTimeseries(30);
 
   const [barMetric, setBarMetric] = useState<'costUsd' | 'requests'>('costUsd');
+  const [barLimit, setBarLimit] = useState<number | 'all'>(20);
   const [sort, setSort] = useState<{ key: SortKey | 'per1k'; dir: 'asc' | 'desc' }>({ key: 'costUsd', dir: 'desc' });
 
   const rows = useMemo(() => models ?? [], [models]);
@@ -67,18 +74,16 @@ export function ModelsPage() {
   }, [rows]);
 
   const barData = useMemo(
-    () =>
-      [...rows]
-        .sort((a, b) => b[barMetric] - a[barMetric])
-        .slice(0, 10)
-        .reverse(),
-    [rows, barMetric],
+    () => [...rows].sort((a, b) => b[barMetric] - a[barMetric]).slice(0, barLimit === 'all' ? rows.length : barLimit),
+    [rows, barMetric, barLimit],
   );
 
   const providerData = useMemo(() => {
     const map = new Map<string, number>();
     rows.forEach((r) => map.set(r.provider ?? 'unknown', (map.get(r.provider ?? 'unknown') ?? 0) + r.requests));
-    return [...map.entries()].map(([provider, requests]) => ({ provider, requests }));
+    return [...map.entries()]
+      .map(([provider, requests]) => ({ provider, requests }))
+      .sort((a, b) => b.requests - a.requests || a.provider.localeCompare(b.provider));
   }, [rows]);
 
   const topModels = useMemo(
@@ -145,7 +150,7 @@ export function ModelsPage() {
     setSort((s) => (s.key === key ? { key, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'desc' }));
 
   return (
-    <div className="max-w-7xl mx-auto space-y-8">
+    <div className="mx-auto w-full max-w-[1536px] space-y-5">
       {/* HEADER */}
       <div>
         <div className="flex items-center gap-3">
@@ -203,9 +208,9 @@ export function ModelsPage() {
       </div>
 
       {/* BAR + PROVIDER DONUT */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card className="lg:col-span-2">
-          <div className="p-5 border-b-2 flex items-center justify-between gap-3" style={barStyle}>
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <Card className="min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 p-4" style={barStyle}>
             <div>
               <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
                 {barMetric === 'costUsd'
@@ -213,14 +218,32 @@ export function ModelsPage() {
                   : intl.formatMessage({ defaultMessage: 'MODELS BY REQUESTS' })}
               </h2>
               <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-                {intl.formatMessage({ defaultMessage: 'Top 10' })}
+                {intl.formatMessage(
+                  { defaultMessage: 'Showing {shown, number} of {total, number} models' },
+                  { shown: barData.length, total: rows.length },
+                )}
               </p>
             </div>
-            <div className="flex">
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label={intl.formatMessage({ defaultMessage: 'Models to show' })}
+                value={barLimit}
+                onChange={(event) => setBarLimit(event.target.value === 'all' ? 'all' : Number(event.target.value))}
+                className="border-2 px-2 py-1.5 text-xs"
+                style={{ borderColor: 'var(--brutalist-border)', color: FG, backgroundColor: 'var(--brutalist-bg)' }}
+              >
+                {[20, 40].map((count) => (
+                  <option key={count} value={count}>
+                    {intl.formatMessage({ defaultMessage: '{count, number} models' }, { count })}
+                  </option>
+                ))}
+                <option value="all">{intl.formatMessage({ defaultMessage: 'All models' })}</option>
+              </select>
               {(['costUsd', 'requests'] as const).map((m) => (
                 <button
                   key={m}
                   onClick={() => setBarMetric(m)}
+                  aria-pressed={barMetric === m}
                   className="text-xs font-bold tracking-widest"
                   style={{
                     background: barMetric === m ? ACCENT : 'transparent',
@@ -236,66 +259,72 @@ export function ModelsPage() {
               ))}
             </div>
           </div>
-          <div className="p-5">
+          <div className="p-3">
             {isLoading ? (
               <div className="h-[320px] animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
             ) : (
-              <ResponsiveContainer width="100%" height={320}>
-                <BarChart data={barData} layout="vertical" margin={{ left: 24, right: 16 }}>
-                  <XAxis
-                    type="number"
-                    stroke={MUTED}
-                    fontSize={11}
-                    tickLine={false}
-                    axisLine={false}
-                    tickFormatter={(v) =>
-                      barMetric === 'costUsd'
-                        ? intl.formatNumber(v, { style: 'currency', currency: 'USD' })
-                        : intl.formatNumber(v)
-                    }
-                  />
-                  <YAxis
-                    type="category"
-                    dataKey="model"
-                    stroke={MUTED}
-                    fontSize={10}
-                    width={110}
-                    tickLine={false}
-                    axisLine={false}
-                  />
-                  <Tooltip
-                    cursor={{ fill: 'var(--brutalist-grid)' }}
-                    content={({ active, payload }) =>
-                      active && payload?.length ? (
-                        <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: ACCENT }}>
-                          <div style={{ color: FG }} className="font-bold">
-                            {payload[0].payload.model}
+              <div
+                className="max-h-[365px] overflow-auto"
+                tabIndex={0}
+                aria-label={intl.formatMessage({ defaultMessage: 'Model ranking chart' })}
+              >
+                <ResponsiveContainer width="100%" height={Math.max(235, barData.length * 16 + 38)}>
+                  <BarChart data={barData} layout="vertical" margin={{ left: 24, right: 16 }}>
+                    <XAxis
+                      type="number"
+                      stroke={MUTED}
+                      fontSize={11}
+                      tickLine={false}
+                      axisLine={false}
+                      tickFormatter={(v) =>
+                        barMetric === 'costUsd'
+                          ? intl.formatNumber(v, { style: 'currency', currency: 'USD' })
+                          : intl.formatNumber(v)
+                      }
+                    />
+                    <YAxis
+                      type="category"
+                      dataKey="model"
+                      stroke={MUTED}
+                      fontSize={10}
+                      width={110}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <Tooltip
+                      cursor={{ fill: 'var(--brutalist-grid)' }}
+                      content={({ active, payload }) =>
+                        active && payload?.length ? (
+                          <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: ACCENT }}>
+                            <div style={{ color: FG }} className="font-bold">
+                              {payload[0].payload.model}
+                            </div>
+                            <div style={{ color: ACCENT }} className="font-mono mt-1">
+                              {barMetric === 'costUsd'
+                                ? intl.formatNumber(Number(payload[0].value), { style: 'currency', currency: 'USD' })
+                                : intl.formatMessage(
+                                    { defaultMessage: '{count, plural, one {# request} other {# requests}}' },
+                                    { count: Number(payload[0].value) },
+                                  )}
+                            </div>
                           </div>
-                          <div style={{ color: ACCENT }} className="font-mono mt-1">
-                            {barMetric === 'costUsd'
-                              ? intl.formatNumber(Number(payload[0].value), { style: 'currency', currency: 'USD' })
-                              : intl.formatMessage(
-                                  { defaultMessage: '{count, plural, one {# request} other {# requests}}' },
-                                  { count: Number(payload[0].value) },
-                                )}
-                          </div>
-                        </div>
-                      ) : null
-                    }
-                  />
-                  <Bar dataKey={barMetric}>
-                    {barData.map((m) => (
-                      <Cell key={m.model} fill={providerColor(m.provider)} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
+                        ) : null
+                      }
+                    />
+                    <Bar dataKey={barMetric} isAnimationActive={false}>
+                      {barData.map((m) => (
+                        <Cell key={m.model} fill={providerColor(m.provider)} />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             )}
           </div>
         </Card>
 
-        <Card>
-          <div className="p-5 border-b-2" style={barStyle}>
+        <Card className="min-w-0">
+          <div className="border-b-2 p-4" style={barStyle}>
             <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
               {intl.formatMessage({ defaultMessage: 'BY PROVIDER' })}
             </h2>
@@ -303,12 +332,12 @@ export function ModelsPage() {
               {intl.formatMessage({ defaultMessage: 'Share of requests' })}
             </p>
           </div>
-          <div className="p-5">
+          <div className="p-3">
             {isLoading ? (
               <div className="h-[260px] animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
             ) : (
-              <>
-                <ResponsiveContainer width="100%" height={200}>
+              <div className="grid items-center gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+                <ResponsiveContainer width="100%" height={210}>
                   <PieChart>
                     <Pie
                       data={providerData}
@@ -316,9 +345,10 @@ export function ModelsPage() {
                       nameKey="provider"
                       cx="50%"
                       cy="50%"
-                      innerRadius={55}
-                      outerRadius={85}
+                      innerRadius="54%"
+                      outerRadius="85%"
                       paddingAngle={2}
+                      isAnimationActive={false}
                     >
                       {providerData.map((p) => (
                         <Cell
@@ -342,172 +372,190 @@ export function ModelsPage() {
                     />
                   </PieChart>
                 </ResponsiveContainer>
-                <div className="space-y-2 mt-3">
+                <div className="max-h-[330px] space-y-1.5 overflow-y-auto">
                   {providerData.map((p) => (
                     <div key={p.provider} className="flex items-center justify-between text-xs tracking-widest">
-                      <span className="flex items-center gap-2" style={{ color: MUTED }}>
-                        <span className="inline-block h-3 w-3" style={{ backgroundColor: providerColor(p.provider) }} />
-                        {p.provider.toUpperCase()}
+                      <span className="flex min-w-0 items-center gap-2" style={{ color: MUTED }}>
+                        <span
+                          className="inline-block h-3 w-3 shrink-0"
+                          style={{ backgroundColor: providerColor(p.provider) }}
+                        />
+                        <span className="truncate" title={p.provider}>
+                          {p.provider.toUpperCase()}
+                        </span>
                       </span>
-                      <span className="font-mono font-bold" style={{ color: FG }}>
+                      <span className="shrink-0 font-mono font-bold" style={{ color: FG }}>
                         {intl.formatNumber(p.requests)}
                       </span>
                     </div>
                   ))}
                 </div>
-              </>
+              </div>
             )}
           </div>
         </Card>
       </div>
 
-      {/* USAGE TREND MULTI-LINE */}
-      <Card>
-        <div className="p-5 border-b-2" style={barStyle}>
-          <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-            {intl.formatMessage({ defaultMessage: 'USAGE TREND' })}
-          </h2>
-          <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-            {intl.formatMessage({ defaultMessage: 'Requests per day, top 5 models — last 30 days' })}
-          </p>
-        </div>
-        <div className="p-5">
-          {trendData.length === 0 ? (
-            <div className="h-[300px] animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
-          ) : (
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={trendData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--brutalist-border)" vertical={false} />
-                <XAxis dataKey="label" stroke={MUTED} fontSize={11} tickLine={false} axisLine={false} minTickGap={24} />
-                <YAxis stroke={MUTED} fontSize={11} tickLine={false} axisLine={false} allowDecimals={false} />
-                <Tooltip
-                  content={({ active, payload, label }) =>
-                    active && payload?.length ? (
-                      <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: ACCENT }}>
-                        <div style={{ color: FG }} className="font-bold mb-1">
-                          {label}
-                        </div>
-                        {payload.map((s) => (
-                          <div key={String(s.dataKey)} className="font-mono" style={{ color: s.color }}>
-                            {String(s.dataKey)}: {intl.formatNumber(Number(s.value))}
-                          </div>
-                        ))}
-                      </div>
-                    ) : null
-                  }
-                />
-                {topModels.map((m, i) => (
-                  <Line
-                    key={m}
-                    type="monotone"
-                    dataKey={m}
-                    stroke={PALETTE[i % PALETTE.length]}
-                    strokeWidth={2}
-                    dot={false}
-                  />
-                ))}
-              </LineChart>
-            </ResponsiveContainer>
-          )}
-          <div className="flex flex-wrap gap-4 mt-4">
-            {topModels.map((m, i) => (
-              <span key={m} className="flex items-center gap-2 text-xs tracking-widest" style={{ color: MUTED }}>
-                <span className="inline-block h-3 w-3" style={{ backgroundColor: PALETTE[i % PALETTE.length] }} />
-                {m}
-              </span>
-            ))}
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        {/* USAGE TREND MULTI-LINE */}
+        <Card className="min-w-0">
+          <div className="border-b-2 p-4" style={barStyle}>
+            <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
+              {intl.formatMessage({ defaultMessage: 'USAGE TREND' })}
+            </h2>
+            <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
+              {intl.formatMessage({ defaultMessage: 'Requests per day, top 5 models — last 30 days' })}
+            </p>
           </div>
-        </div>
-      </Card>
-
-      {/* EFFICIENCY SCATTER */}
-      <Card>
-        <div className="p-5 border-b-2" style={barStyle}>
-          <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-            {intl.formatMessage({ defaultMessage: 'EFFICIENCY' })}
-          </h2>
-          <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-            {intl.formatMessage({
-              defaultMessage: 'Cost per 1k tokens vs. request volume — bubble size represents total cost',
-            })}
-          </p>
-        </div>
-        <div className="p-5">
-          {isLoading ? (
-            <div className="h-[320px] animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
-          ) : (
-            <ResponsiveContainer width="100%" height={320}>
-              <ScatterChart margin={{ top: 12, right: 16, bottom: 16, left: 8 }}>
-                <CartesianGrid stroke="var(--brutalist-border)" strokeDasharray="3 3" />
-                <XAxis
-                  type="number"
-                  dataKey="requests"
-                  name={intl.formatMessage({ defaultMessage: 'Requests' })}
-                  stroke={MUTED}
-                  fontSize={11}
-                  tickLine={false}
-                  axisLine={false}
-                  label={{
-                    value: intl.formatMessage({ defaultMessage: 'REQUESTS' }),
-                    position: 'insideBottom',
-                    offset: -8,
-                    fill: MUTED,
-                    fontSize: 10,
-                  }}
-                />
-                <YAxis
-                  type="number"
-                  dataKey="per1k"
-                  name={intl.formatMessage({ defaultMessage: 'Cost/1k tokens' })}
-                  stroke={MUTED}
-                  fontSize={11}
-                  tickLine={false}
-                  axisLine={false}
-                  tickFormatter={(v) => intl.formatNumber(v, { style: 'currency', currency: 'USD' })}
-                />
-                <ZAxis type="number" dataKey="cost" range={[80, 600]} />
-                <Tooltip
-                  cursor={{ strokeDasharray: '3 3', stroke: ACCENT }}
-                  content={({ active, payload }) =>
-                    active && payload?.length ? (
-                      <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: ACCENT }}>
-                        <div style={{ color: FG }} className="font-bold">
-                          {payload[0].payload.model}
+          <div className="p-3">
+            {trendData.length === 0 ? (
+              <div className="h-[245px] animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
+            ) : (
+              <ResponsiveContainer width="100%" height={245}>
+                <LineChart data={trendData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--brutalist-border)" vertical={false} />
+                  <XAxis
+                    dataKey="label"
+                    stroke={MUTED}
+                    fontSize={11}
+                    tickLine={false}
+                    axisLine={false}
+                    minTickGap={24}
+                  />
+                  <YAxis stroke={MUTED} fontSize={11} tickLine={false} axisLine={false} allowDecimals={false} />
+                  <Tooltip
+                    content={({ active, payload, label }) =>
+                      active && payload?.length ? (
+                        <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: ACCENT }}>
+                          <div style={{ color: FG }} className="font-bold mb-1">
+                            {label}
+                          </div>
+                          {payload.map((s) => (
+                            <div key={String(s.dataKey)} className="font-mono" style={{ color: s.color }}>
+                              {String(s.dataKey)}: {intl.formatNumber(Number(s.value))}
+                            </div>
+                          ))}
                         </div>
-                        <div className="font-mono mt-1" style={{ color: MUTED }}>
-                          {intl.formatMessage(
-                            { defaultMessage: '{requests, number} requests · {per1k}/1k · {total} total' },
-                            {
-                              requests: payload[0].payload.requests,
-                              per1k: intl.formatNumber(payload[0].payload.per1k, {
-                                style: 'currency',
-                                currency: 'USD',
-                                minimumFractionDigits: 3,
-                                maximumFractionDigits: 3,
-                              }),
-                              total: intl.formatNumber(payload[0].payload.cost, { style: 'currency', currency: 'USD' }),
-                            },
-                          )}
-                        </div>
-                      </div>
-                    ) : null
-                  }
-                />
-                <Scatter data={scatterData}>
-                  {scatterData.map((d) => (
-                    <Cell
-                      key={d.model}
-                      fill={providerColor(d.provider)}
-                      fillOpacity={0.7}
-                      stroke={providerColor(d.provider)}
+                      ) : null
+                    }
+                  />
+                  {topModels.map((m, i) => (
+                    <Line
+                      key={m}
+                      type="monotone"
+                      dataKey={m}
+                      stroke={PALETTE[i % PALETTE.length]}
+                      strokeWidth={2}
+                      dot={false}
+                      isAnimationActive={false}
                     />
                   ))}
-                </Scatter>
-              </ScatterChart>
-            </ResponsiveContainer>
-          )}
-        </div>
-      </Card>
+                </LineChart>
+              </ResponsiveContainer>
+            )}
+            <div className="mt-3 flex flex-wrap gap-3">
+              {topModels.map((m, i) => (
+                <span key={m} className="flex items-center gap-2 text-xs tracking-widest" style={{ color: MUTED }}>
+                  <span className="inline-block h-3 w-3" style={{ backgroundColor: PALETTE[i % PALETTE.length] }} />
+                  {m}
+                </span>
+              ))}
+            </div>
+          </div>
+        </Card>
+
+        {/* EFFICIENCY SCATTER */}
+        <Card className="min-w-0">
+          <div className="border-b-2 p-4" style={barStyle}>
+            <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
+              {intl.formatMessage({ defaultMessage: 'EFFICIENCY' })}
+            </h2>
+            <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
+              {intl.formatMessage({
+                defaultMessage: 'Cost per 1k tokens vs. request volume — bubble size represents total cost',
+              })}
+            </p>
+          </div>
+          <div className="p-3">
+            {isLoading ? (
+              <div className="h-[245px] animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
+            ) : (
+              <ResponsiveContainer width="100%" height={245}>
+                <ScatterChart margin={{ top: 12, right: 16, bottom: 16, left: 8 }}>
+                  <CartesianGrid stroke="var(--brutalist-border)" strokeDasharray="3 3" />
+                  <XAxis
+                    type="number"
+                    dataKey="requests"
+                    name={intl.formatMessage({ defaultMessage: 'Requests' })}
+                    stroke={MUTED}
+                    fontSize={11}
+                    tickLine={false}
+                    axisLine={false}
+                    label={{
+                      value: intl.formatMessage({ defaultMessage: 'REQUESTS' }),
+                      position: 'insideBottom',
+                      offset: -8,
+                      fill: MUTED,
+                      fontSize: 10,
+                    }}
+                  />
+                  <YAxis
+                    type="number"
+                    dataKey="per1k"
+                    name={intl.formatMessage({ defaultMessage: 'Cost/1k tokens' })}
+                    stroke={MUTED}
+                    fontSize={11}
+                    tickLine={false}
+                    axisLine={false}
+                    tickFormatter={(v) => intl.formatNumber(v, { style: 'currency', currency: 'USD' })}
+                  />
+                  <ZAxis type="number" dataKey="cost" range={[80, 600]} />
+                  <Tooltip
+                    cursor={{ strokeDasharray: '3 3', stroke: ACCENT }}
+                    content={({ active, payload }) =>
+                      active && payload?.length ? (
+                        <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: ACCENT }}>
+                          <div style={{ color: FG }} className="font-bold">
+                            {payload[0].payload.model}
+                          </div>
+                          <div className="font-mono mt-1" style={{ color: MUTED }}>
+                            {intl.formatMessage(
+                              { defaultMessage: '{requests, number} requests · {per1k}/1k · {total} total' },
+                              {
+                                requests: payload[0].payload.requests,
+                                per1k: intl.formatNumber(payload[0].payload.per1k, {
+                                  style: 'currency',
+                                  currency: 'USD',
+                                  minimumFractionDigits: 3,
+                                  maximumFractionDigits: 3,
+                                }),
+                                total: intl.formatNumber(payload[0].payload.cost, {
+                                  style: 'currency',
+                                  currency: 'USD',
+                                }),
+                              },
+                            )}
+                          </div>
+                        </div>
+                      ) : null
+                    }
+                  />
+                  <Scatter data={scatterData} isAnimationActive={false}>
+                    {scatterData.map((d) => (
+                      <Cell
+                        key={d.model}
+                        fill={providerColor(d.provider)}
+                        fillOpacity={0.7}
+                        stroke={providerColor(d.provider)}
+                      />
+                    ))}
+                  </Scatter>
+                </ScatterChart>
+              </ResponsiveContainer>
+            )}
+          </div>
+        </Card>
+      </div>
 
       {/* LEADERBOARD */}
       <Card>
@@ -528,9 +576,9 @@ export function ModelsPage() {
             ))}
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table>
-              <thead>
+          <div className="max-h-[470px] overflow-auto">
+            <table className="min-w-[730px] [&_td]:px-2 [&_td]:py-2 [&_th]:px-2 [&_th]:py-2">
+              <thead className="sticky top-0 z-10">
                 <tr>
                   {columns.map((c) => (
                     <th

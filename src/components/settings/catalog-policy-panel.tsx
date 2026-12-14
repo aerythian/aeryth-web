@@ -129,90 +129,95 @@ export function CatalogPolicyPanel() {
         />
       </dl>
 
-      <section className="p-5 sm:p-6">
-        <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-2">
-              <Server className="h-4 w-4" style={{ color: 'var(--brutalist-accent)' }} />
-              <h3 className="text-xs font-bold tracking-widest">
-                {intl.formatMessage({ defaultMessage: 'Provider approval' })}
-              </h3>
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <section className="min-w-0 p-4">
+          <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-2">
+                <Server className="h-4 w-4" style={{ color: 'var(--brutalist-accent)' }} />
+                <h3 className="text-xs font-bold tracking-widest">
+                  {intl.formatMessage({ defaultMessage: 'Provider approval' })}
+                </h3>
+              </div>
+              <p className="mt-2 text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+                {intl.formatMessage({
+                  defaultMessage:
+                    'This shared catalog applies to every organization. Approval changes classification and risk reporting for new traffic; it does not block network access.',
+                })}
+              </p>
             </div>
-            <p className="mt-2 text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-              {intl.formatMessage({
-                defaultMessage:
-                  'This shared catalog applies to every organization. Approval changes classification and risk reporting for new traffic; it does not block network access.',
-              })}
-            </p>
+            <PolicyLegend />
           </div>
-          <PolicyLegend />
-        </div>
 
-        <div className="grid grid-cols-1 gap-px border-2 md:grid-cols-2" style={grid}>
-          {providers.data.map((provider) => (
-            <ProviderRow
-              key={provider.id}
-              provider={provider}
-              pending={updateProvider.isPending && updateProvider.variables?.id === provider.id}
-              onToggle={() => void toggleProvider(provider)}
-            />
-          ))}
-        </div>
-      </section>
-
-      <section className="border-t-2 p-5 sm:p-6" style={{ borderColor: 'var(--brutalist-border)' }}>
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-2">
-              <Boxes className="h-4 w-4" style={{ color: 'var(--brutalist-accent)' }} />
-              <h3 className="text-xs font-bold tracking-widest">
-                {intl.formatMessage({ defaultMessage: 'Model exceptions' })}
-              </h3>
-            </div>
-            <p className="mt-2 text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
-              {intl.formatMessage({
-                defaultMessage:
-                  'Model policy refines an approved provider. An unapproved provider always takes precedence over its models.',
-              })}
-            </p>
-          </div>
-          <label className="relative block w-full sm:w-72">
-            <span className="sr-only">{intl.formatMessage({ defaultMessage: 'Search models' })}</span>
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
-              style={{ color: 'var(--brutalist-muted)' }}
-            />
-            <input
-              value={modelQuery}
-              onChange={(event) => setModelQuery(event.target.value)}
-              placeholder={intl.formatMessage({ defaultMessage: 'Search models or providers' })}
-              className="h-10 w-full border-2 pl-10 pr-3 text-xs outline-none focus:border-[var(--brutalist-accent)]"
-              style={field}
-            />
-          </label>
-        </div>
-
-        {models.data.length === 0 ? (
-          <EmptyModels />
-        ) : visibleModels.length === 0 ? (
-          <div className="border-2 p-8 text-center text-9px font-bold tracking-widest" style={grid}>
-            {intl.formatMessage({ defaultMessage: 'No models match this search' })}
-          </div>
-        ) : (
-          <div className="max-h-[32rem] overflow-y-auto border-2" style={{ borderColor: 'var(--brutalist-border)' }}>
-            {visibleModels.map((model, index) => (
-              <ModelRow
-                key={model.id}
-                model={model}
-                provider={model.providerId ? providerById.get(model.providerId) : undefined}
-                pending={updateModel.isPending && updateModel.variables?.id === model.id}
-                last={index === visibleModels.length - 1}
-                onToggle={() => void toggleModel(model)}
+          <div className="grid max-h-[320px] grid-cols-1 gap-px overflow-y-auto border-2" style={grid}>
+            {providers.data.map((provider) => (
+              <ProviderRow
+                key={provider.id}
+                provider={provider}
+                pending={updateProvider.isPending && updateProvider.variables?.id === provider.id}
+                onToggle={() => void toggleProvider(provider)}
               />
             ))}
           </div>
-        )}
-      </section>
+        </section>
+
+        <section
+          className="min-w-0 border-t-2 p-4 lg:border-l-2 lg:border-t-0"
+          style={{ borderColor: 'var(--brutalist-border)' }}
+        >
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-2">
+                <Boxes className="h-4 w-4" style={{ color: 'var(--brutalist-accent)' }} />
+                <h3 className="text-xs font-bold tracking-widest">
+                  {intl.formatMessage({ defaultMessage: 'Model exceptions' })}
+                </h3>
+              </div>
+              <p className="mt-2 text-9px tracking-widest" style={{ color: 'var(--brutalist-muted)' }}>
+                {intl.formatMessage({
+                  defaultMessage:
+                    'Model policy refines an approved provider. An unapproved provider always takes precedence over its models.',
+                })}
+              </p>
+            </div>
+            <label className="relative block w-full sm:w-72">
+              <span className="sr-only">{intl.formatMessage({ defaultMessage: 'Search models' })}</span>
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
+                style={{ color: 'var(--brutalist-muted)' }}
+              />
+              <input
+                value={modelQuery}
+                onChange={(event) => setModelQuery(event.target.value)}
+                placeholder={intl.formatMessage({ defaultMessage: 'Search models or providers' })}
+                className="h-10 w-full border-2 pl-10 pr-3 text-xs outline-none focus:border-[var(--brutalist-accent)]"
+                style={field}
+              />
+            </label>
+          </div>
+
+          {models.data.length === 0 ? (
+            <EmptyModels />
+          ) : visibleModels.length === 0 ? (
+            <div className="border-2 p-8 text-center text-9px font-bold tracking-widest" style={grid}>
+              {intl.formatMessage({ defaultMessage: 'No models match this search' })}
+            </div>
+          ) : (
+            <div className="max-h-[320px] overflow-y-auto border-2" style={{ borderColor: 'var(--brutalist-border)' }}>
+              {visibleModels.map((model, index) => (
+                <ModelRow
+                  key={model.id}
+                  model={model}
+                  provider={model.providerId ? providerById.get(model.providerId) : undefined}
+                  pending={updateModel.isPending && updateModel.variables?.id === model.id}
+                  last={index === visibleModels.length - 1}
+                  onToggle={() => void toggleModel(model)}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

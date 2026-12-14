@@ -3,7 +3,7 @@ import { useAnalyticsSummary } from '@/app/hooks/use-analytics';
 import { useTeamFilter } from '@/components/dashboard/team-filter';
 import { useIntl } from 'react-intl';
 
-const COLORS = ['#9b7fc9', '#b8a5d1', '#d4c5e0', '#a890d0', '#7f6ab5'];
+const COLORS = ['#7966a9', '#509879', '#be8a62', '#597db7', '#a2688d', '#a18948'];
 
 export function ModelDistribution() {
   const intl = useIntl();
@@ -17,7 +17,7 @@ export function ModelDistribution() {
         style={{
           backgroundColor: 'var(--brutalist-bg)',
           borderColor: 'var(--brutalist-border)',
-          height: '450px',
+          minHeight: '330px',
         }}
       >
         <div
@@ -34,13 +34,25 @@ export function ModelDistribution() {
   }
 
   const totalCount = summary.byModel.reduce((sum, m) => sum + m.count, 0);
-  const data = summary.byModel.map((model, index) => ({
+  const top = summary.byModel.slice(0, COLORS.length);
+  const rest = summary.byModel.slice(COLORS.length);
+  const data = top.map((model, index) => ({
     name: model.model,
     value: model.count,
     color: COLORS[index % COLORS.length],
     percentage: totalCount > 0 ? model.count / totalCount : 0,
     costUsd: model.costUsd,
   }));
+  if (rest.length > 0) {
+    const value = rest.reduce((sum, model) => sum + model.count, 0);
+    data.push({
+      name: intl.formatMessage({ defaultMessage: 'Other models ({count, number})' }, { count: rest.length }),
+      color: 'var(--brutalist-border)',
+      value,
+      percentage: totalCount > 0 ? value / totalCount : 0,
+      costUsd: rest.reduce((sum, model) => sum + model.costUsd, 0),
+    });
+  }
 
   return (
     <div
@@ -65,19 +77,18 @@ export function ModelDistribution() {
         </p>
       </div>
 
-      <div className="p-6">
-        <ResponsiveContainer width="100%" height={300}>
+      <div className="grid items-center gap-4 p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <ResponsiveContainer width="100%" height={240}>
           <PieChart>
             <Pie
               data={data}
               cx="50%"
               cy="50%"
-              innerRadius={60}
-              outerRadius={100}
+              innerRadius="52%"
+              outerRadius="82%"
               paddingAngle={2}
               dataKey="value"
-              label={(entry) => `${entry.name ?? ''}`}
-              labelLine={false}
+              isAnimationActive={false}
             >
               {data.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={entry.color} stroke="var(--brutalist-bg)" strokeWidth={2} />
@@ -133,6 +144,19 @@ export function ModelDistribution() {
             />
           </PieChart>
         </ResponsiveContainer>
+        <ul className="m-0 list-none space-y-2 p-0">
+          {data.map((item) => (
+            <li key={item.name} className="flex items-center justify-between gap-2 text-xs">
+              <span className="flex min-w-0 items-center gap-2 break-all">
+                <span className="h-2.5 w-2.5 shrink-0" style={{ backgroundColor: item.color }} />
+                {item.name}
+              </span>
+              <span className="shrink-0 font-mono">
+                {intl.formatNumber(item.percentage, { style: 'percent', maximumFractionDigits: 1 })}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

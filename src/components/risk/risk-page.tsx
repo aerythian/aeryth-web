@@ -1,4 +1,5 @@
 import { Fragment, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Area,
   AreaChart,
@@ -24,7 +25,8 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { UserAvatar } from '@/ui-elements/common/user-avatar';
-import { Card } from '@/ui-elements';
+import { Button, Card } from '@/ui-elements';
+import { PromptInvestigation } from '@/components/prompts/prompts-page';
 import {
   useRiskSummary,
   useShadowHosts,
@@ -57,6 +59,54 @@ const CLASS_COLORS: Record<string, string> = {
 
 export function RiskPage() {
   const intl = useIntl();
+  const [params, setParams] = useSearchParams();
+  const investigatePrompts = params.get('view') === 'prompts';
+  return (
+    <div className="mx-auto w-full max-w-[1536px] space-y-5">
+      <header>
+        <div className="flex items-center gap-3">
+          <ShieldAlert className="h-7 w-7" style={{ color: ACCENT }} aria-hidden="true" />
+          <h1 className="m-0 border-0 p-0 text-3xl font-bold tracking-tight" style={{ color: FG }}>
+            {intl.formatMessage({ defaultMessage: 'Risk Center' })}
+          </h1>
+        </div>
+        <p className="mt-2 text-sm" style={{ color: MUTED }}>
+          {intl.formatMessage({
+            defaultMessage: 'AI policy violations, off-channel exposure and data-governance risk',
+          })}
+        </p>
+      </header>
+      <div
+        className="flex flex-wrap gap-2"
+        role="group"
+        aria-label={intl.formatMessage({ defaultMessage: 'Risk views' })}
+      >
+        <Button
+          type="button"
+          size="sm"
+          variant={investigatePrompts ? 'ghost' : 'accent'}
+          aria-pressed={!investigatePrompts}
+          onClick={() => setParams({})}
+        >
+          {intl.formatMessage({ defaultMessage: 'Risk overview' })}
+        </Button>
+        <Button
+          type="button"
+          size="sm"
+          variant={investigatePrompts ? 'accent' : 'ghost'}
+          aria-pressed={investigatePrompts}
+          onClick={() => setParams({ view: 'prompts' })}
+        >
+          {intl.formatMessage({ defaultMessage: 'Prompt investigation' })}
+        </Button>
+      </div>
+      {investigatePrompts ? <PromptInvestigation /> : <RiskOverview />}
+    </div>
+  );
+}
+
+function RiskOverview() {
+  const intl = useIntl();
   const { data: summary, isLoading } = useRiskSummary();
   const { data: hosts } = useShadowHosts();
   const { data: offenders } = useShadowUsers();
@@ -72,20 +122,25 @@ export function RiskPage() {
   const rateData = useMemo(
     () =>
       (trend ?? []).map((p) => {
-        const total = p.approved + p.unapproved + p.shadow + p.unknown;
+        const unapproved = p.unapproved ?? 0;
+        const total = p.approved + unapproved + p.shadow + p.unknown;
         return {
           label: intl.formatDate(p.date, { month: 'short', day: 'numeric' }),
-          unapprovedRate: total > 0 ? (p.unapproved / total) * 100 : 0,
+          unapprovedRate: total > 0 ? (unapproved / total) * 100 : 0,
           shadowRate: total > 0 ? (p.shadow / total) * 100 : 0,
-          violationRate: total > 0 ? ((p.unapproved + p.shadow) / total) * 100 : 0,
-          unapproved: p.unapproved,
+          violationRate: total > 0 ? ((unapproved + p.shadow) / total) * 100 : 0,
+          unapproved,
           shadow: p.shadow,
         };
       }),
     [intl, trend],
   );
 
-  const hostData = useMemo(() => [...(hosts ?? [])].slice(0, 8).reverse(), [hosts]);
+  const rateCeiling = Math.min(
+    100,
+    Math.max(5, Math.ceil(Math.max(0, ...rateData.map((point) => point.violationRate)) / 5) * 5),
+  );
+  const hostData = useMemo(() => [...(hosts ?? [])].sort((a, b) => b.count - a.count).slice(0, 8), [hosts]);
   const providerData = useMemo(
     () =>
       [...(providers ?? [])]
@@ -165,22 +220,7 @@ export function RiskPage() {
   const formatTokens = (value: number) => intl.formatNumber(value, { notation: 'compact', maximumFractionDigits: 1 });
 
   return (
-    <div className="max-w-7xl mx-auto space-y-8">
-      {/* HEADER */}
-      <div>
-        <div className="flex items-center gap-3">
-          <ShieldAlert className="h-7 w-7" style={{ color: ACCENT }} />
-          <h1 className="text-3xl font-bold tracking-tight" style={{ color: FG }}>
-            {intl.formatMessage({ defaultMessage: 'Risk Center' })}
-          </h1>
-        </div>
-        <p className="text-xs tracking-widest mt-2" style={{ color: MUTED }}>
-          {intl.formatMessage({
-            defaultMessage: 'AI policy violations, off-channel exposure and data-governance risk',
-          })}
-        </p>
-      </div>
-
+    <div className="space-y-6">
       {/* KPI CARDS */}
       <div
         className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px"
@@ -283,7 +323,7 @@ export function RiskPage() {
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
-                    domain={[0, 100]}
+                    domain={[0, rateCeiling]}
                     tickFormatter={(v) => intl.formatNumber(v / 100, { style: 'percent', maximumFractionDigits: 0 })}
                   />
                   <Tooltip
@@ -333,6 +373,7 @@ export function RiskPage() {
                     stroke={AMBER}
                     fill="url(#unapprovedRateG)"
                     strokeWidth={2}
+                    isAnimationActive={false}
                   />
                   <Area
                     type="monotone"
@@ -341,6 +382,7 @@ export function RiskPage() {
                     stroke={RED}
                     fill="url(#shadowRateG)"
                     strokeWidth={2}
+                    isAnimationActive={false}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -575,7 +617,7 @@ export function RiskPage() {
           </h2>
           <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
             {intl.formatMessage({
-              defaultMessage: 'Prompt tokens sent to consumer AI hosts outside approved channels',
+              defaultMessage: 'Observed requests to consumer AI hosts outside approved channels',
             })}
           </p>
         </div>
@@ -598,7 +640,7 @@ export function RiskPage() {
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
-                  tickFormatter={formatTokens}
+                  tickFormatter={(value) => intl.formatNumber(value, { notation: 'compact' })}
                 />
                 <YAxis
                   type="category"
@@ -621,10 +663,9 @@ export function RiskPage() {
                           {intl.formatMessage(
                             {
                               defaultMessage:
-                                '{tokens} tokens · {requests, plural, one {# request} other {# requests}} · {users, plural, one {# user} other {# users}}',
+                                '{requests, plural, one {# request} other {# requests}} · {users, plural, one {# user} other {# users}}',
                             },
                             {
-                              tokens: formatTokens(payload[0].payload.tokensIn),
                               requests: payload[0].payload.count,
                               users: payload[0].payload.userCount,
                             },
@@ -634,7 +675,7 @@ export function RiskPage() {
                     ) : null
                   }
                 />
-                <Bar dataKey="tokensIn" fill={RED} />
+                <Bar dataKey="count" fill={RED} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           )}

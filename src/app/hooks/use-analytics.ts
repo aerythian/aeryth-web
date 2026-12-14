@@ -68,6 +68,14 @@ export function useModelsTimeseries(days = 30) {
   });
 }
 
+export function useUsageEvaluation(days: number, workspaceId: string) {
+  return useQuery({
+    queryKey: ['analytics', 'evaluation', days, workspaceId],
+    queryFn: () => analyticsService.getEvaluation(days, workspaceId || undefined),
+    retry: false,
+  });
+}
+
 export function useRiskSummary() {
   return useQuery({
     queryKey: ['analytics', 'risk', 'summary'],

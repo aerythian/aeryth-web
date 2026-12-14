@@ -184,7 +184,11 @@ export function MessageContent({ answer }: { answer: string }) {
           );
         }
         return (
-          <p key={i} className="text-sm leading-relaxed" style={{ color: FG, whiteSpace: 'pre-wrap' }}>
+          <p
+            key={i}
+            className="text-sm leading-relaxed"
+            style={{ color: FG, whiteSpace: 'pre-wrap', textTransform: 'none', letterSpacing: 'normal' }}
+          >
             {seg.value}
           </p>
         );

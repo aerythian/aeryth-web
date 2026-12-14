@@ -70,6 +70,26 @@ export interface ModelTrendPoint {
   eventCount: number;
 }
 
+export interface EvaluationMetrics {
+  requests: number;
+  exceptions: number;
+  sensitive: number;
+  costUsd: number;
+}
+
+export interface EvaluationRow extends EvaluationMetrics {
+  name: string | null;
+}
+
+export interface UsageEvaluation {
+  days: number;
+  totals: EvaluationMetrics;
+  models: EvaluationRow[];
+  workspaces: EvaluationRow[];
+  workloads: EvaluationRow[];
+  domains: EvaluationRow[];
+}
+
 export interface RiskSummary {
   totalEvents: number;
   approvedEvents: number;
@@ -220,6 +240,9 @@ export const analyticsService = {
   getModels: () => apiClient.get<ModelUsageRow[]>(a.models),
 
   getModelsTimeseries: (days = 30) => apiClient.get<ModelTrendPoint[]>(a.modelsTimeseries, { params: { days } }),
+
+  getEvaluation: (days: number, workspaceId?: string) =>
+    apiClient.get<UsageEvaluation>(a.evaluation, { params: { days, workspaceId } }),
 
   getRiskSummary: () => apiClient.get<RiskSummary>(a.riskSummary),
 

@@ -1,19 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import {
-  MessageSquare,
-  Search,
-  ShieldAlert,
-  UserX,
-  Sparkles,
-  Loader2,
-  Code2,
-  ChevronDown,
-  ChevronRight,
-} from 'lucide-react';
+import { Search, ShieldAlert, UserX, Sparkles, Loader2, Code2, ChevronDown, ChevronRight } from 'lucide-react';
 import { UserAvatar } from '@/ui-elements/common/user-avatar';
 import { RiskBadge } from '@/ui-elements/common/risk-badge';
-import { Card } from '@/ui-elements';
+import { Button, Card } from '@/ui-elements';
 import { usePromptUsers, usePromptCategories, usePromptSearch } from '@/app/hooks/use-analytics';
 import { useMemberEmail } from '@/app/hooks/use-workspace';
 import type { PromptSearchHit } from '@/app/api/analytics';
@@ -68,7 +58,7 @@ function ClassBadge({ value }: { value: string | null }) {
   );
 }
 
-export function PromptsPage() {
+export function PromptInvestigation() {
   const intl = useIntl();
   const { data: users, isLoading: usersLoading } = usePromptUsers();
   const { data: categories, isLoading: catsLoading } = usePromptCategories();
@@ -78,12 +68,26 @@ export function PromptsPage() {
   const [query, setQuery] = useState('');
   const [scope, setScope] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [riskFilter, setRiskFilter] = useState<RiskLevel | 'all'>('all');
   const searchRef = useRef<HTMLDivElement>(null);
 
   const userRows = useMemo(
-    () => [...(users ?? [])].map((u) => ({ ...u, score: personalScore(u) })).sort((a, b) => b.score - a.score),
+    () =>
+      (users ?? [])
+        .map((user) => {
+          const score = personalScore(user);
+          return { ...user, score, level: scoreLevel(score) };
+        })
+        .sort((a, b) => b.score - a.score),
     [users],
   );
+  const visibleUsers = riskFilter === 'all' ? userRows : userRows.filter((user) => user.level === riskFilter);
+  const riskFilters = [
+    { level: 'all', label: intl.formatMessage({ defaultMessage: 'All' }) },
+    { level: 'high', label: intl.formatMessage({ defaultMessage: 'HIGH' }) },
+    { level: 'medium', label: intl.formatMessage({ defaultMessage: 'MEDIUM' }) },
+    { level: 'low', label: intl.formatMessage({ defaultMessage: 'LOW' }) },
+  ] as const;
 
   const catData = useMemo(
     () =>
@@ -115,294 +119,310 @@ export function PromptsPage() {
   const hits = search.data?.results ?? [];
 
   return (
-    <div className="max-w-[1260px] mx-auto space-y-8">
-      {/* HEADER */}
-      <div>
-        <div className="flex items-center gap-3">
-          <MessageSquare className="h-7 w-7" style={{ color: ACCENT }} />
-          <h1 className="text-3xl font-bold tracking-tight" style={{ color: FG }}>
-            {intl.formatMessage({ defaultMessage: 'Prompts' })}
-          </h1>
+    <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
+      {/* SENSITIVE CATEGORIES — click a bar to search that category */}
+      <Card className="order-2">
+        <div className="p-5 border-b-2" style={barStyle}>
+          <div className="flex items-center gap-2">
+            <ShieldAlert className="h-4 w-4" style={{ color: RED }} />
+            <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
+              {intl.formatMessage({ defaultMessage: 'SENSITIVE CATEGORIES' })}
+            </h2>
+          </div>
+          <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
+            {intl.formatMessage({ defaultMessage: 'Data types flagged by the AI assessor · click a bar to search' })}
+          </p>
         </div>
-        <p className="text-xs tracking-widest mt-2" style={{ color: MUTED }}>
-          {intl.formatMessage({ defaultMessage: 'Semantic investigation of captured AI prompts · DPO / audit access' })}
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-        {/* SENSITIVE CATEGORIES — click a bar to search that category */}
-        <Card className="order-2">
-          <div className="p-5 border-b-2" style={barStyle}>
-            <div className="flex items-center gap-2">
-              <ShieldAlert className="h-4 w-4" style={{ color: RED }} />
-              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-                {intl.formatMessage({ defaultMessage: 'SENSITIVE CATEGORIES' })}
-              </h2>
-            </div>
-            <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-              {intl.formatMessage({ defaultMessage: 'Data types flagged by the AI assessor · click a bar to search' })}
-            </p>
-          </div>
-          <div className="p-5">
-            {catsLoading ? (
-              <div className="h-[280px] animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
-            ) : catData.length === 0 ? (
-              <div
-                className="h-[280px] flex items-center justify-center text-center text-xs tracking-widest px-4"
-                style={{ color: MUTED }}
-              >
-                {intl.formatMessage({ defaultMessage: 'NO SENSITIVE CATEGORIES DETECTED YET' })}
-                <br />
-                {intl.formatMessage({ defaultMessage: '(populated by full-mode LLM assessment)' })}
-              </div>
-            ) : (
-              <ResponsiveContainer width="100%" height={Math.max(160, catData.length * 36)}>
-                <BarChart data={catData} layout="vertical" margin={{ left: 12, right: 16 }}>
-                  <XAxis
-                    type="number"
-                    stroke={MUTED}
-                    fontSize={11}
-                    tickLine={false}
-                    axisLine={false}
-                    allowDecimals={false}
-                  />
-                  <YAxis
-                    type="category"
-                    dataKey="label"
-                    stroke={MUTED}
-                    fontSize={10}
-                    width={110}
-                    tickLine={false}
-                    axisLine={false}
-                  />
-                  <Tooltip
-                    cursor={{ fill: 'var(--brutalist-grid)' }}
-                    content={({ active, payload }) =>
-                      active && payload?.length ? (
-                        <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: RED }}>
-                          <div style={{ color: FG }} className="font-bold">
-                            {payload[0].payload.label}
-                          </div>
-                          <div className="font-mono mt-1" style={{ color: RED }}>
-                            {intl.formatMessage(
-                              { defaultMessage: '{count, plural, one {# prompt} other {# prompts}} · click to search' },
-                              { count: payload[0].payload.count },
-                            )}
-                          </div>
-                        </div>
-                      ) : null
-                    }
-                  />
-                  <Bar
-                    dataKey="count"
-                    fill={RED}
-                    cursor="pointer"
-                    onClick={(d) => {
-                      const entry = d as unknown as { category?: string; payload?: { category?: string } };
-                      const category = entry?.category ?? entry?.payload?.category;
-                      if (category) runSearch(category);
-                    }}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            )}
-          </div>
-        </Card>
-
-        {/* PERSONAL-USE LEADERBOARD — click a user to search their prompts */}
-        <Card className="order-1">
-          <div className="p-5 border-b-2" style={barStyle}>
-            <div className="flex items-center gap-2">
-              <UserX className="h-4 w-4" style={{ color: ACCENT }} />
-              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-                {intl.formatMessage({ defaultMessage: 'PERSONAL-USE LEADERBOARD' })}
-              </h2>
-            </div>
-            <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-              {intl.formatMessage({
-                defaultMessage: 'Users by personal and sensitive prompt volume · click a user to view their prompts',
-              })}
-            </p>
-          </div>
-          {usersLoading ? (
-            <div className="p-5 space-y-3">
-              {[...Array(5)].map((_, i) => (
-                <div key={i} className="h-10 animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
-              ))}
-            </div>
-          ) : userRows.length === 0 ? (
-            <div className="p-10 text-center text-xs tracking-widest" style={{ color: MUTED }}>
-              {intl.formatMessage({ defaultMessage: 'NO PERSONAL USE DETECTED' })}
+        <div className="p-5">
+          {catsLoading ? (
+            <div className="h-[280px] animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
+          ) : catData.length === 0 ? (
+            <div
+              className="h-[280px] flex items-center justify-center text-center text-xs tracking-widest px-4"
+              style={{ color: MUTED }}
+            >
+              {intl.formatMessage({ defaultMessage: 'NO SENSITIVE CATEGORIES DETECTED YET' })}
+              <br />
+              {intl.formatMessage({ defaultMessage: '(populated by full-mode LLM assessment)' })}
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table>
-                <thead>
-                  <tr>
-                    <th>{intl.formatMessage({ defaultMessage: 'User' })}</th>
-                    <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Personal' })}</th>
-                    <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Ambiguous' })}</th>
-                    <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Sensitive' })}</th>
-                    <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Total' })}</th>
-                    <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Level' })}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {userRows.map((u) => (
-                    <tr key={u.userId} onClick={() => runSearch(u.userId, u.userId)} style={{ cursor: 'pointer' }}>
-                      <td>
-                        <div className="flex items-center gap-2">
-                          <UserAvatar name={emailFor(u.userId)} />
-                          <span style={{ fontWeight: 600, color: FG }}>{emailFor(u.userId)}</span>
+            <ResponsiveContainer width="100%" height={Math.max(160, catData.length * 36)}>
+              <BarChart data={catData} layout="vertical" margin={{ left: 12, right: 16 }}>
+                <XAxis
+                  type="number"
+                  stroke={MUTED}
+                  fontSize={11}
+                  tickLine={false}
+                  axisLine={false}
+                  allowDecimals={false}
+                />
+                <YAxis
+                  type="category"
+                  dataKey="label"
+                  stroke={MUTED}
+                  fontSize={10}
+                  width={110}
+                  tickLine={false}
+                  axisLine={false}
+                />
+                <Tooltip
+                  cursor={{ fill: 'var(--brutalist-grid)' }}
+                  content={({ active, payload }) =>
+                    active && payload?.length ? (
+                      <div className="border-2 p-3 text-xs" style={{ ...barStyle, borderColor: RED }}>
+                        <div style={{ color: FG }} className="font-bold">
+                          {payload[0].payload.label}
                         </div>
-                      </td>
-                      <td style={{ textAlign: 'right', fontFamily: 'monospace', fontWeight: 700, color: RED }}>
-                        {intl.formatNumber(u.personalEvents)}
-                      </td>
-                      <td style={{ textAlign: 'right', fontFamily: 'monospace', color: AMBER }}>
-                        {intl.formatNumber(u.ambiguousEvents)}
-                      </td>
-                      <td
-                        style={{
-                          textAlign: 'right',
-                          fontFamily: 'monospace',
-                          fontWeight: 700,
-                          color: u.sensitiveEvents > 0 ? RED : MUTED,
-                        }}
-                      >
-                        {intl.formatNumber(u.sensitiveEvents)}
-                      </td>
-                      <td style={{ textAlign: 'right', fontFamily: 'monospace', color: MUTED }}>
-                        {intl.formatNumber(u.totalEvents)}
-                      </td>
-                      <td style={{ textAlign: 'right' }}>
-                        <RiskBadge level={scoreLevel(u.score)} />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </Card>
-
-        {/* SEMANTIC SEARCH — full width, on top */}
-        <div ref={searchRef} className="border-2 lg:col-span-2 order-first" style={cardStyle}>
-          <div className="p-5 border-b-2" style={barStyle}>
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4" style={{ color: ACCENT }} />
-              <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
-                {intl.formatMessage({ defaultMessage: 'SEMANTIC SEARCH' })}
-              </h2>
-            </div>
-            <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
-              {intl.formatMessage({
-                defaultMessage: 'Search captured prompts by meaning — pgvector nearest-neighbor over embeddings',
-              })}
-            </p>
-          </div>
-
-          <div className="p-5">
-            <form onSubmit={submitSearch} className="flex gap-2">
-              <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" style={{ color: MUTED }} />
-                <input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={intl.formatMessage({
-                    defaultMessage: 'e.g. customer payment details, vacation plans, source code…',
-                  })}
-                  aria-label={intl.formatMessage({ defaultMessage: 'Search captured prompts' })}
-                  className="w-full pl-10 pr-3 py-3 text-sm font-mono outline-none border-2"
-                  style={{
-                    backgroundColor: 'var(--brutalist-grid)',
-                    borderColor: 'var(--brutalist-border)',
-                    color: FG,
+                        <div className="font-mono mt-1" style={{ color: RED }}>
+                          {intl.formatMessage(
+                            { defaultMessage: '{count, plural, one {# prompt} other {# prompts}} · click to search' },
+                            { count: payload[0].payload.count },
+                          )}
+                        </div>
+                      </div>
+                    ) : null
+                  }
+                />
+                <Bar
+                  dataKey="count"
+                  fill={RED}
+                  cursor="pointer"
+                  onClick={(d) => {
+                    const entry = d as unknown as { category?: string; payload?: { category?: string } };
+                    const category = entry?.category ?? entry?.payload?.category;
+                    if (category) runSearch(category);
                   }}
                 />
-              </div>
-              <button
-                type="submit"
-                disabled={search.isPending || !query.trim()}
-                className="px-6 py-3 text-xs font-bold tracking-widest border-2 disabled:opacity-40"
-                style={{ backgroundColor: ACCENT, borderColor: ACCENT, color: 'var(--brutalist-bg)' }}
-              >
-                {search.isPending
-                  ? intl.formatMessage({ defaultMessage: 'SEARCHING…' })
-                  : intl.formatMessage({ defaultMessage: 'SEARCH' })}
-              </button>
-            </form>
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+        </div>
+      </Card>
 
-            {/* SCOPE INDICATOR */}
-            {scope && (
-              <div className="mt-3 flex items-center gap-2 text-xs tracking-widest" style={{ color: MUTED }}>
-                <span>{intl.formatMessage({ defaultMessage: 'SCOPED TO USER' })}</span>
-                <span className="font-mono px-2 py-0.5 border" style={{ color: ACCENT, borderColor: ACCENT }}>
-                  {emailFor(scope)}
-                </span>
-                <button
-                  onClick={() => {
-                    setScope(null);
-                    runSearch(query);
-                  }}
-                  className="px-2 py-0.5 border text-xs"
-                  style={{ color: MUTED, borderColor: 'var(--brutalist-border)' }}
-                >
-                  {intl.formatMessage({ defaultMessage: 'SEARCH ALL ✕' })}
-                </button>
+      {/* PERSONAL-USE LEADERBOARD — click a user to search their prompts */}
+      <Card className="order-1">
+        <div className="p-5 border-b-2" style={barStyle}>
+          <div className="flex items-center gap-2">
+            <UserX className="h-4 w-4" style={{ color: ACCENT }} />
+            <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
+              {intl.formatMessage({ defaultMessage: 'PERSONAL-USE LEADERBOARD' })}
+            </h2>
+          </div>
+          <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
+            {intl.formatMessage({
+              defaultMessage: 'Users by personal and sensitive prompt volume · click a user to view their prompts',
+            })}
+          </p>
+        </div>
+        {usersLoading ? (
+          <div className="p-5 space-y-3">
+            {[...Array(5)].map((_, i) => (
+              <div key={i} className="h-10 animate-pulse" style={{ backgroundColor: 'var(--brutalist-grid)' }} />
+            ))}
+          </div>
+        ) : userRows.length === 0 ? (
+          <div className="p-10 text-center text-xs tracking-widest" style={{ color: MUTED }}>
+            {intl.formatMessage({ defaultMessage: 'NO PERSONAL USE DETECTED' })}
+          </div>
+        ) : (
+          <>
+            <div
+              className="flex flex-wrap gap-2 border-b p-3"
+              role="group"
+              aria-label={intl.formatMessage({ defaultMessage: 'Filter by exposure level' })}
+              style={{ borderColor: 'var(--brutalist-border)' }}
+            >
+              {riskFilters.map(({ level, label }) => {
+                const count =
+                  level === 'all' ? userRows.length : userRows.filter((user) => user.level === level).length;
+                return (
+                  <Button
+                    key={level}
+                    type="button"
+                    size="sm"
+                    variant={riskFilter === level ? 'accent' : 'ghost'}
+                    aria-pressed={riskFilter === level}
+                    onClick={() => setRiskFilter(level)}
+                  >
+                    {intl.formatMessage({ defaultMessage: '{level} · {count, number}' }, { level: label, count })}
+                  </Button>
+                );
+              })}
+            </div>
+            {visibleUsers.length === 0 ? (
+              <p className="m-0 p-4 text-xs">
+                {intl.formatMessage({ defaultMessage: 'No users at this exposure level.' })}
+              </p>
+            ) : (
+              <div className="max-h-[37rem] overflow-auto">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>{intl.formatMessage({ defaultMessage: 'User' })}</th>
+                      <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Personal' })}</th>
+                      <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Ambiguous' })}</th>
+                      <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Sensitive' })}</th>
+                      <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Total' })}</th>
+                      <th style={{ textAlign: 'right' }}>{intl.formatMessage({ defaultMessage: 'Level' })}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visibleUsers.map((u) => (
+                      <tr key={u.userId} onClick={() => runSearch(u.userId, u.userId)} style={{ cursor: 'pointer' }}>
+                        <td>
+                          <div className="flex items-center gap-2">
+                            <UserAvatar name={emailFor(u.userId)} />
+                            <span style={{ fontWeight: 600, color: FG }}>{emailFor(u.userId)}</span>
+                          </div>
+                        </td>
+                        <td style={{ textAlign: 'right', fontFamily: 'monospace', fontWeight: 700, color: RED }}>
+                          {intl.formatNumber(u.personalEvents)}
+                        </td>
+                        <td style={{ textAlign: 'right', fontFamily: 'monospace', color: AMBER }}>
+                          {intl.formatNumber(u.ambiguousEvents)}
+                        </td>
+                        <td
+                          style={{
+                            textAlign: 'right',
+                            fontFamily: 'monospace',
+                            fontWeight: 700,
+                            color: u.sensitiveEvents > 0 ? RED : MUTED,
+                          }}
+                        >
+                          {intl.formatNumber(u.sensitiveEvents)}
+                        </td>
+                        <td style={{ textAlign: 'right', fontFamily: 'monospace', color: MUTED }}>
+                          {intl.formatNumber(u.totalEvents)}
+                        </td>
+                        <td style={{ textAlign: 'right' }}>
+                          <RiskBadge level={u.level} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             )}
+          </>
+        )}
+      </Card>
 
-            {/* RESULTS */}
-            <div className="mt-5">
-              {search.isPending ? (
-                <div
-                  className="flex items-center justify-center gap-2 py-12 text-xs tracking-widest"
-                  style={{ color: MUTED }}
-                >
-                  <Loader2 className="h-4 w-4 animate-spin" />{' '}
-                  {intl.formatMessage({ defaultMessage: 'EMBEDDING QUERY · SEARCHING VECTORS' })}
-                </div>
-              ) : search.isError ? (
-                <div className="py-10 text-center text-xs tracking-widest" style={{ color: RED }}>
-                  {intl.formatMessage({ defaultMessage: 'SEARCH FAILED' })}
-                </div>
-              ) : !search.data ? (
-                <div className="py-12 text-center text-xs tracking-widest" style={{ color: MUTED }}>
-                  {intl.formatMessage({ defaultMessage: 'ENTER A QUERY, OR CLICK A CATEGORY / USER ABOVE' })}
-                </div>
-              ) : hits.length === 0 ? (
-                <div className="py-12 text-center text-xs tracking-widest" style={{ color: MUTED }}>
-                  {intl.formatMessage(
-                    { defaultMessage: 'NO MATCHING PROMPTS · {query}' },
-                    { query: search.data.query.toUpperCase() },
-                  )}
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  <div className="text-xs tracking-widest mb-3" style={{ color: MUTED }}>
-                    {scope
-                      ? intl.formatMessage(
-                          { defaultMessage: '{count, plural, one {# RESULT} other {# RESULTS}} FOR {user}' },
-                          { count: hits.length, user: emailFor(scope).toUpperCase() },
-                        )
-                      : intl.formatMessage(
-                          { defaultMessage: '{count, plural, one {# RESULT} other {# RESULTS}} FOR “{query}”' },
-                          { count: hits.length, query: search.data.query },
-                        )}
-                  </div>
-                  {hits.map((h) => (
-                    <SearchHit
-                      key={h.eventRef}
-                      hit={h}
-                      emailFor={emailFor}
-                      open={expanded === h.eventRef}
-                      onToggle={() => setExpanded(expanded === h.eventRef ? null : h.eventRef)}
-                    />
-                  ))}
-                </div>
-              )}
+      {/* SEMANTIC SEARCH — full width, on top */}
+      <div ref={searchRef} className="border-2 lg:col-span-2 order-first" style={cardStyle}>
+        <div className="p-5 border-b-2" style={barStyle}>
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-4 w-4" style={{ color: ACCENT }} />
+            <h2 className="text-sm font-bold tracking-widest" style={{ color: FG }}>
+              {intl.formatMessage({ defaultMessage: 'SEMANTIC SEARCH' })}
+            </h2>
+          </div>
+          <p className="text-xs tracking-widest mt-1" style={{ color: MUTED }}>
+            {intl.formatMessage({
+              defaultMessage: 'Search captured prompts by meaning — pgvector nearest-neighbor over embeddings',
+            })}
+          </p>
+        </div>
+
+        <div className="p-5">
+          <form onSubmit={submitSearch} className="flex gap-2">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" style={{ color: MUTED }} />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={intl.formatMessage({
+                  defaultMessage: 'e.g. customer payment details, vacation plans, source code…',
+                })}
+                aria-label={intl.formatMessage({ defaultMessage: 'Search captured prompts' })}
+                className="w-full pl-10 pr-3 py-3 text-sm font-mono outline-none border-2"
+                style={{
+                  backgroundColor: 'var(--brutalist-grid)',
+                  borderColor: 'var(--brutalist-border)',
+                  color: FG,
+                }}
+              />
             </div>
+            <button
+              type="submit"
+              disabled={search.isPending || !query.trim()}
+              className="px-6 py-3 text-xs font-bold tracking-widest border-2 disabled:opacity-40"
+              style={{ backgroundColor: ACCENT, borderColor: ACCENT, color: 'var(--brutalist-bg)' }}
+            >
+              {search.isPending
+                ? intl.formatMessage({ defaultMessage: 'SEARCHING…' })
+                : intl.formatMessage({ defaultMessage: 'SEARCH' })}
+            </button>
+          </form>
+
+          {/* SCOPE INDICATOR */}
+          {scope && (
+            <div className="mt-3 flex items-center gap-2 text-xs tracking-widest" style={{ color: MUTED }}>
+              <span>{intl.formatMessage({ defaultMessage: 'SCOPED TO USER' })}</span>
+              <span className="font-mono px-2 py-0.5 border" style={{ color: ACCENT, borderColor: ACCENT }}>
+                {emailFor(scope)}
+              </span>
+              <button
+                onClick={() => {
+                  setScope(null);
+                  runSearch(query);
+                }}
+                className="px-2 py-0.5 border text-xs"
+                style={{ color: MUTED, borderColor: 'var(--brutalist-border)' }}
+              >
+                {intl.formatMessage({ defaultMessage: 'SEARCH ALL ✕' })}
+              </button>
+            </div>
+          )}
+
+          {/* RESULTS */}
+          <div className="mt-5">
+            {search.isPending ? (
+              <div
+                className="flex items-center justify-center gap-2 py-12 text-xs tracking-widest"
+                style={{ color: MUTED }}
+              >
+                <Loader2 className="h-4 w-4 animate-spin" />{' '}
+                {intl.formatMessage({ defaultMessage: 'EMBEDDING QUERY · SEARCHING VECTORS' })}
+              </div>
+            ) : search.isError ? (
+              <div className="py-10 text-center text-xs tracking-widest" style={{ color: RED }}>
+                {intl.formatMessage({ defaultMessage: 'SEARCH FAILED' })}
+              </div>
+            ) : !search.data ? (
+              <div className="py-12 text-center text-xs tracking-widest" style={{ color: MUTED }}>
+                {intl.formatMessage({ defaultMessage: 'ENTER A QUERY, OR CLICK A CATEGORY / USER ABOVE' })}
+              </div>
+            ) : hits.length === 0 ? (
+              <div className="py-12 text-center text-xs tracking-widest" style={{ color: MUTED }}>
+                {intl.formatMessage(
+                  { defaultMessage: 'NO MATCHING PROMPTS · {query}' },
+                  { query: search.data.query.toUpperCase() },
+                )}
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <div className="text-xs tracking-widest mb-3" style={{ color: MUTED }}>
+                  {scope
+                    ? intl.formatMessage(
+                        { defaultMessage: '{count, plural, one {# RESULT} other {# RESULTS}} FOR {user}' },
+                        { count: hits.length, user: emailFor(scope).toUpperCase() },
+                      )
+                    : intl.formatMessage(
+                        { defaultMessage: '{count, plural, one {# RESULT} other {# RESULTS}} FOR “{query}”' },
+                        { count: hits.length, query: search.data.query },
+                      )}
+                </div>
+                {hits.map((h) => (
+                  <SearchHit
+                    key={h.eventRef}
+                    hit={h}
+                    emailFor={emailFor}
+                    open={expanded === h.eventRef}
+                    onToggle={() => setExpanded(expanded === h.eventRef ? null : h.eventRef)}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
